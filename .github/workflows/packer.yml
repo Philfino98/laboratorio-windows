@@ -2,7 +2,7 @@ name: packer
 on:
   push:
     branches: [laboratorio]
-    paths: ['.github/workflows/packer.yml']
+    paths: ['.github/workflows/packer.yml', 'local/packer/**']
   workflow_dispatch:
 permissions:
   contents: write

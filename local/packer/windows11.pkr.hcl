@@ -106,7 +106,6 @@ source "qemu" "windows11" {
   disk_cache         = "unsafe"
   disk_discard       = "unmap"
   format             = "qcow2"
-  cdrom_interface    = "ide"
   net_device         = "e1000e"
   efi_boot           = true
   efi_firmware_code  = "/usr/share/OVMF/OVMF_CODE_4M.ms.fd"
