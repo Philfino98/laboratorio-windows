@@ -1,0 +1,36 @@
+name: benchmark
+on:
+  push:
+    branches: [laboratorio]
+    paths: ['.github/workflows/benchmark.yml', 'vm/roteiro.py', 'testes/benchmark.ps1']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: benchmark
+  cancel-in-progress: true
+jobs:
+  phoronix-wpt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo chmod 666 /dev/kvm
+          sudo apt-get update -qq && sudo apt-get install -y -qq qemu-system-x86 qemu-utils ovmf xorriso zip >/dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          name: base-win11
+          path: ${{ runner.temp }}/base
+          run-id: 52414292173
+          github-token: ${{ github.token }}
+      - run: cd "$RUNNER_TEMP/base" && cat base.parte.* > base.qcow2 && rm base.parte.*
+      - run: mkdir -p "$RUNNER_TEMP/trab" && python3 vm/roteiro.py "$RUNNER_TEMP/base" "$RUNNER_TEMP/trab" "$RUNNER_TEMP/saida" testes/benchmark.ps1 'C:\lab\bench' 5400 composite.xml rastro.dpcisr.txt
+      - if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/saida" && cd "$RUNNER_TEMP/saida" && ls -la
+          git clone -q --depth 1 --branch resultados "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/res"
+          cd "$RUNNER_TEMP/res" && git config user.name laboratorio && git config user.email laboratorio@users.noreply.github.com
+          mkdir -p benchmark && cp -r "$RUNNER_TEMP/saida/." benchmark/ && git add benchmark && git commit -qm "Phoronix e Windows Performance Toolkit em VM" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((i*3)); done

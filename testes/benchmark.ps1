@@ -1,0 +1,85 @@
+﻿$ErrorActionPreference = 'Continue'
+$ProgressPreference = 'SilentlyContinue'
+$L = 'C:\lab\bench'
+$R = [ordered]@{}
+New-Item -ItemType Directory -Force $L | Out-Null
+Start-Transcript "$L\registro.log" | Out-Null
+function Salvar { [IO.File]::WriteAllText("$L\benchmark.json", ($R | ConvertTo-Json -Depth 12), (New-Object Text.UTF8Encoding($false))) }
+function Passo($nome, [scriptblock]$b) {
+    "==== $nome"
+    $t = Get-Date
+    try { $v = & $b; $R[$nome] = [ordered]@{ ok = $true; s = [math]::Round(((Get-Date) - $t).TotalSeconds, 1); resultado = $v } }
+    catch { "FALHA: $_"; $R[$nome] = [ordered]@{ ok = $false; s = [math]::Round(((Get-Date) - $t).TotalSeconds, 1); resultado = "$_" } }
+    Salvar
+}
+function Baixar($u, $d) {
+    & curl.exe -sSfL --retry 4 -A 'Mozilla/5.0' -o $d $u
+    if ($LASTEXITCODE) { throw "curl $LASTEXITCODE $u" }
+    $a = Get-AuthenticodeSignature $d
+    [ordered]@{ url = $u; bytes = (Get-Item $d).Length; sha256 = (Get-FileHash $d -Algorithm SHA256).Hash; assinatura = "$($a.Status)"; assinante = "$($a.SignerCertificate.Subject)" }
+}
+function Rodar($exe, $arg, $limite) {
+    $p = Start-Process $exe $arg -PassThru -RedirectStandardOutput "$L\sai.txt" -RedirectStandardError "$L\err.txt" -WindowStyle Hidden
+    $null = $p.Handle
+    if (-not $p.WaitForExit($limite * 1000)) { $p.Kill(); throw "passou de $limite s" }
+    [ordered]@{ codigo = $p.ExitCode; saida = @(Get-Content "$L\sai.txt" -Tail 60 -ErrorAction SilentlyContinue); erro = @(Get-Content "$L\err.txt" -Tail 15 -ErrorAction SilentlyContinue) }
+}
+
+Passo 'wpt_baixar' { Baixar 'https://go.microsoft.com/fwlink/?linkid=2337875' "$L\adksetup.exe" }
+Passo 'wpt_instalar' {
+    $p = Start-Process "$L\adksetup.exe" '/quiet /norestart /ceip off /features OptionId.WindowsPerformanceToolkit' -PassThru
+    $null = $p.Handle
+    if (-not $p.WaitForExit(900000)) { throw 'instalador do ADK passou de 900 s' }
+    $d = "${env:ProgramFiles(x86)}\Windows Kits\10\Windows Performance Toolkit"
+    [ordered]@{ codigo = $p.ExitCode; arquivos = @(Get-ChildItem $d -Filter *.exe -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Name) $($_.VersionInfo.ProductVersion)" }); mb = [math]::Round((Get-ChildItem $d -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum / 1MB, 1) }
+}
+Passo 'wpr_wpt' {
+    $carga = Start-Process powershell.exe '-NoProfile -Command "$t=Get-Date; while(((Get-Date)-$t).TotalSeconds -lt 40){ $x=1..20000 | ForEach-Object { $_ * 2 } }"' -PassThru -WindowStyle Hidden
+    $s = (& powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\trat\local\medicao\rastro.ps1 -Segundos 20 -Perfis 'GeneralProfile,CPU' -Saida "$L\rastro.etl" 2>&1 | Out-String -Width 200)
+    $t = "$L\rastro.dpcisr.txt"
+    [ordered]@{ mb = [math]::Round((Get-Item "$L\rastro.etl" -ErrorAction SilentlyContinue).Length / 1MB, 1); texto = $s; relatorio_linhas = @(Get-Content $t -ErrorAction SilentlyContinue).Count; relatorio = @(Get-Content $t -TotalCount 90 -ErrorAction SilentlyContinue) }
+}
+Passo 'phoronix_baixar' {
+    @(
+        Baixar 'https://github.com/phoronix-test-suite/phoronix-test-suite/archive/30d8c85fe95db91ac830f4cfebf80e1716983578.zip' "$L\pts.zip"
+        Baixar 'https://cygwin.com/setup-x86_64.exe' "$L\cygwin.exe"
+        try { Baixar 'https://windows.php.net/downloads/releases/archives/php-8.2.1-Win32-vs16-x64.zip' "$L\php.zip" } catch { Baixar 'https://www.phoronix-test-suite.com/benchmark-files/php-8.2.1-Win32-vs16-x64.zip' "$L\php.zip" }
+        Baixar 'https://aka.ms/vc14/vc_redist.x64.exe' "$L\vc.exe"
+    )
+}
+Passo 'phoronix_instalar' {
+    $a = (Start-Process "$L\vc.exe" '/install /quiet /norestart' -Wait -PassThru).ExitCode
+    Expand-Archive "$L\pts.zip" "$L\pts" -Force
+    Expand-Archive "$L\php.zip" 'C:\PHP' -Force
+    $p = Start-Process "$L\cygwin.exe" "-q -W -n -N -d -l $L\cyg -s https://cygwin.osuosl.org/ -P unzip,wget,psmisc,procps-ng,bc,which,p7zip" -PassThru
+    $null = $p.Handle
+    if (-not $p.WaitForExit(900000)) { throw 'Cygwin passou de 900 s' }
+    [ordered]@{ vc = $a; cygwin = $p.ExitCode; tem = @('bash.exe', 'unzip.exe', 'which.exe', '7z' | ForEach-Object { "${_}: $(Test-Path "C:\cygwin64\bin\$_")" }); mb = [math]::Round(((Get-ChildItem C:\cygwin64, C:\PHP, "$L\pts" -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum) / 1MB) }
+}
+$pasta = (Get-ChildItem "$L\pts" -Directory -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
+$env:PHP_BIN = 'C:\PHP\php.exe'; $env:PTS_DIR = "$pasta\"; $env:PTS_MODE = 'CLIENT'; $env:PTS_SILENT_MODE = '0'
+$env:SKIP_EXTERNAL_DEPENDENCIES = '1'; $env:FORCE_TIMES_TO_RUN = '3'
+$env:TEST_RESULTS_NAME = 'laboratorio'; $env:TEST_RESULTS_IDENTIFIER = 'windows-original'; $env:TEST_RESULTS_DESCRIPTION = 'laboratorio'
+$env:PRESET_OPTIONS = 'pts/y-cruncher.pi-length=500m'
+$casa = "$env:USERPROFILE\.phoronix-test-suite"
+Passo 'phoronix_configurar' {
+    New-Item -ItemType Directory -Force $casa | Out-Null
+    $x = [IO.File]::ReadAllText("$pasta\pts-core\static\user-config-defaults.xml")
+    foreach ($t in 'AnonymousUsageReporting', 'AllowResultUploadsToOpenBenchmarking', 'UploadResults', 'PromptForTestIdentifier', 'PromptForTestDescription', 'PromptSaveName', 'RunAllTestCombinations', 'DynamicRunCount') { $x = $x -replace "<$t>TRUE</$t>", "<$t>FALSE</$t>" }
+    $x = $x -replace '<Configured>FALSE</Configured>', '<Configured>TRUE</Configured>' -replace 'toggle_screensaver, perf_tips, ob_auto_compare, load_dynamic_result_viewer', ''
+    [IO.File]::WriteAllText("$casa\user-config.xml", $x, (New-Object Text.UTF8Encoding($false)))
+    Rodar 'C:\PHP\php.exe' "`"$pasta\pts-core\phoronix-test-suite.php`" system-info" 300
+}
+foreach ($t in 'pts/compress-7zip-1.12.0', 'pts/y-cruncher-1.5.0') {
+    Passo ('phoronix_' + ($t -replace '.*/|-[\d.]+$')) { Rodar 'C:\PHP\php.exe' "`"$pasta\pts-core\phoronix-test-suite.php`" batch-benchmark $t" 1200 }
+}
+Passo 'phoronix_resultado' {
+    $f = Get-ChildItem "$casa\test-results" -Recurse -Filter composite.xml | Select-Object -First 1
+    if (-not $f) { throw 'nenhum resultado gravado' }
+    Copy-Item $f.FullName "$L\composite.xml"
+    $x = [xml](Get-Content $f.FullName -Raw)
+    @($x.PhoronixTestSuite.Result | ForEach-Object { [ordered]@{ teste = "$($_.Identifier)"; titulo = "$($_.Title)"; opcao = "$($_.Description)"; unidade = "$($_.Scale)"; valor = "$($_.Data.Entry.Value)"; bruto = "$($_.Data.Entry.RawString)" } })
+}
+'fim' | Set-Content "$L\fim.txt"
+Salvar
+Stop-Transcript | Out-Null
