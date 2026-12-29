@@ -23,9 +23,10 @@ Nada nesta pasta foi instalado ou executado no seu PC. Leia a linha da ferrament
 
 1. Baixe o PresentMon em https://github.com/GameTechDev/PresentMon/releases.
 2. Abra o PowerShell como administrador nesta pasta.
-3. Rode cinco vezes antes da mudança, cinco depois e mais cinco depois de desfazer, sempre na mesma cena:
+3. A primeira linha libera scripts só nesta janela. Rode cinco vezes antes da mudança, cinco depois e mais cinco depois de desfazer, sempre na mesma cena:
 
 ```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\medicao\medir-jogo.ps1 -PresentMon .\PresentMon-2.6.1-x64.exe -Processo jogo.exe -Etapa antes
 .\medicao\medir-jogo.ps1 -PresentMon .\PresentMon-2.6.1-x64.exe -Processo jogo.exe -Etapa depois
 .\medicao\medir-jogo.ps1 -PresentMon .\PresentMon-2.6.1-x64.exe -Processo jogo.exe -Etapa volta

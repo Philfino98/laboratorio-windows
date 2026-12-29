@@ -64,7 +64,18 @@ Passo 'phoronix_configurar' {
     foreach ($t in 'AnonymousUsageReporting', 'AllowResultUploadsToOpenBenchmarking', 'UploadResults', 'PromptForTestIdentifier', 'PromptForTestDescription', 'PromptSaveName', 'RunAllTestCombinations', 'DynamicRunCount') { $x = $x -replace "<$t>TRUE</$t>", "<$t>FALSE</$t>" }
     $x = $x -replace '<Configured>FALSE</Configured>', '<Configured>TRUE</Configured>' -replace 'toggle_screensaver, perf_tips, ob_auto_compare, load_dynamic_result_viewer', ''
     [IO.File]::WriteAllText("$casa\user-config.xml", $x, (New-Object Text.UTF8Encoding($false)))
-    Rodar 'C:\PHP\php.exe' "`"$pasta\pts-core\phoronix-test-suite.php`" system-info" 300
+    foreach ($d in 'openbenchmarking.org', 'test-profiles', 'test-suites') { New-Item -ItemType Directory -Force "$casa\$d" | Out-Null; Copy-Item "$pasta\ob-cache\$d\*" "$casa\$d" -Recurse -Force }
+    New-Item -ItemType Directory -Force "$casa\download-cache" | Out-Null
+    $r = Rodar 'C:\PHP\php.exe' "`"$pasta\pts-core\phoronix-test-suite.php`" system-info" 300
+    $r.pasta = @(Get-ChildItem $casa | ForEach-Object Name)
+    $r
+}
+Passo 'phoronix_rede' { Rodar 'C:\PHP\php.exe' '-r "foreach ([''https://openbenchmarking.org/PTS'', ''http://openbenchmarking.org/PTS'', ''https://www.7-zip.org/''] as $u) { $c = @file_get_contents($u); echo $u, '' '', $c === false ? ''FALHA '' . json_encode(error_get_last()) : strlen($c), PHP_EOL; }"' 120 }
+Passo 'phoronix_pacotes' {
+    @(
+        Baixar 'https://www.7-zip.org/a/7z2500-extra.7z' "$casa\download-cache\7z2500-extra.7z"
+        Baixar 'http://www.numberworld.org/y-cruncher/y-cruncher%20v0.8.5.9543.zip' "$casa\download-cache\y-cruncher-v0.8.5.9543.zip"
+    )
 }
 foreach ($teste in 'pts/compress-7zip-1.12.0', 'pts/y-cruncher-1.5.0') {
     Passo ('phoronix_' + ($teste -replace '.*/|-[\d.]+$')) { Rodar 'C:\PHP\php.exe' "`"$pasta\pts-core\phoronix-test-suite.php`" batch-benchmark $teste" 1200 }
