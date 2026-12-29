@@ -419,13 +419,13 @@ def janela(vm, br, d):
         diz('  janela: %s' % ' | '.join(str(x)[:300] for x in t))
         salvar()
 
-    def achar(prefixo, tipo=None, l=None):
+    def achar(padrao, l=None):
         for a in (alvos(vm) if l is None else l):
-            if (a.get('nome') or '').startswith(prefixo) and (not tipo or a['tipo'] == tipo) and a['w'] > 0: return a
+            if re.match(padrao, a.get('nome') or '') and a['w'] > 0 and a['h'] > 0 and not a.get('fora'): return a
 
-    def clicar(prefixo, tipo='Button', espera=2.0):
-        a = achar(prefixo, tipo)
-        anotar('clique', prefixo, a and [a['x'], a['y'], a['w'], a['h'], a['ativo']])
+    def clicar(padrao, espera=2.0):
+        a = achar(padrao)
+        anotar('clique', padrao, a and [a['nome'], a['tipo'], a['x'], a['y'], a['w'], a['h'], a['ativo']])
         if not a: return False
         vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2)
         time.sleep(espera)
@@ -436,7 +436,7 @@ def janela(vm, br, d):
         while time.time() - ini < limite:
             l = alvos(vm)
             for p in prefixos:
-                a = achar(p, None, l)
+                a = achar(p, l)
                 if a:
                     anotar('apareceu', a['nome'], '%.0f s' % (time.time() - ini))
                     return l
@@ -453,9 +453,10 @@ def janela(vm, br, d):
     l = aguardar(['Já marquei'], 300)
     foto('inicio')
     if not l: return
-    d['janela_alvos'] = [[a['nome'], a['tipo'], a['x'], a['y'], a['w'], a['h']] for a in l if a['tipo'] in ('Button', 'Text')]
-    for nome in ('Segundo plano', 'Abre com', 'Propaganda', 'Avisos', 'Telemetria', 'Serviços', 'Aplicativos', 'Barra', 'Atualizações e', 'Desempenho'):
-        clicar(nome, 'Button', 1.5)
+    d['janela_alvos'] = [[a['nome'], a['tipo'], a['x'], a['y'], a['w'], a['h'], a.get('fora')] for a in l][:400]
+    fim = r'( \(\d+\))?$'
+    for nome in ('Segundo plano', 'Abre com o Windows', 'Propaganda', 'Avisos e janelas', 'Telemetria', 'Serviços', 'Aplicativos', 'Barra e menus', 'Atualizações e segurança', 'Desempenho'):
+        clicar(nome + fim, 1.5)
         foto('aba_' + re.sub(r'\W+', '_', nome.lower()).strip('_'))
     clicar('APLICAR TUDO')
     foto('pergunta_aplicar')
@@ -480,7 +481,7 @@ def janela(vm, br, d):
     aguardar(['Atualizações travadas'], 120)
     foto('travou')
     servico('wuauserv')
-    clicar('Avisos')
+    clicar('Avisos e janelas' + fim)
     a = achar('Som do jogo')
     anotar('linha', a and [a['x'], a['y'], a['w'], a['h']])
     if a:

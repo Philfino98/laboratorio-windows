@@ -2580,7 +2580,8 @@
  {
   "obj": "Trocar o tamanho e o tipo das fatias de tempo (0x2A, 0x16, 0x18).",
   "como": "0x2A usa fatias curtas e fixas; 0x16, longas e variáveis; 0x18, longas e fixas, como no Windows Server.",
-  "ganho": "Nenhum na média. O 0x2A só melhorou o 0,1% mais lento, em um teste que não repeti.",
+  "nivel": "medido",
+  "ganho": "Nenhum. Em um teste, o 0x2A melhorou em 30% o 0,1% mais lento. Repeti com 12 inicializações de cada lado, e o ganho sumiu.",
   "medido": [
    "prio2A",
    "prio18"
@@ -2590,18 +2591,16 @@
   "id": "CPU-06",
   "nome": "Outros valores de Win32PrioritySeparation",
   "cat": "CPU",
-  "cls": "D",
+  "cls": "E",
   "perf": "",
-  "nivel": "medido",
-  "aplicar": [
-   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\" /t REG_DWORD /d 42 /f"
-  ],
-  "desfazer": [
+  "volta": [
    "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\" /t REG_DWORD /d 2 /f"
   ],
-  "verificar": [
-   "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\""
-  ],
+  "volta_ps": [],
+  "volta_nota": "",
+  "aplicar": [],
+  "desfazer": [],
+  "verificar": [],
   "original": [
    {
     "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\\Win32PrioritySeparation",
@@ -2613,7 +2612,7 @@
      "DWord",
      "2"
     ],
-    "rec": "42",
+    "rec": "",
     "tipo": "DWORD"
    }
   ],
@@ -8454,7 +8453,11 @@
   ],
   "ganho": "Segurança, não desempenho. O Sophia Script liga isso sozinho.",
   "nivel": "medido",
-  "risco": "Alto para a memória: no teste, o processo isolado ocupou 508 MB no Windows 11 e 509 MB no 10. Só vale com 16 GB ou mais.",
+  "medido": [
+   "sandbox"
+  ],
+  "risco": "Alto para a memória: o processo isolado ocupa cerca de 508 MB. Só vale com 16 GB ou mais.",
+  "notas": "A proteção de rede do Defender, que o Sophia Script liga junto, não custou nada no teste: memória, processador e inicialização ficaram iguais.",
   "dep": "Reiniciar.",
   "prob": "Se o Sophia Script já ligou e seu PC tem 8 GB, use a linha de desfazer.",
   "id": "SEG-10",

@@ -130,6 +130,17 @@
   "volta_ps": []
  },
  {
+  "id": "CPU-06",
+  "nome": "Outros valores de Win32PrioritySeparation",
+  "ruim": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\" /t REG_DWORD /d 42 /f"
+  ],
+  "volta": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\" /t REG_DWORD /d 2 /f"
+  ],
+  "volta_ps": []
+ },
+ {
   "id": "CPU-09",
   "nome": "Trocar o relógio do Windows pelo bcdedit",
   "ruim": [

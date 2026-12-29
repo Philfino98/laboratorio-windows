@@ -421,16 +421,7 @@
  {
   "id": "CPU-06",
   "nome": "Outros valores de Win32PrioritySeparation",
-  "cls": "D",
-  "aplicar": [
-   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\" /t REG_DWORD /d 42 /f"
-  ],
-  "desfazer": [
-   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\" /t REG_DWORD /d 2 /f"
-  ],
-  "verificar": [
-   "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\""
-  ],
+  "cls": "E",
   "pular": false
  },
  {
