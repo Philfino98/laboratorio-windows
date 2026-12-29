@@ -1,0 +1,93 @@
+{
+ "plano": {
+  "nome": "w11-sojogos-vacina",
+  "win": "11",
+  "bracos": [
+   {
+    "nome": "so-trava",
+    "passos": [
+     {
+      "script": "sojogos.ps1",
+      "args": "-Acao travar-atualizacoes",
+      "limite": 3600
+     },
+     {
+      "acao": "reiniciar"
+     },
+     {
+      "script": "vacina.ps1",
+      "args": "-Minutos 80",
+      "limite": 7200
+     }
+    ]
+   },
+   {
+    "nome": "sojogos",
+    "passos": [
+     {
+      "script": "sojogos.ps1",
+      "args": "-Acao aplicar",
+      "limite": 3600
+     },
+     {
+      "acao": "reiniciar"
+     },
+     {
+      "script": "vacina.ps1",
+      "args": "-Minutos 80",
+      "limite": 7200
+     }
+    ]
+   }
+  ],
+  "rodadas": 0,
+  "saude": false,
+  "ocioso_s": 300,
+  "assentar_s": 60
+ },
+ "inicio": "2026-12-29T13:30:22Z",
+ "host": {
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "nucleos": "4",
+  "kernel": "7.0.0-1024-azure",
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)"
+ },
+ "bracos": {
+  "so-trava": {
+   "passo1_terminou": true,
+   "passo3_terminou": true,
+   "aplicar_s": 4932,
+   "mudou": 18,
+   "desligar_s": 3.5066981315612793,
+   "ok": true
+  },
+  "sojogos": {
+   "passo1_terminou": true,
+   "passo3_terminou": true,
+   "aplicar_s": 5037,
+   "mudou": 168,
+   "desligar_s": 3.0048863887786865,
+   "ok": true
+  }
+ },
+ "medidas": [],
+ "saude": {},
+ "erros": [],
+ "manutencao_terminou": "False",
+ "refeitos": [
+  [
+   "sojogos",
+   {
+    "passo1_terminou": true,
+    "ok": false
+   },
+   [
+    [
+     "aplicar sojogos",
+     "TimeoutError: sem resposta em /home/runner/work/_temp/trab/sojogos/qga.sock"
+    ]
+   ]
+  ]
+ ],
+ "fim": "2026-12-29T17:43:37Z"
+}
