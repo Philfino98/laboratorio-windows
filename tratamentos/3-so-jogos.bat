@@ -1752,6 +1752,11 @@ function MarcarMantido($item, [bool]$manter) {
     if ($manter) { $lista[[string]$item.Uid] = (Get-Date).ToString('dd/MM/yyyy HH:mm') }
     elseif ($lista.ContainsKey([string]$item.Uid)) { $lista.Remove([string]$item.Uid) }
 }
+function MarcarAplicado($item, [bool]$aplicado) {
+    $lista = Guardado 'aplicados'
+    if ($aplicado) { $lista[[string]$item.Uid] = (Get-Date).ToString('dd/MM/yyyy HH:mm') }
+    elseif ($lista.ContainsKey([string]$item.Uid)) { $lista.Remove([string]$item.Uid) }
+}
 function AvisarEstado($item) {
     $estado = EstadoDe $item
     $dias = -1
@@ -1919,6 +1924,7 @@ function FluxoAplicar($uids) {
     }
     [void](SalvarXml (Escolhas) $arquivoEscolhas)
     Conferir $lista $resultados
+    foreach ($item in $lista) { MarcarAplicado $item ([string]$resultados[$item.Uid] -in @('ok', 'ja')) }
     [void](SalvarGuardado)
     MostrarSeguranca
     Resumir $resultados 'Mudei agora'
@@ -1935,7 +1941,7 @@ function FluxoVoltar($uids) {
         $r = VoltarItem $item $false
         MostrarResultado $item $r 'voltar'
         $resultados[$item.Uid] = [string]$r.Codigo
-        if ($r.Codigo -ne 'naoexiste') { MarcarMantido $item $true }
+        if ($r.Codigo -ne 'naoexiste') { MarcarMantido $item $true; MarcarAplicado $item $false }
         [void](SalvarGuardado)
         [void](AvisarEstado $item)
         Enviar @{ T = 'avanco' }
@@ -1974,6 +1980,7 @@ function FluxoDesfazer([bool]$comApps) {
         $n++
         Enviar @{ T = 'agora'; Texto = ([string]$n + ' de ' + $lista.Count + ': ' + $item.Nome) }
         $r = VoltarItem $item $true
+        MarcarAplicado $item $false
         if ($r.Codigo -ne 'ja' -and $r.Codigo -ne 'naoexiste') { Aviso ($item.Nome) 'White'; MostrarResultado $item $r 'voltar' }
         $resultados[$item.Uid] = [string]$r.Codigo
         [void](SalvarGuardado)
@@ -2000,6 +2007,35 @@ function FluxoLer {
     Enviar @{ T = 'agora'; Texto = 'Já marquei o que recomendo. Confira as abas e clique em APLICAR.'; Fim = $true; Problema = $false }
     Enviar @{ T = 'fim'; Reiniciar = $false }
 }
+function OQueVoltou {
+    $r = New-Object System.Collections.ArrayList
+    $lista = Guardado 'aplicados'
+    if ($lista.Count -eq 0) { return ,$r }
+    Enviar @{ T = 'agora'; Texto = 'Conferindo se a atualização trouxe algo de volta' }
+    Titulo 'O que voltou com a atualização'
+    Aviso 'O que faço: leio de novo cada item que você já tinha aplicado. Aqui eu só confiro.' 'DarkCyan'
+    $memoria.Tarefas = MapaTarefas
+    LerApps
+    foreach ($item in $itens) {
+        if ($item.Tipo -eq 'update' -or -not $lista.ContainsKey([string]$item.Uid)) { continue }
+        if (ParaFazer (AvisarEstado $item)) { [void]$r.Add($item) }
+    }
+    $memoria.Tarefas = $null
+    return ,$r
+}
+function FluxoManter($uids) {
+    AbrirRelatorio 'manter'
+    foreach ($item in (ItensDe $uids)) {
+        MarcarMantido $item $true
+        MarcarAplicado $item $false
+        [void](AvisarEstado $item)
+        Aviso ('Deixei como está: ' + $item.Nome) 'Green'
+    }
+    [void](SalvarGuardado)
+    [void](SalvarXml (Escolhas) $arquivoEscolhas)
+    Enviar @{ T = 'agora'; Texto = 'Atualizações travadas. O que voltou ficou como está.'; Fim = $true; Problema = $false }
+    Enviar @{ T = 'fim'; Reiniciar = $false }
+}
 function FluxoUpdate([bool]$ligar) {
     AbrirRelatorio 'atualizacoes'
     $item = $porUid['seguranca:update']
@@ -2021,7 +2057,14 @@ function FluxoUpdate([bool]$ligar) {
         $r = AplicarServicos $item
         MostrarResultado $item $r 'aplicar'
         MarcarMantido $item $false
-        Enviar @{ T = 'agora'; Texto = 'Atualizações travadas. Nada baixa nem reinicia sozinho.'; Fim = $true; Problema = [bool]($r.Codigo -eq 'falha') }
+        $voltaram = OQueVoltou
+        if ($voltaram.Count -gt 0) {
+            Aviso ('Voltaram: ' + (@($voltaram | ForEach-Object { $_.Nome }) -join '; ') + '. É só aplicar estes itens de novo.') 'Yellow'
+            Enviar @{ T = 'voltaram'; Uids = @($voltaram | ForEach-Object { [string]$_.Uid }) }
+        } elseif ((Guardado 'aplicados').Count -gt 0) { Aviso '[PRONTO] Nada do que você tinha aplicado voltou.' 'Green' }
+        $fecho = 'Atualizações travadas. Nada baixa nem reinicia sozinho.'
+        if ($r.Codigo -eq 'falha') { $fecho = 'Não consegui travar as atualizações. Veja o motivo abaixo.' }
+        Enviar @{ T = 'agora'; Texto = $fecho; Fim = $true; Problema = [bool]($r.Codigo -eq 'falha') }
     }
     [void](SalvarGuardado)
     [void](SalvarXml (Escolhas) $arquivoEscolhas)
@@ -2037,6 +2080,7 @@ function ExecutarPedido {
             'voltar' { FluxoVoltar @($pedido.Itens) }
             'desfazer' { FluxoDesfazer ([bool]$pedido.Apps) }
             'update' { FluxoUpdate ([bool]$pedido.Ligar) }
+            'manter' { FluxoManter @($pedido.Itens) }
         }
     } catch {
         Aviso ('Erro inesperado: ' + $_.Exception.Message) 'Red'
@@ -2236,7 +2280,7 @@ function UnicoAberto {
     $gui.Trava = New-Object System.Threading.Mutex($true, 'Global\SoJogos', [ref]$novo)
     return $novo
 }
-$painel = @{ Dias = -1; Aba = ''; Listas = @{}; BotoesAba = @{}; Linhas = @{}; Estados = @{}; Mantidos = @{}; Acao = ''; Montando = $false; Primeira = $true; Marcar = @() }
+$painel = @{ Dias = -1; Aba = ''; Listas = @{}; BotoesAba = @{}; Linhas = @{}; Estados = @{}; Mantidos = @{}; Acao = ''; Montando = $false; Primeira = $true; Marcar = @(); Voltaram = @() }
 function RotuloDoEstado($item, [string]$estado, [bool]$mantido) {
     $sim = 'DESATIVADO'
     $nao = 'ATIVO'
@@ -2297,7 +2341,7 @@ function AtualizarBotoes {
         $e = [string]$painel.Estados[$item.Uid]
         if ($e -eq 'desligado') { $feitos++ } elseif ($e -in @('ligado', 'parcial', 'solto')) { $falta++ }
     }
-    $gui.Contagem.Text = 'Nesta aba: ' + $feitos + ' feitas, ' + $falta + ' por fazer'
+    $gui.Contagem.Text = 'Nesta aba: ' + $feitos + (Flexao $feitos ' feita' ' feitas') + ', ' + $falta + ' por fazer'
     foreach ($outra in $abas) {
         $m = @(MarcadosDaAba $outra.Id).Count
         $texto = $outra.Nome
@@ -2406,6 +2450,18 @@ function TerminarPedido([bool]$reiniciar) {
     if ($reiniciar) { $gui.Reiniciar = $true; $gui.Situacao.Text = $gui.Situacao.Text + ' Reinicie o PC quando terminar.' }
     $gui.BtReiniciar.Visible = [bool]$gui.Reiniciar
     try { $gui.Caixa.ScrollToCaret() } catch { }
+    PerguntarVoltaram
+}
+function PerguntarVoltaram {
+    $uids = @($painel.Voltaram | Where-Object { $_ })
+    $painel.Voltaram = @()
+    if ($uids.Count -eq 0) { return }
+    $quebra = [Environment]::NewLine
+    $nomes = @($uids | ForEach-Object { '- ' + $porUid[$_].Nome }) -join $quebra
+    $texto = 'As atualizações estão travadas. Isto voltou a ser como era antes do Só Jogos:' + $quebra + $quebra + $nomes + $quebra + $quebra + 'Aplicar de novo?' + $quebra + $quebra + 'Sim = aplico de novo agora' + $quebra + 'Não = deixo como está e não pergunto mais'
+    $painel.Marcar = $uids
+    if ((Perguntar $texto 'Voltou com a atualização' 'YesNo' 'Question') -eq 'Yes') { PedirAoMotor @{ Acao = 'aplicar'; Itens = $uids } 'Aplicando de novo...' $uids.Count }
+    else { PedirAoMotor @{ Acao = 'manter'; Itens = $uids } 'Deixando como está...' $uids.Count }
 }
 function AtenderFila {
     if (EsperandoCarga) { return }
@@ -2422,6 +2478,7 @@ function AtenderFila {
                 if ($mensagem.Problema) { $gui.Situacao.ForeColor = [System.Drawing.Color]::Gold } elseif ($mensagem.Fim) { $gui.Situacao.ForeColor = [System.Drawing.Color]::LightGreen } else { $gui.Situacao.ForeColor = [System.Drawing.Color]::White }
             }
             'abrir' { try { Start-Process ([string]$mensagem.Alvo) } catch { } }
+            'voltaram' { $painel.Voltaram = @($mensagem.Uids) }
             'fim' { TerminarPedido ([bool]$mensagem.Reiniciar); return }
         }
     }
@@ -2470,7 +2527,7 @@ function PedirUpdate {
     if ($gui.Ocupado) { return }
     $quebra = [Environment]::NewLine
     $ligar = ([string]$painel.Estados['seguranca:update'] -in @('desligado', 'solto'))
-    $texto = 'Vou travar o Windows Update. Nada baixa nem reinicia até você ligar de novo.' + $quebra + $quebra + 'Loja, Xbox e Minecraft não atualizam enquanto isso. O antivírus continua recebendo vacina por outro caminho, se o item da aba Atualizações e segurança estiver feito.' + $quebra + $quebra + 'Travar?'
+    $texto = 'Vou travar o Windows Update. Nada baixa nem reinicia até você ligar de novo.' + $quebra + $quebra + 'Loja, Xbox e Minecraft não atualizam enquanto isso. O antivírus continua recebendo vacina por outro caminho, se o item da aba Atualizações e segurança estiver feito.' + $quebra + $quebra + 'Depois de travar, confiro se a atualização trouxe algo de volta.' + $quebra + $quebra + 'Travar?'
     if ($ligar) { $texto = 'Vou tirar a trava e abrir a tela do Windows Update.' + $quebra + $quebra + 'Atualize tudo, reinicie, abra este programa e clique em TRAVAR ATUALIZAÇÕES.' + $quebra + $quebra + 'Ligar?' }
     if ((Perguntar $texto 'Atualizações do Windows' 'YesNo' 'Question') -ne 'Yes') { return }
     $painel.Marcar = @('seguranca:update')
