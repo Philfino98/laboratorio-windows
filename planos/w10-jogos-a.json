@@ -1,0 +1,46 @@
+{
+ "nome": "w10-jogos-a",
+ "win": "10",
+ "ferramentas": [
+  "win11debloat",
+  "winutil"
+ ],
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "win11debloat",
+   "passos": [
+    {
+     "script": "win11debloat.ps1",
+     "limite": 2400
+    }
+   ]
+  },
+  {
+   "nome": "winutil",
+   "passos": [
+    {
+     "script": "winutil.ps1",
+     "limite": 5400
+    }
+   ]
+  },
+  {
+   "nome": "desempenho",
+   "passos": [
+    {
+     "script": "perfil.ps1",
+     "args": "-Perfil D",
+     "limite": 2400
+    }
+   ]
+  }
+ ],
+ "rodadas": 0,
+ "saude": "jogos",
+ "assentar_s": 60,
+ "ocioso_s": 300,
+ "espera_controle_s": 5
+}

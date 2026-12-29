@@ -323,7 +323,30 @@ def aplicar(br):
     salvar()
 
 
+def jogos(br):
+    vm = br.vm('on')
+    vm.ligar()
+    r = R.setdefault('jogos', {}).setdefault(br.n, {})
+    try:
+        vm.agente(420)
+        explorer(vm)
+        time.sleep(90)
+        vm.rodar('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'C:\\trat\\bin\\jogos.ps1', 'C:\\lab\\jogos1.json'], 600)
+        r.update(json_do_guest(vm, 'C:\\lab\\jogos1.json'))
+        ok = como_usuario(vm, 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\trat\\bin\\jogos.ps1 C:\\lab\\jogos2.json -Janela', 'C:\\lab\\jogos2.json', 600)
+        r.update(json_do_guest(vm, 'C:\\lab\\jogos2.json') if ok else {'erro_janela': 'nao terminou'})
+        diz('jogos %s: %s' % (br.n, json.dumps(r, ensure_ascii=False)[:1500]))
+        vm.foto('jogos')
+        shutil.copy(br.pasta + '/jogos.png', '%s/%s_jogos.png' % (SAIDA, br.n))
+        vm.desligar(600)
+    except Exception as e:
+        erro('jogos ' + br.n, e)
+        vm.matar()
+    salvar()
+
+
 def saude(br):
+    if plano.get('saude') == 'jogos': return jogos(br)
     vm = br.vm('on')
     vm.ligar()
     try:

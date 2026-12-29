@@ -1,0 +1,47 @@
+{
+ "nome": "w11-jogos-b",
+ "win": "11",
+ "ferramentas": [
+  "optimizer",
+  "privacysexy",
+  "winhance"
+ ],
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "optimizer",
+   "passos": [
+    {
+     "script": "optimizer.ps1",
+     "limite": 2400
+    }
+   ]
+  },
+  {
+   "nome": "privacysexy",
+   "passos": [
+    {
+     "script": "privacysexy.ps1",
+     "limite": 5400
+    }
+   ]
+  },
+  {
+   "nome": "winhance-limpo",
+   "passos": [
+    {
+     "script": "winhance.ps1",
+     "limite": 3600,
+     "args": "-Config sem-programas"
+    }
+   ]
+  }
+ ],
+ "rodadas": 0,
+ "saude": "jogos",
+ "assentar_s": 60,
+ "ocioso_s": 300,
+ "espera_controle_s": 5
+}
