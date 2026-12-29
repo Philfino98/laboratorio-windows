@@ -23,15 +23,18 @@ Nada nesta pasta foi instalado ou executado no seu PC. Leia a linha da ferrament
 
 1. Baixe o PresentMon em https://github.com/GameTechDev/PresentMon/releases.
 2. Abra o PowerShell como administrador nesta pasta.
-3. Rode cinco vezes antes da mudança e cinco depois, sempre na mesma cena:
+3. Rode cinco vezes antes da mudança, cinco depois e mais cinco depois de desfazer, sempre na mesma cena:
 
 ```powershell
 .\medicao\medir-jogo.ps1 -PresentMon .\PresentMon-2.6.1-x64.exe -Processo jogo.exe -Etapa antes
 .\medicao\medir-jogo.ps1 -PresentMon .\PresentMon-2.6.1-x64.exe -Processo jogo.exe -Etapa depois
-.\medicao\comparar.ps1 -Antes antes -Depois depois
+.\medicao\medir-jogo.ps1 -PresentMon .\PresentMon-2.6.1-x64.exe -Processo jogo.exe -Etapa volta
+.\medicao\comparar.ps1 -Antes antes -Depois depois -Volta volta
 ```
 
-O resultado diz "melhorou" ou "piorou" só quando a diferença passa do intervalo de 95%.
+A terceira etapa é o que separa ganho de coincidência: se o FPS não volta ao normal ao desfazer, não foi o ajuste. Em simulação com dois Windows iguais, a comparação só de antes e depois deu alarme falso em 3 de cada 100 vezes, e em mais da metade quando o computador esquentava ao longo do teste. Com a volta, caiu para 1 em 1.000.
+
+O resultado só diz "melhorou" ou "piorou" quando a diferença passa do intervalo de 99% e de 1%.
 
 Para analisar um rastro já gravado, troque a captura ao vivo por `-Etl arquivo.etl`.
 
@@ -40,6 +43,8 @@ Para analisar um rastro já gravado, troque a captura ao vivo por `-Etl arquivo.
 O CapFrameX traz um servidor MCP em `http://localhost:1337/mcp`. O README dele diz que o servidor vem ligado, mas no código da versão 1.9.3 ele vem desligado, e foi assim na máquina virtual. Para ligar: opções do CapFrameX, página Remote, "Enable MCP server", e reinicie o programa.
 
 Ligado, ele não pede senha e aceita comandos que mudam a configuração. O arquivo `capframex/mcp-leitura.ps1` fica no meio: mostra ao Claude 42 ferramentas de consulta, bloqueia 18 que alteram algo ou iniciam capturas e avisa quando o servidor está desligado.
+
+A ponte impede que o Claude mude algo sem a sua autorização, mas não tranca o servidor. No teste, ele aceitou um pedido que dizia vir de outra página da internet e estava aberto em todas as placas de rede. Desligue a opção quando terminar e negue o acesso se o Firewall perguntar.
 
 Claude Code:
 
