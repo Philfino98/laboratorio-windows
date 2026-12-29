@@ -1,0 +1,1337 @@
+[
+ {
+  "id": "DEB-01",
+  "nome": "Remover os aplicativos de consumo que você não usa",
+  "cls": "A",
+  "perf": "EDX",
+  "ps": [
+   "$apps = @('Clipchamp.Clipchamp', 'Microsoft.BingNews', 'Microsoft.BingWeather', 'Microsoft.BingSearch', 'Microsoft.GetHelp', 'Microsoft.MicrosoftOfficeHub', 'Microsoft.MicrosoftSolitaireCollection', 'Microsoft.PowerAutomateDesktop', 'Microsoft.Todos', 'Microsoft.WindowsFeedbackHub', 'Microsoft.OutlookForWindows', 'MSTeams', 'MicrosoftCorporationII.MicrosoftFamily', 'Microsoft.Windows.DevHome', 'Microsoft.WindowsMaps', 'Microsoft.People', 'Microsoft.Microsoft3DViewer', 'Microsoft.MixedReality.Portal', 'Microsoft.SkypeApp', 'Microsoft.Office.OneNote', 'Microsoft.ZuneVideo')",
+   "foreach ($a in $apps) { Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue; Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null }"
+  ],
+  "ps_undo": [
+   "Abra a Microsoft Store, procure o aplicativo e clique em Instalar."
+  ],
+  "ps_ver": [
+   "Get-AppxPackage -AllUsers | Select-Object -ExpandProperty Name | Sort-Object"
+  ],
+  "apps": [
+   "Clipchamp.Clipchamp",
+   "Microsoft.BingNews",
+   "Microsoft.BingWeather",
+   "Microsoft.BingSearch",
+   "Microsoft.GetHelp",
+   "Microsoft.MicrosoftOfficeHub",
+   "Microsoft.MicrosoftSolitaireCollection",
+   "Microsoft.PowerAutomateDesktop",
+   "Microsoft.Todos",
+   "Microsoft.WindowsFeedbackHub",
+   "Microsoft.OutlookForWindows",
+   "MSTeams",
+   "MicrosoftCorporationII.MicrosoftFamily",
+   "Microsoft.Windows.DevHome",
+   "Microsoft.WindowsMaps",
+   "Microsoft.People",
+   "Microsoft.Microsoft3DViewer",
+   "Microsoft.MixedReality.Portal",
+   "Microsoft.SkypeApp",
+   "Microsoft.Office.OneNote",
+   "Microsoft.ZuneVideo"
+  ],
+  "pular": false
+ },
+ {
+  "id": "DEB-02",
+  "nome": "Impedir que o Windows instale aplicativos sugeridos",
+  "cls": "A",
+  "perf": "EDX",
+  "aplicar": [
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SilentInstalledAppsEnabled\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"PreInstalledAppsEnabled\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"OemPreInstalledAppsEnabled\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SystemPaneSuggestionsEnabled\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SoftLandingEnabled\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-310093Enabled\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-338388Enabled\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-338389Enabled\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-338393Enabled\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-353694Enabled\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-353696Enabled\" /t REG_DWORD /d 0 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SilentInstalledAppsEnabled\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"PreInstalledAppsEnabled\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"OemPreInstalledAppsEnabled\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SystemPaneSuggestionsEnabled\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SoftLandingEnabled\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-310093Enabled\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-338388Enabled\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-338389Enabled\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-338393Enabled\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-353694Enabled\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-353696Enabled\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SilentInstalledAppsEnabled\"",
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"PreInstalledAppsEnabled\"",
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"OemPreInstalledAppsEnabled\"",
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SystemPaneSuggestionsEnabled\"",
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SoftLandingEnabled\"",
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-310093Enabled\"",
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-338388Enabled\"",
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-338389Enabled\"",
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-338393Enabled\"",
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-353694Enabled\"",
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-353696Enabled\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "DEB-03",
+  "nome": "Desligar os Widgets",
+  "cls": "A",
+  "perf": "EDX",
+  "aplicar": [
+   "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh\" /v \"AllowNewsAndInterests\" /t REG_DWORD /d 0 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh\" /v \"AllowNewsAndInterests\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh\" /v \"AllowNewsAndInterests\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "DEB-04",
+  "nome": "Impedir que o Edge fique carregado sem você abrir",
+  "cls": "A",
+  "perf": "EDX",
+  "aplicar": [
+   "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\" /v \"StartupBoostEnabled\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\" /v \"BackgroundModeEnabled\" /t REG_DWORD /d 0 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\" /v \"StartupBoostEnabled\" /f",
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\" /v \"BackgroundModeEnabled\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\" /v \"StartupBoostEnabled\"",
+   "reg query \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\" /v \"BackgroundModeEnabled\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "DEB-05",
+  "nome": "Desligar Copilot, Recall e outros recursos de IA",
+  "cls": "C",
+  "perf": "DX",
+  "aplicar": [
+   "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI\" /v \"AllowRecallEnablement\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI\" /v \"DisableAIDataAnalysis\" /t REG_DWORD /d 1 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI\" /v \"AllowRecallEnablement\" /f",
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI\" /v \"DisableAIDataAnalysis\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI\" /v \"AllowRecallEnablement\"",
+   "reg query \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI\" /v \"DisableAIDataAnalysis\""
+  ],
+  "ps": [
+   "$apps = @('Microsoft.Copilot')",
+   "foreach ($a in $apps) { Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue; Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null }"
+  ],
+  "ps_undo": [
+   "Abra a Microsoft Store, procure o aplicativo e clique em Instalar."
+  ],
+  "ps_ver": [
+   "Get-AppxPackage -AllUsers | Select-Object -ExpandProperty Name | Sort-Object"
+  ],
+  "apps": [
+   "Microsoft.Copilot"
+  ],
+  "pular": false
+ },
+ {
+  "id": "DEB-06",
+  "nome": "Desinstalar o OneDrive",
+  "cls": "C",
+  "aplicar": [
+   "taskkill /f /im OneDrive.exe",
+   "%SystemRoot%\\System32\\OneDriveSetup.exe /uninstall"
+  ],
+  "desfazer": [
+   "winget install --id Microsoft.OneDrive --exact"
+  ],
+  "verificar": [
+   "dir \"%LocalAppData%\\Microsoft\\OneDrive\\OneDrive.exe\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "DEB-07",
+  "nome": "Remover o Edge ou o WebView2 à força",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "DEB-08",
+  "nome": "Remover a Microsoft Store e o Instalador de Aplicativo",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "INI-01",
+  "nome": "Revisar o que abre junto com o Windows",
+  "cls": "A",
+  "perf": "EDX",
+  "pular": true
+ },
+ {
+  "id": "INI-02",
+  "nome": "Tirar o atraso dos programas de inicialização",
+  "cls": "D",
+  "perf": "X",
+  "aplicar": [
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize\" /v \"StartupDelayInMSec\" /t REG_DWORD /d 0 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize\" /v \"StartupDelayInMSec\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize\" /v \"StartupDelayInMSec\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "INI-03",
+  "nome": "Desligar a Inicialização Rápida",
+  "cls": "B",
+  "perf": "DX",
+  "aplicar": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power\" /v \"HiberbootEnabled\" /t REG_DWORD /d 0 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power\" /v \"HiberbootEnabled\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power\" /v \"HiberbootEnabled\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "INI-04",
+  "nome": "Desligar rastreamentos do sistema (Autologger) em massa",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "SER-01",
+  "nome": "Desligar o serviço de telemetria",
+  "cls": "C",
+  "perf": "DX",
+  "aplicar": [
+   "sc config \"DiagTrack\" start= disabled",
+   "sc stop \"DiagTrack\""
+  ],
+  "desfazer": [
+   "sc config \"DiagTrack\" start= auto",
+   "sc start \"DiagTrack\""
+  ],
+  "verificar": [
+   "sc qc \"DiagTrack\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "SER-02",
+  "nome": "Mapas offline sob demanda",
+  "cls": "C",
+  "perf": "DX",
+  "aplicar": [
+   "sc config \"MapsBroker\" start= disabled",
+   "sc stop \"MapsBroker\""
+  ],
+  "desfazer": [
+   "sc config \"MapsBroker\" start= auto",
+   "sc start \"MapsBroker\""
+  ],
+  "verificar": [
+   "sc qc \"MapsBroker\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "SER-03",
+  "nome": "Desligar o SysMain (antigo Superfetch)",
+  "cls": "D",
+  "aplicar": [
+   "sc config \"SysMain\" start= disabled",
+   "sc stop \"SysMain\""
+  ],
+  "desfazer": [
+   "sc config \"SysMain\" start= auto",
+   "sc start \"SysMain\""
+  ],
+  "verificar": [
+   "sc qc \"SysMain\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "SER-04",
+  "nome": "Desligar a indexação da Pesquisa do Windows",
+  "cls": "C",
+  "aplicar": [
+   "sc config \"WSearch\" start= disabled",
+   "sc stop \"WSearch\""
+  ],
+  "desfazer": [
+   "sc config \"WSearch\" start= auto",
+   "sc start \"WSearch\""
+  ],
+  "verificar": [
+   "sc qc \"WSearch\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "SER-05",
+  "nome": "Desligar a fila de impressão se você não imprime",
+  "cls": "C",
+  "perf": "X",
+  "aplicar": [
+   "sc config \"Spooler\" start= disabled",
+   "sc stop \"Spooler\""
+  ],
+  "desfazer": [
+   "sc config \"Spooler\" start= auto",
+   "sc start \"Spooler\""
+  ],
+  "verificar": [
+   "sc qc \"Spooler\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "SER-06",
+  "nome": "Agrupar serviços no mesmo processo (svchost)",
+  "cls": "D",
+  "aplicar": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\" /v \"SvcHostSplitThresholdInKB\" /t REG_DWORD /d 16777216 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\" /v \"SvcHostSplitThresholdInKB\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\" /v \"SvcHostSplitThresholdInKB\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "SER-07",
+  "nome": "Desligar o Relatório de Erros (WerSvc)",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "SER-08",
+  "nome": "Passar 200 ou mais serviços para manual",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "SER-09",
+  "nome": "Desligar serviços do Xbox em um PC de jogos",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "SER-10",
+  "nome": "Desligar serviços que a Microsoft pede para manter",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "CPU-01",
+  "nome": "Desligar a Integridade da Memória (VBS/HVCI) para jogar",
+  "cls": "B",
+  "pular": true
+ },
+ {
+  "id": "CPU-02",
+  "nome": "Reservar 10% em vez de 20% da CPU para tarefas de fundo",
+  "cls": "D",
+  "aplicar": [
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"SystemResponsiveness\" /t REG_DWORD /d 10 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"SystemResponsiveness\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"SystemResponsiveness\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "CPU-03",
+  "nome": "SystemResponsiveness = 0",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "CPU-04",
+  "nome": "Valores \"Games\" do agendador multimídia",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "CPU-05",
+  "nome": "Win32PrioritySeparation = 38 (0x26)",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "CPU-06",
+  "nome": "Outros valores de Win32PrioritySeparation",
+  "cls": "D",
+  "aplicar": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\" /t REG_DWORD /d 42 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "CPU-07",
+  "nome": "Desligar a limitação de energia de programas (Power Throttling)",
+  "cls": "D",
+  "aplicar": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling\" /v \"PowerThrottlingOff\" /t REG_DWORD /d 1 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling\" /v \"PowerThrottlingOff\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling\" /v \"PowerThrottlingOff\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "CPU-08",
+  "nome": "Manter o temporizador do Windows em 0,5 ms",
+  "cls": "D",
+  "aplicar": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel\" /v \"GlobalTimerResolutionRequests\" /t REG_DWORD /d 1 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel\" /v \"GlobalTimerResolutionRequests\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel\" /v \"GlobalTimerResolutionRequests\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "CPU-09",
+  "nome": "Trocar o relógio do Windows pelo bcdedit",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "CPU-10",
+  "nome": "Desligar as proteções contra Spectre e Meltdown",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "CPU-11",
+  "nome": "Prioridade alta para o executável de um jogo",
+  "cls": "D",
+  "aplicar": [
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\jogo.exe\\PerfOptions\" /v \"CpuPriorityClass\" /t REG_DWORD /d 3 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\jogo.exe\\PerfOptions\" /v \"CpuPriorityClass\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\jogo.exe\\PerfOptions\" /v \"CpuPriorityClass\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "CPU-12",
+  "nome": "Prioridade máxima para processos do Windows (csrss e outros)",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "CPU-13",
+  "nome": "Desligar o estacionamento de núcleos em processador híbrido",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "CPU-14",
+  "nome": "Fixar interrupções em núcleos (MSI e afinidade)",
+  "cls": "D",
+  "pular": false
+ },
+ {
+  "id": "RAM-01",
+  "nome": "Deixar a compressão de memória ligada",
+  "cls": "A",
+  "perf": "EDX",
+  "ps": [
+   "Enable-MMAgent -MemoryCompression"
+  ],
+  "ps_undo": [
+   "Disable-MMAgent -MemoryCompression"
+  ],
+  "ps_ver": [
+   "(Get-MMAgent).MemoryCompression"
+  ],
+  "pular": false
+ },
+ {
+  "id": "RAM-02",
+  "nome": "Desligar a compressão de memória",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "RAM-03",
+  "nome": "Impedir aplicativos da Loja de rodar em segundo plano",
+  "cls": "C",
+  "perf": "X",
+  "aplicar": [
+   "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy\" /v \"LetAppsRunInBackground\" /t REG_DWORD /d 2 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy\" /v \"LetAppsRunInBackground\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy\" /v \"LetAppsRunInBackground\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "RAM-04",
+  "nome": "Manter o arquivo de paginação automático",
+  "cls": "A",
+  "perf": "EDX",
+  "pular": true
+ },
+ {
+  "id": "RAM-05",
+  "nome": "DisablePagingExecutive e LargeSystemCache",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "RAM-06",
+  "nome": "Programas que limpam a memória (listas de espera)",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "RAM-07",
+  "nome": "Apagar o arquivo de paginação ao desligar",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "RAM-08",
+  "nome": "Usar dois pentes de memória",
+  "cls": "B",
+  "perf": "EDX",
+  "pular": true
+ },
+ {
+  "id": "GPU-01",
+  "nome": "Agendamento de GPU por hardware (HAGS)",
+  "cls": "B",
+  "perf": "DX",
+  "aplicar": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" /v \"HwSchMode\" /t REG_DWORD /d 2 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" /v \"HwSchMode\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" /v \"HwSchMode\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "GPU-02",
+  "nome": "Otimizações para jogos em janela",
+  "cls": "A",
+  "perf": "EDX",
+  "pular": true
+ },
+ {
+  "id": "GPU-03",
+  "nome": "Garantir que o jogo use a placa NVIDIA",
+  "cls": "B",
+  "perf": "EDX",
+  "pular": true
+ },
+ {
+  "id": "GPU-04",
+  "nome": "Desligar o MPO (sobreposição de planos)",
+  "cls": "D",
+  "aplicar": [
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows\\Dwm\" /v \"OverlayTestMode\" /t REG_DWORD /d 5 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SOFTWARE\\Microsoft\\Windows\\Dwm\" /v \"OverlayTestMode\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SOFTWARE\\Microsoft\\Windows\\Dwm\" /v \"OverlayTestMode\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "GPU-05",
+  "nome": "Desligar a recuperação da placa de vídeo (TDR)",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "GPU-06",
+  "nome": "Travar a placa de vídeo na frequência máxima",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "SSD-01",
+  "nome": "Conferir se o TRIM está ligado",
+  "cls": "A",
+  "perf": "EDX",
+  "aplicar": [
+   "fsutil behavior set disabledeletenotify 0"
+  ],
+  "desfazer": [
+   "fsutil behavior set disabledeletenotify 1"
+  ],
+  "verificar": [
+   "fsutil behavior query disabledeletenotify"
+  ],
+  "pular": false
+ },
+ {
+  "id": "SSD-02",
+  "nome": "Limpar arquivos temporários com o Sensor de Armazenamento",
+  "cls": "A",
+  "perf": "EDX",
+  "pular": true
+ },
+ {
+  "id": "SSD-03",
+  "nome": "Desligar a data de último acesso (NTFS)",
+  "cls": "C",
+  "aplicar": [
+   "fsutil behavior set disablelastaccess 1"
+  ],
+  "desfazer": [
+   "fsutil behavior set disablelastaccess 2"
+  ],
+  "verificar": [
+   "fsutil behavior query disablelastaccess"
+  ],
+  "pular": false
+ },
+ {
+  "id": "SSD-04",
+  "nome": "Desligar nomes curtos 8.3",
+  "cls": "D",
+  "aplicar": [
+   "fsutil behavior set disable8dot3 1"
+  ],
+  "desfazer": [
+   "fsutil behavior set disable8dot3 2"
+  ],
+  "verificar": [
+   "fsutil behavior query disable8dot3"
+  ],
+  "pular": false
+ },
+ {
+  "id": "SSD-05",
+  "nome": "NTFS memoryusage = 2",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "SSD-06",
+  "nome": "Desligar a hibernação",
+  "cls": "B",
+  "aplicar": [
+   "powercfg /hibernate off"
+  ],
+  "desfazer": [
+   "powercfg /hibernate on"
+  ],
+  "verificar": [
+   "powercfg /a"
+  ],
+  "pular": false
+ },
+ {
+  "id": "SSD-07",
+  "nome": "Desligar a otimização agendada de unidades",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "SSD-08",
+  "nome": "Desligar o Prefetch",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "SSD-09",
+  "nome": "Apagar pontos de restauração ou a base de atualizações",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "SSD-10",
+  "nome": "Compactar o Windows (CompactOS)",
+  "cls": "B",
+  "aplicar": [
+   "compact /compactos:always"
+  ],
+  "desfazer": [
+   "compact /compactos:never"
+  ],
+  "verificar": [
+   "compact /compactos:query"
+  ],
+  "pular": false
+ },
+ {
+  "id": "RED-01",
+  "nome": "Não distribuir atualizações para outros computadores",
+  "cls": "A",
+  "perf": "EDX",
+  "aplicar": [
+   "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization\" /v \"DODownloadMode\" /t REG_DWORD /d 0 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization\" /v \"DODownloadMode\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization\" /v \"DODownloadMode\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "RED-02",
+  "nome": "Trocar o servidor de DNS",
+  "cls": "C",
+  "ps": [
+   "Get-NetAdapter -Physical | Where-Object Status -eq 'Up' | Set-DnsClientServerAddress -ServerAddresses 1.1.1.1,1.0.0.1"
+  ],
+  "ps_undo": [
+   "Get-NetAdapter -Physical | Set-DnsClientServerAddress -ResetServerAddresses"
+  ],
+  "ps_ver": [
+   "Get-DnsClientServerAddress -AddressFamily IPv4"
+  ],
+  "pular": false
+ },
+ {
+  "id": "RED-03",
+  "nome": "Desligar o algoritmo de Nagle (TcpAckFrequency, TCPNoDelay)",
+  "cls": "D",
+  "ps": [
+   "Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces' | ForEach-Object { New-ItemProperty $_.PSPath -Name TcpAckFrequency -PropertyType DWord -Value 1 -Force; New-ItemProperty $_.PSPath -Name TCPNoDelay -PropertyType DWord -Value 1 -Force }"
+  ],
+  "ps_undo": [
+   "Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces' | ForEach-Object { Remove-ItemProperty $_.PSPath -Name TcpAckFrequency,TCPNoDelay -ErrorAction SilentlyContinue }"
+  ],
+  "ps_ver": [
+   "Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces' | Get-ItemProperty | Select-Object PSChildName, TcpAckFrequency, TCPNoDelay"
+  ],
+  "pular": false
+ },
+ {
+  "id": "RED-04",
+  "nome": "NetworkThrottlingIndex = FFFFFFFF",
+  "cls": "D",
+  "aplicar": [
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"NetworkThrottlingIndex\" /t REG_DWORD /d 4294967295 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"NetworkThrottlingIndex\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"NetworkThrottlingIndex\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "RED-05",
+  "nome": "Desligar o ajuste automático da janela TCP",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "RED-06",
+  "nome": "Desligar a economia de energia da placa de rede",
+  "cls": "B",
+  "perf": "DX",
+  "pular": true
+ },
+ {
+  "id": "RED-07",
+  "nome": "Moderação de interrupções e descargas da placa de rede",
+  "cls": "D",
+  "pular": false
+ },
+ {
+  "id": "RED-08",
+  "nome": "Desligar o IPv6",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "RED-09",
+  "nome": "Liberar os \"20% de banda reservados\" pelo QoS",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "RED-10",
+  "nome": "Portas, TTL, IRPStackSize e outros valores antigos de TCP",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "ENE-01",
+  "nome": "Usar o modo Desempenho com o notebook na tomada",
+  "cls": "B",
+  "perf": "DX",
+  "pular": true
+ },
+ {
+  "id": "ENE-02",
+  "nome": "Plano Desempenho Máximo (Ultimate Performance)",
+  "cls": "D",
+  "aplicar": [
+   "powercfg /duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 99999999-9999-9999-9999-999999999999",
+   "powercfg /setactive 99999999-9999-9999-9999-999999999999"
+  ],
+  "desfazer": [
+   "powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e",
+   "powercfg /delete 99999999-9999-9999-9999-999999999999"
+  ],
+  "verificar": [
+   "powercfg /getactivescheme"
+  ],
+  "pular": false
+ },
+ {
+  "id": "ENE-03",
+  "nome": "Desligar a suspensão seletiva de USB",
+  "cls": "C",
+  "aplicar": [
+   "powercfg /setacvalueindex scheme_current 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0",
+   "powercfg /setactive scheme_current"
+  ],
+  "desfazer": [
+   "powercfg /setacvalueindex scheme_current 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 1",
+   "powercfg /setactive scheme_current"
+  ],
+  "verificar": [
+   "powercfg /query scheme_current 2a737441-1930-4402-8d77-b2bebba308a3"
+  ],
+  "pular": false
+ },
+ {
+  "id": "ENE-04",
+  "nome": "Desligar a economia de energia do PCI Express (ASPM)",
+  "cls": "D",
+  "aplicar": [
+   "powercfg /setacvalueindex scheme_current sub_pciexpress aspm 0",
+   "powercfg /setactive scheme_current"
+  ],
+  "desfazer": [
+   "powercfg /setacvalueindex scheme_current sub_pciexpress aspm 2",
+   "powercfg /setactive scheme_current"
+  ],
+  "verificar": [
+   "powercfg /query scheme_current sub_pciexpress"
+  ],
+  "pular": false
+ },
+ {
+  "id": "ENE-05",
+  "nome": "Desligar a rede durante o modo de espera",
+  "cls": "B",
+  "perf": "DX",
+  "aplicar": [
+   "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9\" /v \"ACSettingIndex\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9\" /v \"DCSettingIndex\" /t REG_DWORD /d 0 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9\" /v \"ACSettingIndex\" /f",
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9\" /v \"DCSettingIndex\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9\" /v \"ACSettingIndex\"",
+   "reg query \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9\" /v \"DCSettingIndex\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "ENE-06",
+  "nome": "Desligar o Modern Standby pelo registro",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "JOG-01",
+  "nome": "Manter o Modo de Jogo ligado",
+  "cls": "A",
+  "perf": "EDX",
+  "aplicar": [
+   "reg add \"HKCU\\Software\\Microsoft\\GameBar\" /v \"AutoGameModeEnabled\" /t REG_DWORD /d 1 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKCU\\Software\\Microsoft\\GameBar\" /v \"AutoGameModeEnabled\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKCU\\Software\\Microsoft\\GameBar\" /v \"AutoGameModeEnabled\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "JOG-02",
+  "nome": "Desligar a gravação de jogos em segundo plano",
+  "cls": "A",
+  "perf": "EDX",
+  "aplicar": [
+   "reg add \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_Enabled\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR\" /v \"AppCaptureEnabled\" /t REG_DWORD /d 0 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_Enabled\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR\" /v \"AppCaptureEnabled\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_Enabled\"",
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR\" /v \"AppCaptureEnabled\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "JOG-03",
+  "nome": "Remover a Xbox Game Bar",
+  "cls": "C",
+  "ps": [
+   "$apps = @('Microsoft.XboxGamingOverlay')",
+   "foreach ($a in $apps) { Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue; Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null }"
+  ],
+  "ps_undo": [
+   "Abra a Microsoft Store, procure o aplicativo e clique em Instalar."
+  ],
+  "ps_ver": [
+   "Get-AppxPackage -AllUsers | Select-Object -ExpandProperty Name | Sort-Object"
+  ],
+  "apps": [
+   "Microsoft.XboxGamingOverlay"
+  ],
+  "pular": false
+ },
+ {
+  "id": "JOG-04",
+  "nome": "Desligar as otimizações de tela inteira (FSE)",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "JOG-05",
+  "nome": "Desligar a aceleração do mouse",
+  "cls": "C",
+  "perf": "DX",
+  "aplicar": [
+   "reg add \"HKCU\\Control Panel\\Mouse\" /v \"MouseSpeed\" /t REG_SZ /d \"0\" /f",
+   "reg add \"HKCU\\Control Panel\\Mouse\" /v \"MouseThreshold1\" /t REG_SZ /d \"0\" /f",
+   "reg add \"HKCU\\Control Panel\\Mouse\" /v \"MouseThreshold2\" /t REG_SZ /d \"0\" /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKCU\\Control Panel\\Mouse\" /v \"MouseSpeed\" /f",
+   "reg delete \"HKCU\\Control Panel\\Mouse\" /v \"MouseThreshold1\" /f",
+   "reg delete \"HKCU\\Control Panel\\Mouse\" /v \"MouseThreshold2\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKCU\\Control Panel\\Mouse\" /v \"MouseSpeed\"",
+   "reg query \"HKCU\\Control Panel\\Mouse\" /v \"MouseThreshold1\"",
+   "reg query \"HKCU\\Control Panel\\Mouse\" /v \"MouseThreshold2\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "JOG-06",
+  "nome": "Desligar os atalhos de Teclas de Aderência",
+  "cls": "C",
+  "perf": "EDX",
+  "aplicar": [
+   "reg add \"HKCU\\Control Panel\\Accessibility\\StickyKeys\" /v \"Flags\" /t REG_SZ /d \"506\" /f",
+   "reg add \"HKCU\\Control Panel\\Accessibility\\ToggleKeys\" /v \"Flags\" /t REG_SZ /d \"58\" /f",
+   "reg add \"HKCU\\Control Panel\\Accessibility\\Keyboard Response\" /v \"Flags\" /t REG_SZ /d \"122\" /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKCU\\Control Panel\\Accessibility\\StickyKeys\" /v \"Flags\" /f",
+   "reg delete \"HKCU\\Control Panel\\Accessibility\\ToggleKeys\" /v \"Flags\" /f",
+   "reg delete \"HKCU\\Control Panel\\Accessibility\\Keyboard Response\" /v \"Flags\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKCU\\Control Panel\\Accessibility\\StickyKeys\" /v \"Flags\"",
+   "reg query \"HKCU\\Control Panel\\Accessibility\\ToggleKeys\" /v \"Flags\"",
+   "reg query \"HKCU\\Control Panel\\Accessibility\\Keyboard Response\" /v \"Flags\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "JOG-07",
+  "nome": "Reduzir efeitos visuais",
+  "cls": "C",
+  "perf": "DX",
+  "aplicar": [
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v \"EnableTransparency\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"TaskbarAnimations\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Control Panel\\Desktop\\WindowMetrics\" /v \"MinAnimate\" /t REG_SZ /d \"0\" /f",
+   "reg add \"HKCU\\Control Panel\\Desktop\" /v \"MenuShowDelay\" /t REG_SZ /d \"100\" /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v \"EnableTransparency\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"TaskbarAnimations\" /f",
+   "reg delete \"HKCU\\Control Panel\\Desktop\\WindowMetrics\" /v \"MinAnimate\" /f",
+   "reg delete \"HKCU\\Control Panel\\Desktop\" /v \"MenuShowDelay\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v \"EnableTransparency\"",
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"TaskbarAnimations\"",
+   "reg query \"HKCU\\Control Panel\\Desktop\\WindowMetrics\" /v \"MinAnimate\"",
+   "reg query \"HKCU\\Control Panel\\Desktop\" /v \"MenuShowDelay\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "JOG-08",
+  "nome": "Excluir a pasta dos jogos do antivírus",
+  "cls": "D",
+  "ps": [
+   "Add-MpPreference -ExclusionPath 'D:\\Jogos'"
+  ],
+  "ps_undo": [
+   "Remove-MpPreference -ExclusionPath 'D:\\Jogos'"
+  ],
+  "ps_ver": [
+   "(Get-MpPreference).ExclusionPath"
+  ],
+  "pular": false
+ },
+ {
+  "id": "PRI-01",
+  "nome": "Enviar só os dados de diagnóstico obrigatórios",
+  "cls": "A",
+  "perf": "EDX",
+  "aplicar": [
+   "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection\" /v \"AllowTelemetry\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection\" /v \"DoNotShowFeedbackNotifications\" /t REG_DWORD /d 1 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection\" /v \"AllowTelemetry\" /f",
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection\" /v \"DoNotShowFeedbackNotifications\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection\" /v \"AllowTelemetry\"",
+   "reg query \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection\" /v \"DoNotShowFeedbackNotifications\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "PRI-02",
+  "nome": "Desligar anúncios e experiências personalizadas",
+  "cls": "A",
+  "perf": "EDX",
+  "aplicar": [
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo\" /v \"Enabled\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy\" /v \"TailoredExperiencesWithDiagnosticDataEnabled\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Siuf\\Rules\" /v \"NumberOfSIUFInPeriod\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Control Panel\\International\\User Profile\" /v \"HttpAcceptLanguageOptOut\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"ShowSyncProviderNotifications\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"Start_IrisRecommendations\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement\" /v \"ScoobeSystemSettingEnabled\" /t REG_DWORD /d 0 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo\" /v \"Enabled\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy\" /v \"TailoredExperiencesWithDiagnosticDataEnabled\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\Siuf\\Rules\" /v \"NumberOfSIUFInPeriod\" /f",
+   "reg delete \"HKCU\\Control Panel\\International\\User Profile\" /v \"HttpAcceptLanguageOptOut\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"ShowSyncProviderNotifications\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"Start_IrisRecommendations\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement\" /v \"ScoobeSystemSettingEnabled\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo\" /v \"Enabled\"",
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy\" /v \"TailoredExperiencesWithDiagnosticDataEnabled\"",
+   "reg query \"HKCU\\Software\\Microsoft\\Siuf\\Rules\" /v \"NumberOfSIUFInPeriod\"",
+   "reg query \"HKCU\\Control Panel\\International\\User Profile\" /v \"HttpAcceptLanguageOptOut\"",
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"ShowSyncProviderNotifications\"",
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"Start_IrisRecommendations\"",
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement\" /v \"ScoobeSystemSettingEnabled\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "PRI-03",
+  "nome": "Tirar o Bing da busca do menu Iniciar",
+  "cls": "A",
+  "perf": "EDX",
+  "aplicar": [
+   "reg add \"HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer\" /v \"DisableSearchBoxSuggestions\" /t REG_DWORD /d 1 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer\" /v \"DisableSearchBoxSuggestions\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer\" /v \"DisableSearchBoxSuggestions\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "PRI-04",
+  "nome": "Desligar o histórico de atividades",
+  "cls": "C",
+  "perf": "DX",
+  "aplicar": [
+   "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\" /v \"EnableActivityFeed\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\" /v \"PublishUserActivities\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\" /v \"UploadUserActivities\" /t REG_DWORD /d 0 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\" /v \"EnableActivityFeed\" /f",
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\" /v \"PublishUserActivities\" /f",
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\" /v \"UploadUserActivities\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\" /v \"EnableActivityFeed\"",
+   "reg query \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\" /v \"PublishUserActivities\"",
+   "reg query \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\" /v \"UploadUserActivities\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "PRI-05",
+  "nome": "Desligar fala online e aprendizado de digitação",
+  "cls": "C",
+  "perf": "DX",
+  "aplicar": [
+   "reg add \"HKCU\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy\" /v \"HasAccepted\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\InputPersonalization\" /v \"RestrictImplicitInkCollection\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\InputPersonalization\" /v \"RestrictImplicitTextCollection\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore\" /v \"HarvestContacts\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Personalization\\Settings\" /v \"AcceptedPrivacyPolicy\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Input\\TIPC\" /v \"Enabled\" /t REG_DWORD /d 0 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKCU\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy\" /v \"HasAccepted\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\InputPersonalization\" /v \"RestrictImplicitInkCollection\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\InputPersonalization\" /v \"RestrictImplicitTextCollection\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore\" /v \"HarvestContacts\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\Personalization\\Settings\" /v \"AcceptedPrivacyPolicy\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\Input\\TIPC\" /v \"Enabled\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKCU\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy\" /v \"HasAccepted\"",
+   "reg query \"HKCU\\Software\\Microsoft\\InputPersonalization\" /v \"RestrictImplicitInkCollection\"",
+   "reg query \"HKCU\\Software\\Microsoft\\InputPersonalization\" /v \"RestrictImplicitTextCollection\"",
+   "reg query \"HKCU\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore\" /v \"HarvestContacts\"",
+   "reg query \"HKCU\\Software\\Microsoft\\Personalization\\Settings\" /v \"AcceptedPrivacyPolicy\"",
+   "reg query \"HKCU\\Software\\Microsoft\\Input\\TIPC\" /v \"Enabled\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "PRI-06",
+  "nome": "Desligar tarefas agendadas de telemetria",
+  "cls": "C",
+  "perf": "DX",
+  "aplicar": [
+   "schtasks /change /tn \"\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser\" /disable",
+   "schtasks /change /tn \"\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater\" /disable",
+   "schtasks /change /tn \"\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator\" /disable",
+   "schtasks /change /tn \"\\Microsoft\\Windows\\Customer Experience Improvement Program\\UsbCeip\" /disable",
+   "schtasks /change /tn \"\\Microsoft\\Windows\\Feedback\\Siuf\\DmClient\" /disable",
+   "schtasks /change /tn \"\\Microsoft\\Windows\\Feedback\\Siuf\\DmClientOnScenarioDownload\" /disable"
+  ],
+  "desfazer": [
+   "schtasks /change /tn \"\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser\" /enable",
+   "schtasks /change /tn \"\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater\" /enable",
+   "schtasks /change /tn \"\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator\" /enable",
+   "schtasks /change /tn \"\\Microsoft\\Windows\\Customer Experience Improvement Program\\UsbCeip\" /enable",
+   "schtasks /change /tn \"\\Microsoft\\Windows\\Feedback\\Siuf\\DmClient\" /enable",
+   "schtasks /change /tn \"\\Microsoft\\Windows\\Feedback\\Siuf\\DmClientOnScenarioDownload\" /enable"
+  ],
+  "verificar": [
+   "schtasks /query /tn \"\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser\"",
+   "schtasks /query /tn \"\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater\"",
+   "schtasks /query /tn \"\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator\"",
+   "schtasks /query /tn \"\\Microsoft\\Windows\\Customer Experience Improvement Program\\UsbCeip\"",
+   "schtasks /query /tn \"\\Microsoft\\Windows\\Feedback\\Siuf\\DmClient\"",
+   "schtasks /query /tn \"\\Microsoft\\Windows\\Feedback\\Siuf\\DmClientOnScenarioDownload\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "PRI-07",
+  "nome": "Desligar a localização",
+  "cls": "C",
+  "aplicar": [
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location\" /v \"Value\" /t REG_SZ /d \"Deny\" /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location\" /v \"Value\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location\" /v \"Value\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "PRI-08",
+  "nome": "Bloquear a Microsoft pelo arquivo hosts ou pelo firewall",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "SEG-01",
+  "nome": "Criar um ponto de restauração e guardar cópia do registro",
+  "cls": "A",
+  "perf": "EDX",
+  "ps": [
+   "Enable-ComputerRestore -Drive 'C:\\'",
+   "Checkpoint-Computer -Description 'Antes da otimizacao' -RestorePointType MODIFY_SETTINGS",
+   "New-Item -ItemType Directory -Force C:\\BackupOtimizacao | Out-Null; foreach ($h in 'HKLM\\SOFTWARE','HKLM\\SYSTEM','HKCU') { reg export $h \"C:\\BackupOtimizacao\\$($h -replace '\\\\','_').reg\" /y }"
+  ],
+  "ps_undo": [
+   "rstrui.exe"
+  ],
+  "ps_ver": [
+   "Get-ComputerRestorePoint | Select-Object -Last 1; Get-ChildItem C:\\BackupOtimizacao"
+  ],
+  "pular": true
+ },
+ {
+  "id": "SEG-02",
+  "nome": "Conferir e reparar os arquivos do Windows",
+  "cls": "A",
+  "perf": "EDX",
+  "aplicar": [
+   "dism /online /cleanup-image /restorehealth",
+   "sfc /scannow"
+  ],
+  "desfazer": [
+   "Não se aplica: os comandos só reparam."
+  ],
+  "verificar": [
+   "sfc /verifyonly"
+  ],
+  "pular": true
+ },
+ {
+  "id": "SEG-03",
+  "nome": "Não trocar drivers pelo Windows Update",
+  "cls": "B",
+  "perf": "X",
+  "aplicar": [
+   "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\" /v \"ExcludeWUDriversInQualityUpdate\" /t REG_DWORD /d 1 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\" /v \"ExcludeWUDriversInQualityUpdate\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\" /v \"ExcludeWUDriversInQualityUpdate\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "SEG-04",
+  "nome": "Bloquear programas embutidos na BIOS (WPBT)",
+  "cls": "C",
+  "perf": "X",
+  "aplicar": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\" /v \"DisableWpbtExecution\" /t REG_DWORD /d 1 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\" /v \"DisableWpbtExecution\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\" /v \"DisableWpbtExecution\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "SEG-05",
+  "nome": "Desligar Defender, SmartScreen, UAC ou Firewall",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "SEG-06",
+  "nome": "Desligar o Windows Update por completo",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "SEG-07",
+  "nome": "Fechar programas à força para desligar mais rápido",
+  "cls": "E",
+  "pular": false
+ },
+ {
+  "id": "SEG-08",
+  "nome": "Aceitar caminhos de arquivo longos",
+  "cls": "C",
+  "perf": "X",
+  "aplicar": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem\" /v \"LongPathsEnabled\" /t REG_DWORD /d 1 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem\" /v \"LongPathsEnabled\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem\" /v \"LongPathsEnabled\""
+  ],
+  "pular": false
+ },
+ {
+  "id": "SEG-09",
+  "nome": "Mostrar extensões e \"Finalizar tarefa\" na barra",
+  "cls": "C",
+  "perf": "EDX",
+  "aplicar": [
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"HideFileExt\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings\" /v \"TaskbarEndTask\" /t REG_DWORD /d 1 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"HideFileExt\" /f",
+   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings\" /v \"TaskbarEndTask\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"HideFileExt\"",
+   "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings\" /v \"TaskbarEndTask\""
+  ],
+  "pular": false
+ }
+]

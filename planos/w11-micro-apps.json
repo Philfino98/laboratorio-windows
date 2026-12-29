@@ -1,0 +1,36 @@
+{
+ "nome": "w11-micro-apps",
+ "win": "11",
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "apps",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual apps",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "paginacao",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual paginacao",
+     "limite": 1500
+    }
+   ]
+  }
+ ],
+ "rodadas": 6,
+ "espera_s": 300,
+ "janela_s": 60,
+ "carga": "mp",
+ "pesado": true,
+ "saude": false,
+ "assentar_s": 120
+}

@@ -1,0 +1,59 @@
+{
+ "nome": "w11-micro-fundo",
+ "win": "11",
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "telemetria",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual telemetria",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "widgets",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual widgets",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "pesquisa",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual pesquisa",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "servicosmanuais",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual servicosmanuais",
+     "limite": 1500
+    }
+   ]
+  }
+ ],
+ "rodadas": 5,
+ "espera_s": 300,
+ "janela_s": 60,
+ "carga": "mp",
+ "pesado": false,
+ "saude": false,
+ "assentar_s": 120,
+ "ferramentas": [
+  "sparkle"
+ ]
+}

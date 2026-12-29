@@ -1,0 +1,37 @@
+{
+ "nome": "w11-comandos",
+ "win": "11",
+ "rodadas": 0,
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "comandos",
+   "passos": [
+    {
+     "script": "comandos.ps1",
+     "limite": 5400
+    }
+   ]
+  },
+  {
+   "nome": "desfazer",
+   "passos": [
+    {
+     "script": "perfil.ps1",
+     "args": "-Perfil X",
+     "limite": 2400
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "script": "perfil.ps1",
+     "args": "-Perfil X -Desfazer",
+     "limite": 2400
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "nome": "w11-micro-relogio",
+ "win": "11",
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "relogio",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual relogio",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "plataforma",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual plataforma",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "timerglobal",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual timerglobal",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "prio18",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual prio18",
+     "limite": 1500
+    }
+   ]
+  }
+ ],
+ "rodadas": 6,
+ "espera_s": 180,
+ "janela_s": 20,
+ "carga": "tdmq",
+ "pesado": false,
+ "saude": false,
+ "assentar_s": 90
+}

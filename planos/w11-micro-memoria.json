@@ -1,0 +1,56 @@
+{
+ "nome": "w11-micro-memoria",
+ "win": "11",
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "svchost",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual svchost",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "sysmain",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual sysmain",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "compressao",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual compressao",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "visuais",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual visuais",
+     "limite": 1500
+    }
+   ]
+  }
+ ],
+ "rodadas": 5,
+ "espera_s": 300,
+ "janela_s": 60,
+ "carga": "mp",
+ "pesado": false,
+ "saude": false,
+ "assentar_s": 120
+}

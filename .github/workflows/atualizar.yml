@@ -1,0 +1,53 @@
+name: atualizar
+on:
+  push:
+    branches: [laboratorio]
+    paths: ['.github/workflows/atualizar.yml', 'vm/atualizar.py', 'testes/atualizar.ps1']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: atualizar
+  cancel-in-progress: true
+jobs:
+  atualizar:
+    strategy:
+      fail-fast: false
+      matrix:
+        win: ['11', '10']
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo chmod 666 /dev/kvm
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo apt-get update -qq && sudo apt-get install -y -qq qemu-system-x86 qemu-utils ovmf >/dev/null
+          df -h / | tail -1
+      - uses: actions/download-artifact@v4
+        with:
+          name: base-win${{ matrix.win }}
+          path: ${{ runner.temp }}/trab
+          run-id: ${{ vars.RUN_BASE || '52414292173' }}
+          github-token: ${{ github.token }}
+      - run: cd "$RUNNER_TEMP/trab" && cat base.parte.* > base.qcow2 && rm base.parte.* && ls -la
+      - run: python3 vm/atualizar.py ${{ matrix.win }} "$RUNNER_TEMP/trab" "$RUNNER_TEMP/saida"
+      - if: success()
+        run: cd "$RUNNER_TEMP/trab" && split -b 1900M pronta.qcow2 base.parte. && rm pronta.qcow2 && ls -la
+      - if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: atual-win${{ matrix.win }}
+          path: |
+            ${{ runner.temp }}/trab/base.parte.*
+            ${{ runner.temp }}/trab/vars.fd
+          retention-days: 5
+          compression-level: 0
+      - if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/saida" && cd "$RUNNER_TEMP/saida" && cp "$RUNNER_TEMP"/trab/vm/at_*.png . 2>/dev/null; ls -la
+          git clone -q --depth 1 --branch resultados "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/res"
+          cd "$RUNNER_TEMP/res" && git config user.name laboratorio && git config user.email laboratorio@users.noreply.github.com
+          mkdir -p base/win${{ matrix.win }} && cp -r "$RUNNER_TEMP/saida/." base/win${{ matrix.win }}/ && git add base && git commit -qm "Windows ${{ matrix.win }} atualizado" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((i*3)); done

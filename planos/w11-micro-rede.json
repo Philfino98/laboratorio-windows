@@ -1,0 +1,46 @@
+{
+ "nome": "w11-micro-rede",
+ "win": "11",
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "nagle",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual nagle",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "limiterede",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual limiterede",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "autotuning",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual autotuning",
+     "limite": 1500
+    }
+   ]
+  }
+ ],
+ "rodadas": 6,
+ "espera_s": 180,
+ "janela_s": 20,
+ "carga": "r",
+ "pesado": false,
+ "saude": false,
+ "assentar_s": 90
+}
