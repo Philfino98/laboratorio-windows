@@ -32,20 +32,6 @@ function Rodar($exe, $arg, $limite) {
     [ordered]@{ codigo = $p.ExitCode; saida = @(Texto "$L\sai.txt" 60); erro = @(Texto "$L\err.txt" 15) }
 }
 
-Passo 'wpt_baixar' { Baixar 'https://go.microsoft.com/fwlink/?linkid=2337875' "$L\adksetup.exe" }
-Passo 'wpt_instalar' {
-    $p = Start-Process "$L\adksetup.exe" '/quiet /norestart /ceip off /features OptionId.WindowsPerformanceToolkit' -PassThru
-    $null = $p.Handle
-    if (-not $p.WaitForExit(900000)) { throw 'instalador do ADK passou de 900 s' }
-    $d = "${env:ProgramFiles(x86)}\Windows Kits\10\Windows Performance Toolkit"
-    [ordered]@{ codigo = $p.ExitCode; arquivos = @(Get-ChildItem $d -Filter *.exe -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Name) $($_.VersionInfo.ProductVersion)" }); mb = [math]::Round((Get-ChildItem $d -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum / 1MB, 1) }
-}
-Passo 'wpr_wpt' {
-    $carga = Start-Process powershell.exe '-NoProfile -Command "$t=Get-Date; while(((Get-Date)-$t).TotalSeconds -lt 40){ $x=1..20000 | ForEach-Object { $_ * 2 } }"' -PassThru -WindowStyle Hidden
-    $s = (& powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\trat\local\medicao\rastro.ps1 -Segundos 20 -Perfis 'GeneralProfile,CPU' -Saida "$L\rastro.etl" 2>&1 | Out-String -Width 200)
-    $t = "$L\rastro.dpcisr.txt"
-    [ordered]@{ mb = [math]::Round((Get-Item "$L\rastro.etl" -ErrorAction SilentlyContinue).Length / 1MB, 1); texto = $s; relatorio_linhas = @(Texto $t).Count; relatorio = @(Texto $t | Select-Object -First 90) }
-}
 Passo 'phoronix_baixar' {
     @(
         Baixar 'https://github.com/phoronix-test-suite/phoronix-test-suite/archive/30d8c85fe95db91ac830f4cfebf80e1716983578.zip' "$L\pts.zip"
@@ -89,6 +75,20 @@ Passo 'phoronix_resultado' {
     Copy-Item $f.FullName "$L\composite.xml"
     $x = [xml][IO.File]::ReadAllText($f.FullName)
     @($x.PhoronixTestSuite.Result | ForEach-Object { [ordered]@{ teste = "$($_.Identifier)"; titulo = "$($_.Title)"; opcao = "$($_.Description)"; unidade = "$($_.Scale)"; valor = "$($_.Data.Entry.Value)"; bruto = "$($_.Data.Entry.RawString)" } })
+}
+Passo 'wpt_baixar' { Baixar 'https://go.microsoft.com/fwlink/?linkid=2337875' "$L\adksetup.exe" }
+Passo 'wpt_instalar' {
+    $p = Start-Process "$L\adksetup.exe" '/quiet /norestart /ceip off /features OptionId.WindowsPerformanceToolkit' -PassThru
+    $null = $p.Handle
+    if (-not $p.WaitForExit(900000)) { throw 'instalador do ADK passou de 900 s' }
+    $d = "${env:ProgramFiles(x86)}\Windows Kits\10\Windows Performance Toolkit"
+    [ordered]@{ codigo = $p.ExitCode; arquivos = @(Get-ChildItem $d -Filter *.exe -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Name) $($_.VersionInfo.ProductVersion)" }); mb = [math]::Round((Get-ChildItem $d -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum / 1MB, 1) }
+}
+Passo 'wpr_wpt' {
+    $carga = Start-Process powershell.exe '-NoProfile -Command "$t=Get-Date; while(((Get-Date)-$t).TotalSeconds -lt 40){ $x=1..20000 | ForEach-Object { $_ * 2 } }"' -PassThru -WindowStyle Hidden
+    $s = (& powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\trat\local\medicao\rastro.ps1 -Segundos 20 -Perfis 'GeneralProfile,CPU' -Saida "$L\rastro.etl" 2>&1 | Out-String -Width 200)
+    $t = "$L\rastro.dpcisr.txt"
+    [ordered]@{ mb = [math]::Round((Get-Item "$L\rastro.etl" -ErrorAction SilentlyContinue).Length / 1MB, 1); texto = $s; relatorio_linhas = @(Texto $t).Count; relatorio = @(Texto $t | Select-Object -First 90) }
 }
 'fim' | Set-Content "$L\fim.txt"
 Salvar

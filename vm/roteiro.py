@@ -34,14 +34,17 @@ diz('arquivos: %s %s' % (o.strip(), e.strip()[:300]))
 c, o, e = vm.ps("schtasks /create /tn LAB_ROT /tr 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\trat\\%s' /sc once /st 00:00 /sd 01/01/2030 /ru lab /it /rl highest /f; schtasks /run /tn LAB_ROT" % script.replace('/', '\\'), 90)
 diz('tarefa: %s %s' % (o.strip()[:200], e.strip()[:300]))
 fim = time.time() + float(limite)
-n = 0
+n = mudo = 0
 while time.time() < fim:
     time.sleep(15)
     n += 1
-    if n % 8 == 0:
+    if n % 4 == 0:
         vm.foto('r_%03d' % n)
         try:
-            j = json.loads(vm.ler(pasta + '\\%s.json' % nome).decode('utf-8-sig', 'replace'))
+            b = vm.ler(pasta + '\\%s.json' % nome)
+            j = json.loads(b.decode('utf-8-sig', 'replace'))
+            open(saida + '/' + nome + '.json', 'wb').write(b)
+            mudo = 0
             diz('passos: %s' % {k: (v['ok'], v['s']) for k, v in j.items()})
         except Exception as x:
             diz('ainda sem resultado: %s' % str(x)[:120])
@@ -49,12 +52,18 @@ while time.time() < fim:
         o = vm.ps("(Test-Path '%s\\fim.txt'); (Get-ScheduledTask LAB_ROT).State" % pasta, 60)[1]
         if 'True' in o or (n > 4 and 'Ready' in o):
             break
+        mudo = 0
     except TimeoutError as x:
+        mudo += 1
         diz(str(x)[:120])
+        if mudo >= 5:
+            diz('a VM parou de responder')
+            break
 vm.foto('r_fim')
 for a in [nome + '.json', 'registro.log'] + arquivos:
     try:
-        open(saida + '/' + a.split('\\')[-1], 'wb').write(vm.ler(pasta + '\\' + a))
+        b = vm.ler(pasta + '\\' + a)
+        open(saida + '/' + a.split('\\')[-1], 'wb').write(b)
     except Exception as x:
         diz('%s: %s' % (a, str(x)[:200]))
 subprocess.run('cp %s/r/*.png %s/' % (trab, saida), shell=True)
