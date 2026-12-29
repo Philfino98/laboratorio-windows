@@ -417,7 +417,18 @@ for b in bracos:
     copiar(comum.vars, br.vars)
     lista.append(br)
 for br in lista:
-    aplicar(br)
+    for vez in range(3):
+        antes_erros = len(R['erros'])
+        aplicar(br)
+        if R['bracos'][br.n].get('ok') or time.time() > LIMITE - 7200: break
+        if not any(re.search('TimeoutError|ConnectionError|OSError|BrokenPipe', x[1]) for x in R['erros'][antes_erros:]): break
+        diz('%s: o canal com a máquina parou; refazendo a cópia do zero' % br.n)
+        R.setdefault('refeitos', []).append([br.n, R['bracos'].pop(br.n), R['erros'][antes_erros:]])
+        del R['erros'][antes_erros:]
+        os.remove(br.disco)
+        derivar(comum.disco, br.disco)
+        copiar(comum.vars, br.vars)
+        salvar()
     if RODADAS: continue
     if plano.get('saude', True) and R['bracos'].get(br.n, {}).get('ok') and time.time() < LIMITE - 600:
         saude(br)
