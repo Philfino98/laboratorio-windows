@@ -296,7 +296,13 @@ for p in plano.get('preparo', []):
         vm.agente(1800)
         explorer(vm, 600)
         time.sleep(60)
-vm.ps("Start-Process rundll32.exe 'advapi32.dll,ProcessIdleTasks' -Wait", 900)
+ocioso = int(plano.get('ocioso_s', 1500))
+try:
+    c, o, e = vm.ps("$p=Start-Process rundll32.exe 'advapi32.dll,ProcessIdleTasks' -PassThru; $p.WaitForExit(%d)" % (ocioso * 1000), ocioso + 90)
+    diz('manutencao ociosa terminou: %s' % o.strip())
+    R['manutencao_terminou'] = o.strip()
+except Exception as e:
+    erro('manutencao', e)
 time.sleep(plano.get('assentar_s', 240))
 estado(vm, comum, 'original')
 diz('comum: desligou em %.1fs' % vm.desligar(600)[0])

@@ -73,7 +73,7 @@ function Get-ComandoVolta {
     if ($Item.Tipo -eq 'registro') {
         if (-not $Estado.Existe) { return 'reg delete "{0}" /v "{1}" /f' -f $Item.Chave, $Item.Valor }
         $t = switch ($Estado.TipoValor) { 'DWord' { 'REG_DWORD' } 'QWord' { 'REG_QWORD' } 'String' { 'REG_SZ' } 'ExpandString' { 'REG_EXPAND_SZ' } 'MultiString' { 'REG_MULTI_SZ' } 'Binary' { 'REG_BINARY' } default { 'REG_SZ' } }
-        $d = switch ($t) { 'REG_BINARY' { (@($Estado.Dado) | ForEach-Object { '{0:X2}' -f $_ }) -join '' } 'REG_MULTI_SZ' { '"' + (@($Estado.Dado) -join '\0') + '"' } 'REG_DWORD' { "$([uint32]('0x{0:X8}' -f $Estado.Dado))" } 'REG_QWORD' { "$($Estado.Dado)" } default { '"' + $Estado.Dado + '"' } }
+        $d = switch ($t) { 'REG_BINARY' { (@($Estado.Dado) | ForEach-Object { '{0:X2}' -f $_ }) -join '' } 'REG_MULTI_SZ' { '"' + (@($Estado.Dado) -join '\0') + '"' } 'REG_DWORD' { "$([int64]$Estado.Dado -band 4294967295)" } 'REG_QWORD' { "$($Estado.Dado)" } default { '"' + $Estado.Dado + '"' } }
         return 'reg add "{0}" /v "{1}" /t {2} /d {3} /f' -f $Item.Chave, $Item.Valor, $t, $d
     }
     $null

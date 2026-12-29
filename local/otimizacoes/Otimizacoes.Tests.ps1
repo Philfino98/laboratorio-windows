@@ -99,7 +99,7 @@ Describe 'Aplicar e desfazer com operações simuladas' {
 
     It 'guarda o estado antes do primeiro comando' {
         Mock -ModuleName Otimizacoes Invoke-Externo { if (-not (Get-ChildItem $script:pastaVista -Filter '*.json' -ErrorAction SilentlyContinue)) { throw 'executou sem guardar o estado' }; [pscustomobject]@{ Codigo = 0; Saida = '' } }
-        InModuleScope Otimizacoes -Parameters @{ p = $pasta } { $script:pastaVista = $p }
+        $script:pastaVista = $pasta
         (Set-Ajuste -Ajuste $exemplo -PastaEstado $pasta -Confirmar).Aplicado | Should -BeTrue
         Should -Invoke -ModuleName Otimizacoes Invoke-Externo -Times 3 -Exactly
     }
@@ -119,6 +119,11 @@ Describe 'Aplicar e desfazer com operações simuladas' {
         Mock -ModuleName Otimizacoes Invoke-Externo { [pscustomobject]@{ Codigo = 5; Saida = 'Acesso negado' } } -ParameterFilter { $Linha -like '*"Dois"*/d 5*' }
         { Set-Ajuste -Ajuste $exemplo -PastaEstado $pasta -Confirmar } | Should -Throw '*restaurado*'
         Should -Invoke -ModuleName Otimizacoes Invoke-Externo -ParameterFilter { $Linha -eq 'reg add "HKCU\Software\Lab" /v "Dois" /t REG_DWORD /d 20 /f' } -Times 1 -Exactly
+    }
+
+    It 'escreve DWORD sem sinal, mesmo quando o Windows devolve negativo: <Entrada>' -ForEach @(@{ Entrada = -1; Saida = '4294967295' }, @{ Entrada = [int64]-1; Saida = '4294967295' }, @{ Entrada = 38; Saida = '38' }) {
+        $i = ConvertFrom-Comando 'reg add "HKCU\Software\Lab" /v "X" /t REG_DWORD /d 1 /f'
+        Get-ComandoVolta -Item $i -Estado ([pscustomobject]@{ Existe = $true; Dado = $Entrada; TipoValor = 'DWord' }) | Should -Be "reg add `"HKCU\Software\Lab`" /v `"X`" /t REG_DWORD /d $Saida /f"
     }
 
     It 'aplicar duas vezes não perde o estado original' {
