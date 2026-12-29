@@ -1,0 +1,50 @@
+{
+ "nome": "w10-atualizacao-a",
+ "win": "10",
+ "ferramentas": [
+  "win11debloat"
+ ],
+ "rodadas": 0,
+ "bracos": [
+  {
+   "nome": "controle",
+   "passos": [
+    {
+     "acao": "atualizar"
+    }
+   ]
+  },
+  {
+   "nome": "win11debloat",
+   "passos": [
+    {
+     "script": "win11debloat.ps1",
+     "limite": 2400
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "acao": "atualizar"
+    }
+   ]
+  },
+  {
+   "nome": "desempenho",
+   "passos": [
+    {
+     "script": "perfil.ps1",
+     "args": "-Perfil D",
+     "limite": 2400
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "acao": "atualizar"
+    }
+   ]
+  }
+ ],
+ "ocioso_s": 600
+}

@@ -1,0 +1,50 @@
+{
+ "nome": "w11-atualizacao-d",
+ "win": "11",
+ "ferramentas": [
+  "optimizer",
+  "privacysexy"
+ ],
+ "rodadas": 0,
+ "bracos": [
+  {
+   "nome": "controle",
+   "passos": [
+    {
+     "acao": "atualizar"
+    }
+   ]
+  },
+  {
+   "nome": "optimizer",
+   "passos": [
+    {
+     "script": "optimizer.ps1",
+     "limite": 2400
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "acao": "atualizar"
+    }
+   ]
+  },
+  {
+   "nome": "privacysexy",
+   "passos": [
+    {
+     "script": "privacysexy.ps1",
+     "limite": 5400
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "acao": "atualizar"
+    }
+   ]
+  }
+ ],
+ "ocioso_s": 600
+}
