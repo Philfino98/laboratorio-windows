@@ -1,0 +1,25 @@
+{
+ "nome": "w11-perfil-desempenho2",
+ "win": "11",
+ "rodadas": 6,
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "desempenho",
+   "passos": [
+    {
+     "script": "perfil.ps1",
+     "args": "-Perfil D",
+     "limite": 2400
+    }
+   ]
+  }
+ ],
+ "ocioso_s": 900,
+ "busca": [
+  "notepad",
+  "control"
+ ]
+}

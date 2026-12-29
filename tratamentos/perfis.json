@@ -203,6 +203,22 @@
   "pular": false
  },
  {
+  "id": "DEB-09",
+  "nome": "Tirar o WebView2 da busca do menu Iniciar",
+  "cls": "B",
+  "perf": "DX",
+  "aplicar": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\FeatureManagement\\Overrides\\8\\1694661260\" /v \"EnabledState\" /t REG_DWORD /d 1 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\FeatureManagement\\Overrides\\8\\1694661260\" /v \"EnabledState\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\FeatureManagement\\Overrides\\8\\1694661260\" /v \"EnabledState\""
+  ],
+  "pular": false
+ },
+ {
   "id": "INI-01",
   "nome": "Revisar o que abre junto com o Windows",
   "cls": "A",
@@ -327,7 +343,7 @@
  {
   "id": "SER-06",
   "nome": "Agrupar serviços no mesmo processo (svchost)",
-  "cls": "D",
+  "cls": "C",
   "aplicar": [
    "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\" /v \"SvcHostSplitThresholdInKB\" /t REG_DWORD /d 16777216 /f"
   ],
@@ -372,7 +388,7 @@
  {
   "id": "CPU-02",
   "nome": "Reservar 10% em vez de 20% da CPU para tarefas de fundo",
-  "cls": "D",
+  "cls": "C",
   "aplicar": [
    "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"SystemResponsiveness\" /t REG_DWORD /d 10 /f"
   ],

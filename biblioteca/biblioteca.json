@@ -802,7 +802,8 @@
   "obj": "Tirar o cliente de sincronização de quem não o usa.",
   "como": "Usa o próprio desinstalador da Microsoft.",
   "ver_ok": "\"Arquivo não encontrado\".",
-  "ganho": "Um processo a menos na inicialização.",
+  "ganho": "Um processo a menos na inicialização. No teste, o OneDrive parado ocupava 26 MB no Windows 11 e 15 MB no Windows 10.",
+  "nivel": "medido",
   "risco": "Médio se suas pastas Documentos, Imagens ou Área de Trabalho estiverem dentro do OneDrive: copie tudo para fora antes.",
   "prob": "Arquivos que existem só na nuvem deixam de aparecer no Explorador.",
   "id": "DEB-06",
@@ -810,7 +811,6 @@
   "cat": "Debloat",
   "cls": "C",
   "perf": "",
-  "nivel": "análise do código",
   "orig_txt": [
    "OneDrive instalado e aberto no login."
   ],
@@ -984,6 +984,74 @@
     "arquivo": "Oneclick-V8.3.bat (publicado em Releases):2136",
     "funcao": "End3",
     "link": "https://github.com/QuakedK/Oneclick/releases/tag/DebloatTool6"
+   }
+  ]
+ },
+ {
+  "obj": "Impedir que a busca do Windows 11 mantenha processos do Edge abertos o tempo todo.",
+  "como": "Desliga, por uma chave interna do Windows, a versão da busca feita com o Edge WebView2. A busca volta a usar a tela própria do Windows.",
+  "ganho": "Libera a memória que a busca ocupa parada. Vale mais em PC com 8 GB.",
+  "medido": [
+   "webview"
+  ],
+  "risco": "Médio: a chave não é documentada pela Microsoft, e uma atualização pode mudar o número dela.",
+  "compat": "Só Windows 11. No Windows 10 a chave não faz nada.",
+  "prob": "Se a busca abrir em branco, desfaça e reinicie.",
+  "dep": "Reiniciar.",
+  "id": "DEB-09",
+  "nome": "Tirar o WebView2 da busca do menu Iniciar",
+  "cat": "Debloat",
+  "cls": "B",
+  "perf": "DX",
+  "nivel": "medido",
+  "aplicar": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\FeatureManagement\\Overrides\\8\\1694661260\" /v \"EnabledState\" /t REG_DWORD /d 1 /f"
+  ],
+  "desfazer": [
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\FeatureManagement\\Overrides\\8\\1694661260\" /v \"EnabledState\" /f"
+  ],
+  "verificar": [
+   "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\FeatureManagement\\Overrides\\8\\1694661260\" /v \"EnabledState\""
+  ],
+  "original": [
+   {
+    "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\FeatureManagement\\Overrides\\8\\1694661260\\EnabledState",
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
+    "rec": "1",
+    "tipo": "DWORD"
+   }
+  ],
+  "projetos": [
+   "Win11Debloat",
+   "Winhance",
+   "FR33THY Ultimate"
+  ],
+  "n_projetos": 3,
+  "refs": [
+   {
+    "projeto": "Win11Debloat",
+    "arquivo": "Regfiles/Disable_Start_WebView2.reg:4",
+    "funcao": "DisableStartWebView2",
+    "link": "https://github.com/Raphire/Win11Debloat/blob/629793c0ce/Regfiles/Disable_Start_WebView2.reg#L4"
+   },
+   {
+    "projeto": "Winhance",
+    "arquivo": "src/Winhance.Core/Features/Optimize/Catalogs/GamingAndPerformanceOptimizationsCatalog.cs:255",
+    "funcao": "gaming-performance-search-webview2",
+    "link": "https://github.com/MemstechTips/Winhance/blob/5c2b70091b/src/Winhance.Core/Features/Optimize/Catalogs/GamingAndPerformanceOptimizationsCatalog.cs#L255"
+   },
+   {
+    "projeto": "FR33THY Ultimate",
+    "arquivo": "6 Windows/22 Control Panel Settings.ps1:1530",
+    "funcao": "",
+    "link": "https://github.com/FR33THYFR33THY/Ultimate/blob/a0a33a5707/6%20Windows/22%20Control%20Panel%20Settings.ps1#L1530"
    }
   ]
  },
@@ -1413,36 +1481,38 @@
  },
  {
   "obj": "Impedir o Windows de carregar na memória livre os programas que você mais usa.",
-  "como": "Desativa o serviço SysMain. A memória que ele usa é cache: o Windows devolve na hora em que um jogo pede.",
-  "ganho": "Baixa o uso de disco em disco rígido lento. Em SSD não há ganho comprovado, e programas podem abrir mais devagar.",
+  "como": "Desativa o serviço SysMain. Ele também comanda a compressão de memória, que para de funcionar junto.",
+  "ganho": "Nenhum: a memória em uso aumentou e, com a memória cheia, os quadros despencaram.",
   "medido": [
    "sysmain"
   ],
-  "risco": "Médio: o SysMain também controla a compressão de memória, importante com 8 GB.",
-  "prob": "Aumento do uso de arquivo de paginação em jogos pesados.",
+  "risco": "Alto com 8 GB: sem a compressão, o Windows passa a ler e gravar no SSD no meio do jogo.",
   "id": "SER-03",
   "nome": "Desligar o SysMain (antigo Superfetch)",
   "cat": "Serviços",
-  "cls": "D",
+  "cls": "E",
   "perf": "",
   "nivel": "medido",
-  "aplicar": [
-   "sc config \"SysMain\" start= disabled",
-   "sc stop \"SysMain\""
+  "orig_txt": [
+   "Compressão de memória ligada."
   ],
-  "desfazer": [
+  "volta": [
    "sc config \"SysMain\" start= auto",
    "sc start \"SysMain\""
   ],
-  "verificar": [
-   "sc qc \"SysMain\""
+  "volta_ps": [
+   "Enable-MMAgent -MemoryCompression"
   ],
+  "volta_nota": "Reinicie. Depois, (Get-MMAgent).MemoryCompression tem de mostrar True.",
+  "aplicar": [],
+  "desfazer": [],
+  "verificar": [],
   "original": [
    {
     "item": "serviço SysMain",
     "w11": "automático",
     "w10": "automático",
-    "rec": "desativado",
+    "rec": "",
     "tipo": "serviço"
    }
   ],
@@ -1637,7 +1707,7 @@
  {
   "obj": "Diminuir o número de processos svchost.exe.",
   "como": "Desde o Windows 10 1703, com mais de 3,5 GB de RAM cada serviço ganha processo próprio. O valor alto faz o Windows voltar a juntá-los.",
-  "ganho": "Menos processos na lista e um pouco menos de memória.",
+  "ganho": "Menos processos na lista e um pouco menos de memória. Nada ficou mais rápido.",
   "medido": [
    "svchost"
   ],
@@ -1646,7 +1716,7 @@
   "id": "SER-06",
   "nome": "Agrupar serviços no mesmo processo (svchost)",
   "cat": "Serviços",
-  "cls": "D",
+  "cls": "C",
   "perf": "",
   "nivel": "medido",
   "aplicar": [
@@ -2143,8 +2213,9 @@
  {
   "obj": "Dar mais tempo de processador a programas que se registram no agendador multimídia (MMCSS).",
   "como": "O valor é a porcentagem garantida às tarefas de baixa prioridade. Só tem efeito em threads que pedem o MMCSS, como áudio e parte dos jogos.",
-  "ganho": "Só aparece com a CPU lotada.",
+  "ganho": "No Windows 10, um programa registrado no MMCSS ganhou 13% de quadros com a CPU lotada, o que a conta prevê: de 80% para 90% do processador. No Windows 11 nada mudou.",
   "medido": [
+   "mmcss10w10",
    "mmcss10"
   ],
   "evid": [
@@ -2154,11 +2225,12 @@
    ]
   ],
   "risco": "Baixo.",
+  "compat": "Windows 10 e 11, mas o ganho só apareceu no Windows 10.",
   "prob": "Nenhum conhecido.",
   "id": "CPU-02",
   "nome": "Reservar 10% em vez de 20% da CPU para tarefas de fundo",
   "cat": "CPU",
-  "cls": "D",
+  "cls": "C",
   "perf": "",
   "nivel": "medido",
   "aplicar": [
@@ -2227,8 +2299,9 @@
  {
   "obj": "Reservar 0% da CPU para tarefas de fundo.",
   "como": "Não faz o que promete: valores abaixo de 10 são trocados por 20, que é o padrão.",
-  "ganho": "Nenhum: é o mesmo que não mexer.",
+  "ganho": "Nenhum, no Windows 10 e no 11: é o mesmo que não mexer.",
   "medido": [
+   "mmcss0w10",
    "mmcss0"
   ],
   "evid": [
@@ -2304,7 +2377,7 @@
  {
   "obj": "Dar prioridade a jogos com GPU Priority 8, Priority 6, SFIO High.",
   "como": "Muda a tarefa \"Games\" do MMCSS. Três dos quatro valores não têm efeito, segundo a própria Microsoft.",
-  "ganho": "Nenhum esperado.",
+  "ganho": "Nenhum. Foi testado junto com o item CPU-02, e o ganho visto no Windows 10 é exatamente o que a mudança de 20% para 10% explica.",
   "medido": [
    "mmcss10"
   ],
@@ -2754,6 +2827,7 @@
    ]
   ],
   "risco": "Alto: useplatformclock deixa a leitura do tempo muito mais cara e pode derrubar o FPS; impede economia de energia.",
+  "notas": "A máquina virtual simula o relógio da placa-mãe, o que exagera a perda. Em um PC físico o número deve ser menor, mas o sentido é o mesmo.",
   "id": "CPU-09",
   "nome": "Trocar o relógio do Windows pelo bcdedit",
   "cat": "CPU",
@@ -3198,12 +3272,12 @@
    "(Get-MMAgent).MemoryCompression"
   ],
   "ver_ok": "\"True\".",
-  "ganho": "Menos leitura e gravação de disco quando a memória enche.",
+  "ganho": "Quando a memória enche, o jogo continua na RAM em vez de depender do SSD. Foi o efeito mais forte de todos os testes.",
   "medido": [
    "compressao"
   ],
   "risco": "Nenhum: é o padrão.",
-  "prob": "Só deixa de funcionar se o SysMain estiver desativado.",
+  "prob": "Só deixa de funcionar se o SysMain estiver desativado (item SER-03).",
   "id": "RAM-01",
   "nome": "Deixar a compressão de memória ligada",
   "cat": "RAM",
@@ -3224,11 +3298,11 @@
  {
   "obj": "Economizar o processador gasto em comprimir.",
   "como": "Disable-MMAgent -MemoryCompression.",
-  "ganho": "Nenhum com 8 ou 16 GB: o mesmo conteúdo ocupa mais memória.",
+  "ganho": "Nenhum com 8 GB: o mesmo conteúdo ocupa mais memória.",
   "medido": [
    "compressao"
   ],
-  "risco": "Médio: mais paginação e engasgos em jogos pesados.",
+  "risco": "Alto quando a memória enche: o Windows passa a ler do SSD no meio do jogo.",
   "id": "RAM-02",
   "nome": "Desligar a compressão de memória",
   "cat": "RAM",
