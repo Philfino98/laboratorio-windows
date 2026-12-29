@@ -353,6 +353,25 @@ def jogos(br):
     salvar()
 
 
+def pesquisar(vm, br):
+    for palavra in plano['busca']:
+        vm.tecla('esc')
+        time.sleep(2)
+        vm.tecla('meta_l')
+        time.sleep(6)
+        for k in palavra:
+            vm.tecla(k)
+            time.sleep(0.4)
+        time.sleep(12)
+        vm.foto('busca')
+        shutil.copy(br.pasta + '/busca.png', '%s/%s_busca_%s.png' % (SAIDA, br.n, palavra))
+        c, o, e = vm.ps("@(Get-Process msedgewebview2 -ErrorAction SilentlyContinue).Count", 60)
+        R['saude'][br.n]['webview_ao_buscar_' + palavra] = o.strip()
+        vm.tecla('esc')
+        time.sleep(2)
+        vm.tecla('esc')
+
+
 def saude(br):
     if plano.get('saude') == 'jogos': return jogos(br)
     vm = br.vm('on')
@@ -367,6 +386,7 @@ def saude(br):
         R['saude'][br.n]['programas'] = json_do_guest(vm, 'C:\\lab\\abrir.json') if ok else {'erro': 'nao terminou'}
         vm.foto('saude')
         shutil.copy(br.pasta + '/saude.png', '%s/%s_saude.png' % (SAIDA, br.n))
+        if plano.get('busca'): pesquisar(vm, br)
         estado(vm, br, 'fim')
         vm.desligar(600)
     except Exception as e:
