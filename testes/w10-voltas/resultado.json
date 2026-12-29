@@ -19,9 +19,9 @@
   ],
   "ocioso_s": 600
  },
- "inicio": "2026-12-29T04:31:14Z",
+ "inicio": "2026-12-29T05:39:48Z",
  "host": {
-  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
   "nucleos": "4",
   "kernel": "7.0.0-1024-azure",
   "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)"
@@ -29,13 +29,15 @@
  "bracos": {
   "controle": {
    "aplicar_s": 0,
-   "desligar_s": 3.7067465782165527,
+   "mudou": 9,
+   "desligar_s": 4.00594425201416,
    "ok": true
   },
   "voltas": {
    "passo1_terminou": true,
-   "aplicar_s": 9,
-   "desligar_s": 3.6057610511779785,
+   "aplicar_s": 27,
+   "mudou": 5,
+   "desligar_s": 4.306463241577148,
    "ok": true
   }
  },
@@ -43,9 +45,9 @@
  "saude": {
   "controle": {
    "internet": "Microsoft Connect Test | https 200",
-   "internet_s": 0.2,
+   "internet_s": 0.1,
    "dns": 1,
-   "dns_s": 0.7,
+   "dns_s": 0.8,
    "servicos_chave": {
     "WinDefend": "Automatic/Running",
     "MDCoreSvc": "Automatic/Running",
@@ -101,7 +103,7 @@
     "StorSvc (1077)",
     "UsoSvc (1077)",
     "wscsvc (1077)",
-    "OneSyncSvc_2aeb9 (1077)"
+    "OneSyncSvc_2b6a6 (1077)"
    ],
    "automaticos_parados_s": 0.2,
    "defender": {
@@ -112,52 +114,59 @@
     "comportamento": true,
     "rede": true
    },
-   "defender_s": 0.5,
+   "defender_s": 0.6,
    "defender_atualiza": "codigo 0",
-   "defender_atualiza_s": 10.6,
+   "defender_atualiza_s": 3.1,
    "defender_bloqueia_teste": "bloqueou",
-   "defender_bloqueia_teste_s": 12,
+   "defender_bloqueia_teste_s": 12.1,
    "firewall": "Domain=True Private=True Public=True",
-   "firewall_s": 1.9,
+   "firewall_s": 2.2,
    "windows_update": "resultado 2, 0 disponiveis: ",
-   "windows_update_s": 3.7,
+   "windows_update_s": 2.4,
    "windows_update_politicas": "",
    "windows_update_politicas_s": 0,
-   "loja": "presente 11910.1002.5.0",
-   "loja_s": 0.3,
-   "winget": "presente",
+   "loja": "presente 22611.1401.10.0",
+   "loja_s": 0.4,
+   "winget": "ausente",
    "winget_s": 0,
    "instalar_msi": "instalar 0, arquivo True, remover 0",
    "instalar_msi_s": 2.1,
    "audio": "Running | Speakers (High Definition Audio Device)=OK ; Line In (High Definition Audio Device)=OK",
-   "audio_s": 0.4,
+   "audio_s": 0.5,
    "dispositivos_com_erro": ":  (Error)",
-   "dispositivos_com_erro_s": 0,
+   "dispositivos_com_erro_s": 0.1,
    "ponto_restauracao": 0,
-   "ponto_restauracao_s": 0.2,
+   "ponto_restauracao_s": 0.3,
    "eventos": [
-    "Service Control Manager, 7023",
-    1,
-    "The netprofm service terminated with the following error: The device is not ready."
+    [
+     "Microsoft-Windows-DistributedCOM, 10001",
+     2,
+     "Unable to start a DCOM Server: Microsoft.SkypeApp_14.53.77.0_x64__kzf8qxf38zg5c!App.AppXtwmqn4em5r5dpafgj4t4yyxgjfe0hr50.mca as Unavailable/Unavailable. The error: \"2147958012\" Happened while starting this command: \"C:\\P"
+    ],
+    [
+     "Service Control Manager, 7023",
+     1,
+     "The netprofm service terminated with the following error: The device is not ready."
+    ]
    ],
    "eventos_s": 0.2,
-   "eventos_total": 1,
+   "eventos_total": 3,
    "eventos_total_s": 0,
    "dism": "No component store corruption detected. The operation completed successfully.",
-   "dism_s": 89.7,
+   "dism_s": 99.8,
    "sfc": "Windows Resource Protection found integrity violations.",
-   "sfc_s": 56,
+   "sfc_s": 73.5,
    "programas": {
-    "bloco_de_notas": 190,
-    "paint": 270,
-    "gerenciador_tarefas": 195,
-    "mapa_de_caracteres": 210,
+    "bloco_de_notas": 225,
+    "paint": 305,
+    "gerenciador_tarefas": 172,
+    "mapa_de_caracteres": 270,
     "prompt": "sem janela em 40 s",
-    "edge": 3153,
-    "configuracoes": 573,
-    "loja": 659,
+    "edge": 4355,
+    "configuracoes": 674,
+    "loja": 1583,
     "seguranca": "sem janela em 40 s",
-    "calculadora": "sem janela em 40 s",
+    "calculadora": 651,
     "pesquisa": "SearchApp",
     "menu_iniciar": "StartMenuExperienceHost"
    }
@@ -222,9 +231,9 @@
     "StorSvc (1077)",
     "UsoSvc (1077)",
     "wscsvc (1077)",
-    "OneSyncSvc_29295 (1077)"
+    "OneSyncSvc_2a898 (1077)"
    ],
-   "automaticos_parados_s": 0.2,
+   "automaticos_parados_s": 0.3,
    "defender": {
     "servico": true,
     "tempo_real": true,
@@ -233,52 +242,59 @@
     "comportamento": true,
     "rede": true
    },
-   "defender_s": 0.5,
+   "defender_s": 0.6,
    "defender_atualiza": "codigo 0",
-   "defender_atualiza_s": 2.6,
+   "defender_atualiza_s": 20.1,
    "defender_bloqueia_teste": "bloqueou",
-   "defender_bloqueia_teste_s": 12,
+   "defender_bloqueia_teste_s": 12.1,
    "firewall": "Domain=True Private=True Public=True",
-   "firewall_s": 1.6,
+   "firewall_s": 2.7,
    "windows_update": "resultado 2, 0 disponiveis: ",
-   "windows_update_s": 2.4,
+   "windows_update_s": 2.5,
    "windows_update_politicas": "",
    "windows_update_politicas_s": 0,
-   "loja": "presente 11910.1002.5.0",
-   "loja_s": 0.3,
-   "winget": "presente",
-   "winget_s": 0,
+   "loja": "presente 22611.1401.10.0",
+   "loja_s": 0.4,
+   "winget": "ausente",
+   "winget_s": 0.1,
    "instalar_msi": "instalar 0, arquivo True, remover 0",
    "instalar_msi_s": 2.1,
    "audio": "Running | Speakers (High Definition Audio Device)=OK ; Line In (High Definition Audio Device)=OK",
    "audio_s": 0.4,
    "dispositivos_com_erro": ":  (Error)",
    "dispositivos_com_erro_s": 0.1,
-   "ponto_restauracao": 0,
-   "ponto_restauracao_s": 0.2,
+   "ponto_restauracao": 1,
+   "ponto_restauracao_s": 0.3,
    "eventos": [
-    "Service Control Manager, 7023",
-    1,
-    "The netprofm service terminated with the following error: The device is not ready."
+    [
+     "Microsoft-Windows-DistributedCOM, 10001",
+     2,
+     "Unable to start a DCOM Server: Microsoft.SkypeApp_14.53.77.0_x64__kzf8qxf38zg5c!App.AppXtwmqn4em5r5dpafgj4t4yyxgjfe0hr50.mca as Unavailable/Unavailable. The error: \"2147958012\" Happened while starting this command: \"C:\\P"
+    ],
+    [
+     "Service Control Manager, 7023",
+     1,
+     "The netprofm service terminated with the following error: The device is not ready."
+    ]
    ],
    "eventos_s": 0.2,
-   "eventos_total": 1,
+   "eventos_total": 3,
    "eventos_total_s": 0,
    "dism": "No component store corruption detected. The operation completed successfully.",
-   "dism_s": 92.8,
+   "dism_s": 97.9,
    "sfc": "Windows Resource Protection found integrity violations.",
-   "sfc_s": 58.2,
+   "sfc_s": 74.6,
    "programas": {
-    "bloco_de_notas": 225,
-    "paint": 278,
-    "gerenciador_tarefas": 191,
-    "mapa_de_caracteres": 269,
+    "bloco_de_notas": 265,
+    "paint": 376,
+    "gerenciador_tarefas": 225,
+    "mapa_de_caracteres": 281,
     "prompt": "sem janela em 40 s",
-    "edge": 3420,
-    "configuracoes": 683,
-    "loja": 738,
+    "edge": 4096,
+    "configuracoes": 638,
+    "loja": 1563,
     "seguranca": "sem janela em 40 s",
-    "calculadora": "sem janela em 40 s",
+    "calculadora": 674,
     "pesquisa": "SearchApp",
     "menu_iniciar": "StartMenuExperienceHost"
    }
@@ -286,5 +302,5 @@
  },
  "erros": [],
  "manutencao_terminou": "False",
- "fim": "2026-12-29T05:16:27Z"
+ "fim": "2026-12-29T06:25:31Z"
 }
