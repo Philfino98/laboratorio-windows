@@ -77,8 +77,8 @@ Passo 'phoronix_configurar' {
     [IO.File]::WriteAllText("$casa\user-config.xml", $x, (New-Object Text.UTF8Encoding($false)))
     Rodar 'C:\PHP\php.exe' "`"$pasta\pts-core\phoronix-test-suite.php`" system-info" 300
 }
-foreach ($t in 'pts/compress-7zip-1.12.0', 'pts/y-cruncher-1.5.0') {
-    Passo ('phoronix_' + ($t -replace '.*/|-[\d.]+$')) { Rodar 'C:\PHP\php.exe' "`"$pasta\pts-core\phoronix-test-suite.php`" batch-benchmark $t" 1200 }
+foreach ($teste in 'pts/compress-7zip-1.12.0', 'pts/y-cruncher-1.5.0') {
+    Passo ('phoronix_' + ($teste -replace '.*/|-[\d.]+$')) { Rodar 'C:\PHP\php.exe' "`"$pasta\pts-core\phoronix-test-suite.php`" batch-benchmark $teste" 1200 }
 }
 Passo 'phoronix_resultado' {
     $f = Get-ChildItem "$casa\test-results" -Recurse -Filter composite.xml | Select-Object -First 1
