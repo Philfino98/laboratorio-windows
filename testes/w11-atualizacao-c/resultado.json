@@ -1,0 +1,677 @@
+{
+ "plano": {
+  "nome": "w11-atualizacao-c",
+  "win": "11",
+  "ferramentas": [],
+  "rodadas": 0,
+  "bracos": [
+   {
+    "nome": "controle",
+    "passos": [
+     {
+      "acao": "atualizar"
+     }
+    ]
+   },
+   {
+    "nome": "equilibrado",
+    "passos": [
+     {
+      "script": "perfil.ps1",
+      "args": "-Perfil E",
+      "limite": 2400
+     },
+     {
+      "acao": "reiniciar"
+     },
+     {
+      "acao": "atualizar"
+     }
+    ]
+   },
+   {
+    "nome": "extremo",
+    "passos": [
+     {
+      "script": "perfil.ps1",
+      "args": "-Perfil X",
+      "limite": 2400
+     },
+     {
+      "acao": "reiniciar"
+     },
+     {
+      "acao": "atualizar"
+     }
+    ]
+   }
+  ],
+  "ocioso_s": 600
+ },
+ "inicio": "2026-12-29T09:42:50Z",
+ "host": {
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "nucleos": "4",
+  "kernel": "7.0.0-1024-azure",
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)"
+ },
+ "bracos": {
+  "controle": {
+   "atualizacao": [
+    [
+     1,
+     "ACHOU | Windows Malicious Software Removal Tool x64 - v5.148 (KB890830) | 86 MB"
+    ],
+    [
+     1,
+     "ACHOU | Update for Windows Security platform - KB5007651 (Version 10.0.29700.1004) - Current Channel (Broad) | 22 MB"
+    ],
+    [
+     1,
+     "ACHOU | 2026-12 .NET Framework Security Update (KB5137299) | 203 MB"
+    ],
+    [
+     1,
+     "ACHOU | 2026-12 Security Update (KB5143579) (26300.10251) | 92832 MB"
+    ],
+    [
+     1,
+     "BAIXOU | 2"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | Windows Malicious Software Removal Tool x64 - v5.148 (KB890830)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | Update for Windows Security platform - KB5007651 (Version 10.0.29700.1004) - Current Channel (Broad)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | 2026-12 .NET Framework Security Update (KB5137299)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | 2026-12 Security Update (KB5143579) (26300.10251)"
+    ],
+    [
+     1,
+     "REINICIAR | True"
+    ],
+    [
+     1,
+     "VERSAO | 26H2 26300.9457"
+    ],
+    [
+     1,
+     "REINICIOU | desligar 166 s, ligar 23 s"
+    ],
+    [
+     2,
+     "NADA"
+    ],
+    [
+     2,
+     "REINICIOU | desligar 3 s, ligar 9 s"
+    ],
+    [
+     3,
+     "NADA"
+    ]
+   ],
+   "disco_da_vm_gb": 9.8,
+   "aplicar_s": 1488,
+   "mudou": 40,
+   "desligar_s": 3.207821846008301,
+   "ok": true
+  },
+  "equilibrado": {
+   "passo1_terminou": true,
+   "atualizacao": [
+    [
+     1,
+     "ACHOU | Windows Malicious Software Removal Tool x64 - v5.148 (KB890830) | 86 MB"
+    ],
+    [
+     1,
+     "ACHOU | Update for Windows Security platform - KB5007651 (Version 10.0.29700.1004) - Current Channel (Broad) | 22 MB"
+    ],
+    [
+     1,
+     "ACHOU | 2026-12 .NET Framework Security Update (KB5137299) | 203 MB"
+    ],
+    [
+     1,
+     "ACHOU | 2026-12 Security Update (KB5143579) (26300.10251) | 92832 MB"
+    ],
+    [
+     1,
+     "BAIXOU | 2"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | Windows Malicious Software Removal Tool x64 - v5.148 (KB890830)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | Update for Windows Security platform - KB5007651 (Version 10.0.29700.1004) - Current Channel (Broad)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | 2026-12 .NET Framework Security Update (KB5137299)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | 2026-12 Security Update (KB5143579) (26300.10251)"
+    ],
+    [
+     1,
+     "REINICIAR | True"
+    ],
+    [
+     1,
+     "VERSAO | 26H2 26300.9457"
+    ],
+    [
+     1,
+     "REINICIOU | desligar 148 s, ligar 21 s"
+    ],
+    [
+     2,
+     "NADA"
+    ],
+    [
+     2,
+     "REINICIOU | desligar 3 s, ligar 9 s"
+    ],
+    [
+     3,
+     "NADA"
+    ]
+   ],
+   "disco_da_vm_gb": 9.3,
+   "aplicar_s": 1624,
+   "mudou": 62,
+   "desligar_s": 3.008244752883911,
+   "ok": true
+  },
+  "extremo": {
+   "passo1_terminou": true,
+   "atualizacao": [
+    [
+     1,
+     "ACHOU | Windows Malicious Software Removal Tool x64 - v5.148 (KB890830) | 86 MB"
+    ],
+    [
+     1,
+     "ACHOU | Update for Windows Security platform - KB5007651 (Version 10.0.29700.1004) - Current Channel (Broad) | 22 MB"
+    ],
+    [
+     1,
+     "ACHOU | Security Intelligence Update for Microsoft Defender Antivirus - KB2267602 (Version 1.469.20.0) - Current Channel (Broad) | 1645 MB"
+    ],
+    [
+     1,
+     "ACHOU | 2026-12 .NET Framework Security Update (KB5137299) | 203 MB"
+    ],
+    [
+     1,
+     "ACHOU | 2026-12 Security Update (KB5143579) (26300.10251) | 92832 MB"
+    ],
+    [
+     1,
+     "BAIXOU | 2"
+    ],
+    [
+     1,
+     "INSTALOU | 4 | 0x80240016 | Windows Malicious Software Removal Tool x64 - v5.148 (KB890830)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | Update for Windows Security platform - KB5007651 (Version 10.0.29700.1004) - Current Channel (Broad)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | Security Intelligence Update for Microsoft Defender Antivirus - KB2267602 (Version 1.469.20.0) - Current Channel (Broad)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | 2026-12 .NET Framework Security Update (KB5137299)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | 2026-12 Security Update (KB5143579) (26300.10251)"
+    ],
+    [
+     1,
+     "REINICIAR | True"
+    ],
+    [
+     1,
+     "VERSAO | 26H2 26300.9457"
+    ],
+    [
+     1,
+     "REINICIOU | desligar 161 s, ligar 21 s"
+    ],
+    [
+     2,
+     "NADA"
+    ],
+    [
+     2,
+     "REINICIOU | desligar 3 s, ligar 8 s"
+    ],
+    [
+     3,
+     "NADA"
+    ]
+   ],
+   "disco_da_vm_gb": 9.8,
+   "aplicar_s": 1529,
+   "mudou": 96,
+   "desligar_s": 3.0060243606567383,
+   "ok": true
+  }
+ },
+ "medidas": [],
+ "saude": {
+  "controle": {
+   "internet": "Microsoft Connect Test | https 200",
+   "internet_s": 0.9,
+   "dns": 1,
+   "dns_s": 1.4,
+   "servicos_chave": {
+    "WinDefend": "Automatic/Running",
+    "MDCoreSvc": "Automatic/Running",
+    "WdNisSvc": "Manual/Running",
+    "mpssvc": "Automatic/Running",
+    "BFE": "Automatic/Running",
+    "wscsvc": "Automatic/Stopped",
+    "SecurityHealthService": "Manual/Running",
+    "wuauserv": "Manual/Stopped",
+    "UsoSvc": "Automatic/Stopped",
+    "WaaSMedicSvc": "Manual/Stopped",
+    "BITS": "Manual/Stopped",
+    "DoSvc": "Automatic/Stopped",
+    "CryptSvc": "Automatic/Running",
+    "TrustedInstaller": "Manual/Stopped",
+    "AppXSvc": "Automatic/Running",
+    "ClipSVC": "Manual/Running",
+    "InstallService": "Manual/Stopped",
+    "LicenseManager": "Manual/Stopped",
+    "Audiosrv": "Automatic/Running",
+    "AudioEndpointBuilder": "Automatic/Running",
+    "Dhcp": "Automatic/Running",
+    "Dnscache": "Automatic/Running",
+    "NlaSvc": "Manual/Stopped",
+    "netprofm": "Manual/Running",
+    "WlanSvc": "Manual/Stopped",
+    "bthserv": "Manual/Stopped",
+    "Spooler": "Automatic/Running",
+    "EventLog": "Automatic/Running",
+    "Schedule": "Automatic/Running",
+    "Themes": "Automatic/Running",
+    "WSearch": "Automatic/Running",
+    "SysMain": "Automatic/Running",
+    "DiagTrack": "Automatic/Running",
+    "DPS": "Automatic/Running",
+    "WdiServiceHost": "Manual/Stopped",
+    "TokenBroker": "Manual/Running",
+    "wlidsvc": "Manual/Running",
+    "XblAuthManager": "Manual/Stopped",
+    "GamingServices": "ausente",
+    "SharedAccess": "Manual/Stopped",
+    "LanmanWorkstation": "Automatic/Running",
+    "VSS": "Manual/Stopped",
+    "W32Time": "Manual/Stopped"
+   },
+   "servicos_chave_s": 1,
+   "automaticos_parados": [
+    "DoSvc (1077)",
+    "edgeupdate (1077)",
+    "InventorySvc (1077)",
+    "MapsBroker (1077)",
+    "sppsvc (0)",
+    "StorSvc (1077)",
+    "UsoSvc (1077)",
+    "whesvc (1077)",
+    "wscsvc (1077)"
+   ],
+   "automaticos_parados_s": 0.3,
+   "defender": {
+    "servico": true,
+    "tempo_real": true,
+    "tamper": true,
+    "assinatura": "1.469.17.0",
+    "comportamento": true,
+    "rede": true
+   },
+   "defender_s": 1,
+   "defender_atualiza": "codigo 0",
+   "defender_atualiza_s": 2.7,
+   "defender_bloqueia_teste": "bloqueou",
+   "defender_bloqueia_teste_s": 12.2,
+   "firewall": "Domain=True Private=True Public=True",
+   "firewall_s": 2.4,
+   "windows_update": "resultado 2, 0 disponiveis: ",
+   "windows_update_s": 5.8,
+   "windows_update_politicas": "",
+   "windows_update_politicas_s": 0,
+   "loja": "presente 22611.1401.10.0",
+   "loja_s": 0.4,
+   "winget": "presente",
+   "winget_s": 0,
+   "instalar_msi": "instalar 0, arquivo True, remover 0",
+   "instalar_msi_s": 3.1,
+   "audio": "Running | Speakers (High Definition Audio Device)=OK ; Line In (High Definition Audio Device)=OK",
+   "audio_s": 0.4,
+   "dispositivos_com_erro": ":  (Error)",
+   "dispositivos_com_erro_s": 0.1,
+   "ponto_restauracao": 0,
+   "ponto_restauracao_s": 0.4,
+   "eventos": [
+    [
+     "Microsoft-Windows-Windows Firewall With Advanced Security, 2042",
+     2,
+     "Config Read Failed Config: 18 Error: Access is denied."
+    ],
+    [
+     "Service Control Manager, 7023",
+     1,
+     "The Downloaded Maps Manager service terminated with the following error: The request is not supported."
+    ]
+   ],
+   "eventos_s": 0.4,
+   "eventos_total": 3,
+   "eventos_total_s": 0,
+   "dism": "No component store corruption detected. The operation completed successfully.",
+   "dism_s": 261.5,
+   "sfc": "Windows Resource Protection did not find any integrity violations.",
+   "sfc_s": 128.2,
+   "programas": {
+    "bloco_de_notas": 2903,
+    "paint": 1588,
+    "gerenciador_tarefas": 884,
+    "mapa_de_caracteres": 938,
+    "prompt": "sem janela em 40 s",
+    "edge": 8287,
+    "configuracoes": 1585,
+    "loja": 3535,
+    "seguranca": "sem janela em 40 s",
+    "calculadora": 814,
+    "pesquisa": "SearchHost",
+    "menu_iniciar": "StartMenuExperienceHost"
+   }
+  },
+  "equilibrado": {
+   "internet": "Microsoft Connect Test | https 200",
+   "internet_s": 0.5,
+   "dns": 1,
+   "dns_s": 1,
+   "servicos_chave": {
+    "WinDefend": "Automatic/Running",
+    "MDCoreSvc": "Automatic/Running",
+    "WdNisSvc": "Manual/Running",
+    "mpssvc": "Automatic/Running",
+    "BFE": "Automatic/Running",
+    "wscsvc": "Automatic/Stopped",
+    "SecurityHealthService": "Manual/Running",
+    "wuauserv": "Manual/Stopped",
+    "UsoSvc": "Automatic/Stopped",
+    "WaaSMedicSvc": "Manual/Stopped",
+    "BITS": "Manual/Stopped",
+    "DoSvc": "Automatic/Stopped",
+    "CryptSvc": "Automatic/Running",
+    "TrustedInstaller": "Manual/Stopped",
+    "AppXSvc": "Automatic/Running",
+    "ClipSVC": "Manual/Stopped",
+    "InstallService": "Manual/Stopped",
+    "LicenseManager": "Manual/Stopped",
+    "Audiosrv": "Automatic/Running",
+    "AudioEndpointBuilder": "Automatic/Running",
+    "Dhcp": "Automatic/Running",
+    "Dnscache": "Automatic/Running",
+    "NlaSvc": "Manual/Stopped",
+    "netprofm": "Manual/Running",
+    "WlanSvc": "Manual/Stopped",
+    "bthserv": "Manual/Stopped",
+    "Spooler": "Automatic/Running",
+    "EventLog": "Automatic/Running",
+    "Schedule": "Automatic/Running",
+    "Themes": "Automatic/Running",
+    "WSearch": "Automatic/Running",
+    "SysMain": "Automatic/Running",
+    "DiagTrack": "Automatic/Running",
+    "DPS": "Automatic/Running",
+    "WdiServiceHost": "Manual/Stopped",
+    "TokenBroker": "Manual/Running",
+    "wlidsvc": "Manual/Running",
+    "XblAuthManager": "Manual/Stopped",
+    "GamingServices": "ausente",
+    "SharedAccess": "Manual/Stopped",
+    "LanmanWorkstation": "Automatic/Running",
+    "VSS": "Manual/Stopped",
+    "W32Time": "Manual/Stopped"
+   },
+   "servicos_chave_s": 0.7,
+   "automaticos_parados": [
+    "DoSvc (1077)",
+    "edgeupdate (1077)",
+    "InventorySvc (1077)",
+    "MapsBroker (1077)",
+    "PcaSvc (1077)",
+    "sppsvc (0)",
+    "StorSvc (1077)",
+    "UsoSvc (1077)",
+    "whesvc (1077)",
+    "wscsvc (1077)"
+   ],
+   "automaticos_parados_s": 0.3,
+   "defender": {
+    "servico": true,
+    "tempo_real": true,
+    "tamper": true,
+    "assinatura": "1.469.17.0",
+    "comportamento": true,
+    "rede": true
+   },
+   "defender_s": 0.8,
+   "defender_atualiza": "codigo 0",
+   "defender_atualiza_s": 39.5,
+   "defender_bloqueia_teste": "bloqueou",
+   "defender_bloqueia_teste_s": 12.2,
+   "firewall": "Domain=True Private=True Public=True",
+   "firewall_s": 2.1,
+   "windows_update": "resultado 2, 0 disponiveis: ",
+   "windows_update_s": 34.6,
+   "windows_update_politicas": "",
+   "windows_update_politicas_s": 0,
+   "loja": "presente 22611.1401.10.0",
+   "loja_s": 0.3,
+   "winget": "presente",
+   "winget_s": 0,
+   "instalar_msi": "instalar 0, arquivo True, remover 0",
+   "instalar_msi_s": 3.1,
+   "audio": "Running | Speakers (High Definition Audio Device)=OK ; Line In (High Definition Audio Device)=OK",
+   "audio_s": 0.3,
+   "dispositivos_com_erro": ":  (Error)",
+   "dispositivos_com_erro_s": 0.1,
+   "ponto_restauracao": 0,
+   "ponto_restauracao_s": 0.7,
+   "eventos": [
+    [
+     "Microsoft-Windows-Windows Firewall With Advanced Security, 2042",
+     2,
+     "Config Read Failed Config: 18 Error: Access is denied."
+    ],
+    [
+     "Service Control Manager, 7023",
+     1,
+     "The Downloaded Maps Manager service terminated with the following error: The request is not supported."
+    ]
+   ],
+   "eventos_s": 0.2,
+   "eventos_total": 3,
+   "eventos_total_s": 0,
+   "dism": "No component store corruption detected. The operation completed successfully.",
+   "dism_s": 266.6,
+   "sfc": "Windows Resource Protection did not find any integrity violations.",
+   "sfc_s": 137.5,
+   "programas": {
+    "bloco_de_notas": 1835,
+    "paint": 1539,
+    "gerenciador_tarefas": 1840,
+    "mapa_de_caracteres": 947,
+    "prompt": "sem janela em 40 s",
+    "edge": 5669,
+    "configuracoes": 1707,
+    "loja": 10345,
+    "seguranca": "sem janela em 40 s",
+    "calculadora": 1077,
+    "pesquisa": "SearchHost",
+    "menu_iniciar": "StartMenuExperienceHost"
+   }
+  },
+  "extremo": {
+   "internet": "Microsoft Connect Test | https 200",
+   "internet_s": 0.5,
+   "dns": 1,
+   "dns_s": 1,
+   "servicos_chave": {
+    "WinDefend": "Automatic/Running",
+    "MDCoreSvc": "Automatic/Running",
+    "WdNisSvc": "Manual/Running",
+    "mpssvc": "Automatic/Running",
+    "BFE": "Automatic/Running",
+    "wscsvc": "Automatic/Stopped",
+    "SecurityHealthService": "Manual/Running",
+    "wuauserv": "Manual/Stopped",
+    "UsoSvc": "Automatic/Stopped",
+    "WaaSMedicSvc": "Manual/Stopped",
+    "BITS": "Manual/Stopped",
+    "DoSvc": "Automatic/Stopped",
+    "CryptSvc": "Automatic/Running",
+    "TrustedInstaller": "Manual/Stopped",
+    "AppXSvc": "Automatic/Running",
+    "ClipSVC": "Manual/Stopped",
+    "InstallService": "Manual/Stopped",
+    "LicenseManager": "Manual/Stopped",
+    "Audiosrv": "Automatic/Running",
+    "AudioEndpointBuilder": "Automatic/Running",
+    "Dhcp": "Automatic/Running",
+    "Dnscache": "Automatic/Running",
+    "NlaSvc": "Manual/Stopped",
+    "netprofm": "Manual/Running",
+    "WlanSvc": "Manual/Stopped",
+    "bthserv": "Manual/Stopped",
+    "Spooler": "Disabled/Stopped",
+    "EventLog": "Automatic/Running",
+    "Schedule": "Automatic/Running",
+    "Themes": "Automatic/Running",
+    "WSearch": "Automatic/Stopped",
+    "SysMain": "Automatic/Running",
+    "DiagTrack": "Disabled/Stopped",
+    "DPS": "Automatic/Running",
+    "WdiServiceHost": "Manual/Stopped",
+    "TokenBroker": "Manual/Running",
+    "wlidsvc": "Manual/Running",
+    "XblAuthManager": "Manual/Stopped",
+    "GamingServices": "ausente",
+    "SharedAccess": "Manual/Stopped",
+    "LanmanWorkstation": "Automatic/Running",
+    "VSS": "Manual/Stopped",
+    "W32Time": "Manual/Stopped"
+   },
+   "servicos_chave_s": 0.5,
+   "automaticos_parados": [
+    "DoSvc (1077)",
+    "edgeupdate (1077)",
+    "InventorySvc (1077)",
+    "PcaSvc (1077)",
+    "sppsvc (0)",
+    "StorSvc (1077)",
+    "UsoSvc (1077)",
+    "whesvc (1077)",
+    "wscsvc (1077)",
+    "WSearch (1077)"
+   ],
+   "automaticos_parados_s": 0.3,
+   "defender": {
+    "servico": true,
+    "tempo_real": true,
+    "tamper": true,
+    "assinatura": "1.469.20.0",
+    "comportamento": true,
+    "rede": true
+   },
+   "defender_s": 0.9,
+   "defender_atualiza": "codigo 0",
+   "defender_atualiza_s": 2.6,
+   "defender_bloqueia_teste": "bloqueou",
+   "defender_bloqueia_teste_s": 12.2,
+   "firewall": "Domain=True Private=True Public=True",
+   "firewall_s": 2.6,
+   "windows_update": "resultado 2, 0 disponiveis: ",
+   "windows_update_s": 23.1,
+   "windows_update_politicas": "ExcludeWUDriversInQualityUpdate=1",
+   "windows_update_politicas_s": 0.1,
+   "loja": "presente 22611.1401.10.0",
+   "loja_s": 0.4,
+   "winget": "presente",
+   "winget_s": 0,
+   "instalar_msi": "instalar 0, arquivo True, remover 0",
+   "instalar_msi_s": 2.2,
+   "audio": "Running | Line In (High Definition Audio Device)=OK ; Speakers (High Definition Audio Device)=OK",
+   "audio_s": 0.3,
+   "dispositivos_com_erro": ":  (Error)",
+   "dispositivos_com_erro_s": 0.1,
+   "ponto_restauracao": 0,
+   "ponto_restauracao_s": 0.4,
+   "eventos": [
+    "Microsoft-Windows-Windows Firewall With Advanced Security, 2042",
+    2,
+    "Config Read Failed Config: 18 Error: Access is denied."
+   ],
+   "eventos_s": 0.3,
+   "eventos_total": 2,
+   "eventos_total_s": 0,
+   "dism": "No component store corruption detected. The operation completed successfully.",
+   "dism_s": 264.6,
+   "sfc": "Windows Resource Protection did not find any integrity violations.",
+   "sfc_s": 147.5,
+   "programas": {
+    "bloco_de_notas": 1998,
+    "paint": 2241,
+    "gerenciador_tarefas": 1775,
+    "mapa_de_caracteres": 1693,
+    "prompt": "sem janela em 40 s",
+    "edge": 5114,
+    "configuracoes": 965,
+    "loja": 2745,
+    "seguranca": "sem janela em 40 s",
+    "calculadora": 849,
+    "pesquisa": "SearchHost",
+    "menu_iniciar": "StartMenuExperienceHost"
+   }
+  }
+ },
+ "erros": [],
+ "manutencao_terminou": "False",
+ "refeitos": [
+  [
+   "controle",
+   {
+    "atualizacao": [],
+    "ok": false
+   },
+   [
+    [
+     "aplicar controle",
+     "TimeoutError: agente nao respondeu em 600s"
+    ]
+   ]
+  ]
+ ],
+ "fim": "2026-12-29T12:29:13Z"
+}
