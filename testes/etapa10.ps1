@@ -21,6 +21,7 @@ Passo 'baixar' {
         Baixar 'https://github.com/CXWorld/CapFrameX/releases/download/v1.9.3/release_1.9.3_portable.zip' "$L\cfx.zip"
         Baixar 'https://github.com/GameTechDev/PresentMon/releases/download/v2.6.1/PresentMon-2.6.1-x64.exe' "$L\PresentMon.exe"
         Baixar 'https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/download/v0.9.6/LibreHardwareMonitor.zip' "$L\lhm.zip"
+        Baixar 'https://raw.githubusercontent.com/GameTechDev/PresentMon/02aa0982242107ff8241bf05e814ffea397663be/Tests/Gold/test_case_5.etl' "$L\captura_real.etl"
     )
 }
 Passo 'instalar' {
@@ -46,14 +47,31 @@ Passo 'animacao' {
 }
 Start-Sleep 8
 
+Passo 'presentmon_ao_vivo' {
+    $o = [ordered]@{}
+    foreach ($c in @{ n = 'completo'; a = '' }, @{ n = 'sem_tela'; a = ' --no_track_display --no_track_gpu --no_track_input' }) {
+        $f = "$L\vivo_$($c.n).csv"
+        $q = Start-Process "$L\PresentMon.exe" "--output_file $f --timed 8 --terminate_after_timed --stop_existing_session --session_name Laboratorio --no_console_stats$($c.a)" -Wait -PassThru -NoNewWindow -RedirectStandardOutput "$L\pm_$($c.n).txt" -RedirectStandardError "$L\pm_$($c.n)_erro.txt"
+        $x = @(if (Test-Path $f) { Import-Csv $f })
+        $o[$c.n] = [ordered]@{ codigo = $q.ExitCode; linhas = $x.Count; por_processo = @($x | Group-Object Application, PresentMode | ForEach-Object { "$($_.Name): $($_.Count)" }); texto = @(Texto "$L\pm_$($c.n).txt" 15) + @(Texto "$L\pm_$($c.n)_erro.txt" 15) }
+    }
+    $o
+}
 Passo 'presentmon' {
     Set-Location $L
-    foreach ($e in 'antes', 'depois') { & C:\trat\local\medicao\medir-jogo.ps1 -PresentMon "$L\PresentMon.exe" -Processo animacao.exe -Etapa $e -Segundos 12 -Rodadas 2 -Atraso 1 -Saida "$L\medidas" -SemPausa 6>&1 | Out-Null }
+    foreach ($e in 'antes', 'depois') { & C:\trat\local\medicao\medir-jogo.ps1 -PresentMon "$L\PresentMon.exe" -Processo animacao.exe -Etapa $e -Segundos 12 -Rodadas 3 -Atraso 1 -Saida "$L\medidas" -SemPausa -Extra '--no_track_display', '--no_track_gpu', '--no_track_input' 6>&1 | Out-Null }
     [ordered]@{
-        rodadas = @(Get-ChildItem "$L\medidas\*.json" | ForEach-Object { [IO.File]::ReadAllText($_.FullName) | ConvertFrom-Json })
+        rodadas = @(Get-ChildItem "$L\medidas\*.json" | ForEach-Object { $j = [IO.File]::ReadAllText($_.FullName) | ConvertFrom-Json; $j })
         colunas = [string]([IO.File]::ReadLines("$L\medidas\antes-01.csv") | Select-Object -First 1)
-        modo = @(Import-Csv "$L\medidas\antes-01.csv" | Group-Object PresentRuntime, PresentMode | ForEach-Object { "$($_.Name): $($_.Count)" })
         comparar = (& C:\trat\local\medicao\comparar.ps1 -Antes antes -Depois depois -Pasta "$L\medidas" 3>&1 | Out-String -Width 220)
+    }
+}
+Passo 'presentmon_captura_real' {
+    & C:\trat\local\medicao\medir-jogo.ps1 -PresentMon "$L\PresentMon.exe" -Processo PresentBench.exe -Etapa real -Etl "$L\captura_real.etl" -Saida "$L\real" 6>&1 | Out-Null
+    $script:real = "$L\real\real-01.csv"
+    [ordered]@{
+        resumo = ([IO.File]::ReadAllText("$L\real\real-01.json") | ConvertFrom-Json)
+        modo = @(Import-Csv $real | Group-Object PresentRuntime, PresentMode | ForEach-Object { "$($_.Name): $($_.Count)" })
     }
 }
 Passo 'sensores' {
@@ -76,10 +94,13 @@ Passo 'pester' {
 }
 Passo 'capframex' {
     $exe = (Get-ChildItem "$L\cfx" -Recurse -Filter CapFrameX.exe | Select-Object -First 1).FullName
+    $cfg = Join-Path (Split-Path $exe) 'Portable\Config'
+    New-Item -ItemType Directory -Force $cfg | Out-Null
+    [IO.File]::WriteAllText("$cfg\AppSettings.json", '{ "McpEnabled": true }', (New-Object Text.UTF8Encoding($false)))
     $script:cfx = Start-Process $exe -WorkingDirectory (Split-Path $exe) -PassThru
     $null = $cfx.Handle
     $url = 'http://localhost:1337/mcp'; $ok = $false
-    foreach ($i in 1..60) { Start-Sleep 2; try { $r = Invoke-RestMethod $url -Method Post -ContentType 'application/json' -Body '{"jsonrpc":"2.0","id":1,"method":"ping"}' -TimeoutSec 5; $ok = $true; break } catch { } }
+    foreach ($i in 1..60) { Start-Sleep 2; try { $r = Invoke-RestMethod $url -Method Post -ContentType 'application/json' -Body '{"jsonrpc":"2.0","id":1,"method":"ping"}' -TimeoutSec 5; $ok = "$($r.jsonrpc)" -eq '2.0'; break } catch { } }
     [ordered]@{ respondeu = $ok; segundos = $i * 2; vivo = -not $cfx.HasExited; log = @(Get-ChildItem (Split-Path $exe) -Recurse -Filter *.log | ForEach-Object { Texto $_.FullName 25 }) }
 }
 function Mcp($nome, $arg = @{}) { Invoke-RestMethod 'http://localhost:1337/mcp' -Method Post -ContentType 'application/json; charset=utf-8' -TimeoutSec 120 -Body (@{ jsonrpc = '2.0'; id = 9; method = 'tools/call'; params = @{ name = $nome; arguments = $arg } } | ConvertTo-Json -Depth 8) }
@@ -104,7 +125,7 @@ Passo 'mcp_leitura' {
     $msgs = @(
         '{"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}', '{"jsonrpc":"2.0","method":"notifications/initialized"}', '{"jsonrpc":"2.0","id":1,"method":"tools/list"}',
         '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"cfx_ping","arguments":{}}}', '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"cfx_set_config","arguments":{}}}', '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"cfx_start_capture","arguments":{}}}',
-        '{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"capframex_situacao","arguments":{}}}'
+        '{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"capframex_situacao","arguments":{}}}', '{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"cfx_get_config","arguments":{}}}'
     )
     [IO.File]::WriteAllText("$L\entrada.txt", (($msgs -join "`n") + "`n"), (New-Object Text.UTF8Encoding($false)))
     cmd /c "type $L\entrada.txt | powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\trat\local\capframex\mcp-leitura.ps1 > $L\saida.txt 2> $L\erro.txt"
@@ -125,6 +146,12 @@ Passo 'mcp_captura' {
     $o.arquivos = @(Get-ChildItem "$L\cfx" -Recurse -Filter *.json | Where-Object { $_.FullName -match 'Captures' } | ForEach-Object { "$($_.FullName) $($_.Length)" })
     $script:registro = (Get-ChildItem "$L\cfx" -Recurse -Filter *.json | Where-Object { $_.FullName -match 'Captures' } | Select-Object -First 1).FullName
     if ($registro) { try { $o.metricas = "$((Mcp 'cfx_get_metrics' @{ id = $registro }).result.content[0].text)" } catch { $o.metricas = "erro: $_" } }
+    $o
+}
+Passo 'mcp_captura_real' {
+    $o = [ordered]@{}
+    foreach ($n in 'cfx_get_record', 'cfx_get_metrics', 'cfx_find_stutters', 'cfx_get_low_fps_windows', 'cfx_analyze_bottleneck', 'cfx_diagnose_capture') { try { $x = Mcp $n @{ id = $real }; $o[$n] = "$($x.result.content[0].text)".Substring(0, [math]::Min(1500, "$($x.result.content[0].text)".Length)) } catch { $o[$n] = "erro: $_" } }
+    if (-not $registro) { $script:registro = $real }
     $o
 }
 Passo 'mcp_metricas_pela_ponte' {

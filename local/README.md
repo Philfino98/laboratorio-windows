@@ -33,9 +33,13 @@ Nada nesta pasta foi instalado ou executado no seu PC. Leia a linha da ferrament
 
 O resultado diz "melhorou" ou "piorou" só quando a diferença passa do intervalo de 95%.
 
+Para analisar um rastro já gravado, troque a captura ao vivo por `-Etl arquivo.etl`.
+
 ## CapFrameX com o Claude
 
-O CapFrameX traz um servidor MCP em `http://localhost:1337/mcp`. Ele não pede senha e aceita comandos que mudam a configuração. O arquivo `capframex/mcp-leitura.ps1` fica no meio: mostra ao Claude 42 ferramentas de consulta e bloqueia 18 que alteram algo ou iniciam capturas.
+O CapFrameX traz um servidor MCP em `http://localhost:1337/mcp`. O README dele diz que o servidor vem ligado, mas no código da versão 1.9.3 ele vem desligado, e foi assim na máquina virtual. Para ligar: opções do CapFrameX, página Remote, "Enable MCP server", e reinicie o programa.
+
+Ligado, ele não pede senha e aceita comandos que mudam a configuração. O arquivo `capframex/mcp-leitura.ps1` fica no meio: mostra ao Claude 42 ferramentas de consulta, bloqueia 18 que alteram algo ou iniciam capturas e avisa quando o servidor está desligado.
 
 Claude Code:
 

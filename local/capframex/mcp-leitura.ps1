@@ -57,7 +57,9 @@ function Repassar([string]$corpo) {
     $r.ContentLength = $b.Length
     $f = $r.GetRequestStream(); $f.Write($b, 0, $b.Length); $f.Close()
     $resposta = $r.GetResponse()
-    try { (New-Object System.IO.StreamReader($resposta.GetResponseStream(), $utf8)).ReadToEnd() } finally { $resposta.Close() }
+    try { $texto = (New-Object System.IO.StreamReader($resposta.GetResponseStream(), $utf8)).ReadToEnd() } finally { $resposta.Close() }
+    if ($texto -notmatch '"jsonrpc"') { throw 'O CapFrameX está aberto, mas o servidor MCP dele está desligado. Nas opções do CapFrameX, na página Remote, ligue "Enable MCP server" e reinicie o programa.' }
+    $texto
 }
 
 $situacao = [ordered]@{
@@ -96,9 +98,8 @@ while ($null -ne ($linha = $entrada.ReadLine())) {
             'tools/call' {
                 $nome = "$($m.params.name)"
                 if ($nome -eq 'capframex_situacao') {
-                    $aberto = $true
-                    try { Repassar '{"jsonrpc":"2.0","id":1,"method":"ping"}' | Out-Null } catch { $aberto = $false }
-                    $t = if ($aberto) { "CapFrameX aberto em $Url." } else { "CapFrameX fechado ou sem servidor em $Url. Abra o programa e tente de novo." }
+                    $t = "CapFrameX aberto e com o servidor MCP ligado em $Url."
+                    try { Repassar '{"jsonrpc":"2.0","id":1,"method":"ping"}' | Out-Null } catch { $t = if ($_.Exception.Message -match 'está desligado') { $_.Exception.Message } else { "CapFrameX fechado ou sem servidor em $Url. Abra o programa e tente de novo." } }
                     Responder $m.id ([ordered]@{ content = @([ordered]@{ type = 'text'; text = "$t Ferramentas liberadas: $($liberadas -join ', ')." }) })
                 }
                 elseif ($liberadas -notcontains $nome) {
@@ -109,5 +110,5 @@ while ($null -ne ($linha = $entrada.ReadLine())) {
             default { if ($temId) { Enviar ([ordered]@{ jsonrpc = '2.0'; id = $m.id; error = [ordered]@{ code = -32601; message = "Método não disponível: $($m.method)" } }) } }
         }
     }
-    catch { if ($temId) { Avisar $m.id "Não consegui falar com o CapFrameX em $Url. Ele está aberto? Detalhe: $($_.Exception.Message)" } }
+    catch { if ($temId) { Avisar $m.id $(if ($_.Exception.Message -match 'está desligado') { $_.Exception.Message } else { "Não consegui falar com o CapFrameX em $Url. Ele está aberto? Detalhe: $($_.Exception.Message)" }) } }
 }
