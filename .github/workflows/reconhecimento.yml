@@ -1,0 +1,54 @@
+name: reconhecimento
+on:
+  push:
+    branches: [laboratorio]
+    paths: ['.github/workflows/reconhecimento.yml', 'ferramentas/metadados.py', 'ferramentas/projetos.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  maquina:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Medir a maquina
+        run: |
+          mkdir -p saida
+          { echo "## cpu"; lscpu | grep -E 'Model name|^CPU\(s\)|Thread|MHz|Hypervisor|Virtualiz'; echo "## memoria"; free -m; echo "## disco"; df -h / /mnt; echo "## kvm"; ls -l /dev/kvm; id; } 2>&1 | tee saida/maquina.txt
+      - name: Conferir as ISOs oficiais de avaliacao
+        run: |
+          for u in \
+            "https://software-static.download.prss.microsoft.com/dbazure/888969d5-f34g-4e03-ac9d-1f9786c66749/26200.6584.250915-1905.25h2_ge_release_svc_refresh_CLIENTENTERPRISEEVAL_OEMRET_x64FRE_en-us.iso" \
+            "https://software-static.download.prss.microsoft.com/dbazure/988969d5-f34g-4e03-ac9d-1f9786c66750/19045.2006.220908-0225.22h2_release_svc_refresh_CLIENTENTERPRISEEVAL_OEMRET_x64FRE_en-us.iso" ; do
+            echo "== $u"; curl -sIL -m 60 "$u" | grep -iE '^HTTP|content-length|last-modified'; done 2>&1 | tee saida/isos.txt
+          curl -sL -m 60 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" https://www.microsoft.com/en-us/evalcenter/download-windows-11-enterprise -o pagina.html || true
+          grep -oE 'https://go\.microsoft\.com/fwlink[^"]+' pagina.html | sed 's/&amp;/\&/g' | sort -u | head -80 > links.txt || true
+          wc -l links.txt | tee -a saida/isos.txt
+          while read l; do d=$(curl -sIL -m 40 -o /dev/null -w '%{url_effective}' "$l"); case "$d" in *x64*en-us*.iso) echo "$l -> $d";; esac; done < links.txt 2>&1 | tee -a saida/isos.txt
+      - name: Metadados dos projetos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ferramentas/metadados.py ferramentas/projetos.txt saida/metadados.json
+      - name: Guardar no ramo de resultados
+        run: |
+          git config user.name "laboratorio"; git config user.email "laboratorio@users.noreply.github.com"
+          mv saida /tmp/saida
+          git fetch origin resultados && git checkout resultados || { git checkout --orphan resultados; git rm -rfq . ; }
+          mkdir -p reconhecimento && cp /tmp/saida/* reconhecimento/
+          git add reconhecimento && git commit -qm "Reconhecimento da maquina e metadados dos projetos" && git push origin resultados
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        so: [windows-2025, windows-11-arm]
+    runs-on: ${{ matrix.so }}
+    timeout-minutes: 15
+    steps:
+      - shell: pwsh
+        run: |
+          Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' | Select-Object ProductName, DisplayVersion, CurrentBuild, UBR | Format-List
+          Get-CimInstance Win32_ComputerSystem | Select-Object Manufacturer, Model, TotalPhysicalMemory, NumberOfLogicalProcessors, HypervisorPresent | Format-List
+          powershell -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
+          (Get-Service | Where-Object Status -eq Running).Count
+          (Get-Process).Count
