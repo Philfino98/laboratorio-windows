@@ -1,0 +1,8427 @@
+{
+ "plano": {
+  "nome": "w11-busca-webview",
+  "win": "11",
+  "bracos": [
+   {
+    "nome": "controle",
+    "passos": [
+     {
+      "script": "perfil.ps1",
+      "args": "-Perfil E",
+      "limite": 2400
+     }
+    ]
+   },
+   {
+    "nome": "webview",
+    "passos": [
+     {
+      "script": "perfil.ps1",
+      "args": "-Perfil E",
+      "limite": 2400
+     },
+     {
+      "script": "busca.ps1",
+      "args": "-Qual webview",
+      "limite": 600
+     }
+    ]
+   }
+  ],
+  "carga": "m",
+  "rodadas": 5,
+  "espera_s": 300,
+  "janela_s": 60,
+  "pesado": false,
+  "saude": true,
+  "busca": [
+   "notepad",
+   "control"
+  ],
+  "assentar_s": 120,
+  "ocioso_s": 900
+ },
+ "inicio": "2026-12-29T10:38:33Z",
+ "host": {
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "nucleos": "4",
+  "kernel": "7.0.0-1024-azure",
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)"
+ },
+ "bracos": {
+  "controle": {
+   "passo1_terminou": true,
+   "aplicar_s": 47,
+   "mudou": 63,
+   "desligar_s": 4.309101581573486,
+   "ok": true
+  },
+  "webview": {
+   "passo1_terminou": true,
+   "passo2_terminou": true,
+   "aplicar_s": 61,
+   "mudou": 1,
+   "desligar_s": 4.214570045471191,
+   "ok": true
+  }
+ },
+ "medidas": [
+  {
+   "braco": "controle",
+   "rodada": 1,
+   "agente_s": 9.84621548652649,
+   "explorer_s": 9.22,
+   "cpu_host_ate_medir_s": 115.05,
+   "disco_ate_medir": {
+    "rd_bytes": 1345328128,
+    "wr_bytes": 49005568,
+    "rd_operations": 50819,
+    "wr_operations": 3020
+   },
+   "cpu_host_repouso_pct": 4.668416282872072,
+   "repouso": {
+    "ligado_ha_s": 297.765,
+    "janela_s": 60.237828,
+    "cpu_pct": 3.11284,
+    "ram_total_mb": 8185.699219,
+    "ram_uso_mb": 1828.62832,
+    "ram_uso_min_mb": 1805.902344,
+    "ram_uso_max_mb": 1839.707031,
+    "commit_mb": 1492.554232,
+    "cache_mb": 1076.257096,
+    "pool_paginado_mb": 108.174154,
+    "pool_nao_paginado_mb": 73.376497,
+    "handles": 42193.55,
+    "processos": 112.816667,
+    "threads": 1241.316667,
+    "trocas_contexto_s": 714.916212,
+    "dpc_s": 151.814902,
+    "interrupcoes_s": 2412.105551,
+    "tempo_dpc_pct": 0.038908,
+    "tempo_interrupcao_pct": 1.212641,
+    "mem_livre_mb": 5311.625,
+    "mem_modificada_mb": 82.871094,
+    "mem_espera_mb": 1035.351563,
+    "timer_atual_ms": 15.625,
+    "lista": [
+     [
+      "MsMpEng",
+      250.6,
+      283.9,
+      969
+     ],
+     [
+      "StartMenuExperienceHost",
+      126.4,
+      53.2,
+      0
+     ],
+     [
+      "msedgewebview2",
+      94.3,
+      52.1,
+      0
+     ],
+     [
+      "dwm",
+      72,
+      34.3,
+      219
+     ],
+     [
+      "explorer",
+      149.5,
+      33.1,
+      234
+     ],
+     [
+      "SearchHost",
+      109.3,
+      30.4,
+      0
+     ],
+     [
+      "msedgewebview2",
+      113.5,
+      30.3,
+      31
+     ],
+     [
+      "OneDrive",
+      76.9,
+      25,
+      78
+     ],
+     [
+      "svchost",
+      51.1,
+      19.7,
+      16
+     ],
+     [
+      "svchost",
+      21.7,
+      15.9,
+      0
+     ],
+     [
+      "svchost",
+      27.6,
+      15.9,
+      63
+     ],
+     [
+      "msedgewebview2",
+      36.5,
+      14.4,
+      0
+     ],
+     [
+      "ShellExperienceHost",
+      73.7,
+      14.3,
+      594
+     ],
+     [
+      "medidor",
+      15.8,
+      12.1,
+      0
+     ],
+     [
+      "msedgewebview2",
+      34.8,
+      10.3,
+      0
+     ],
+     [
+      "svchost",
+      24,
+      10.1,
+      0
+     ],
+     [
+      "svchost",
+      20.8,
+      8.9,
+      16
+     ],
+     [
+      "MpDefenderCoreService",
+      24.1,
+      8.7,
+      16
+     ],
+     [
+      "CrossDeviceResume",
+      47.3,
+      8.5,
+      0
+     ],
+     [
+      "svchost",
+      41,
+      8,
+      31
+     ],
+     [
+      "SecurityHealthService",
+      26,
+      7.9,
+      0
+     ],
+     [
+      "svchost",
+      32.6,
+      7.7,
+      78
+     ],
+     [
+      "svchost",
+      16,
+      7.6,
+      0
+     ],
+     [
+      "sihost",
+      48.7,
+      7.2,
+      16
+     ],
+     [
+      "msedgewebview2",
+      20.1,
+      7.1,
+      0
+     ],
+     [
+      "svchost",
+      17,
+      6.7,
+      0
+     ],
+     [
+      "svchost",
+      20.4,
+      6.6,
+      16
+     ],
+     [
+      "ShellHost",
+      40.7,
+      6.6,
+      0
+     ],
+     [
+      "audiodg",
+      15.6,
+      6.4,
+      78
+     ],
+     [
+      "RuntimeBroker",
+      42.1,
+      6.1,
+      0
+     ],
+     [
+      "svchost",
+      16.7,
+      6,
+      0
+     ],
+     [
+      "SearchIndexer",
+      17.8,
+      5.7,
+      0
+     ],
+     [
+      "spoolsv",
+      20.8,
+      5.5,
+      0
+     ],
+     [
+      "svchost",
+      24,
+      5.1,
+      0
+     ],
+     [
+      "lsass",
+      23.9,
+      5.1,
+      0
+     ],
+     [
+      "svchost",
+      15.6,
+      5.1,
+      125
+     ],
+     [
+      "ctfmon",
+      27,
+      4.8,
+      31
+     ],
+     [
+      "Registry",
+      60.2,
+      4.8,
+      0
+     ],
+     [
+      "svchost",
+      20.9,
+      4.6,
+      0
+     ],
+     [
+      "svchost",
+      22.2,
+      4.5,
+      16
+     ],
+     [
+      "services",
+      11.3,
+      4.4,
+      0
+     ],
+     [
+      "svchost",
+      17.9,
+      4.1,
+      0
+     ],
+     [
+      "RuntimeBroker",
+      29.8,
+      4.1,
+      172
+     ],
+     [
+      "taskhostw",
+      16.8,
+      4,
+      16
+     ],
+     [
+      "svchost",
+      28.5,
+      3.9,
+      0
+     ],
+     [
+      "NisSrv",
+      12.8,
+      3.9,
+      16
+     ],
+     [
+      "svchost",
+      13,
+      3.7,
+      0
+     ],
+     [
+      "svchost",
+      16.3,
+      3.5,
+      31
+     ],
+     [
+      "svchost",
+      25.9,
+      3.4,
+      0
+     ],
+     [
+      "svchost",
+      18.6,
+      3.3,
+      31
+     ],
+     [
+      "svchost",
+      21.3,
+      3.3,
+      0
+     ],
+     [
+      "svchost",
+      20.7,
+      3.2,
+      0
+     ],
+     [
+      "svchost",
+      9,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      15.4,
+      3,
+      0
+     ],
+     [
+      "msedgewebview2",
+      12.6,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      13.6,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      16.3,
+      2.9,
+      63
+     ],
+     [
+      "svchost",
+      11.2,
+      2.9,
+      16
+     ],
+     [
+      "svchost",
+      13,
+      2.9,
+      0
+     ],
+     [
+      "MicrosoftEdgeUpdate",
+      2.7,
+      2.8,
+      0
+     ],
+     [
+      "smartscreen",
+      12.9,
+      2.7,
+      0
+     ],
+     [
+      "svchost",
+      15.3,
+      2.7,
+      0
+     ],
+     [
+      "winlogon",
+      16.3,
+      2.7,
+      0
+     ],
+     [
+      "svchost",
+      13.4,
+      2.6,
+      0
+     ],
+     [
+      "svchost",
+      13.2,
+      2.6,
+      0
+     ],
+     [
+      "qemu-ga",
+      13.1,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      13.3,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      14.2,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      18.5,
+      2.5,
+      391
+     ],
+     [
+      "svchost",
+      12.3,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      9.9,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      11.5,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      16.5,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      10.5,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      13.1,
+      2.2,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      2.1,
+      0
+     ],
+     [
+      "WmiPrvSE",
+      12,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      11.6,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.1,
+      31
+     ],
+     [
+      "svchost",
+      10,
+      2,
+      31
+     ],
+     [
+      "csrss",
+      7.3,
+      2,
+      0
+     ],
+     [
+      "csrss",
+      7.1,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      13.4,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      10.6,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      10.2,
+      2,
+      16
+     ],
+     [
+      "svchost",
+      11.4,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      11.4,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10,
+      1.9,
+      0
+     ],
+     [
+      "SecurityHealthSystray",
+      13.2,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      9.5,
+      1.9,
+      16
+     ],
+     [
+      "svchost",
+      10.8,
+      1.8,
+      0
+     ],
+     [
+      "AggregatorHost",
+      10.9,
+      1.8,
+      0
+     ],
+     [
+      "svchost",
+      8.7,
+      1.8,
+      0
+     ],
+     [
+      "wininit",
+      10,
+      1.7,
+      16
+     ],
+     [
+      "svchost",
+      8.1,
+      1.7,
+      31
+     ],
+     [
+      "svchost",
+      8.6,
+      1.7,
+      0
+     ],
+     [
+      "conhost",
+      10.5,
+      1.6,
+      0
+     ],
+     [
+      "fontdrvhost",
+      5.3,
+      1.6,
+      0
+     ],
+     [
+      "svchost",
+      9.3,
+      1.5,
+      0
+     ],
+     [
+      "svchost",
+      7.3,
+      1.5,
+      16
+     ],
+     [
+      "svchost",
+      7.7,
+      1.4,
+      0
+     ],
+     [
+      "fontdrvhost",
+      4.9,
+      1.4,
+      0
+     ],
+     [
+      "taskhostw",
+      9.1,
+      1.4,
+      0
+     ],
+     [
+      "svchost",
+      7.5,
+      1.4,
+      0
+     ],
+     [
+      "DefenderAiPlatformHost",
+      6.8,
+      1.2,
+      0
+     ],
+     [
+      "DefenderSessionHelper",
+      5.6,
+      1.2,
+      0
+     ],
+     [
+      "smss",
+      1.6,
+      1.1,
+      0
+     ],
+     [
+      "wlms",
+      4.8,
+      0.8,
+      16
+     ],
+     [
+      "Idle",
+      0,
+      0.1,
+      null
+     ],
+     [
+      "System",
+      0.2,
+      0,
+      344
+     ],
+     [
+      "Memory Compression",
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "carga": {
+    "em_primeiro_plano": 1,
+    "memoria_latencia_ns": 176.043675,
+    "memoria_latencia_min_ns": 165.32445,
+    "memoria_copia_gbs": 30.576416,
+    "em_primeiro_plano_fim": 1
+   },
+   "estado": {
+    "boot": [
+     {
+      "quando": "2026-12-29T11:05:49",
+      "BootTime": "25815",
+      "MainPathBootTime": "9615",
+      "BootUserProfileProcessingTime": "360",
+      "BootExplorerInitTime": "5339",
+      "BootNumStartupApps": "4",
+      "BootPostBootTime": "16200"
+     }
+    ],
+    "ligou": "2026-12-29T11:04:07",
+    "servicos_ativos": 78,
+    "servicos_total": 272,
+    "servicos_ativos_nomes": [
+     "AppIDSvc",
+     "Appinfo",
+     "AppXSvc",
+     "AudioEndpointBuilder",
+     "Audiosrv",
+     "BFE",
+     "BrokerInfrastructure",
+     "camsvc",
+     "cbdhsvc_34ec8",
+     "CDPSvc",
+     "CDPUserSvc_34ec8",
+     "ClipSVC",
+     "CoreMessagingRegistrar",
+     "CryptSvc",
+     "DcomLaunch",
+     "Dhcp",
+     "DiagTrack",
+     "DispBrokerDesktopSvc",
+     "Dnscache",
+     "DoSvc",
+     "DPS",
+     "DusmSvc",
+     "EventLog",
+     "EventSystem",
+     "FontCache",
+     "gpsvc",
+     "InventorySvc",
+     "iphlpsvc",
+     "KeyIso",
+     "LanmanServer",
+     "LanmanWorkstation",
+     "lmhosts",
+     "LSM",
+     "MDCoreSvc",
+     "mpssvc",
+     "NcbService",
+     "netprofm",
+     "nsi",
+     "PcaSvc",
+     "PlugPlay",
+     "Power",
+     "ProfSvc",
+     "QEMU-GA",
+     "RmSvc",
+     "RpcEptMapper",
+     "RpcSs",
+     "SamSs",
+     "Schedule",
+     "SecurityHealthService",
+     "SENS",
+     "ShellHWDetection",
+     "Spooler",
+     "StateRepository",
+     "StorSvc",
+     "SysMain",
+     "SystemEventsBroker",
+     "TextInputManagementService",
+     "Themes",
+     "TimeBrokerSvc",
+     "TokenBroker",
+     "TrkWks",
+     "UdkUserSvc_34ec8",
+     "UserManager",
+     "UsoSvc",
+     "Wcmsvc",
+     "WdNisSvc",
+     "webthreatdefsvc",
+     "webthreatdefusersvc_34ec8",
+     "whesvc",
+     "WinDefend",
+     "WinHttpAutoProxySvc",
+     "Winmgmt",
+     "WLMS",
+     "WpnService",
+     "WpnUserService_34ec8",
+     "WSAIFabricSvc",
+     "wscsvc",
+     "WSearch"
+    ],
+    "disco_livre_gb": 54.89,
+    "disco_usado_gb": 23.967
+   },
+   "desligar_s": 3.107985258102417,
+   "desligar_forcado": false
+  },
+  {
+   "braco": "webview",
+   "rodada": 1,
+   "agente_s": 9.831836938858032,
+   "explorer_s": 9.27,
+   "cpu_host_ate_medir_s": 105.99,
+   "disco_ate_medir": {
+    "rd_bytes": 1058317824,
+    "wr_bytes": 40193536,
+    "rd_operations": 49441,
+    "wr_operations": 2593
+   },
+   "cpu_host_repouso_pct": 4.498179986894409,
+   "repouso": {
+    "ligado_ha_s": 297.75,
+    "janela_s": 60.279845,
+    "cpu_pct": 2.928979,
+    "ram_total_mb": 8185.699219,
+    "ram_uso_mb": 1688.578906,
+    "ram_uso_min_mb": 1658.667969,
+    "ram_uso_max_mb": 1696.117188,
+    "commit_mb": 1395.041016,
+    "cache_mb": 771.891081,
+    "pool_paginado_mb": 101.912695,
+    "pool_nao_paginado_mb": 68.82207,
+    "handles": 39771.783333,
+    "processos": 107.85,
+    "threads": 1110.883333,
+    "trocas_contexto_s": 713.754328,
+    "dpc_s": 153.948638,
+    "interrupcoes_s": 2426.466109,
+    "tempo_dpc_pct": 0.071282,
+    "tempo_interrupcao_pct": 1.172915,
+    "mem_livre_mb": 5759.945313,
+    "mem_modificada_mb": 80.941406,
+    "mem_espera_mb": 733.734375,
+    "timer_atual_ms": 15.625,
+    "lista": [
+     [
+      "MsMpEng",
+      249.2,
+      278.8,
+      1000
+     ],
+     [
+      "SearchHost",
+      178.7,
+      78.8,
+      0
+     ],
+     [
+      "StartMenuExperienceHost",
+      126.1,
+      52.9,
+      16
+     ],
+     [
+      "explorer",
+      149.5,
+      33.4,
+      234
+     ],
+     [
+      "dwm",
+      71.4,
+      32.5,
+      188
+     ],
+     [
+      "OneDrive",
+      76.8,
+      25,
+      47
+     ],
+     [
+      "svchost",
+      50.8,
+      19.5,
+      0
+     ],
+     [
+      "svchost",
+      21.6,
+      15.8,
+      0
+     ],
+     [
+      "ShellExperienceHost",
+      73.7,
+      14.3,
+      500
+     ],
+     [
+      "svchost",
+      24.9,
+      13.1,
+      63
+     ],
+     [
+      "medidor",
+      15.8,
+      12.1,
+      0
+     ],
+     [
+      "svchost",
+      24.2,
+      10.3,
+      0
+     ],
+     [
+      "svchost",
+      20.6,
+      8.8,
+      0
+     ],
+     [
+      "MpDefenderCoreService",
+      24,
+      8.7,
+      0
+     ],
+     [
+      "CrossDeviceResume",
+      47.3,
+      8.5,
+      0
+     ],
+     [
+      "svchost",
+      41,
+      8.1,
+      47
+     ],
+     [
+      "SecurityHealthService",
+      25.9,
+      7.8,
+      16
+     ],
+     [
+      "svchost",
+      32.6,
+      7.8,
+      63
+     ],
+     [
+      "svchost",
+      16,
+      7.6,
+      0
+     ],
+     [
+      "sihost",
+      48.6,
+      7.1,
+      94
+     ],
+     [
+      "svchost",
+      17.1,
+      6.8,
+      31
+     ],
+     [
+      "svchost",
+      20.4,
+      6.7,
+      0
+     ],
+     [
+      "ShellHost",
+      40.7,
+      6.5,
+      0
+     ],
+     [
+      "audiodg",
+      15.6,
+      6.4,
+      63
+     ],
+     [
+      "RuntimeBroker",
+      41,
+      6,
+      0
+     ],
+     [
+      "svchost",
+      16.7,
+      6,
+      16
+     ],
+     [
+      "SearchIndexer",
+      17.9,
+      5.7,
+      0
+     ],
+     [
+      "spoolsv",
+      20.8,
+      5.5,
+      0
+     ],
+     [
+      "svchost",
+      24,
+      5.2,
+      0
+     ],
+     [
+      "lsass",
+      23.9,
+      5.1,
+      63
+     ],
+     [
+      "dllhost",
+      17.1,
+      5.1,
+      0
+     ],
+     [
+      "svchost",
+      15.5,
+      5,
+      125
+     ],
+     [
+      "ctfmon",
+      27.1,
+      4.9,
+      16
+     ],
+     [
+      "Registry",
+      60.2,
+      4.7,
+      0
+     ],
+     [
+      "svchost",
+      20.9,
+      4.6,
+      31
+     ],
+     [
+      "svchost",
+      22.2,
+      4.5,
+      47
+     ],
+     [
+      "services",
+      11.2,
+      4.3,
+      16
+     ],
+     [
+      "RuntimeBroker",
+      29.9,
+      4.1,
+      156
+     ],
+     [
+      "svchost",
+      17.7,
+      4.1,
+      0
+     ],
+     [
+      "taskhostw",
+      17,
+      4,
+      0
+     ],
+     [
+      "NisSrv",
+      12.8,
+      3.9,
+      16
+     ],
+     [
+      "svchost",
+      28.4,
+      3.8,
+      0
+     ],
+     [
+      "svchost",
+      12.9,
+      3.7,
+      0
+     ],
+     [
+      "svchost",
+      16.3,
+      3.5,
+      0
+     ],
+     [
+      "svchost",
+      20.8,
+      3.3,
+      0
+     ],
+     [
+      "svchost",
+      18.6,
+      3.2,
+      0
+     ],
+     [
+      "svchost",
+      9,
+      3.1,
+      0
+     ],
+     [
+      "svchost",
+      15.4,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      18.1,
+      3,
+      16
+     ],
+     [
+      "svchost",
+      13.1,
+      2.9,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.9,
+      31
+     ],
+     [
+      "svchost",
+      13.6,
+      2.9,
+      0
+     ],
+     [
+      "svchost",
+      15.7,
+      2.8,
+      31
+     ],
+     [
+      "MicrosoftEdgeUpdate",
+      2.7,
+      2.8,
+      0
+     ],
+     [
+      "smartscreen",
+      12.9,
+      2.7,
+      0
+     ],
+     [
+      "svchost",
+      15.3,
+      2.7,
+      0
+     ],
+     [
+      "svchost",
+      13.4,
+      2.6,
+      0
+     ],
+     [
+      "winlogon",
+      16.3,
+      2.6,
+      0
+     ],
+     [
+      "svchost",
+      13.2,
+      2.6,
+      0
+     ],
+     [
+      "svchost",
+      14.2,
+      2.6,
+      0
+     ],
+     [
+      "qemu-ga",
+      13.1,
+      2.6,
+      47
+     ],
+     [
+      "svchost",
+      18.5,
+      2.5,
+      359
+     ],
+     [
+      "svchost",
+      9.9,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      12.3,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      13.3,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      11.4,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      16.5,
+      2.3,
+      0
+     ],
+     [
+      "WmiPrvSE",
+      12.1,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      10.5,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      13.1,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      10.9,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.1,
+      0
+     ],
+     [
+      "AggregatorHost",
+      11.1,
+      2,
+      0
+     ],
+     [
+      "csrss",
+      7.3,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      13.4,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      11.5,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      11.4,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      10.6,
+      1.9,
+      0
+     ],
+     [
+      "csrss",
+      7.1,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10,
+      1.9,
+      0
+     ],
+     [
+      "SecurityHealthSystray",
+      13.2,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      9.9,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      11.3,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      9.5,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10.9,
+      1.8,
+      0
+     ],
+     [
+      "svchost",
+      8.8,
+      1.8,
+      0
+     ],
+     [
+      "wininit",
+      10,
+      1.7,
+      0
+     ],
+     [
+      "svchost",
+      14.5,
+      1.7,
+      0
+     ],
+     [
+      "svchost",
+      8.1,
+      1.7,
+      0
+     ],
+     [
+      "conhost",
+      10.5,
+      1.6,
+      31
+     ],
+     [
+      "svchost",
+      8.5,
+      1.6,
+      0
+     ],
+     [
+      "fontdrvhost",
+      5.3,
+      1.6,
+      0
+     ],
+     [
+      "svchost",
+      7.3,
+      1.6,
+      0
+     ],
+     [
+      "svchost",
+      9.3,
+      1.6,
+      0
+     ],
+     [
+      "taskhostw",
+      9.1,
+      1.4,
+      0
+     ],
+     [
+      "fontdrvhost",
+      4.9,
+      1.4,
+      0
+     ],
+     [
+      "svchost",
+      7.7,
+      1.4,
+      0
+     ],
+     [
+      "svchost",
+      7.5,
+      1.4,
+      0
+     ],
+     [
+      "DefenderAiPlatformHost",
+      6.7,
+      1.2,
+      0
+     ],
+     [
+      "smss",
+      1.6,
+      1.1,
+      0
+     ],
+     [
+      "DefenderSessionHelper",
+      5.6,
+      1.1,
+      0
+     ],
+     [
+      "wlms",
+      4.8,
+      0.8,
+      0
+     ],
+     [
+      "Idle",
+      0,
+      0.1,
+      null
+     ],
+     [
+      "System",
+      0.2,
+      0,
+      266
+     ],
+     [
+      "Memory Compression",
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "carga": {
+    "em_primeiro_plano": 1,
+    "memoria_latencia_ns": 166.37768,
+    "memoria_latencia_min_ns": 155.213075,
+    "memoria_copia_gbs": 33.167888,
+    "em_primeiro_plano_fim": 1
+   },
+   "estado": {
+    "boot": [
+     {
+      "quando": "2026-12-29T11:12:16",
+      "BootTime": "24700",
+      "MainPathBootTime": "9700",
+      "BootUserProfileProcessingTime": "413",
+      "BootExplorerInitTime": "5352",
+      "BootNumStartupApps": "4",
+      "BootPostBootTime": "15000"
+     }
+    ],
+    "ligou": "2026-12-29T11:10:34",
+    "servicos_ativos": 78,
+    "servicos_total": 272,
+    "servicos_ativos_nomes": [
+     "AppIDSvc",
+     "Appinfo",
+     "AppXSvc",
+     "AudioEndpointBuilder",
+     "Audiosrv",
+     "BFE",
+     "BrokerInfrastructure",
+     "camsvc",
+     "cbdhsvc_3601c",
+     "CDPSvc",
+     "CDPUserSvc_3601c",
+     "ClipSVC",
+     "CoreMessagingRegistrar",
+     "CryptSvc",
+     "DcomLaunch",
+     "Dhcp",
+     "DiagTrack",
+     "DispBrokerDesktopSvc",
+     "Dnscache",
+     "DoSvc",
+     "DPS",
+     "DusmSvc",
+     "EventLog",
+     "EventSystem",
+     "FontCache",
+     "gpsvc",
+     "InventorySvc",
+     "iphlpsvc",
+     "KeyIso",
+     "LanmanServer",
+     "LanmanWorkstation",
+     "lmhosts",
+     "LSM",
+     "MDCoreSvc",
+     "mpssvc",
+     "NcbService",
+     "netprofm",
+     "nsi",
+     "PcaSvc",
+     "PlugPlay",
+     "Power",
+     "ProfSvc",
+     "QEMU-GA",
+     "RmSvc",
+     "RpcEptMapper",
+     "RpcSs",
+     "SamSs",
+     "Schedule",
+     "SecurityHealthService",
+     "SENS",
+     "ShellHWDetection",
+     "Spooler",
+     "StateRepository",
+     "StorSvc",
+     "SysMain",
+     "SystemEventsBroker",
+     "TextInputManagementService",
+     "Themes",
+     "TimeBrokerSvc",
+     "TokenBroker",
+     "TrkWks",
+     "UdkUserSvc_3601c",
+     "UserManager",
+     "UsoSvc",
+     "Wcmsvc",
+     "WdNisSvc",
+     "webthreatdefsvc",
+     "webthreatdefusersvc_3601c",
+     "whesvc",
+     "WinDefend",
+     "WinHttpAutoProxySvc",
+     "Winmgmt",
+     "WLMS",
+     "WpnService",
+     "WpnUserService_3601c",
+     "WSAIFabricSvc",
+     "wscsvc",
+     "WSearch"
+    ],
+    "disco_livre_gb": 54.882,
+    "disco_usado_gb": 23.974
+   },
+   "desligar_s": 3.0056302547454834,
+   "desligar_forcado": false
+  },
+  {
+   "braco": "webview",
+   "rodada": 2,
+   "agente_s": 9.851905345916748,
+   "explorer_s": 9.03,
+   "cpu_host_ate_medir_s": 110.67,
+   "disco_ate_medir": {
+    "rd_bytes": 1060633088,
+    "wr_bytes": 40621568,
+    "rd_operations": 49176,
+    "wr_operations": 2690
+   },
+   "cpu_host_repouso_pct": 4.446063183048642,
+   "repouso": {
+    "ligado_ha_s": 297.609,
+    "janela_s": 60.179979,
+    "cpu_pct": 2.979746,
+    "ram_total_mb": 8185.699219,
+    "ram_uso_mb": 1695.44043,
+    "ram_uso_min_mb": 1662.085938,
+    "ram_uso_max_mb": 1707.164063,
+    "commit_mb": 1403.919857,
+    "cache_mb": 767.108659,
+    "pool_paginado_mb": 102.79974,
+    "pool_nao_paginado_mb": 71.444727,
+    "handles": 39658.9,
+    "processos": 108.05,
+    "threads": 1127.3,
+    "trocas_contexto_s": 682.436262,
+    "dpc_s": 137.903006,
+    "interrupcoes_s": 2403.257731,
+    "tempo_dpc_pct": 0.064909,
+    "tempo_interrupcao_pct": 1.291698,
+    "mem_livre_mb": 5754.066406,
+    "mem_modificada_mb": 83.101563,
+    "mem_espera_mb": 726.492188,
+    "timer_atual_ms": 15.625,
+    "lista": [
+     [
+      "MsMpEng",
+      239.8,
+      273.4,
+      844
+     ],
+     [
+      "SearchHost",
+      182,
+      82.7,
+      0
+     ],
+     [
+      "StartMenuExperienceHost",
+      126,
+      53,
+      0
+     ],
+     [
+      "explorer",
+      149.4,
+      33.4,
+      188
+     ],
+     [
+      "dwm",
+      71.4,
+      32.5,
+      219
+     ],
+     [
+      "OneDrive",
+      75.5,
+      24.6,
+      78
+     ],
+     [
+      "svchost",
+      49,
+      18.8,
+      31
+     ],
+     [
+      "svchost",
+      21.6,
+      15.8,
+      0
+     ],
+     [
+      "ShellExperienceHost",
+      73.7,
+      14.3,
+      438
+     ],
+     [
+      "svchost",
+      25,
+      13.2,
+      141
+     ],
+     [
+      "medidor",
+      15.5,
+      12.1,
+      31
+     ],
+     [
+      "svchost",
+      24.2,
+      10.3,
+      0
+     ],
+     [
+      "svchost",
+      20.7,
+      8.8,
+      0
+     ],
+     [
+      "MpDefenderCoreService",
+      24,
+      8.7,
+      0
+     ],
+     [
+      "CrossDeviceResume",
+      47.3,
+      8.5,
+      0
+     ],
+     [
+      "svchost",
+      41.1,
+      8.1,
+      31
+     ],
+     [
+      "SecurityHealthService",
+      25.9,
+      7.8,
+      0
+     ],
+     [
+      "svchost",
+      32.7,
+      7.7,
+      47
+     ],
+     [
+      "SearchIndexer",
+      20.8,
+      7.6,
+      0
+     ],
+     [
+      "svchost",
+      15.9,
+      7.4,
+      0
+     ],
+     [
+      "sihost",
+      48.6,
+      7.1,
+      78
+     ],
+     [
+      "svchost",
+      17.1,
+      6.7,
+      0
+     ],
+     [
+      "svchost",
+      20.4,
+      6.6,
+      0
+     ],
+     [
+      "ShellHost",
+      40.7,
+      6.6,
+      0
+     ],
+     [
+      "audiodg",
+      15.6,
+      6.4,
+      31
+     ],
+     [
+      "dllhost",
+      16.9,
+      6.2,
+      0
+     ],
+     [
+      "svchost",
+      16.7,
+      6,
+      16
+     ],
+     [
+      "RuntimeBroker",
+      40.9,
+      5.9,
+      16
+     ],
+     [
+      "spoolsv",
+      20.8,
+      5.6,
+      0
+     ],
+     [
+      "svchost",
+      24.1,
+      5.2,
+      0
+     ],
+     [
+      "lsass",
+      24,
+      5.2,
+      16
+     ],
+     [
+      "Registry",
+      60.2,
+      5,
+      0
+     ],
+     [
+      "svchost",
+      15,
+      5,
+      94
+     ],
+     [
+      "ctfmon",
+      27.1,
+      5,
+      63
+     ],
+     [
+      "svchost",
+      20.9,
+      4.6,
+      0
+     ],
+     [
+      "svchost",
+      22.2,
+      4.5,
+      0
+     ],
+     [
+      "services",
+      11.2,
+      4.3,
+      31
+     ],
+     [
+      "RuntimeBroker",
+      29.9,
+      4.1,
+      188
+     ],
+     [
+      "svchost",
+      17.7,
+      4.1,
+      0
+     ],
+     [
+      "taskhostw",
+      16.5,
+      4,
+      0
+     ],
+     [
+      "NisSrv",
+      12.8,
+      3.9,
+      0
+     ],
+     [
+      "svchost",
+      28.4,
+      3.7,
+      0
+     ],
+     [
+      "svchost",
+      13,
+      3.7,
+      0
+     ],
+     [
+      "svchost",
+      25.9,
+      3.4,
+      0
+     ],
+     [
+      "svchost",
+      20.8,
+      3.3,
+      0
+     ],
+     [
+      "svchost",
+      18.6,
+      3.2,
+      31
+     ],
+     [
+      "svchost",
+      20.7,
+      3.1,
+      0
+     ],
+     [
+      "svchost",
+      9,
+      3.1,
+      0
+     ],
+     [
+      "svchost",
+      15.4,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      13.6,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      14.4,
+      2.9,
+      0
+     ],
+     [
+      "svchost",
+      13,
+      2.9,
+      0
+     ],
+     [
+      "svchost",
+      15.7,
+      2.8,
+      63
+     ],
+     [
+      "svchost",
+      11.1,
+      2.8,
+      16
+     ],
+     [
+      "MicrosoftEdgeUpdate",
+      2.7,
+      2.8,
+      0
+     ],
+     [
+      "svchost",
+      15.3,
+      2.7,
+      0
+     ],
+     [
+      "smartscreen",
+      12.9,
+      2.7,
+      0
+     ],
+     [
+      "winlogon",
+      16.3,
+      2.7,
+      0
+     ],
+     [
+      "svchost",
+      13.4,
+      2.6,
+      0
+     ],
+     [
+      "svchost",
+      13.2,
+      2.6,
+      0
+     ],
+     [
+      "qemu-ga",
+      13.1,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      18.5,
+      2.5,
+      359
+     ],
+     [
+      "svchost",
+      14.1,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      9.9,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      13.3,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      11.5,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      12.3,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      16.6,
+      2.4,
+      0
+     ],
+     [
+      "WmiPrvSE",
+      12.1,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      10.5,
+      2.3,
+      16
+     ],
+     [
+      "svchost",
+      13.1,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      11.2,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      2.1,
+      0
+     ],
+     [
+      "csrss",
+      7.3,
+      2,
+      16
+     ],
+     [
+      "svchost",
+      13.4,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      11.6,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      10.6,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      11.4,
+      2,
+      0
+     ],
+     [
+      "csrss",
+      7.1,
+      2,
+      16
+     ],
+     [
+      "svchost",
+      10.1,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      11.4,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10.2,
+      1.9,
+      31
+     ],
+     [
+      "svchost",
+      10,
+      1.9,
+      0
+     ],
+     [
+      "SecurityHealthSystray",
+      13.2,
+      1.9,
+      0
+     ],
+     [
+      "AggregatorHost",
+      10.9,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10.9,
+      1.8,
+      0
+     ],
+     [
+      "svchost",
+      8.8,
+      1.8,
+      0
+     ],
+     [
+      "svchost",
+      9.1,
+      1.8,
+      0
+     ],
+     [
+      "wininit",
+      10.1,
+      1.8,
+      0
+     ],
+     [
+      "svchost",
+      8.1,
+      1.7,
+      0
+     ],
+     [
+      "conhost",
+      10.5,
+      1.6,
+      0
+     ],
+     [
+      "svchost",
+      8.5,
+      1.6,
+      0
+     ],
+     [
+      "fontdrvhost",
+      5.3,
+      1.6,
+      0
+     ],
+     [
+      "svchost",
+      7.4,
+      1.6,
+      0
+     ],
+     [
+      "svchost",
+      9.4,
+      1.6,
+      16
+     ],
+     [
+      "taskhostw",
+      9.2,
+      1.4,
+      0
+     ],
+     [
+      "fontdrvhost",
+      4.9,
+      1.4,
+      0
+     ],
+     [
+      "svchost",
+      7.8,
+      1.4,
+      0
+     ],
+     [
+      "svchost",
+      7.5,
+      1.4,
+      0
+     ],
+     [
+      "DefenderAiPlatformHost",
+      6.8,
+      1.3,
+      0
+     ],
+     [
+      "DefenderSessionHelper",
+      5.6,
+      1.2,
+      0
+     ],
+     [
+      "smss",
+      1.6,
+      1.1,
+      0
+     ],
+     [
+      "wlms",
+      4.8,
+      0.8,
+      0
+     ],
+     [
+      "Idle",
+      0,
+      0.1,
+      null
+     ],
+     [
+      "System",
+      0.2,
+      0,
+      188
+     ],
+     [
+      "Memory Compression",
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "carga": {
+    "em_primeiro_plano": 1,
+    "memoria_latencia_ns": 155.94944,
+    "memoria_latencia_min_ns": 136.5686,
+    "memoria_copia_gbs": 31.203266,
+    "em_primeiro_plano_fim": 1
+   },
+   "estado": {
+    "boot": [
+     {
+      "quando": "2026-12-29T11:18:41",
+      "BootTime": "24994",
+      "MainPathBootTime": "9294",
+      "BootUserProfileProcessingTime": "366",
+      "BootExplorerInitTime": "5129",
+      "BootNumStartupApps": "4",
+      "BootPostBootTime": "15700"
+     }
+    ],
+    "ligou": "2026-12-29T11:17:00",
+    "servicos_ativos": 78,
+    "servicos_total": 272,
+    "servicos_ativos_nomes": [
+     "AppIDSvc",
+     "Appinfo",
+     "AppXSvc",
+     "AudioEndpointBuilder",
+     "Audiosrv",
+     "BFE",
+     "BrokerInfrastructure",
+     "camsvc",
+     "cbdhsvc_346de",
+     "CDPSvc",
+     "CDPUserSvc_346de",
+     "ClipSVC",
+     "CoreMessagingRegistrar",
+     "CryptSvc",
+     "DcomLaunch",
+     "Dhcp",
+     "DiagTrack",
+     "DispBrokerDesktopSvc",
+     "Dnscache",
+     "DoSvc",
+     "DPS",
+     "DusmSvc",
+     "EventLog",
+     "EventSystem",
+     "FontCache",
+     "gpsvc",
+     "InventorySvc",
+     "iphlpsvc",
+     "KeyIso",
+     "LanmanServer",
+     "LanmanWorkstation",
+     "lmhosts",
+     "LSM",
+     "MDCoreSvc",
+     "mpssvc",
+     "NcbService",
+     "netprofm",
+     "nsi",
+     "PcaSvc",
+     "PlugPlay",
+     "Power",
+     "ProfSvc",
+     "QEMU-GA",
+     "RmSvc",
+     "RpcEptMapper",
+     "RpcSs",
+     "SamSs",
+     "Schedule",
+     "SecurityHealthService",
+     "SENS",
+     "ShellHWDetection",
+     "Spooler",
+     "StateRepository",
+     "StorSvc",
+     "SysMain",
+     "SystemEventsBroker",
+     "TextInputManagementService",
+     "Themes",
+     "TimeBrokerSvc",
+     "TokenBroker",
+     "TrkWks",
+     "UdkUserSvc_346de",
+     "UserManager",
+     "UsoSvc",
+     "Wcmsvc",
+     "WdNisSvc",
+     "webthreatdefsvc",
+     "webthreatdefusersvc_346de",
+     "whesvc",
+     "WinDefend",
+     "WinHttpAutoProxySvc",
+     "Winmgmt",
+     "WLMS",
+     "WpnService",
+     "WpnUserService_346de",
+     "WSAIFabricSvc",
+     "wscsvc",
+     "WSearch"
+    ],
+    "disco_livre_gb": 54.882,
+    "disco_usado_gb": 23.975
+   },
+   "desligar_s": 3.0051939487457275,
+   "desligar_forcado": false
+  },
+  {
+   "braco": "controle",
+   "rodada": 2,
+   "agente_s": 9.953238010406494,
+   "explorer_s": 9.06,
+   "cpu_host_ate_medir_s": 115.23,
+   "disco_ate_medir": {
+    "rd_bytes": 1350543360,
+    "wr_bytes": 45221376,
+    "rd_operations": 50630,
+    "wr_operations": 2981
+   },
+   "cpu_host_repouso_pct": 4.188420960102848,
+   "repouso": {
+    "ligado_ha_s": 297.718,
+    "janela_s": 60.251706,
+    "cpu_pct": 2.846214,
+    "ram_total_mb": 8185.699219,
+    "ram_uso_mb": 1827.905599,
+    "ram_uso_min_mb": 1793.503906,
+    "ram_uso_max_mb": 1842.457031,
+    "commit_mb": 1490.086589,
+    "cache_mb": 1072.401563,
+    "pool_paginado_mb": 108.07793,
+    "pool_nao_paginado_mb": 72.534701,
+    "handles": 41854.316667,
+    "processos": 112.816667,
+    "threads": 1225.016667,
+    "trocas_contexto_s": 681.640452,
+    "dpc_s": 137.008569,
+    "interrupcoes_s": 2404.629015,
+    "tempo_dpc_pct": 0.032416,
+    "tempo_interrupcao_pct": 1.277194,
+    "mem_livre_mb": 5320.28125,
+    "mem_modificada_mb": 101.046875,
+    "mem_espera_mb": 1029.171875,
+    "timer_atual_ms": 15.625,
+    "lista": [
+     [
+      "MsMpEng",
+      225.7,
+      281.4,
+      750
+     ],
+     [
+      "StartMenuExperienceHost",
+      127.3,
+      53.4,
+      0
+     ],
+     [
+      "msedgewebview2",
+      93.2,
+      48,
+      0
+     ],
+     [
+      "dwm",
+      71.8,
+      33.4,
+      266
+     ],
+     [
+      "explorer",
+      149.5,
+      33.3,
+      219
+     ],
+     [
+      "SearchHost",
+      109.6,
+      30.6,
+      0
+     ],
+     [
+      "msedgewebview2",
+      113.4,
+      30.4,
+      0
+     ],
+     [
+      "OneDrive",
+      75.8,
+      24.9,
+      63
+     ],
+     [
+      "svchost",
+      49.1,
+      19,
+      47
+     ],
+     [
+      "svchost",
+      21.6,
+      15.7,
+      0
+     ],
+     [
+      "svchost",
+      27.3,
+      15.6,
+      125
+     ],
+     [
+      "msedgewebview2",
+      36.6,
+      14.5,
+      0
+     ],
+     [
+      "ShellExperienceHost",
+      73.7,
+      14.3,
+      422
+     ],
+     [
+      "medidor",
+      15.6,
+      12.3,
+      0
+     ],
+     [
+      "msedgewebview2",
+      34.9,
+      10.3,
+      0
+     ],
+     [
+      "svchost",
+      24.2,
+      10.2,
+      0
+     ],
+     [
+      "svchost",
+      20.9,
+      9,
+      0
+     ],
+     [
+      "MpDefenderCoreService",
+      24,
+      8.7,
+      0
+     ],
+     [
+      "CrossDeviceResume",
+      47.3,
+      8.5,
+      0
+     ],
+     [
+      "svchost",
+      41.1,
+      8,
+      47
+     ],
+     [
+      "SearchIndexer",
+      21.6,
+      7.9,
+      0
+     ],
+     [
+      "SecurityHealthService",
+      27.6,
+      7.8,
+      0
+     ],
+     [
+      "svchost",
+      32.7,
+      7.8,
+      31
+     ],
+     [
+      "svchost",
+      16.1,
+      7.6,
+      0
+     ],
+     [
+      "sihost",
+      48.7,
+      7.2,
+      16
+     ],
+     [
+      "msedgewebview2",
+      20,
+      7.1,
+      0
+     ],
+     [
+      "svchost",
+      17,
+      6.7,
+      0
+     ],
+     [
+      "svchost",
+      20.4,
+      6.6,
+      0
+     ],
+     [
+      "ShellHost",
+      40.8,
+      6.6,
+      0
+     ],
+     [
+      "audiodg",
+      15.6,
+      6.4,
+      63
+     ],
+     [
+      "RuntimeBroker",
+      42.1,
+      6.1,
+      31
+     ],
+     [
+      "svchost",
+      16.8,
+      6,
+      16
+     ],
+     [
+      "spoolsv",
+      20.8,
+      5.5,
+      0
+     ],
+     [
+      "svchost",
+      24.1,
+      5.3,
+      0
+     ],
+     [
+      "lsass",
+      23.9,
+      5.1,
+      16
+     ],
+     [
+      "svchost",
+      15.6,
+      5.1,
+      125
+     ],
+     [
+      "ctfmon",
+      27.2,
+      5.1,
+      16
+     ],
+     [
+      "Registry",
+      59.9,
+      4.9,
+      0
+     ],
+     [
+      "svchost",
+      20.9,
+      4.6,
+      0
+     ],
+     [
+      "svchost",
+      22.2,
+      4.5,
+      0
+     ],
+     [
+      "services",
+      11.3,
+      4.4,
+      0
+     ],
+     [
+      "RuntimeBroker",
+      29.9,
+      4.2,
+      188
+     ],
+     [
+      "svchost",
+      17.9,
+      4.1,
+      0
+     ],
+     [
+      "taskhostw",
+      16.3,
+      4,
+      0
+     ],
+     [
+      "NisSrv",
+      12.8,
+      3.8,
+      0
+     ],
+     [
+      "svchost",
+      28.4,
+      3.8,
+      0
+     ],
+     [
+      "svchost",
+      13,
+      3.7,
+      0
+     ],
+     [
+      "svchost",
+      25.9,
+      3.4,
+      16
+     ],
+     [
+      "svchost",
+      18.6,
+      3.3,
+      16
+     ],
+     [
+      "svchost",
+      21.1,
+      3.3,
+      0
+     ],
+     [
+      "svchost",
+      20.7,
+      3.1,
+      0
+     ],
+     [
+      "svchost",
+      9,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      13.6,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      16.4,
+      3,
+      63
+     ],
+     [
+      "msedgewebview2",
+      12.8,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      15.3,
+      2.9,
+      0
+     ],
+     [
+      "svchost",
+      14.4,
+      2.9,
+      0
+     ],
+     [
+      "svchost",
+      13.1,
+      2.9,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.8,
+      47
+     ],
+     [
+      "MicrosoftEdgeUpdate",
+      2.7,
+      2.8,
+      0
+     ],
+     [
+      "smartscreen",
+      12.9,
+      2.7,
+      0
+     ],
+     [
+      "svchost",
+      13.2,
+      2.7,
+      16
+     ],
+     [
+      "svchost",
+      15.3,
+      2.7,
+      0
+     ],
+     [
+      "winlogon",
+      16.3,
+      2.6,
+      0
+     ],
+     [
+      "svchost",
+      13.4,
+      2.6,
+      0
+     ],
+     [
+      "svchost",
+      18.5,
+      2.6,
+      344
+     ],
+     [
+      "qemu-ga",
+      13,
+      2.5,
+      16
+     ],
+     [
+      "svchost",
+      14.1,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      9.9,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      13.3,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      12.3,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      11.5,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      16.5,
+      2.3,
+      0
+     ],
+     [
+      "WmiPrvSE",
+      12.1,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      10.5,
+      2.3,
+      16
+     ],
+     [
+      "svchost",
+      13.1,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      11.2,
+      2.2,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      2.1,
+      0
+     ],
+     [
+      "csrss",
+      7.3,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      11.6,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      13.4,
+      2,
+      0
+     ],
+     [
+      "csrss",
+      7.1,
+      2,
+      16
+     ],
+     [
+      "svchost",
+      11.4,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      11.4,
+      1.9,
+      0
+     ],
+     [
+      "SecurityHealthSystray",
+      13.2,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10.6,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10,
+      1.9,
+      0
+     ],
+     [
+      "AggregatorHost",
+      11,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10,
+      1.8,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      1.8,
+      0
+     ],
+     [
+      "svchost",
+      8.8,
+      1.8,
+      0
+     ],
+     [
+      "svchost",
+      9.1,
+      1.8,
+      0
+     ],
+     [
+      "wininit",
+      10.1,
+      1.7,
+      16
+     ],
+     [
+      "conhost",
+      10.5,
+      1.6,
+      0
+     ],
+     [
+      "svchost",
+      8.1,
+      1.6,
+      0
+     ],
+     [
+      "fontdrvhost",
+      5.3,
+      1.6,
+      0
+     ],
+     [
+      "svchost",
+      8.5,
+      1.6,
+      0
+     ],
+     [
+      "svchost",
+      9.3,
+      1.5,
+      0
+     ],
+     [
+      "svchost",
+      7.3,
+      1.5,
+      0
+     ],
+     [
+      "taskhostw",
+      9.2,
+      1.4,
+      0
+     ],
+     [
+      "fontdrvhost",
+      4.9,
+      1.4,
+      0
+     ],
+     [
+      "svchost",
+      7.7,
+      1.4,
+      0
+     ],
+     [
+      "svchost",
+      7.5,
+      1.4,
+      0
+     ],
+     [
+      "DefenderAiPlatformHost",
+      6.8,
+      1.3,
+      0
+     ],
+     [
+      "smss",
+      1.6,
+      1.1,
+      0
+     ],
+     [
+      "DefenderSessionHelper",
+      5.6,
+      1.1,
+      0
+     ],
+     [
+      "wlms",
+      4.8,
+      0.8,
+      16
+     ],
+     [
+      "Idle",
+      0,
+      0.1,
+      null
+     ],
+     [
+      "Memory Compression",
+      0,
+      0,
+      0
+     ],
+     [
+      "System",
+      0.2,
+      0,
+      172
+     ]
+    ]
+   },
+   "carga": {
+    "em_primeiro_plano": 1,
+    "memoria_latencia_ns": 157.352955,
+    "memoria_latencia_min_ns": 148.2882,
+    "memoria_copia_gbs": 27.943592,
+    "em_primeiro_plano_fim": 1
+   },
+   "estado": {
+    "boot": [
+     {
+      "quando": "2026-12-29T11:25:03",
+      "BootTime": "26279",
+      "MainPathBootTime": "9079",
+      "BootUserProfileProcessingTime": "352",
+      "BootExplorerInitTime": "4925",
+      "BootNumStartupApps": "4",
+      "BootPostBootTime": "17200"
+     }
+    ],
+    "ligou": "2026-12-29T11:23:22",
+    "servicos_ativos": 78,
+    "servicos_total": 272,
+    "servicos_ativos_nomes": [
+     "AppIDSvc",
+     "Appinfo",
+     "AppXSvc",
+     "AudioEndpointBuilder",
+     "Audiosrv",
+     "BFE",
+     "BrokerInfrastructure",
+     "camsvc",
+     "cbdhsvc_3424f",
+     "CDPSvc",
+     "CDPUserSvc_3424f",
+     "ClipSVC",
+     "CoreMessagingRegistrar",
+     "CryptSvc",
+     "DcomLaunch",
+     "Dhcp",
+     "DiagTrack",
+     "DispBrokerDesktopSvc",
+     "Dnscache",
+     "DoSvc",
+     "DPS",
+     "DusmSvc",
+     "EventLog",
+     "EventSystem",
+     "FontCache",
+     "gpsvc",
+     "InventorySvc",
+     "iphlpsvc",
+     "KeyIso",
+     "LanmanServer",
+     "LanmanWorkstation",
+     "lmhosts",
+     "LSM",
+     "MDCoreSvc",
+     "mpssvc",
+     "NcbService",
+     "netprofm",
+     "nsi",
+     "PcaSvc",
+     "PlugPlay",
+     "Power",
+     "ProfSvc",
+     "QEMU-GA",
+     "RmSvc",
+     "RpcEptMapper",
+     "RpcSs",
+     "SamSs",
+     "Schedule",
+     "SecurityHealthService",
+     "SENS",
+     "ShellHWDetection",
+     "Spooler",
+     "StateRepository",
+     "StorSvc",
+     "SysMain",
+     "SystemEventsBroker",
+     "TextInputManagementService",
+     "Themes",
+     "TimeBrokerSvc",
+     "TokenBroker",
+     "TrkWks",
+     "UdkUserSvc_3424f",
+     "UserManager",
+     "UsoSvc",
+     "Wcmsvc",
+     "WdNisSvc",
+     "webthreatdefsvc",
+     "webthreatdefusersvc_3424f",
+     "whesvc",
+     "WinDefend",
+     "WinHttpAutoProxySvc",
+     "Winmgmt",
+     "WLMS",
+     "WpnService",
+     "WpnUserService_3424f",
+     "WSAIFabricSvc",
+     "wscsvc",
+     "WSearch"
+    ],
+    "disco_livre_gb": 54.888,
+    "disco_usado_gb": 23.969
+   },
+   "desligar_s": 3.0057308673858643,
+   "desligar_forcado": false
+  },
+  {
+   "braco": "controle",
+   "rodada": 3,
+   "agente_s": 9.518966674804688,
+   "explorer_s": 8.8,
+   "cpu_host_ate_medir_s": 110.45,
+   "disco_ate_medir": {
+    "rd_bytes": 1341280768,
+    "wr_bytes": 43313664,
+    "rd_operations": 49849,
+    "wr_operations": 2807
+   },
+   "cpu_host_repouso_pct": 4.319490431303206,
+   "repouso": {
+    "ligado_ha_s": 297.406,
+    "janela_s": 60.136887,
+    "cpu_pct": 2.896856,
+    "ram_total_mb": 8185.699219,
+    "ram_uso_mb": 1823.114258,
+    "ram_uso_min_mb": 1790.683594,
+    "ram_uso_max_mb": 1839.804688,
+    "commit_mb": 1486.335938,
+    "cache_mb": 1058.476823,
+    "pool_paginado_mb": 107.382292,
+    "pool_nao_paginado_mb": 74.427539,
+    "handles": 41689.333333,
+    "processos": 112.766667,
+    "threads": 1225.083333,
+    "trocas_contexto_s": 675.641892,
+    "dpc_s": 140.379731,
+    "interrupcoes_s": 2400.107616,
+    "tempo_dpc_pct": 0.045469,
+    "tempo_interrupcao_pct": 1.143225,
+    "mem_livre_mb": 5335.859375,
+    "mem_modificada_mb": 81.535156,
+    "mem_espera_mb": 1016.445313,
+    "timer_atual_ms": 15.625,
+    "lista": [
+     [
+      "MsMpEng",
+      245.8,
+      281.3,
+      969
+     ],
+     [
+      "StartMenuExperienceHost",
+      126,
+      53,
+      0
+     ],
+     [
+      "msedgewebview2",
+      93,
+      47,
+      0
+     ],
+     [
+      "dwm",
+      72,
+      34.5,
+      469
+     ],
+     [
+      "explorer",
+      149.6,
+      33.4,
+      250
+     ],
+     [
+      "msedgewebview2",
+      113.5,
+      30.5,
+      0
+     ],
+     [
+      "SearchHost",
+      109.5,
+      29.6,
+      0
+     ],
+     [
+      "OneDrive",
+      75.4,
+      24.5,
+      31
+     ],
+     [
+      "svchost",
+      48.6,
+      18.7,
+      0
+     ],
+     [
+      "svchost",
+      27.6,
+      15.9,
+      94
+     ],
+     [
+      "svchost",
+      21.4,
+      15.6,
+      0
+     ],
+     [
+      "msedgewebview2",
+      36.6,
+      14.4,
+      0
+     ],
+     [
+      "ShellExperienceHost",
+      73.7,
+      14.4,
+      422
+     ],
+     [
+      "medidor",
+      15.6,
+      12.3,
+      16
+     ],
+     [
+      "msedgewebview2",
+      34.9,
+      10.3,
+      0
+     ],
+     [
+      "svchost",
+      24.1,
+      10.2,
+      0
+     ],
+     [
+      "svchost",
+      21,
+      9.2,
+      0
+     ],
+     [
+      "MpDefenderCoreService",
+      23.9,
+      8.7,
+      0
+     ],
+     [
+      "CrossDeviceResume",
+      47.3,
+      8.5,
+      0
+     ],
+     [
+      "svchost",
+      41,
+      8,
+      47
+     ],
+     [
+      "SecurityHealthService",
+      26,
+      7.9,
+      0
+     ],
+     [
+      "SearchIndexer",
+      21.4,
+      7.7,
+      0
+     ],
+     [
+      "svchost",
+      32.6,
+      7.7,
+      109
+     ],
+     [
+      "svchost",
+      15.8,
+      7.6,
+      0
+     ],
+     [
+      "sihost",
+      48.6,
+      7.2,
+      63
+     ],
+     [
+      "msedgewebview2",
+      19.9,
+      7.1,
+      0
+     ],
+     [
+      "svchost",
+      17.1,
+      6.7,
+      0
+     ],
+     [
+      "svchost",
+      20.4,
+      6.6,
+      0
+     ],
+     [
+      "ShellHost",
+      40.7,
+      6.5,
+      0
+     ],
+     [
+      "audiodg",
+      15.6,
+      6.4,
+      109
+     ],
+     [
+      "RuntimeBroker",
+      42.1,
+      6,
+      0
+     ],
+     [
+      "svchost",
+      16.8,
+      6,
+      31
+     ],
+     [
+      "spoolsv",
+      20.8,
+      5.5,
+      0
+     ],
+     [
+      "lsass",
+      24,
+      5.3,
+      16
+     ],
+     [
+      "svchost",
+      24,
+      5.2,
+      0
+     ],
+     [
+      "svchost",
+      15.6,
+      5.1,
+      109
+     ],
+     [
+      "ctfmon",
+      27,
+      4.9,
+      47
+     ],
+     [
+      "Registry",
+      60.1,
+      4.7,
+      0
+     ],
+     [
+      "svchost",
+      20.9,
+      4.7,
+      16
+     ],
+     [
+      "svchost",
+      22.2,
+      4.5,
+      16
+     ],
+     [
+      "services",
+      11.2,
+      4.3,
+      0
+     ],
+     [
+      "svchost",
+      17.9,
+      4.1,
+      0
+     ],
+     [
+      "RuntimeBroker",
+      29.9,
+      4.1,
+      125
+     ],
+     [
+      "taskhostw",
+      16.8,
+      4,
+      31
+     ],
+     [
+      "svchost",
+      28.5,
+      3.9,
+      0
+     ],
+     [
+      "NisSrv",
+      12.8,
+      3.8,
+      0
+     ],
+     [
+      "svchost",
+      13,
+      3.6,
+      0
+     ],
+     [
+      "svchost",
+      21.3,
+      3.3,
+      0
+     ],
+     [
+      "svchost",
+      18.6,
+      3.2,
+      0
+     ],
+     [
+      "svchost",
+      18.1,
+      3.1,
+      0
+     ],
+     [
+      "svchost",
+      13.7,
+      3,
+      0
+     ],
+     [
+      "msedgewebview2",
+      12.8,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      15.3,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      16.3,
+      3,
+      16
+     ],
+     [
+      "svchost",
+      8.9,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      14.4,
+      2.9,
+      0
+     ],
+     [
+      "svchost",
+      13,
+      2.9,
+      0
+     ],
+     [
+      "MicrosoftEdgeUpdate",
+      2.7,
+      2.8,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.8,
+      0
+     ],
+     [
+      "smartscreen",
+      12.9,
+      2.7,
+      0
+     ],
+     [
+      "svchost",
+      15.3,
+      2.7,
+      0
+     ],
+     [
+      "winlogon",
+      16.3,
+      2.6,
+      0
+     ],
+     [
+      "svchost",
+      13.2,
+      2.6,
+      0
+     ],
+     [
+      "svchost",
+      13.3,
+      2.6,
+      0
+     ],
+     [
+      "svchost",
+      14.1,
+      2.5,
+      0
+     ],
+     [
+      "qemu-ga",
+      13,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      18.5,
+      2.5,
+      359
+     ],
+     [
+      "svchost",
+      9.9,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      12.3,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      13.3,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      11.5,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      16.5,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      13.1,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      10.5,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.2,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      2.1,
+      0
+     ],
+     [
+      "WmiPrvSE",
+      11.9,
+      2.1,
+      0
+     ],
+     [
+      "csrss",
+      7.3,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      11.6,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      13.4,
+      2,
+      0
+     ],
+     [
+      "csrss",
+      7.1,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      11.4,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      10.1,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      11.4,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10.6,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10,
+      1.9,
+      16
+     ],
+     [
+      "svchost",
+      10,
+      1.9,
+      0
+     ],
+     [
+      "AggregatorHost",
+      10.9,
+      1.9,
+      0
+     ],
+     [
+      "SecurityHealthSystray",
+      13.2,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      1.8,
+      0
+     ],
+     [
+      "wininit",
+      10.1,
+      1.8,
+      0
+     ],
+     [
+      "svchost",
+      9.1,
+      1.8,
+      0
+     ],
+     [
+      "svchost",
+      8.8,
+      1.8,
+      0
+     ],
+     [
+      "svchost",
+      14.5,
+      1.7,
+      0
+     ],
+     [
+      "svchost",
+      8.1,
+      1.7,
+      0
+     ],
+     [
+      "conhost",
+      10.5,
+      1.7,
+      0
+     ],
+     [
+      "svchost",
+      8.5,
+      1.6,
+      0
+     ],
+     [
+      "svchost",
+      7.3,
+      1.6,
+      0
+     ],
+     [
+      "fontdrvhost",
+      5.2,
+      1.6,
+      0
+     ],
+     [
+      "svchost",
+      9.3,
+      1.5,
+      0
+     ],
+     [
+      "svchost",
+      7.8,
+      1.5,
+      0
+     ],
+     [
+      "taskhostw",
+      9.2,
+      1.4,
+      0
+     ],
+     [
+      "fontdrvhost",
+      4.9,
+      1.4,
+      0
+     ],
+     [
+      "svchost",
+      7.5,
+      1.4,
+      0
+     ],
+     [
+      "DefenderAiPlatformHost",
+      6.7,
+      1.2,
+      0
+     ],
+     [
+      "smss",
+      1.6,
+      1.1,
+      0
+     ],
+     [
+      "DefenderSessionHelper",
+      5.6,
+      1.1,
+      0
+     ],
+     [
+      "wlms",
+      4.8,
+      0.8,
+      0
+     ],
+     [
+      "Idle",
+      0,
+      0.1,
+      null
+     ],
+     [
+      "System",
+      0.2,
+      0,
+      234
+     ],
+     [
+      "Memory Compression",
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "carga": {
+    "em_primeiro_plano": 1,
+    "memoria_latencia_ns": 160.60531,
+    "memoria_latencia_min_ns": 148.759725,
+    "memoria_copia_gbs": 30.485322,
+    "em_primeiro_plano_fim": 1
+   },
+   "estado": {
+    "boot": [
+     {
+      "quando": "2026-12-29T11:31:29",
+      "BootTime": "26084",
+      "MainPathBootTime": "9284",
+      "BootUserProfileProcessingTime": "381",
+      "BootExplorerInitTime": "5175",
+      "BootNumStartupApps": "4",
+      "BootPostBootTime": "16800"
+     }
+    ],
+    "ligou": "2026-12-29T11:29:48",
+    "servicos_ativos": 78,
+    "servicos_total": 272,
+    "servicos_ativos_nomes": [
+     "AppIDSvc",
+     "Appinfo",
+     "AppXSvc",
+     "AudioEndpointBuilder",
+     "Audiosrv",
+     "BFE",
+     "BrokerInfrastructure",
+     "camsvc",
+     "cbdhsvc_33a20",
+     "CDPSvc",
+     "CDPUserSvc_33a20",
+     "ClipSVC",
+     "CoreMessagingRegistrar",
+     "CryptSvc",
+     "DcomLaunch",
+     "Dhcp",
+     "DiagTrack",
+     "DispBrokerDesktopSvc",
+     "Dnscache",
+     "DoSvc",
+     "DPS",
+     "DusmSvc",
+     "EventLog",
+     "EventSystem",
+     "FontCache",
+     "gpsvc",
+     "InventorySvc",
+     "iphlpsvc",
+     "KeyIso",
+     "LanmanServer",
+     "LanmanWorkstation",
+     "lmhosts",
+     "LSM",
+     "MDCoreSvc",
+     "mpssvc",
+     "NcbService",
+     "netprofm",
+     "nsi",
+     "PcaSvc",
+     "PlugPlay",
+     "Power",
+     "ProfSvc",
+     "QEMU-GA",
+     "RmSvc",
+     "RpcEptMapper",
+     "RpcSs",
+     "SamSs",
+     "Schedule",
+     "SecurityHealthService",
+     "SENS",
+     "ShellHWDetection",
+     "Spooler",
+     "StateRepository",
+     "StorSvc",
+     "SysMain",
+     "SystemEventsBroker",
+     "TextInputManagementService",
+     "Themes",
+     "TimeBrokerSvc",
+     "TokenBroker",
+     "TrkWks",
+     "UdkUserSvc_33a20",
+     "UserManager",
+     "UsoSvc",
+     "Wcmsvc",
+     "WdNisSvc",
+     "webthreatdefsvc",
+     "webthreatdefusersvc_33a20",
+     "whesvc",
+     "WinDefend",
+     "WinHttpAutoProxySvc",
+     "Winmgmt",
+     "WLMS",
+     "WpnService",
+     "WpnUserService_33a20",
+     "WSAIFabricSvc",
+     "wscsvc",
+     "WSearch"
+    ],
+    "disco_livre_gb": 54.887,
+    "disco_usado_gb": 23.97
+   },
+   "desligar_s": 2.9052789211273193,
+   "desligar_forcado": false
+  },
+  {
+   "braco": "webview",
+   "rodada": 3,
+   "agente_s": 9.975008964538574,
+   "explorer_s": 9.21,
+   "cpu_host_ate_medir_s": 104.94,
+   "disco_ate_medir": {
+    "rd_bytes": 1053217792,
+    "wr_bytes": 40949248,
+    "rd_operations": 49046,
+    "wr_operations": 2731
+   },
+   "cpu_host_repouso_pct": 4.2882046157445926,
+   "repouso": {
+    "ligado_ha_s": 297.781,
+    "janela_s": 60.187742,
+    "cpu_pct": 2.719367,
+    "ram_total_mb": 8185.699219,
+    "ram_uso_mb": 1708.34707,
+    "ram_uso_min_mb": 1680.847656,
+    "ram_uso_max_mb": 1723.6875,
+    "commit_mb": 1416.457943,
+    "cache_mb": 762.36862,
+    "pool_paginado_mb": 102.810156,
+    "pool_nao_paginado_mb": 71.501367,
+    "handles": 39531.75,
+    "processos": 107.883333,
+    "threads": 1102.316667,
+    "trocas_contexto_s": 672.013916,
+    "dpc_s": 145.511358,
+    "interrupcoes_s": 2428.069169,
+    "tempo_dpc_pct": 0.02596,
+    "tempo_interrupcao_pct": 1.17471,
+    "mem_livre_mb": 5750.699219,
+    "mem_modificada_mb": 81.175781,
+    "mem_espera_mb": 721.796875,
+    "timer_atual_ms": 15.625,
+    "lista": [
+     [
+      "MsMpEng",
+      244.3,
+      277.5,
+      766
+     ],
+     [
+      "SearchHost",
+      181.8,
+      82.7,
+      0
+     ],
+     [
+      "StartMenuExperienceHost",
+      127.4,
+      53.6,
+      16
+     ],
+     [
+      "dwm",
+      76.6,
+      40.8,
+      109
+     ],
+     [
+      "explorer",
+      154.3,
+      34.5,
+      203
+     ],
+     [
+      "OneDrive",
+      75.6,
+      24.6,
+      63
+     ],
+     [
+      "svchost",
+      49.1,
+      19,
+      0
+     ],
+     [
+      "svchost",
+      21.3,
+      15.4,
+      0
+     ],
+     [
+      "ShellExperienceHost",
+      73.7,
+      14.4,
+      359
+     ],
+     [
+      "svchost",
+      24.8,
+      13.1,
+      125
+     ],
+     [
+      "medidor",
+      15.4,
+      12,
+      31
+     ],
+     [
+      "svchost",
+      24.2,
+      10.2,
+      16
+     ],
+     [
+      "svchost",
+      20.7,
+      8.8,
+      0
+     ],
+     [
+      "MpDefenderCoreService",
+      23.9,
+      8.6,
+      16
+     ],
+     [
+      "CrossDeviceResume",
+      47.3,
+      8.5,
+      0
+     ],
+     [
+      "svchost",
+      41.1,
+      8.1,
+      47
+     ],
+     [
+      "SearchIndexer",
+      21.7,
+      8,
+      0
+     ],
+     [
+      "SecurityHealthService",
+      26,
+      7.9,
+      0
+     ],
+     [
+      "svchost",
+      32.7,
+      7.7,
+      31
+     ],
+     [
+      "svchost",
+      16,
+      7.6,
+      16
+     ],
+     [
+      "sihost",
+      50.1,
+      7.3,
+      63
+     ],
+     [
+      "svchost",
+      20.5,
+      6.7,
+      0
+     ],
+     [
+      "svchost",
+      17,
+      6.7,
+      0
+     ],
+     [
+      "ShellHost",
+      40.7,
+      6.5,
+      0
+     ],
+     [
+      "audiodg",
+      15.6,
+      6.4,
+      78
+     ],
+     [
+      "dllhost",
+      17,
+      6.2,
+      0
+     ],
+     [
+      "svchost",
+      16.7,
+      5.9,
+      0
+     ],
+     [
+      "RuntimeBroker",
+      41,
+      5.9,
+      16
+     ],
+     [
+      "spoolsv",
+      20.9,
+      5.6,
+      0
+     ],
+     [
+      "svchost",
+      24.1,
+      5.2,
+      0
+     ],
+     [
+      "lsass",
+      23.9,
+      5.2,
+      63
+     ],
+     [
+      "ctfmon",
+      27.1,
+      4.9,
+      0
+     ],
+     [
+      "svchost",
+      15,
+      4.9,
+      141
+     ],
+     [
+      "Registry",
+      60.2,
+      4.7,
+      0
+     ],
+     [
+      "svchost",
+      20.9,
+      4.7,
+      16
+     ],
+     [
+      "svchost",
+      22.2,
+      4.5,
+      0
+     ],
+     [
+      "services",
+      11.2,
+      4.3,
+      16
+     ],
+     [
+      "RuntimeBroker",
+      29.9,
+      4.1,
+      203
+     ],
+     [
+      "taskhostw",
+      17.1,
+      4.1,
+      0
+     ],
+     [
+      "svchost",
+      17.8,
+      4.1,
+      0
+     ],
+     [
+      "NisSrv",
+      12.8,
+      3.9,
+      0
+     ],
+     [
+      "svchost",
+      28.4,
+      3.8,
+      0
+     ],
+     [
+      "svchost",
+      12.9,
+      3.6,
+      0
+     ],
+     [
+      "svchost",
+      18.7,
+      3.3,
+      31
+     ],
+     [
+      "svchost",
+      20.8,
+      3.3,
+      0
+     ],
+     [
+      "svchost",
+      15.4,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      14.4,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      18.1,
+      3,
+      16
+     ],
+     [
+      "svchost",
+      13.6,
+      2.9,
+      0
+     ],
+     [
+      "svchost",
+      8.9,
+      2.9,
+      0
+     ],
+     [
+      "svchost",
+      13,
+      2.9,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.8,
+      0
+     ],
+     [
+      "svchost",
+      15.7,
+      2.8,
+      47
+     ],
+     [
+      "MicrosoftEdgeUpdate",
+      2.8,
+      2.8,
+      0
+     ],
+     [
+      "smartscreen",
+      12.9,
+      2.7,
+      0
+     ],
+     [
+      "svchost",
+      15.3,
+      2.7,
+      0
+     ],
+     [
+      "svchost",
+      13.2,
+      2.6,
+      0
+     ],
+     [
+      "winlogon",
+      16.3,
+      2.6,
+      0
+     ],
+     [
+      "svchost",
+      13.4,
+      2.6,
+      0
+     ],
+     [
+      "qemu-ga",
+      13.1,
+      2.6,
+      0
+     ],
+     [
+      "svchost",
+      13.3,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      14.2,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      18.5,
+      2.5,
+      375
+     ],
+     [
+      "svchost",
+      12.3,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      9.9,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      11.4,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      16.5,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      10.5,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      13.1,
+      2.2,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.1,
+      0
+     ],
+     [
+      "csrss",
+      7.3,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      2.1,
+      0
+     ],
+     [
+      "WmiPrvSE",
+      12,
+      2.1,
+      16
+     ],
+     [
+      "svchost",
+      10.8,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      13.4,
+      2,
+      0
+     ],
+     [
+      "csrss",
+      7.1,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      11.6,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      10.1,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      11.4,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10.6,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      9.9,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      11.3,
+      1.9,
+      0
+     ],
+     [
+      "SecurityHealthSystray",
+      13.2,
+      1.9,
+      0
+     ],
+     [
+      "AggregatorHost",
+      11,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      8.8,
+      1.8,
+      0
+     ],
+     [
+      "svchost",
+      9.1,
+      1.8,
+      0
+     ],
+     [
+      "wininit",
+      10.1,
+      1.7,
+      16
+     ],
+     [
+      "svchost",
+      8.1,
+      1.7,
+      0
+     ],
+     [
+      "svchost",
+      14.4,
+      1.7,
+      0
+     ],
+     [
+      "conhost",
+      10.5,
+      1.7,
+      0
+     ],
+     [
+      "fontdrvhost",
+      5.3,
+      1.6,
+      0
+     ],
+     [
+      "svchost",
+      7.3,
+      1.6,
+      0
+     ],
+     [
+      "svchost",
+      8.4,
+      1.5,
+      0
+     ],
+     [
+      "svchost",
+      9.3,
+      1.5,
+      0
+     ],
+     [
+      "fontdrvhost",
+      4.9,
+      1.4,
+      0
+     ],
+     [
+      "taskhostw",
+      9.2,
+      1.4,
+      0
+     ],
+     [
+      "svchost",
+      7.7,
+      1.4,
+      0
+     ],
+     [
+      "svchost",
+      7.5,
+      1.4,
+      0
+     ],
+     [
+      "DefenderAiPlatformHost",
+      6.7,
+      1.2,
+      16
+     ],
+     [
+      "DefenderSessionHelper",
+      5.6,
+      1.1,
+      0
+     ],
+     [
+      "smss",
+      1.6,
+      1.1,
+      0
+     ],
+     [
+      "wlms",
+      4.8,
+      0.8,
+      0
+     ],
+     [
+      "Idle",
+      0,
+      0.1,
+      null
+     ],
+     [
+      "Memory Compression",
+      0,
+      0,
+      0
+     ],
+     [
+      "System",
+      0.2,
+      0,
+      359
+     ]
+    ]
+   },
+   "carga": {
+    "em_primeiro_plano": 1,
+    "memoria_latencia_ns": 144.015655,
+    "memoria_latencia_min_ns": 129.6662,
+    "memoria_copia_gbs": 33.964053,
+    "em_primeiro_plano_fim": 1
+   },
+   "estado": {
+    "boot": [
+     {
+      "quando": "2026-12-29T11:37:50",
+      "BootTime": "24514",
+      "MainPathBootTime": "9514",
+      "BootUserProfileProcessingTime": "368",
+      "BootExplorerInitTime": "5092",
+      "BootNumStartupApps": "4",
+      "BootPostBootTime": "15000"
+     }
+    ],
+    "ligou": "2026-12-29T11:36:09",
+    "servicos_ativos": 78,
+    "servicos_total": 272,
+    "servicos_ativos_nomes": [
+     "AppIDSvc",
+     "Appinfo",
+     "AppXSvc",
+     "AudioEndpointBuilder",
+     "Audiosrv",
+     "BFE",
+     "BrokerInfrastructure",
+     "camsvc",
+     "cbdhsvc_3566d",
+     "CDPSvc",
+     "CDPUserSvc_3566d",
+     "ClipSVC",
+     "CoreMessagingRegistrar",
+     "CryptSvc",
+     "DcomLaunch",
+     "Dhcp",
+     "DiagTrack",
+     "DispBrokerDesktopSvc",
+     "Dnscache",
+     "DoSvc",
+     "DPS",
+     "DusmSvc",
+     "EventLog",
+     "EventSystem",
+     "FontCache",
+     "gpsvc",
+     "InventorySvc",
+     "iphlpsvc",
+     "KeyIso",
+     "LanmanServer",
+     "LanmanWorkstation",
+     "lmhosts",
+     "LSM",
+     "MDCoreSvc",
+     "mpssvc",
+     "NcbService",
+     "netprofm",
+     "nsi",
+     "PcaSvc",
+     "PlugPlay",
+     "Power",
+     "ProfSvc",
+     "QEMU-GA",
+     "RmSvc",
+     "RpcEptMapper",
+     "RpcSs",
+     "SamSs",
+     "Schedule",
+     "SecurityHealthService",
+     "SENS",
+     "ShellHWDetection",
+     "Spooler",
+     "StateRepository",
+     "StorSvc",
+     "SysMain",
+     "SystemEventsBroker",
+     "TextInputManagementService",
+     "Themes",
+     "TimeBrokerSvc",
+     "TokenBroker",
+     "TrkWks",
+     "UdkUserSvc_3566d",
+     "UserManager",
+     "UsoSvc",
+     "Wcmsvc",
+     "WdNisSvc",
+     "webthreatdefsvc",
+     "webthreatdefusersvc_3566d",
+     "whesvc",
+     "WinDefend",
+     "WinHttpAutoProxySvc",
+     "Winmgmt",
+     "WLMS",
+     "WpnService",
+     "WpnUserService_3566d",
+     "WSAIFabricSvc",
+     "wscsvc",
+     "WSearch"
+    ],
+    "disco_livre_gb": 54.88,
+    "disco_usado_gb": 23.977
+   },
+   "desligar_s": 3.1043624877929688,
+   "desligar_forcado": false
+  },
+  {
+   "braco": "webview",
+   "rodada": 4,
+   "agente_s": 9.408858299255371,
+   "explorer_s": 8.89,
+   "cpu_host_ate_medir_s": 105.32,
+   "disco_ate_medir": {
+    "rd_bytes": 1054162944,
+    "wr_bytes": 47921152,
+    "rd_operations": 49003,
+    "wr_operations": 3754
+   },
+   "cpu_host_repouso_pct": 4.41573144678714,
+   "repouso": {
+    "ligado_ha_s": 297.234,
+    "janela_s": 60.237397,
+    "cpu_pct": 3.0869,
+    "ram_total_mb": 8185.699219,
+    "ram_uso_mb": 1702.195052,
+    "ram_uso_min_mb": 1676.972656,
+    "ram_uso_max_mb": 1719.328125,
+    "commit_mb": 1416.912435,
+    "cache_mb": 765.286133,
+    "pool_paginado_mb": 103.602018,
+    "pool_nao_paginado_mb": 71.311003,
+    "handles": 39507.133333,
+    "processos": 107.7,
+    "threads": 1100.433333,
+    "trocas_contexto_s": 663.524685,
+    "dpc_s": 138.003971,
+    "interrupcoes_s": 2406.976509,
+    "tempo_dpc_pct": 0.097271,
+    "tempo_interrupcao_pct": 1.258043,
+    "mem_livre_mb": 5752.605469,
+    "mem_modificada_mb": 87.636719,
+    "mem_espera_mb": 724.351563,
+    "timer_atual_ms": 15.625,
+    "lista": [
+     [
+      "MsMpEng",
+      236.9,
+      276,
+      953
+     ],
+     [
+      "SearchHost",
+      183.4,
+      84.9,
+      0
+     ],
+     [
+      "StartMenuExperienceHost",
+      126.4,
+      53.1,
+      16
+     ],
+     [
+      "dwm",
+      77.1,
+      43.6,
+      344
+     ],
+     [
+      "explorer",
+      154,
+      34.1,
+      281
+     ],
+     [
+      "OneDrive",
+      75.5,
+      24.6,
+      31
+     ],
+     [
+      "svchost",
+      49.1,
+      18.9,
+      0
+     ],
+     [
+      "svchost",
+      21.5,
+      15.7,
+      0
+     ],
+     [
+      "ShellExperienceHost",
+      73.7,
+      14.3,
+      500
+     ],
+     [
+      "svchost",
+      24.9,
+      13.1,
+      63
+     ],
+     [
+      "medidor",
+      15.6,
+      12.2,
+      0
+     ],
+     [
+      "svchost",
+      24.2,
+      10.3,
+      0
+     ],
+     [
+      "svchost",
+      20.8,
+      8.9,
+      0
+     ],
+     [
+      "MpDefenderCoreService",
+      23.9,
+      8.6,
+      0
+     ],
+     [
+      "CrossDeviceResume",
+      47.3,
+      8.5,
+      0
+     ],
+     [
+      "svchost",
+      41.1,
+      8.1,
+      47
+     ],
+     [
+      "svchost",
+      32.6,
+      7.8,
+      31
+     ],
+     [
+      "SecurityHealthService",
+      26,
+      7.8,
+      0
+     ],
+     [
+      "SearchIndexer",
+      21,
+      7.7,
+      0
+     ],
+     [
+      "svchost",
+      16.2,
+      7.6,
+      31
+     ],
+     [
+      "sihost",
+      50.1,
+      7.3,
+      16
+     ],
+     [
+      "svchost",
+      17,
+      6.7,
+      0
+     ],
+     [
+      "svchost",
+      20.4,
+      6.6,
+      0
+     ],
+     [
+      "ShellHost",
+      40.7,
+      6.5,
+      0
+     ],
+     [
+      "audiodg",
+      15.5,
+      6.3,
+      78
+     ],
+     [
+      "RuntimeBroker",
+      41,
+      6,
+      0
+     ],
+     [
+      "svchost",
+      16.7,
+      5.9,
+      0
+     ],
+     [
+      "spoolsv",
+      20.8,
+      5.5,
+      0
+     ],
+     [
+      "dllhost",
+      17,
+      5.3,
+      0
+     ],
+     [
+      "lsass",
+      23.9,
+      5.2,
+      47
+     ],
+     [
+      "svchost",
+      24,
+      5.2,
+      0
+     ],
+     [
+      "svchost",
+      15.5,
+      5,
+      203
+     ],
+     [
+      "ctfmon",
+      27.1,
+      4.9,
+      31
+     ],
+     [
+      "Registry",
+      59.9,
+      4.7,
+      0
+     ],
+     [
+      "svchost",
+      20.9,
+      4.6,
+      16
+     ],
+     [
+      "svchost",
+      22.1,
+      4.4,
+      16
+     ],
+     [
+      "services",
+      11.2,
+      4.2,
+      16
+     ],
+     [
+      "RuntimeBroker",
+      29.9,
+      4.2,
+      172
+     ],
+     [
+      "taskhostw",
+      16.5,
+      4.1,
+      0
+     ],
+     [
+      "svchost",
+      17.7,
+      4.1,
+      0
+     ],
+     [
+      "svchost",
+      28.5,
+      3.9,
+      0
+     ],
+     [
+      "NisSrv",
+      12.8,
+      3.9,
+      0
+     ],
+     [
+      "svchost",
+      12.9,
+      3.6,
+      0
+     ],
+     [
+      "svchost",
+      26,
+      3.4,
+      31
+     ],
+     [
+      "svchost",
+      18.6,
+      3.3,
+      0
+     ],
+     [
+      "svchost",
+      20.7,
+      3.3,
+      16
+     ],
+     [
+      "svchost",
+      14.4,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      13.7,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      15.3,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      8.9,
+      2.9,
+      0
+     ],
+     [
+      "svchost",
+      13,
+      2.9,
+      0
+     ],
+     [
+      "svchost",
+      15.7,
+      2.8,
+      31
+     ],
+     [
+      "svchost",
+      11.1,
+      2.8,
+      0
+     ],
+     [
+      "MicrosoftEdgeUpdate",
+      2.8,
+      2.8,
+      0
+     ],
+     [
+      "svchost",
+      15.3,
+      2.7,
+      0
+     ],
+     [
+      "smartscreen",
+      12.9,
+      2.7,
+      0
+     ],
+     [
+      "winlogon",
+      16.3,
+      2.6,
+      0
+     ],
+     [
+      "svchost",
+      13.2,
+      2.6,
+      0
+     ],
+     [
+      "svchost",
+      13.4,
+      2.6,
+      0
+     ],
+     [
+      "qemu-ga",
+      13.1,
+      2.6,
+      16
+     ],
+     [
+      "svchost",
+      18.5,
+      2.5,
+      359
+     ],
+     [
+      "svchost",
+      14.1,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      13.3,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      9.9,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      12.3,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      11.4,
+      2.4,
+      31
+     ],
+     [
+      "svchost",
+      16.5,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      10.5,
+      2.3,
+      0
+     ],
+     [
+      "WmiPrvSE",
+      12.1,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      13.1,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      2.1,
+      31
+     ],
+     [
+      "svchost",
+      10.8,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      13.4,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      11.6,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      11.4,
+      2,
+      0
+     ],
+     [
+      "csrss",
+      7.3,
+      2,
+      16
+     ],
+     [
+      "svchost",
+      11.4,
+      2,
+      0
+     ],
+     [
+      "csrss",
+      7.1,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      10.1,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      10,
+      1.9,
+      0
+     ],
+     [
+      "SecurityHealthSystray",
+      13.2,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10.6,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10,
+      1.9,
+      63
+     ],
+     [
+      "svchost",
+      10.8,
+      1.9,
+      0
+     ],
+     [
+      "AggregatorHost",
+      10.9,
+      1.8,
+      16
+     ],
+     [
+      "svchost",
+      8.8,
+      1.8,
+      0
+     ],
+     [
+      "svchost",
+      9.1,
+      1.8,
+      0
+     ],
+     [
+      "wininit",
+      10.1,
+      1.8,
+      0
+     ],
+     [
+      "svchost",
+      14.4,
+      1.7,
+      0
+     ],
+     [
+      "svchost",
+      8.1,
+      1.7,
+      0
+     ],
+     [
+      "conhost",
+      10.5,
+      1.7,
+      0
+     ],
+     [
+      "svchost",
+      8.5,
+      1.6,
+      0
+     ],
+     [
+      "fontdrvhost",
+      5.2,
+      1.6,
+      0
+     ],
+     [
+      "svchost",
+      9.3,
+      1.5,
+      0
+     ],
+     [
+      "svchost",
+      7.3,
+      1.5,
+      0
+     ],
+     [
+      "fontdrvhost",
+      4.9,
+      1.4,
+      0
+     ],
+     [
+      "taskhostw",
+      9.2,
+      1.4,
+      0
+     ],
+     [
+      "svchost",
+      7.7,
+      1.4,
+      16
+     ],
+     [
+      "svchost",
+      7.5,
+      1.4,
+      0
+     ],
+     [
+      "DefenderAiPlatformHost",
+      6.7,
+      1.2,
+      0
+     ],
+     [
+      "DefenderSessionHelper",
+      5.6,
+      1.1,
+      0
+     ],
+     [
+      "smss",
+      1.6,
+      1.1,
+      0
+     ],
+     [
+      "wlms",
+      4.8,
+      0.8,
+      0
+     ],
+     [
+      "Idle",
+      0,
+      0.1,
+      null
+     ],
+     [
+      "Memory Compression",
+      0,
+      0,
+      0
+     ],
+     [
+      "System",
+      0.2,
+      0,
+      172
+     ]
+    ]
+   },
+   "carga": {
+    "em_primeiro_plano": 1,
+    "memoria_latencia_ns": 146.835605,
+    "memoria_latencia_min_ns": 128.18305,
+    "memoria_copia_gbs": 33.217003,
+    "em_primeiro_plano_fim": 1
+   },
+   "estado": {
+    "boot": [
+     {
+      "quando": "2026-12-29T11:44:12",
+      "BootTime": "24084",
+      "MainPathBootTime": "8784",
+      "BootUserProfileProcessingTime": "372",
+      "BootExplorerInitTime": "4917",
+      "BootNumStartupApps": "4",
+      "BootPostBootTime": "15300"
+     }
+    ],
+    "ligou": "2026-12-29T11:42:31",
+    "servicos_ativos": 78,
+    "servicos_total": 272,
+    "servicos_ativos_nomes": [
+     "AppIDSvc",
+     "Appinfo",
+     "AppXSvc",
+     "AudioEndpointBuilder",
+     "Audiosrv",
+     "BFE",
+     "BrokerInfrastructure",
+     "camsvc",
+     "cbdhsvc_35ac5",
+     "CDPSvc",
+     "CDPUserSvc_35ac5",
+     "ClipSVC",
+     "CoreMessagingRegistrar",
+     "CryptSvc",
+     "DcomLaunch",
+     "Dhcp",
+     "DiagTrack",
+     "DispBrokerDesktopSvc",
+     "Dnscache",
+     "DoSvc",
+     "DPS",
+     "DusmSvc",
+     "EventLog",
+     "EventSystem",
+     "FontCache",
+     "gpsvc",
+     "InventorySvc",
+     "iphlpsvc",
+     "KeyIso",
+     "LanmanServer",
+     "LanmanWorkstation",
+     "lmhosts",
+     "LSM",
+     "MDCoreSvc",
+     "mpssvc",
+     "NcbService",
+     "netprofm",
+     "nsi",
+     "PcaSvc",
+     "PlugPlay",
+     "Power",
+     "ProfSvc",
+     "QEMU-GA",
+     "RmSvc",
+     "RpcEptMapper",
+     "RpcSs",
+     "SamSs",
+     "Schedule",
+     "SecurityHealthService",
+     "SENS",
+     "ShellHWDetection",
+     "Spooler",
+     "StateRepository",
+     "StorSvc",
+     "SysMain",
+     "SystemEventsBroker",
+     "TextInputManagementService",
+     "Themes",
+     "TimeBrokerSvc",
+     "TokenBroker",
+     "TrkWks",
+     "UdkUserSvc_35ac5",
+     "UserManager",
+     "UsoSvc",
+     "Wcmsvc",
+     "WdNisSvc",
+     "webthreatdefsvc",
+     "webthreatdefusersvc_35ac5",
+     "whesvc",
+     "WinDefend",
+     "WinHttpAutoProxySvc",
+     "Winmgmt",
+     "WLMS",
+     "WpnService",
+     "WpnUserService_35ac5",
+     "WSAIFabricSvc",
+     "wscsvc",
+     "WSearch"
+    ],
+    "disco_livre_gb": 54.879,
+    "disco_usado_gb": 23.977
+   },
+   "desligar_s": 2.905261516571045,
+   "desligar_forcado": false
+  },
+  {
+   "braco": "controle",
+   "rodada": 4,
+   "agente_s": 9.319155216217041,
+   "explorer_s": 9.01,
+   "cpu_host_ate_medir_s": 112.77,
+   "disco_ate_medir": {
+    "rd_bytes": 1347295232,
+    "wr_bytes": 53532672,
+    "rd_operations": 50209,
+    "wr_operations": 4339
+   },
+   "cpu_host_repouso_pct": 4.204154314290953,
+   "repouso": {
+    "ligado_ha_s": 297.265,
+    "janela_s": 60.236008,
+    "cpu_pct": 2.879004,
+    "ram_total_mb": 8185.699219,
+    "ram_uso_mb": 1825.947135,
+    "ram_uso_min_mb": 1793.070313,
+    "ram_uso_max_mb": 1839.761719,
+    "commit_mb": 1492.047917,
+    "cache_mb": 1064.848958,
+    "pool_paginado_mb": 108.156576,
+    "pool_nao_paginado_mb": 75.190104,
+    "handles": 41755.65,
+    "processos": 112.783333,
+    "threads": 1219.716667,
+    "trocas_contexto_s": 679.593514,
+    "dpc_s": 144.14966,
+    "interrupcoes_s": 2405.670728,
+    "tempo_dpc_pct": 0.051879,
+    "tempo_interrupcao_pct": 1.076495,
+    "mem_livre_mb": 5330.8125,
+    "mem_modificada_mb": 81.636719,
+    "mem_espera_mb": 1021.863281,
+    "timer_atual_ms": 15.625,
+    "lista": [
+     [
+      "MsMpEng",
+      241.7,
+      274.1,
+      750
+     ],
+     [
+      "StartMenuExperienceHost",
+      125.6,
+      52.5,
+      16
+     ],
+     [
+      "msedgewebview2",
+      90.8,
+      44.9,
+      0
+     ],
+     [
+      "dwm",
+      77.1,
+      41,
+      594
+     ],
+     [
+      "explorer",
+      154,
+      34,
+      188
+     ],
+     [
+      "msedgewebview2",
+      113.7,
+      30.5,
+      16
+     ],
+     [
+      "SearchHost",
+      109.2,
+      29.2,
+      16
+     ],
+     [
+      "OneDrive",
+      75.8,
+      24.8,
+      78
+     ],
+     [
+      "svchost",
+      49.2,
+      19.1,
+      0
+     ],
+     [
+      "svchost",
+      28.7,
+      17,
+      141
+     ],
+     [
+      "svchost",
+      21.5,
+      15.7,
+      16
+     ],
+     [
+      "msedgewebview2",
+      36.6,
+      14.4,
+      0
+     ],
+     [
+      "ShellExperienceHost",
+      73.8,
+      14.4,
+      391
+     ],
+     [
+      "medidor",
+      15.6,
+      12.3,
+      63
+     ],
+     [
+      "msedgewebview2",
+      34.8,
+      10.3,
+      0
+     ],
+     [
+      "svchost",
+      24.1,
+      10.2,
+      16
+     ],
+     [
+      "svchost",
+      20.8,
+      9,
+      0
+     ],
+     [
+      "MpDefenderCoreService",
+      24,
+      8.7,
+      0
+     ],
+     [
+      "CrossDeviceResume",
+      47.3,
+      8.5,
+      0
+     ],
+     [
+      "svchost",
+      41.1,
+      8.1,
+      16
+     ],
+     [
+      "SecurityHealthService",
+      25.9,
+      7.9,
+      0
+     ],
+     [
+      "SearchIndexer",
+      21.5,
+      7.7,
+      0
+     ],
+     [
+      "svchost",
+      32.6,
+      7.7,
+      31
+     ],
+     [
+      "svchost",
+      15.8,
+      7.4,
+      0
+     ],
+     [
+      "sihost",
+      50.1,
+      7.3,
+      16
+     ],
+     [
+      "msedgewebview2",
+      19.9,
+      7.1,
+      0
+     ],
+     [
+      "svchost",
+      20.5,
+      6.7,
+      0
+     ],
+     [
+      "svchost",
+      17,
+      6.6,
+      0
+     ],
+     [
+      "ShellHost",
+      40.7,
+      6.5,
+      0
+     ],
+     [
+      "audiodg",
+      15.6,
+      6.4,
+      94
+     ],
+     [
+      "RuntimeBroker",
+      42,
+      5.9,
+      0
+     ],
+     [
+      "svchost",
+      16.6,
+      5.9,
+      0
+     ],
+     [
+      "spoolsv",
+      20.8,
+      5.5,
+      0
+     ],
+     [
+      "svchost",
+      24,
+      5.2,
+      0
+     ],
+     [
+      "lsass",
+      23.9,
+      5.1,
+      31
+     ],
+     [
+      "svchost",
+      15,
+      5,
+      78
+     ],
+     [
+      "ctfmon",
+      27.1,
+      4.9,
+      47
+     ],
+     [
+      "Registry",
+      59.9,
+      4.7,
+      0
+     ],
+     [
+      "svchost",
+      20.8,
+      4.6,
+      0
+     ],
+     [
+      "svchost",
+      22.2,
+      4.5,
+      0
+     ],
+     [
+      "services",
+      11.2,
+      4.3,
+      16
+     ],
+     [
+      "svchost",
+      17.9,
+      4.2,
+      16
+     ],
+     [
+      "RuntimeBroker",
+      29.9,
+      4.2,
+      203
+     ],
+     [
+      "taskhostw",
+      16.4,
+      4,
+      0
+     ],
+     [
+      "svchost",
+      28.5,
+      3.9,
+      0
+     ],
+     [
+      "NisSrv",
+      12.8,
+      3.9,
+      0
+     ],
+     [
+      "svchost",
+      13,
+      3.7,
+      0
+     ],
+     [
+      "svchost",
+      26.1,
+      3.5,
+      0
+     ],
+     [
+      "svchost",
+      21.3,
+      3.4,
+      0
+     ],
+     [
+      "svchost",
+      18.6,
+      3.2,
+      63
+     ],
+     [
+      "svchost",
+      13.6,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      15.4,
+      3,
+      0
+     ],
+     [
+      "msedgewebview2",
+      12.8,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      16.3,
+      3,
+      63
+     ],
+     [
+      "svchost",
+      14.4,
+      2.9,
+      0
+     ],
+     [
+      "svchost",
+      13.1,
+      2.9,
+      0
+     ],
+     [
+      "svchost",
+      8.9,
+      2.9,
+      0
+     ],
+     [
+      "svchost",
+      11.2,
+      2.9,
+      0
+     ],
+     [
+      "MicrosoftEdgeUpdate",
+      2.7,
+      2.8,
+      0
+     ],
+     [
+      "smartscreen",
+      12.9,
+      2.7,
+      0
+     ],
+     [
+      "svchost",
+      15.3,
+      2.7,
+      0
+     ],
+     [
+      "svchost",
+      13.2,
+      2.6,
+      16
+     ],
+     [
+      "svchost",
+      13.3,
+      2.6,
+      0
+     ],
+     [
+      "qemu-ga",
+      13.1,
+      2.6,
+      0
+     ],
+     [
+      "winlogon",
+      16.3,
+      2.6,
+      0
+     ],
+     [
+      "svchost",
+      14.2,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      13.3,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      18.5,
+      2.5,
+      328
+     ],
+     [
+      "svchost",
+      11.1,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      12.3,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      9.9,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      11.5,
+      2.4,
+      31
+     ],
+     [
+      "svchost",
+      16.5,
+      2.3,
+      0
+     ],
+     [
+      "WmiPrvSE",
+      12.1,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      10.5,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      13.1,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      2.1,
+      0
+     ],
+     [
+      "csrss",
+      7.3,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      11.6,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      13.4,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      10.6,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      11.4,
+      1.9,
+      0
+     ],
+     [
+      "SecurityHealthSystray",
+      13.2,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      11.3,
+      1.9,
+      16
+     ],
+     [
+      "svchost",
+      9.9,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10,
+      1.9,
+      16
+     ],
+     [
+      "AggregatorHost",
+      10.9,
+      1.9,
+      0
+     ],
+     [
+      "csrss",
+      7,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      1.8,
+      0
+     ],
+     [
+      "svchost",
+      8.8,
+      1.8,
+      0
+     ],
+     [
+      "wininit",
+      10,
+      1.7,
+      0
+     ],
+     [
+      "svchost",
+      14.5,
+      1.7,
+      0
+     ],
+     [
+      "svchost",
+      9,
+      1.7,
+      0
+     ],
+     [
+      "svchost",
+      8.1,
+      1.7,
+      0
+     ],
+     [
+      "conhost",
+      10.5,
+      1.7,
+      16
+     ],
+     [
+      "svchost",
+      8.5,
+      1.6,
+      0
+     ],
+     [
+      "svchost",
+      7.3,
+      1.6,
+      0
+     ],
+     [
+      "fontdrvhost",
+      5.2,
+      1.6,
+      0
+     ],
+     [
+      "svchost",
+      9.3,
+      1.5,
+      0
+     ],
+     [
+      "fontdrvhost",
+      4.9,
+      1.4,
+      0
+     ],
+     [
+      "taskhostw",
+      9.2,
+      1.4,
+      0
+     ],
+     [
+      "svchost",
+      7.8,
+      1.4,
+      0
+     ],
+     [
+      "svchost",
+      7.5,
+      1.4,
+      0
+     ],
+     [
+      "DefenderAiPlatformHost",
+      6.8,
+      1.2,
+      0
+     ],
+     [
+      "DefenderSessionHelper",
+      5.6,
+      1.1,
+      0
+     ],
+     [
+      "smss",
+      1.6,
+      1.1,
+      0
+     ],
+     [
+      "wlms",
+      4.8,
+      0.8,
+      0
+     ],
+     [
+      "Idle",
+      0,
+      0.1,
+      null
+     ],
+     [
+      "System",
+      0.2,
+      0,
+      281
+     ],
+     [
+      "Memory Compression",
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "carga": {
+    "em_primeiro_plano": 1,
+    "memoria_latencia_ns": 147.109195,
+    "memoria_latencia_min_ns": 131.032325,
+    "memoria_copia_gbs": 28.012849,
+    "em_primeiro_plano_fim": 1
+   },
+   "estado": {
+    "boot": [
+     {
+      "quando": "2026-12-29T11:50:34",
+      "BootTime": "25917",
+      "MainPathBootTime": "9017",
+      "BootUserProfileProcessingTime": "390",
+      "BootExplorerInitTime": "5088",
+      "BootNumStartupApps": "4",
+      "BootPostBootTime": "16900"
+     }
+    ],
+    "ligou": "2026-12-29T11:48:53",
+    "servicos_ativos": 78,
+    "servicos_total": 272,
+    "servicos_ativos_nomes": [
+     "AppIDSvc",
+     "Appinfo",
+     "AppXSvc",
+     "AudioEndpointBuilder",
+     "Audiosrv",
+     "BFE",
+     "BrokerInfrastructure",
+     "camsvc",
+     "cbdhsvc_34792",
+     "CDPSvc",
+     "CDPUserSvc_34792",
+     "ClipSVC",
+     "CoreMessagingRegistrar",
+     "CryptSvc",
+     "DcomLaunch",
+     "Dhcp",
+     "DiagTrack",
+     "DispBrokerDesktopSvc",
+     "Dnscache",
+     "DoSvc",
+     "DPS",
+     "DusmSvc",
+     "EventLog",
+     "EventSystem",
+     "FontCache",
+     "gpsvc",
+     "InventorySvc",
+     "iphlpsvc",
+     "KeyIso",
+     "LanmanServer",
+     "LanmanWorkstation",
+     "lmhosts",
+     "LSM",
+     "MDCoreSvc",
+     "mpssvc",
+     "NcbService",
+     "netprofm",
+     "nsi",
+     "PcaSvc",
+     "PlugPlay",
+     "Power",
+     "ProfSvc",
+     "QEMU-GA",
+     "RmSvc",
+     "RpcEptMapper",
+     "RpcSs",
+     "SamSs",
+     "Schedule",
+     "SecurityHealthService",
+     "SENS",
+     "ShellHWDetection",
+     "Spooler",
+     "StateRepository",
+     "StorSvc",
+     "SysMain",
+     "SystemEventsBroker",
+     "TextInputManagementService",
+     "Themes",
+     "TimeBrokerSvc",
+     "TokenBroker",
+     "TrkWks",
+     "UdkUserSvc_34792",
+     "UserManager",
+     "UsoSvc",
+     "Wcmsvc",
+     "WdNisSvc",
+     "webthreatdefsvc",
+     "webthreatdefusersvc_34792",
+     "whesvc",
+     "WinDefend",
+     "WinHttpAutoProxySvc",
+     "Winmgmt",
+     "WLMS",
+     "WpnService",
+     "WpnUserService_34792",
+     "WSAIFabricSvc",
+     "wscsvc",
+     "WSearch"
+    ],
+    "disco_livre_gb": 54.886,
+    "disco_usado_gb": 23.971
+   },
+   "desligar_s": 2.9039371013641357,
+   "desligar_forcado": false
+  },
+  {
+   "braco": "controle",
+   "rodada": 5,
+   "agente_s": 9.399989604949951,
+   "explorer_s": 8.85,
+   "cpu_host_ate_medir_s": 112.04,
+   "disco_ate_medir": {
+    "rd_bytes": 1350819840,
+    "wr_bytes": 46243840,
+    "rd_operations": 50189,
+    "wr_operations": 3261
+   },
+   "cpu_host_repouso_pct": 4.4082074741424675,
+   "repouso": {
+    "ligado_ha_s": 297.234,
+    "janela_s": 60.349551,
+    "cpu_pct": 2.880632,
+    "ram_total_mb": 8185.699219,
+    "ram_uso_mb": 1828.154102,
+    "ram_uso_min_mb": 1793.757813,
+    "ram_uso_max_mb": 1835.363281,
+    "commit_mb": 1490.127474,
+    "cache_mb": 1065.20638,
+    "pool_paginado_mb": 107.385352,
+    "pool_nao_paginado_mb": 72.228646,
+    "handles": 42199.133333,
+    "processos": 113.45,
+    "threads": 1257.433333,
+    "trocas_contexto_s": 701.877628,
+    "dpc_s": 145.021791,
+    "interrupcoes_s": 2416.43884,
+    "tempo_dpc_pct": 0.064727,
+    "tempo_interrupcao_pct": 1.132724,
+    "mem_livre_mb": 5329.496094,
+    "mem_modificada_mb": 98.886719,
+    "mem_espera_mb": 1021.972656,
+    "timer_atual_ms": 15.625,
+    "lista": [
+     [
+      "MsMpEng",
+      228.2,
+      280.7,
+      828
+     ],
+     [
+      "StartMenuExperienceHost",
+      126.2,
+      52.9,
+      0
+     ],
+     [
+      "msedgewebview2",
+      90.6,
+      44.7,
+      0
+     ],
+     [
+      "dwm",
+      72,
+      33.5,
+      94
+     ],
+     [
+      "explorer",
+      149.9,
+      33.2,
+      234
+     ],
+     [
+      "SearchHost",
+      109.4,
+      30.5,
+      0
+     ],
+     [
+      "msedgewebview2",
+      113.4,
+      30.3,
+      47
+     ],
+     [
+      "OneDrive",
+      75.5,
+      24.7,
+      78
+     ],
+     [
+      "svchost",
+      50.7,
+      19.5,
+      47
+     ],
+     [
+      "svchost",
+      21.7,
+      15.9,
+      0
+     ],
+     [
+      "msedgewebview2",
+      36.5,
+      14.5,
+      0
+     ],
+     [
+      "ShellExperienceHost",
+      73.7,
+      14.3,
+      438
+     ],
+     [
+      "svchost",
+      24.1,
+      12.4,
+      78
+     ],
+     [
+      "medidor",
+      15.5,
+      12.1,
+      0
+     ],
+     [
+      "msedgewebview2",
+      34.9,
+      10.3,
+      0
+     ],
+     [
+      "svchost",
+      24.2,
+      10.2,
+      0
+     ],
+     [
+      "MpDefenderCoreService",
+      24.1,
+      8.8,
+      16
+     ],
+     [
+      "svchost",
+      20.7,
+      8.8,
+      0
+     ],
+     [
+      "CrossDeviceResume",
+      47.3,
+      8.5,
+      0
+     ],
+     [
+      "msedgewebview2",
+      20.1,
+      8.1,
+      0
+     ],
+     [
+      "svchost",
+      32.9,
+      8.1,
+      47
+     ],
+     [
+      "svchost",
+      41.1,
+      8.1,
+      78
+     ],
+     [
+      "SecurityHealthService",
+      27.5,
+      7.9,
+      0
+     ],
+     [
+      "svchost",
+      16.3,
+      7.7,
+      31
+     ],
+     [
+      "SearchIndexer",
+      21,
+      7.7,
+      31
+     ],
+     [
+      "sihost",
+      48.6,
+      7.2,
+      31
+     ],
+     [
+      "svchost",
+      17,
+      6.7,
+      0
+     ],
+     [
+      "svchost",
+      20.4,
+      6.6,
+      0
+     ],
+     [
+      "ShellHost",
+      40.8,
+      6.6,
+      0
+     ],
+     [
+      "audiodg",
+      15.6,
+      6.4,
+      63
+     ],
+     [
+      "svchost",
+      16.9,
+      6.2,
+      47
+     ],
+     [
+      "RuntimeBroker",
+      42.1,
+      6.1,
+      0
+     ],
+     [
+      "spoolsv",
+      20.8,
+      5.5,
+      0
+     ],
+     [
+      "svchost",
+      24.1,
+      5.3,
+      16
+     ],
+     [
+      "lsass",
+      24,
+      5.3,
+      47
+     ],
+     [
+      "svchost",
+      15.6,
+      5.1,
+      78
+     ],
+     [
+      "ctfmon",
+      27.3,
+      5.1,
+      16
+     ],
+     [
+      "Registry",
+      60.6,
+      4.9,
+      0
+     ],
+     [
+      "svchost",
+      20.9,
+      4.7,
+      0
+     ],
+     [
+      "svchost",
+      22.2,
+      4.5,
+      16
+     ],
+     [
+      "services",
+      11.3,
+      4.5,
+      0
+     ],
+     [
+      "svchost",
+      18,
+      4.3,
+      16
+     ],
+     [
+      "RuntimeBroker",
+      29.9,
+      4.2,
+      203
+     ],
+     [
+      "taskhostw",
+      16.3,
+      4,
+      31
+     ],
+     [
+      "NisSrv",
+      12.8,
+      3.9,
+      0
+     ],
+     [
+      "svchost",
+      28.4,
+      3.8,
+      0
+     ],
+     [
+      "svchost",
+      13,
+      3.7,
+      16
+     ],
+     [
+      "svchost",
+      26,
+      3.5,
+      0
+     ],
+     [
+      "svchost",
+      18.6,
+      3.3,
+      31
+     ],
+     [
+      "svchost",
+      20.8,
+      3.3,
+      0
+     ],
+     [
+      "svchost",
+      21.3,
+      3.3,
+      0
+     ],
+     [
+      "svchost",
+      9,
+      3.1,
+      0
+     ],
+     [
+      "svchost",
+      15.4,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      13.6,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      16.3,
+      3,
+      47
+     ],
+     [
+      "msedgewebview2",
+      12.8,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      14.4,
+      2.9,
+      0
+     ],
+     [
+      "svchost",
+      13,
+      2.9,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.8,
+      16
+     ],
+     [
+      "MicrosoftEdgeUpdate",
+      2.8,
+      2.8,
+      0
+     ],
+     [
+      "smartscreen",
+      12.9,
+      2.7,
+      0
+     ],
+     [
+      "svchost",
+      13.2,
+      2.7,
+      0
+     ],
+     [
+      "svchost",
+      15.3,
+      2.7,
+      0
+     ],
+     [
+      "svchost",
+      13.4,
+      2.7,
+      0
+     ],
+     [
+      "winlogon",
+      16.3,
+      2.6,
+      0
+     ],
+     [
+      "svchost",
+      14.2,
+      2.6,
+      0
+     ],
+     [
+      "qemu-ga",
+      13.1,
+      2.5,
+      16
+     ],
+     [
+      "svchost",
+      18.5,
+      2.5,
+      375
+     ],
+     [
+      "svchost",
+      11.1,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      11.5,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      9.9,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      13.3,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      12.3,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      16.5,
+      2.3,
+      16
+     ],
+     [
+      "svchost",
+      13.1,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      10.5,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      2.1,
+      0
+     ],
+     [
+      "WmiPrvSE",
+      12,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      2,
+      0
+     ],
+     [
+      "csrss",
+      7.3,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      11.4,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      11.4,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      11.6,
+      2,
+      0
+     ],
+     [
+      "csrss",
+      7.1,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      13.4,
+      2,
+      0
+     ],
+     [
+      "SecurityHealthSystray",
+      13.3,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      10,
+      2,
+      31
+     ],
+     [
+      "svchost",
+      10.6,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      9.9,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10.9,
+      1.9,
+      0
+     ],
+     [
+      "AggregatorHost",
+      10.9,
+      1.8,
+      0
+     ],
+     [
+      "svchost",
+      8.8,
+      1.8,
+      0
+     ],
+     [
+      "svchost",
+      9.1,
+      1.8,
+      0
+     ],
+     [
+      "wininit",
+      10.1,
+      1.8,
+      16
+     ],
+     [
+      "conhost",
+      10.5,
+      1.7,
+      0
+     ],
+     [
+      "svchost",
+      8.1,
+      1.7,
+      0
+     ],
+     [
+      "svchost",
+      8.5,
+      1.6,
+      0
+     ],
+     [
+      "fontdrvhost",
+      5.3,
+      1.6,
+      0
+     ],
+     [
+      "svchost",
+      9.3,
+      1.5,
+      0
+     ],
+     [
+      "svchost",
+      7.3,
+      1.5,
+      0
+     ],
+     [
+      "taskhostw",
+      9.2,
+      1.4,
+      0
+     ],
+     [
+      "fontdrvhost",
+      4.9,
+      1.4,
+      0
+     ],
+     [
+      "svchost",
+      7.8,
+      1.4,
+      0
+     ],
+     [
+      "svchost",
+      7.5,
+      1.4,
+      0
+     ],
+     [
+      "DefenderAiPlatformHost",
+      6.8,
+      1.2,
+      0
+     ],
+     [
+      "smss",
+      1.6,
+      1.1,
+      0
+     ],
+     [
+      "DefenderSessionHelper",
+      5.6,
+      1.1,
+      0
+     ],
+     [
+      "wlms",
+      4.8,
+      0.8,
+      0
+     ],
+     [
+      "Idle",
+      0,
+      0.1,
+      null
+     ],
+     [
+      "Memory Compression",
+      0,
+      0,
+      0
+     ],
+     [
+      "System",
+      0.2,
+      0,
+      344
+     ]
+    ]
+   },
+   "carga": {
+    "em_primeiro_plano": 1,
+    "memoria_latencia_ns": 162.266505,
+    "memoria_latencia_min_ns": 154.115825,
+    "memoria_copia_gbs": 27.537679,
+    "em_primeiro_plano_fim": 1
+   },
+   "estado": {
+    "boot": [
+     {
+      "quando": "2026-12-29T11:56:55",
+      "BootTime": "25036",
+      "MainPathBootTime": "8736",
+      "BootUserProfileProcessingTime": "389",
+      "BootExplorerInitTime": "4766",
+      "BootNumStartupApps": "4",
+      "BootPostBootTime": "16300"
+     }
+    ],
+    "ligou": "2026-12-29T11:55:14",
+    "servicos_ativos": 78,
+    "servicos_total": 272,
+    "servicos_ativos_nomes": [
+     "AppIDSvc",
+     "Appinfo",
+     "AppXSvc",
+     "AudioEndpointBuilder",
+     "Audiosrv",
+     "BFE",
+     "BrokerInfrastructure",
+     "camsvc",
+     "cbdhsvc_353ae",
+     "CDPSvc",
+     "CDPUserSvc_353ae",
+     "ClipSVC",
+     "CoreMessagingRegistrar",
+     "CryptSvc",
+     "DcomLaunch",
+     "Dhcp",
+     "DiagTrack",
+     "DispBrokerDesktopSvc",
+     "Dnscache",
+     "DoSvc",
+     "DPS",
+     "DusmSvc",
+     "EventLog",
+     "EventSystem",
+     "FontCache",
+     "gpsvc",
+     "InventorySvc",
+     "iphlpsvc",
+     "KeyIso",
+     "LanmanServer",
+     "LanmanWorkstation",
+     "lmhosts",
+     "LSM",
+     "MDCoreSvc",
+     "mpssvc",
+     "NcbService",
+     "netprofm",
+     "nsi",
+     "PcaSvc",
+     "PlugPlay",
+     "Power",
+     "ProfSvc",
+     "QEMU-GA",
+     "RmSvc",
+     "RpcEptMapper",
+     "RpcSs",
+     "SamSs",
+     "Schedule",
+     "SecurityHealthService",
+     "SENS",
+     "ShellHWDetection",
+     "Spooler",
+     "StateRepository",
+     "StorSvc",
+     "SysMain",
+     "SystemEventsBroker",
+     "TextInputManagementService",
+     "Themes",
+     "TimeBrokerSvc",
+     "TokenBroker",
+     "TrkWks",
+     "UdkUserSvc_353ae",
+     "UserManager",
+     "UsoSvc",
+     "Wcmsvc",
+     "WdNisSvc",
+     "webthreatdefsvc",
+     "webthreatdefusersvc_353ae",
+     "whesvc",
+     "WinDefend",
+     "WinHttpAutoProxySvc",
+     "Winmgmt",
+     "WLMS",
+     "WpnService",
+     "WpnUserService_353ae",
+     "WSAIFabricSvc",
+     "wscsvc",
+     "WSearch"
+    ],
+    "disco_livre_gb": 54.884,
+    "disco_usado_gb": 23.972
+   },
+   "desligar_s": 3.0047972202301025,
+   "desligar_forcado": false
+  },
+  {
+   "braco": "webview",
+   "rodada": 5,
+   "agente_s": 9.692602396011353,
+   "explorer_s": 9.05,
+   "cpu_host_ate_medir_s": 107.55,
+   "disco_ate_medir": {
+    "rd_bytes": 1047692288,
+    "wr_bytes": 44567040,
+    "rd_operations": 48748,
+    "wr_operations": 3275
+   },
+   "cpu_host_repouso_pct": 5.315729218475715,
+   "repouso": {
+    "ligado_ha_s": 297.578,
+    "janela_s": 60.180079,
+    "cpu_pct": 2.725857,
+    "ram_total_mb": 8185.699219,
+    "ram_uso_mb": 1699.189388,
+    "ram_uso_min_mb": 1673.042969,
+    "ram_uso_max_mb": 1711.078125,
+    "commit_mb": 1400.95944,
+    "cache_mb": 759.675391,
+    "pool_paginado_mb": 102.667578,
+    "pool_nao_paginado_mb": 71.478385,
+    "handles": 39445.55,
+    "processos": 107.85,
+    "threads": 1106.866667,
+    "trocas_contexto_s": 661.547822,
+    "dpc_s": 137.78646,
+    "interrupcoes_s": 2409.451817,
+    "tempo_dpc_pct": 0.032455,
+    "tempo_interrupcao_pct": 1.083986,
+    "mem_livre_mb": 5764.257813,
+    "mem_modificada_mb": 81.238281,
+    "mem_espera_mb": 719.839844,
+    "timer_atual_ms": 15.625,
+    "lista": [
+     [
+      "MsMpEng",
+      242,
+      274.9,
+      969
+     ],
+     [
+      "SearchHost",
+      182.1,
+      82.8,
+      0
+     ],
+     [
+      "StartMenuExperienceHost",
+      126.3,
+      53.2,
+      0
+     ],
+     [
+      "explorer",
+      149.7,
+      33.5,
+      234
+     ],
+     [
+      "dwm",
+      71.4,
+      32.5,
+      109
+     ],
+     [
+      "OneDrive",
+      75.3,
+      24.6,
+      47
+     ],
+     [
+      "svchost",
+      49.1,
+      19,
+      16
+     ],
+     [
+      "svchost",
+      21.4,
+      15.5,
+      0
+     ],
+     [
+      "ShellExperienceHost",
+      73.7,
+      14.4,
+      453
+     ],
+     [
+      "svchost",
+      24.6,
+      12.9,
+      94
+     ],
+     [
+      "medidor",
+      15.5,
+      12.1,
+      0
+     ],
+     [
+      "svchost",
+      24.1,
+      10.1,
+      0
+     ],
+     [
+      "svchost",
+      21.2,
+      9.4,
+      0
+     ],
+     [
+      "MpDefenderCoreService",
+      24.1,
+      8.8,
+      0
+     ],
+     [
+      "CrossDeviceResume",
+      47.3,
+      8.5,
+      0
+     ],
+     [
+      "svchost",
+      41,
+      8,
+      78
+     ],
+     [
+      "SecurityHealthService",
+      25.9,
+      7.8,
+      0
+     ],
+     [
+      "SearchIndexer",
+      21.5,
+      7.7,
+      0
+     ],
+     [
+      "svchost",
+      32.5,
+      7.6,
+      16
+     ],
+     [
+      "svchost",
+      16,
+      7.6,
+      0
+     ],
+     [
+      "sihost",
+      48.5,
+      7.1,
+      47
+     ],
+     [
+      "svchost",
+      20.5,
+      6.7,
+      0
+     ],
+     [
+      "svchost",
+      17,
+      6.7,
+      0
+     ],
+     [
+      "ShellHost",
+      40.7,
+      6.5,
+      0
+     ],
+     [
+      "audiodg",
+      15.6,
+      6.4,
+      94
+     ],
+     [
+      "svchost",
+      16.8,
+      6,
+      0
+     ],
+     [
+      "RuntimeBroker",
+      40.9,
+      5.9,
+      0
+     ],
+     [
+      "dllhost",
+      16.9,
+      5.6,
+      0
+     ],
+     [
+      "spoolsv",
+      20.8,
+      5.5,
+      0
+     ],
+     [
+      "svchost",
+      24.1,
+      5.3,
+      0
+     ],
+     [
+      "lsass",
+      23.9,
+      5.1,
+      16
+     ],
+     [
+      "svchost",
+      15,
+      5,
+      156
+     ],
+     [
+      "ctfmon",
+      27.1,
+      4.9,
+      16
+     ],
+     [
+      "Registry",
+      60.3,
+      4.7,
+      0
+     ],
+     [
+      "svchost",
+      20.9,
+      4.7,
+      16
+     ],
+     [
+      "svchost",
+      22.2,
+      4.5,
+      16
+     ],
+     [
+      "services",
+      11.2,
+      4.3,
+      0
+     ],
+     [
+      "RuntimeBroker",
+      29.9,
+      4.1,
+      156
+     ],
+     [
+      "svchost",
+      17.7,
+      4.1,
+      16
+     ],
+     [
+      "taskhostw",
+      16.4,
+      4,
+      0
+     ],
+     [
+      "NisSrv",
+      12.7,
+      3.8,
+      0
+     ],
+     [
+      "svchost",
+      28.4,
+      3.8,
+      0
+     ],
+     [
+      "svchost",
+      12.9,
+      3.6,
+      0
+     ],
+     [
+      "svchost",
+      18.6,
+      3.3,
+      31
+     ],
+     [
+      "svchost",
+      20.8,
+      3.3,
+      0
+     ],
+     [
+      "svchost",
+      8.9,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      18.1,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      13.6,
+      3,
+      0
+     ],
+     [
+      "svchost",
+      15.3,
+      2.9,
+      0
+     ],
+     [
+      "svchost",
+      13,
+      2.9,
+      0
+     ],
+     [
+      "svchost",
+      14.4,
+      2.9,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.8,
+      16
+     ],
+     [
+      "MicrosoftEdgeUpdate",
+      2.7,
+      2.8,
+      0
+     ],
+     [
+      "svchost",
+      15.6,
+      2.8,
+      16
+     ],
+     [
+      "smartscreen",
+      12.9,
+      2.7,
+      0
+     ],
+     [
+      "svchost",
+      15.3,
+      2.6,
+      0
+     ],
+     [
+      "svchost",
+      13.2,
+      2.6,
+      0
+     ],
+     [
+      "winlogon",
+      16.3,
+      2.6,
+      0
+     ],
+     [
+      "qemu-ga",
+      13.1,
+      2.6,
+      16
+     ],
+     [
+      "svchost",
+      13.3,
+      2.6,
+      0
+     ],
+     [
+      "svchost",
+      18.5,
+      2.5,
+      375
+     ],
+     [
+      "svchost",
+      14.1,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      12.3,
+      2.5,
+      0
+     ],
+     [
+      "svchost",
+      13.3,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      9.9,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      11.5,
+      2.4,
+      0
+     ],
+     [
+      "svchost",
+      16.5,
+      2.3,
+      16
+     ],
+     [
+      "svchost",
+      13.1,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      10.5,
+      2.3,
+      0
+     ],
+     [
+      "svchost",
+      11.1,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      2.1,
+      0
+     ],
+     [
+      "csrss",
+      7.3,
+      2.1,
+      16
+     ],
+     [
+      "WmiPrvSE",
+      12,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      2.1,
+      0
+     ],
+     [
+      "svchost",
+      10,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      11.6,
+      2,
+      0
+     ],
+     [
+      "svchost",
+      13.4,
+      2,
+      16
+     ],
+     [
+      "csrss",
+      7.1,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      11.4,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10.5,
+      1.9,
+      0
+     ],
+     [
+      "SecurityHealthSystray",
+      13.2,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10,
+      1.9,
+      16
+     ],
+     [
+      "svchost",
+      11.3,
+      1.9,
+      0
+     ],
+     [
+      "AggregatorHost",
+      11,
+      1.9,
+      0
+     ],
+     [
+      "svchost",
+      10.8,
+      1.8,
+      0
+     ],
+     [
+      "svchost",
+      8.7,
+      1.8,
+      0
+     ],
+     [
+      "svchost",
+      9.1,
+      1.8,
+      0
+     ],
+     [
+      "wininit",
+      10,
+      1.7,
+      0
+     ],
+     [
+      "svchost",
+      14.5,
+      1.7,
+      0
+     ],
+     [
+      "svchost",
+      8.5,
+      1.7,
+      0
+     ],
+     [
+      "conhost",
+      10.5,
+      1.7,
+      16
+     ],
+     [
+      "svchost",
+      8.1,
+      1.6,
+      0
+     ],
+     [
+      "fontdrvhost",
+      5.3,
+      1.6,
+      0
+     ],
+     [
+      "svchost",
+      9.3,
+      1.5,
+      0
+     ],
+     [
+      "svchost",
+      7.3,
+      1.5,
+      0
+     ],
+     [
+      "taskhostw",
+      9.1,
+      1.4,
+      0
+     ],
+     [
+      "fontdrvhost",
+      4.9,
+      1.4,
+      0
+     ],
+     [
+      "svchost",
+      7.7,
+      1.4,
+      0
+     ],
+     [
+      "svchost",
+      7.5,
+      1.4,
+      0
+     ],
+     [
+      "DefenderAiPlatformHost",
+      6.7,
+      1.2,
+      0
+     ],
+     [
+      "smss",
+      1.6,
+      1.1,
+      0
+     ],
+     [
+      "DefenderSessionHelper",
+      5.6,
+      1.1,
+      0
+     ],
+     [
+      "wlms",
+      4.8,
+      0.8,
+      0
+     ],
+     [
+      "Idle",
+      0,
+      0.1,
+      null
+     ],
+     [
+      "System",
+      0.2,
+      0,
+      281
+     ],
+     [
+      "Memory Compression",
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "carga": {
+    "em_primeiro_plano": 1,
+    "memoria_latencia_ns": 165.904245,
+    "memoria_latencia_min_ns": 157.66565,
+    "memoria_copia_gbs": 33.13159,
+    "em_primeiro_plano_fim": 1
+   },
+   "estado": {
+    "boot": [
+     {
+      "quando": "2026-12-29T12:03:21",
+      "BootTime": "24736",
+      "MainPathBootTime": "9136",
+      "BootUserProfileProcessingTime": "400",
+      "BootExplorerInitTime": "4994",
+      "BootNumStartupApps": "4",
+      "BootPostBootTime": "15600"
+     }
+    ],
+    "ligou": "2026-12-29T12:01:40",
+    "servicos_ativos": 79,
+    "servicos_total": 272,
+    "servicos_ativos_nomes": [
+     "AppIDSvc",
+     "Appinfo",
+     "AppXSvc",
+     "AudioEndpointBuilder",
+     "Audiosrv",
+     "BFE",
+     "BrokerInfrastructure",
+     "camsvc",
+     "cbdhsvc_34ad3",
+     "CDPSvc",
+     "CDPUserSvc_34ad3",
+     "ClipSVC",
+     "CoreMessagingRegistrar",
+     "CryptSvc",
+     "DcomLaunch",
+     "Dhcp",
+     "DiagTrack",
+     "DispBrokerDesktopSvc",
+     "Dnscache",
+     "DoSvc",
+     "DPS",
+     "DusmSvc",
+     "EventLog",
+     "EventSystem",
+     "FontCache",
+     "gpsvc",
+     "InventorySvc",
+     "iphlpsvc",
+     "KeyIso",
+     "LanmanServer",
+     "LanmanWorkstation",
+     "lmhosts",
+     "LSM",
+     "MDCoreSvc",
+     "mpssvc",
+     "NcbService",
+     "netprofm",
+     "nsi",
+     "PcaSvc",
+     "PlugPlay",
+     "Power",
+     "ProfSvc",
+     "QEMU-GA",
+     "RmSvc",
+     "RpcEptMapper",
+     "RpcSs",
+     "SamSs",
+     "Schedule",
+     "SecurityHealthService",
+     "SENS",
+     "ShellHWDetection",
+     "Spooler",
+     "sppsvc",
+     "StateRepository",
+     "StorSvc",
+     "SysMain",
+     "SystemEventsBroker",
+     "TextInputManagementService",
+     "Themes",
+     "TimeBrokerSvc",
+     "TokenBroker",
+     "TrkWks",
+     "UdkUserSvc_34ad3",
+     "UserManager",
+     "UsoSvc",
+     "Wcmsvc",
+     "WdNisSvc",
+     "webthreatdefsvc",
+     "webthreatdefusersvc_34ad3",
+     "whesvc",
+     "WinDefend",
+     "WinHttpAutoProxySvc",
+     "Winmgmt",
+     "WLMS",
+     "WpnService",
+     "WpnUserService_34ad3",
+     "WSAIFabricSvc",
+     "wscsvc",
+     "WSearch"
+    ],
+    "disco_livre_gb": 54.878,
+    "disco_usado_gb": 23.979
+   },
+   "desligar_s": 2.906280279159546,
+   "desligar_forcado": false
+  }
+ ],
+ "saude": {
+  "controle": {
+   "internet": "Microsoft Connect Test | https 200",
+   "internet_s": 0.3,
+   "dns": 1,
+   "dns_s": 0.9,
+   "servicos_chave": {
+    "WinDefend": "Automatic/Running",
+    "MDCoreSvc": "Automatic/Running",
+    "WdNisSvc": "Manual/Running",
+    "mpssvc": "Automatic/Running",
+    "BFE": "Automatic/Running",
+    "wscsvc": "Automatic/Stopped",
+    "SecurityHealthService": "Manual/Running",
+    "wuauserv": "Manual/Stopped",
+    "UsoSvc": "Automatic/Stopped",
+    "WaaSMedicSvc": "Manual/Stopped",
+    "BITS": "Manual/Stopped",
+    "DoSvc": "Automatic/Stopped",
+    "CryptSvc": "Automatic/Running",
+    "TrustedInstaller": "Manual/Stopped",
+    "AppXSvc": "Automatic/Running",
+    "ClipSVC": "Manual/Stopped",
+    "InstallService": "Manual/Stopped",
+    "LicenseManager": "Manual/Stopped",
+    "Audiosrv": "Automatic/Running",
+    "AudioEndpointBuilder": "Automatic/Running",
+    "Dhcp": "Automatic/Running",
+    "Dnscache": "Automatic/Running",
+    "NlaSvc": "Manual/Stopped",
+    "netprofm": "Manual/Running",
+    "WlanSvc": "Manual/Stopped",
+    "bthserv": "Manual/Stopped",
+    "Spooler": "Automatic/Running",
+    "EventLog": "Automatic/Running",
+    "Schedule": "Automatic/Running",
+    "Themes": "Automatic/Running",
+    "WSearch": "Automatic/Running",
+    "SysMain": "Automatic/Running",
+    "DiagTrack": "Automatic/Running",
+    "DPS": "Automatic/Running",
+    "WdiServiceHost": "Manual/Stopped",
+    "TokenBroker": "Manual/Running",
+    "wlidsvc": "Manual/Running",
+    "XblAuthManager": "Manual/Stopped",
+    "GamingServices": "ausente",
+    "SharedAccess": "Manual/Stopped",
+    "LanmanWorkstation": "Automatic/Running",
+    "VSS": "Manual/Stopped",
+    "W32Time": "Manual/Stopped"
+   },
+   "servicos_chave_s": 0.4,
+   "automaticos_parados": [
+    "DoSvc (1077)",
+    "edgeupdate (1077)",
+    "InventorySvc (1077)",
+    "MapsBroker (1077)",
+    "PcaSvc (1077)",
+    "sppsvc (0)",
+    "StorSvc (1077)",
+    "UsoSvc (1077)",
+    "whesvc (1077)",
+    "wscsvc (1077)"
+   ],
+   "automaticos_parados_s": 0.3,
+   "defender": {
+    "servico": true,
+    "tempo_real": true,
+    "tamper": true,
+    "assinatura": "1.469.17.0",
+    "comportamento": true,
+    "rede": true
+   },
+   "defender_s": 1.1,
+   "defender_atualiza": "codigo 0",
+   "defender_atualiza_s": 11.3,
+   "defender_bloqueia_teste": "bloqueou",
+   "defender_bloqueia_teste_s": 12.2,
+   "firewall": "Domain=True Private=True Public=True",
+   "firewall_s": 2.5,
+   "windows_update": "resultado 2, 0 disponiveis: ",
+   "windows_update_s": 4.2,
+   "windows_update_politicas": "",
+   "windows_update_politicas_s": 0.1,
+   "loja": "presente 22611.1401.10.0",
+   "loja_s": 0.4,
+   "winget": "presente",
+   "winget_s": 0,
+   "instalar_msi": "instalar 0, arquivo True, remover 0",
+   "instalar_msi_s": 2.1,
+   "audio": "Running | Line In (High Definition Audio Device)=OK ; Speakers (High Definition Audio Device)=OK",
+   "audio_s": 0.5,
+   "dispositivos_com_erro": ":  (Error)",
+   "dispositivos_com_erro_s": 0.1,
+   "ponto_restauracao": 0,
+   "ponto_restauracao_s": 0.3,
+   "eventos": {},
+   "eventos_s": 0.2,
+   "eventos_total": 0,
+   "eventos_total_s": 0,
+   "dism": "No component store corruption detected. The operation completed successfully.",
+   "dism_s": 174.2,
+   "sfc": "Windows Resource Protection did not find any integrity violations.",
+   "sfc_s": 120.8,
+   "programas": {
+    "bloco_de_notas": 1574,
+    "paint": 3230,
+    "gerenciador_tarefas": 1636,
+    "mapa_de_caracteres": 675,
+    "prompt": "sem janela em 40 s",
+    "edge": 5693,
+    "configuracoes": 1172,
+    "loja": 1961,
+    "seguranca": "sem janela em 40 s",
+    "calculadora": 743,
+    "pesquisa": "SearchHost",
+    "menu_iniciar": "StartMenuExperienceHost"
+   },
+   "webview_ao_buscar_notepad": "6",
+   "webview_ao_buscar_control": "6"
+  },
+  "webview": {
+   "internet": "Microsoft Connect Test | https 200",
+   "internet_s": 0.3,
+   "dns": 1,
+   "dns_s": 0.8,
+   "servicos_chave": {
+    "WinDefend": "Automatic/Running",
+    "MDCoreSvc": "Automatic/Running",
+    "WdNisSvc": "Manual/Running",
+    "mpssvc": "Automatic/Running",
+    "BFE": "Automatic/Running",
+    "wscsvc": "Automatic/Stopped",
+    "SecurityHealthService": "Manual/Running",
+    "wuauserv": "Manual/Stopped",
+    "UsoSvc": "Automatic/Stopped",
+    "WaaSMedicSvc": "Manual/Stopped",
+    "BITS": "Manual/Stopped",
+    "DoSvc": "Automatic/Stopped",
+    "CryptSvc": "Automatic/Running",
+    "TrustedInstaller": "Manual/Stopped",
+    "AppXSvc": "Automatic/Running",
+    "ClipSVC": "Manual/Stopped",
+    "InstallService": "Manual/Stopped",
+    "LicenseManager": "Manual/Stopped",
+    "Audiosrv": "Automatic/Running",
+    "AudioEndpointBuilder": "Automatic/Running",
+    "Dhcp": "Automatic/Running",
+    "Dnscache": "Automatic/Running",
+    "NlaSvc": "Manual/Stopped",
+    "netprofm": "Manual/Running",
+    "WlanSvc": "Manual/Stopped",
+    "bthserv": "Manual/Stopped",
+    "Spooler": "Automatic/Running",
+    "EventLog": "Automatic/Running",
+    "Schedule": "Automatic/Running",
+    "Themes": "Automatic/Running",
+    "WSearch": "Automatic/Running",
+    "SysMain": "Automatic/Running",
+    "DiagTrack": "Automatic/Running",
+    "DPS": "Automatic/Running",
+    "WdiServiceHost": "Manual/Stopped",
+    "TokenBroker": "Manual/Running",
+    "wlidsvc": "Manual/Running",
+    "XblAuthManager": "Manual/Stopped",
+    "GamingServices": "ausente",
+    "SharedAccess": "Manual/Stopped",
+    "LanmanWorkstation": "Automatic/Running",
+    "VSS": "Manual/Stopped",
+    "W32Time": "Manual/Stopped"
+   },
+   "servicos_chave_s": 0.4,
+   "automaticos_parados": [
+    "DoSvc (1077)",
+    "edgeupdate (1077)",
+    "InventorySvc (1077)",
+    "MapsBroker (1077)",
+    "PcaSvc (1077)",
+    "sppsvc (0)",
+    "StorSvc (1077)",
+    "UsoSvc (1077)",
+    "whesvc (1077)",
+    "wscsvc (1077)"
+   ],
+   "automaticos_parados_s": 0.3,
+   "defender": {
+    "servico": true,
+    "tempo_real": true,
+    "tamper": true,
+    "assinatura": "1.469.17.0",
+    "comportamento": true,
+    "rede": true
+   },
+   "defender_s": 1,
+   "defender_atualiza": "codigo 0",
+   "defender_atualiza_s": 10.7,
+   "defender_bloqueia_teste": "bloqueou",
+   "defender_bloqueia_teste_s": 12.1,
+   "firewall": "Domain=True Private=True Public=True",
+   "firewall_s": 2.3,
+   "windows_update": "resultado 2, 0 disponiveis: ",
+   "windows_update_s": 5.5,
+   "windows_update_politicas": "",
+   "windows_update_politicas_s": 0,
+   "loja": "presente 22611.1401.10.0",
+   "loja_s": 0.4,
+   "winget": "presente",
+   "winget_s": 0,
+   "instalar_msi": "instalar 0, arquivo True, remover 0",
+   "instalar_msi_s": 2.1,
+   "audio": "Running | Line In (High Definition Audio Device)=OK ; Speakers (High Definition Audio Device)=OK",
+   "audio_s": 0.3,
+   "dispositivos_com_erro": ":  (Error)",
+   "dispositivos_com_erro_s": 0.1,
+   "ponto_restauracao": 0,
+   "ponto_restauracao_s": 0.3,
+   "eventos": {},
+   "eventos_s": 0.2,
+   "eventos_total": 0,
+   "eventos_total_s": 0,
+   "dism": "No component store corruption detected. The operation completed successfully.",
+   "dism_s": 169.6,
+   "sfc": "Windows Resource Protection did not find any integrity violations.",
+   "sfc_s": 120.5,
+   "programas": {
+    "bloco_de_notas": 1604,
+    "paint": 3410,
+    "gerenciador_tarefas": 1431,
+    "mapa_de_caracteres": 970,
+    "prompt": "sem janela em 40 s",
+    "edge": 6227,
+    "configuracoes": 1625,
+    "loja": "sem janela em 40 s",
+    "seguranca": "sem janela em 40 s",
+    "calculadora": 644,
+    "pesquisa": "SearchHost",
+    "menu_iniciar": "StartMenuExperienceHost"
+   },
+   "webview_ao_buscar_notepad": "0",
+   "webview_ao_buscar_control": "0"
+  }
+ },
+ "erros": [],
+ "manutencao_terminou": "True",
+ "fim": "2026-12-29T12:31:08Z"
+}
