@@ -353,6 +353,26 @@ def jogos(br):
     salvar()
 
 
+def loja(br):
+    for vez in (1, 2):
+        vm = None
+        try:
+            vm = ligar(br)
+            explorer(vm)
+            time.sleep(90)
+            ok = como_usuario(vm, 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\trat\\bin\\loja.ps1 C:\\lab\\loja.json', 'C:\\lab\\loja.json', 700)
+            r = json_do_guest(vm, 'C:\\lab\\loja.json') if ok else 'nao terminou'
+            R.setdefault('loja', {}).setdefault(br.n, []).append(r)
+            diz('loja %s: %s' % (br.n, json.dumps(r, ensure_ascii=False)[:900]))
+            vm.foto('loja')
+            shutil.copy(br.pasta + '/loja.png', '%s/%s_loja_%d.png' % (SAIDA, br.n, vez))
+            vm.desligar(600)
+        except Exception as e:
+            erro('loja ' + br.n, e)
+            if vm: vm.matar()
+        salvar()
+
+
 def pesquisar(vm, br):
     for palavra in plano['busca']:
         vm.tecla('esc')
@@ -374,6 +394,7 @@ def pesquisar(vm, br):
 
 def saude(br):
     if plano.get('saude') == 'jogos': return jogos(br)
+    if plano.get('saude') == 'loja': return loja(br)
     vm = br.vm('on')
     vm.ligar()
     try:

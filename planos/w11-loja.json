@@ -1,0 +1,49 @@
+{
+ "nome": "w11-loja",
+ "win": "11",
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "equilibrado",
+   "passos": [
+    {
+     "script": "perfil.ps1",
+     "args": "-Perfil E",
+     "limite": 2400
+    }
+   ]
+  },
+  {
+   "nome": "webview",
+   "passos": [
+    {
+     "script": "busca.ps1",
+     "args": "-Qual webview",
+     "limite": 600
+    }
+   ]
+  },
+  {
+   "nome": "equilibrado-webview",
+   "passos": [
+    {
+     "script": "perfil.ps1",
+     "args": "-Perfil E",
+     "limite": 2400
+    },
+    {
+     "script": "busca.ps1",
+     "args": "-Qual webview",
+     "limite": 600
+    }
+   ]
+  }
+ ],
+ "rodadas": 0,
+ "saude": "loja",
+ "assentar_s": 60,
+ "ocioso_s": 600,
+ "espera_controle_s": 5
+}
