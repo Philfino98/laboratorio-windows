@@ -1,0 +1,43 @@
+{
+ "plano": {
+  "nome": "w11-vacina-custo",
+  "win": "11",
+  "bracos": [
+   {
+    "nome": "custo",
+    "passos": [
+     {
+      "script": "vacina.ps1",
+      "args": "-Fase custo",
+      "limite": 3600
+     }
+    ]
+   }
+  ],
+  "rodadas": 0,
+  "saude": false,
+  "ocioso_s": 300,
+  "assentar_s": 60
+ },
+ "inicio": "2026-12-29T13:44:02Z",
+ "host": {
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "nucleos": "4",
+  "kernel": "7.0.0-1024-azure",
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)"
+ },
+ "bracos": {
+  "custo": {
+   "passo1_terminou": true,
+   "aplicar_s": 345,
+   "mudou": 13,
+   "desligar_s": 2.9064085483551025,
+   "ok": true
+  }
+ },
+ "medidas": [],
+ "saude": {},
+ "erros": [],
+ "manutencao_terminou": "False",
+ "fim": "2026-12-29T13:58:57Z"
+}
