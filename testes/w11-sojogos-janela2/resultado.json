@@ -1,0 +1,639 @@
+{
+ "plano": {
+  "nome": "w11-sojogos-janela2",
+  "win": "11",
+  "bracos": [
+   {
+    "nome": "janela",
+    "passos": [
+     {
+      "acao": "janela"
+     }
+    ]
+   }
+  ],
+  "rodadas": 0,
+  "saude": false,
+  "ocioso_s": 300,
+  "assentar_s": 60
+ },
+ "inicio": "2026-12-29T15:56:18Z",
+ "host": {
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "nucleos": "4",
+  "kernel": "7.0.0-1021-aws",
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)"
+ },
+ "bracos": {
+  "janela": {
+   "janela": [
+    [
+     "apareceu",
+     "Já marquei o que recomendo. Confira as abas e clique em APLICAR.",
+     "7 s"
+    ],
+    [
+     "clique",
+     "Segundo plano( \\(\\d+\\))?$",
+     [
+      "Segundo plano (5)",
+      "Pane",
+      196,
+      163,
+      131,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "Abre com o Windows( \\(\\d+\\))?$",
+     [
+      "Abre com o Windows (1)",
+      "Pane",
+      332,
+      163,
+      167,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "Propaganda( \\(\\d+\\))?$",
+     [
+      "Propaganda (10)",
+      "Pane",
+      504,
+      163,
+      120,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "Avisos e janelas( \\(\\d+\\))?$",
+     [
+      "Avisos e janelas (9)",
+      "Pane",
+      629,
+      163,
+      133,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "Telemetria( \\(\\d+\\))?$",
+     [
+      "Telemetria (4)",
+      "Pane",
+      774,
+      163,
+      104,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "Serviços( \\(\\d+\\))?$",
+     [
+      "Serviços (11)",
+      "Pane",
+      883,
+      163,
+      97,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "Aplicativos( \\(\\d+\\))?$",
+     [
+      "Aplicativos (13)",
+      "Pane",
+      985,
+      163,
+      112,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "Barra e menus( \\(\\d+\\))?$",
+     [
+      "Barra e menus (2)",
+      "Pane",
+      64,
+      200,
+      125,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "Atualizações e segurança( \\(\\d+\\))?$",
+     [
+      "Atualizações e segurança (4)",
+      "Pane",
+      194,
+      200,
+      188,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "Desempenho( \\(\\d+\\))?$",
+     [
+      "Desempenho (10)",
+      "Pane",
+      64,
+      163,
+      127,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "APLICAR TUDO",
+     [
+      "APLICAR TUDO O QUE ESTÁ MARCADO (69)",
+      "Pane",
+      736,
+      55,
+      330,
+      38,
+      true
+     ]
+    ],
+    [
+     "apareceu",
+     "Mudei agora: 69. Reinicie o PC quando terminar.",
+     "7 s"
+    ],
+    [
+     "servico wuauserv",
+     "Start 4 | Stopped | protegida True"
+    ],
+    [
+     "clique",
+     "LIGAR ATUALIZAÇÕES",
+     [
+      "LIGAR ATUALIZAÇÕES",
+      "Pane",
+      1022,
+      116,
+      190,
+      32,
+      true
+     ]
+    ],
+    [
+     "apareceu",
+     "Atualizações ligadas. Atualize tudo e depois trave de novo.",
+     "10 s"
+    ],
+    [
+     "servico wuauserv",
+     "Start 3 | Running | protegida False"
+    ],
+    [
+     "registro",
+     "antes: 0\r\nsimulei a volta: 1"
+    ],
+    [
+     "clique",
+     "TRAVAR ATUALIZAÇÕES",
+     [
+      "TRAVAR ATUALIZAÇÕES",
+      "Pane",
+      1022,
+      116,
+      190,
+      32,
+      true
+     ]
+    ],
+    [
+     "apareceu",
+     "Atualizações travadas. Nada baixa nem reinicia sozinho.",
+     "19 s"
+    ],
+    [
+     "servico wuauserv",
+     "Start 4 | Stopped | protegida True"
+    ],
+    [
+     "apareceu",
+     "Mudei agora: 1. Reinicie o PC quando terminar.",
+     "8 s"
+    ],
+    [
+     "registro",
+     "depois: 0"
+    ],
+    [
+     "clique",
+     "Avisos e janelas( \\(\\d+\\))?$",
+     [
+      "Avisos e janelas",
+      "Pane",
+      629,
+      163,
+      140,
+      32,
+      true
+     ]
+    ],
+    [
+     "lista",
+     [
+      62,
+      233,
+      1156,
+      199
+     ]
+    ],
+    [
+     "clique",
+     "Reativar marcados",
+     [
+      "Reativar marcados (1)",
+      "Pane",
+      293,
+      523,
+      220,
+      36,
+      true
+     ]
+    ],
+    [
+     "apareceu",
+     "Voltei ao normal: 1. Reinicie o PC quando terminar.",
+     "7 s"
+    ],
+    [
+     "registro",
+     "som:"
+    ],
+    [
+     "clique",
+     "DESFAZER TUDO",
+     [
+      "DESFAZER TUDO",
+      "Pane",
+      1074,
+      55,
+      140,
+      38,
+      true
+     ]
+    ],
+    [
+     "apareceu",
+     "Voltou ao que era antes: 54. Reinicie o PC quando terminar.",
+     "21 s"
+    ],
+    [
+     "servico wuauserv",
+     "Start 3 | Stopped | protegida False"
+    ]
+   ],
+   "janela_alvos": [
+    [
+     "Só Jogos",
+     "Window",
+     42,
+     10,
+     1196,
+     731,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     50,
+     41,
+     1180,
+     692,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     62,
+     49,
+     1156,
+     62,
+     false
+    ],
+    [
+     "Só Jogos",
+     "Pane",
+     62,
+     49,
+     93,
+     33,
+     false
+    ],
+    [
+     "Windows 11 (build 26300). O que eu recomendo já vem marcado. Desmarque o que quiser manter.",
+     "Pane",
+     64,
+     83,
+     574,
+     22,
+     false
+    ],
+    [
+     "DESFAZER TUDO",
+     "Pane",
+     1074,
+     55,
+     140,
+     38,
+     false
+    ],
+    [
+     "APLICAR TUDO O QUE ESTÁ MARCADO (69)",
+     "Pane",
+     736,
+     55,
+     330,
+     38,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     62,
+     111,
+     1156,
+     44,
+     false
+    ],
+    [
+     "Windows Update: LIGADO. Atualize tudo, reinicie e trave de novo aqui.",
+     "Pane",
+     72,
+     121,
+     440,
+     22,
+     false
+    ],
+    [
+     "TRAVAR ATUALIZAÇÕES",
+     "Pane",
+     1022,
+     116,
+     190,
+     32,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     62,
+     161,
+     1156,
+     72,
+     false
+    ],
+    [
+     "Desempenho (10)",
+     "Pane",
+     64,
+     163,
+     127,
+     32,
+     false
+    ],
+    [
+     "Segundo plano (5)",
+     "Pane",
+     196,
+     163,
+     131,
+     32,
+     false
+    ],
+    [
+     "Abre com o Windows (1)",
+     "Pane",
+     332,
+     163,
+     167,
+     32,
+     false
+    ],
+    [
+     "Propaganda (10)",
+     "Pane",
+     504,
+     163,
+     120,
+     32,
+     false
+    ],
+    [
+     "Avisos e janelas (9)",
+     "Pane",
+     629,
+     163,
+     133,
+     32,
+     false
+    ],
+    [
+     "Telemetria (4)",
+     "Pane",
+     767,
+     163,
+     104,
+     32,
+     false
+    ],
+    [
+     "Serviços (11)",
+     "Pane",
+     876,
+     163,
+     97,
+     32,
+     false
+    ],
+    [
+     "Aplicativos (13)",
+     "Pane",
+     978,
+     163,
+     112,
+     32,
+     false
+    ],
+    [
+     "Barra e menus (2)",
+     "Pane",
+     64,
+     200,
+     125,
+     32,
+     false
+    ],
+    [
+     "Atualizações e segurança (4)",
+     "Pane",
+     194,
+     200,
+     188,
+     32,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     62,
+     233,
+     1156,
+     199,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     62,
+     233,
+     1156,
+     199,
+     false
+    ],
+    [
+     "O que ajuda o jogo de verdade. Cada item diz se o ganho foi medido no meu teste, publicado por outra pessoa ou se é só conforto.\r\nClique em uma linha para ver o que ela faz, por quê e o que muda para você.",
+     "Pane",
+     62,
+     436,
+     1156,
+     82,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     62,
+     520,
+     1156,
+     46,
+     false
+    ],
+    [
+     "Aplicar marcados (10)",
+     "Pane",
+     65,
+     523,
+     220,
+     36,
+     false
+    ],
+    [
+     "Voltar ao padrão (10)",
+     "Pane",
+     293,
+     523,
+     220,
+     36,
+     false
+    ],
+    [
+     "Marcar recomendados",
+     "Pane",
+     521,
+     523,
+     150,
+     36,
+     false
+    ],
+    [
+     "Limpar",
+     "Pane",
+     679,
+     523,
+     74,
+     36,
+     false
+    ],
+    [
+     "Atualizar",
+     "Pane",
+     761,
+     523,
+     84,
+     36,
+     false
+    ],
+    [
+     "Nesta aba: 1 feita, 11 por fazer",
+     "Pane",
+     858,
+     532,
+     180,
+     22,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     62,
+     566,
+     1156,
+     157,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     62,
+     566,
+     1156,
+     30,
+     false
+    ],
+    [
+     "Já marquei o que recomendo. Confira as abas e clique em APLICAR.",
+     "Pane",
+     64,
+     570,
+     462,
+     24,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     64,
+     598,
+     1152,
+     123,
+     false
+    ]
+   ],
+   "aplicar_s": 383,
+   "mudou": 58,
+   "desligar_s": 3.306248426437378,
+   "ok": true
+  }
+ },
+ "medidas": [],
+ "saude": {},
+ "erros": [],
+ "manutencao_terminou": "False",
+ "fim": "2026-12-29T16:11:55Z"
+}
