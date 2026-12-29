@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<!--Phoronix Test Suite v10.8.6-->
+<PhoronixTestSuite>
+  <Generated>
+    <Title>laboratorio</Title>
+    <LastModified>2026-12-29 07:32:23</LastModified>
+    <TestClient>Phoronix Test Suite v10.8.6</TestClient>
+    <Description>AMD EPYC 9V74 80-Core testing with a (2025.11-3ubuntu7.4 BIOS) and Microsoft Basic Display on Microsoft Windows 11 Enterprise Evaluation Build 26300 via the Phoronix Test Suite.</Description>
+    <Notes></Notes>
+    <InternalTags></InternalTags>
+    <ReferenceID></ReferenceID>
+    <PreSetEnvironmentVariables></PreSetEnvironmentVariables>
+  </Generated>
+  <System>
+    <Identifier>windows-original</Identifier>
+    <Hardware>Processor: AMD EPYC 9V74 80-Core @ 2.60GHz (4 Cores), Motherboard: (2025.11-3ubuntu7.4 BIOS), Memory: 1 x 8192MB 0MHz QEMU, Disk: 80GB QEMU NVMe Ctrl, Graphics: Microsoft Basic Display, Audio: HD Audio Device</Hardware>
+    <Software>OS: Microsoft Windows 11 Enterprise Evaluation Build 26300, Kernel: 10.0.26300.9457 (x86_64), Display Driver: 10.0.26100.1, File-System: NTFS, Screen Resolution: 1280x800</Software>
+    <User>lab</User>
+    <TimeStamp>2026-12-29 07:23:55</TimeStamp>
+    <TestClientVersion>10.8.6</TestClientVersion>
+    <Notes></Notes>
+    <JSON>{"security":"__user pointer sanitization: Disabled + VBS: Disabled"}</JSON>
+  </System>
+  <Result>
+    <Identifier>pts/compress-7zip-1.12.0</Identifier>
+    <Title>7-Zip Compression</Title>
+    <AppVersion>25.00</AppVersion>
+    <Arguments></Arguments>
+    <Description>Test: Compression Rating</Description>
+    <Scale>MIPS</Scale>
+    <Proportion>HIB</Proportion>
+    <DisplayFormat>BAR_GRAPH</DisplayFormat>
+    <Data>
+      <Entry>
+        <Identifier>windows-original</Identifier>
+        <Value>13123</Value>
+        <RawString>12780:12950:13638</RawString>
+        <JSON>{"test-run-times":"41.19:39.71:40.30"}</JSON>
+      </Entry>
+    </Data>
+  </Result>
+  <Result>
+    <Identifier>pts/compress-7zip-1.12.0</Identifier>
+    <Title>7-Zip Compression</Title>
+    <AppVersion>25.00</AppVersion>
+    <Arguments></Arguments>
+    <Description>Test: Decompression Rating</Description>
+    <Scale>MIPS</Scale>
+    <Proportion>HIB</Proportion>
+    <DisplayFormat>BAR_GRAPH</DisplayFormat>
+    <Data>
+      <Entry>
+        <Identifier>windows-original</Identifier>
+        <Value>10735</Value>
+        <RawString>10414:11173:10617</RawString>
+        <JSON>{"test-run-times":"41.19:39.71:40.30"}</JSON>
+      </Entry>
+    </Data>
+  </Result>
+  <Result>
+    <Identifier>pts/y-cruncher-1.5.0</Identifier>
+    <Title>Y-Cruncher</Title>
+    <AppVersion>0.8.5</AppVersion>
+    <Arguments>500m</Arguments>
+    <Description>Pi Digits To Calculate: 500M</Description>
+    <Scale>Seconds</Scale>
+    <Proportion>LIB</Proportion>
+    <DisplayFormat>BAR_GRAPH</DisplayFormat>
+    <Data>
+      <Entry>
+        <Identifier>windows-original</Identifier>
+        <Value>95.282</Value>
+        <RawString>97.959:88.232:99.654</RawString>
+        <JSON>{"test-run-times":"100.41:89.24:100.62"}</JSON>
+      </Entry>
+    </Data>
+  </Result>
+</PhoronixTestSuite>
