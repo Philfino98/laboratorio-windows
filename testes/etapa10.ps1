@@ -30,17 +30,13 @@ Passo 'instalar' {
     Expand-Archive "$L\lhm.zip" "$L\lhm" -Force
     [ordered]@{ vc = $a; dotnet = $b; capframex = @(Get-ChildItem "$L\cfx" -Recurse -Filter CapFrameX.exe | ForEach-Object FullName); lhm = @(Get-ChildItem "$L\lhm" -Recurse -Filter LibreHardwareMonitorLib.dll | ForEach-Object FullName) }
 }
-$anima = @'
-using System; using System.Windows; using System.Windows.Markup;
-class P { [STAThread] static void Main() { var w = (Window)XamlReader.Parse("<Window xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\" Title=\"Animacao\" Width=\"900\" Height=\"600\" Topmost=\"True\"><Canvas><Rectangle Width=\"120\" Height=\"120\" Fill=\"SteelBlue\" Canvas.Top=\"180\"><Rectangle.RenderTransform><TranslateTransform/></Rectangle.RenderTransform><Rectangle.Triggers><EventTrigger RoutedEvent=\"Rectangle.Loaded\"><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetProperty=\"RenderTransform.X\" From=\"0\" To=\"740\" Duration=\"0:0:2\" AutoReverse=\"True\" RepeatBehavior=\"Forever\"/></Storyboard></BeginStoryboard></EventTrigger></Rectangle.Triggers></Rectangle></Canvas></Window>"); new Application().Run(w); } }
-'@
-[IO.File]::WriteAllText("$L\anima.cs", $anima)
+function Texto($f, $n = 0) { if (-not (Test-Path $f)) { return @() }; $l = [IO.File]::ReadAllLines($f); if ($n -and $l.Count -gt $n) { $l = $l[($l.Count - $n)..($l.Count - 1)] }; $l }
 Passo 'animacao' {
-    $f = "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319"
-    $s = (& "$f\csc.exe" /nologo /target:winexe "/out:$L\animacao.exe" "/lib:$f\WPF" /r:PresentationFramework.dll /r:PresentationCore.dll /r:WindowsBase.dll /r:System.Xaml.dll "$L\anima.cs" 2>&1 | Out-String)
-    $p = Start-Process "$L\animacao.exe" -PassThru
-    Start-Sleep 6
-    [ordered]@{ compilador = $s; vivo = -not $p.HasExited }
+    $s = (& "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:exe "/out:$L\animacao.exe" C:\trat\testes\quadros_d3d11.cs 2>&1 | Out-String)
+    $p = Start-Process "$L\animacao.exe" '1' -PassThru -RedirectStandardOutput "$L\animacao.txt"
+    $null = $p.Handle
+    Start-Sleep 12
+    [ordered]@{ compilador = $s; vivo = -not $p.HasExited; saida = @(Texto "$L\animacao.txt") }
 }
 Start-Sleep 8
 
@@ -48,8 +44,8 @@ Passo 'presentmon' {
     Set-Location $L
     foreach ($e in 'antes', 'depois') { & C:\trat\local\medicao\medir-jogo.ps1 -PresentMon "$L\PresentMon.exe" -Processo animacao.exe -Etapa $e -Segundos 12 -Rodadas 2 -Atraso 1 -Saida "$L\medidas" -SemPausa 6>&1 | Out-Null }
     [ordered]@{
-        rodadas = @(Get-ChildItem "$L\medidas\*.json" | ForEach-Object { Get-Content $_ -Raw | ConvertFrom-Json })
-        colunas = (Get-Content "$L\medidas\antes-01.csv" -TotalCount 1)
+        rodadas = @(Get-ChildItem "$L\medidas\*.json" | ForEach-Object { [IO.File]::ReadAllText($_.FullName) | ConvertFrom-Json })
+        colunas = [string]([IO.File]::ReadLines("$L\medidas\antes-01.csv") | Select-Object -First 1)
         modo = @(Import-Csv "$L\medidas\antes-01.csv" | Group-Object PresentRuntime, PresentMode | ForEach-Object { "$($_.Name): $($_.Count)" })
         comparar = (& C:\trat\local\medicao\comparar.ps1 -Antes antes -Depois depois -Pasta "$L\medidas" 3>&1 | Out-String -Width 220)
     }
@@ -75,9 +71,10 @@ Passo 'pester' {
 Passo 'capframex' {
     $exe = (Get-ChildItem "$L\cfx" -Recurse -Filter CapFrameX.exe | Select-Object -First 1).FullName
     $script:cfx = Start-Process $exe -WorkingDirectory (Split-Path $exe) -PassThru
+    $null = $cfx.Handle
     $url = 'http://localhost:1337/mcp'; $ok = $false
     foreach ($i in 1..60) { Start-Sleep 2; try { $r = Invoke-RestMethod $url -Method Post -ContentType 'application/json' -Body '{"jsonrpc":"2.0","id":1,"method":"ping"}' -TimeoutSec 5; $ok = $true; break } catch { } }
-    [ordered]@{ respondeu = $ok; segundos = $i * 2; vivo = -not $cfx.HasExited; log = @(Get-ChildItem (Split-Path $exe) -Recurse -Filter *.log | ForEach-Object { Get-Content $_.FullName -Tail 25 }) }
+    [ordered]@{ respondeu = $ok; segundos = $i * 2; vivo = -not $cfx.HasExited; log = @(Get-ChildItem (Split-Path $exe) -Recurse -Filter *.log | ForEach-Object { Texto $_.FullName 25 }) }
 }
 function Mcp($nome, $arg = @{}) { Invoke-RestMethod 'http://localhost:1337/mcp' -Method Post -ContentType 'application/json; charset=utf-8' -TimeoutSec 120 -Body (@{ jsonrpc = '2.0'; id = 9; method = 'tools/call'; params = @{ name = $nome; arguments = $arg } } | ConvertTo-Json -Depth 8) }
 Passo 'mcp_ferramentas' {
@@ -107,17 +104,52 @@ Passo 'mcp_leitura' {
     cmd /c "type $L\entrada.txt | powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\trat\local\capframex\mcp-leitura.ps1 > $L\saida.txt 2> $L\erro.txt"
     $linhas = [IO.File]::ReadAllLines("$L\saida.txt", [Text.Encoding]::UTF8)
     $lista = ($linhas | Where-Object { $_ -match '"id":1,' } | Select-Object -First 1 | ConvertFrom-Json).result.tools
-    [ordered]@{ liberadas = @($lista.name).Count; escrita_visivel = @($lista.name | Where-Object { $_ -match 'set_|start_|stop_|delete|create|update|edit_|import|rename|activate|toggle|open_' }); exemplo = ($lista | Select-Object -Skip 1 -First 1 | ConvertTo-Json -Depth 10 -Compress); respostas = @($linhas | Where-Object { $_ -notmatch '"id":1,' } | ForEach-Object { $_.Substring(0, [math]::Min(330, $_.Length)) }); erro = "$(Get-Content $L\erro.txt -Raw)" }
+    [ordered]@{ liberadas = @($lista.name).Count; escrita_visivel = @($lista.name | Where-Object { $_ -match 'set_|start_|stop_|delete|create|update|edit_|import|rename|activate|toggle|open_' }); exemplo = ($lista | Select-Object -Skip 1 -First 1 | ConvertTo-Json -Depth 10 -Compress); respostas = @($linhas | Where-Object { $_ -notmatch '"id":1,' } | ForEach-Object { $_.Substring(0, [math]::Min(330, $_.Length)) }); erro = @(Texto "$L\erro.txt" 20) }
 }
 Passo 'mcp_captura' {
     $o = [ordered]@{}
     $def = (Invoke-RestMethod 'http://localhost:1337/mcp' -Method Post -ContentType 'application/json' -Body '{"jsonrpc":"2.0","id":2,"method":"tools/list"}').result.tools | Where-Object { $_.name -in 'cfx_start_capture', 'cfx_wait_for_capture_completion', 'cfx_get_metrics', 'cfx_list_records' }
     $o.esquemas = ($def | ConvertTo-Json -Depth 12 -Compress)
-    foreach ($t in @(@{ processName = 'animacao'; captureTimeSeconds = 10 }, @{ process_name = 'animacao'; capture_time_seconds = 10 }, @{ processName = 'animacao.exe'; durationSeconds = 10 })) { try { $x = Mcp 'cfx_start_capture' $t; $o.inicio = "$($x.result.content[0].text)"; if (-not $x.result.isError) { break } } catch { $o.inicio = "erro: $_" } }
-    Start-Sleep 20
-    try { $o.fim = "$((Mcp 'cfx_wait_for_capture_completion').result.content[0].text)" } catch { $o.fim = "erro: $_" }
+    try { $o.processos = "$((Mcp 'cfx_list_processes').result.content[0].text)" } catch { $o.processos = "erro: $_" }
+    try { $x = Mcp 'cfx_start_capture' @{ processName = 'animacao'; captureSeconds = 10 }; $o.inicio = "$($x.result.content[0].text)" } catch { $o.inicio = "erro: $_" }
+    Start-Sleep 16
+    try { $o.fim = "$((Mcp 'cfx_wait_for_capture_completion' @{ timeoutSec = 60 }).result.content[0].text)" } catch { $o.fim = "erro: $_" }
+    Start-Sleep 4
     try { $o.registros = "$((Mcp 'cfx_list_records').result.content[0].text)" } catch { $o.registros = "erro: $_" }
-    $o.arquivos = @(Get-ChildItem "$L\cfx" -Recurse -Filter *.json | Where-Object { $_.FullName -match 'Captures' } | ForEach-Object { "$($_.Name) $($_.Length)" })
+    $o.arquivos = @(Get-ChildItem "$L\cfx" -Recurse -Filter *.json | Where-Object { $_.FullName -match 'Captures' } | ForEach-Object { "$($_.FullName) $($_.Length)" })
+    $script:registro = (Get-ChildItem "$L\cfx" -Recurse -Filter *.json | Where-Object { $_.FullName -match 'Captures' } | Select-Object -First 1).FullName
+    if ($registro) { try { $o.metricas = "$((Mcp 'cfx_get_metrics' @{ id = $registro }).result.content[0].text)" } catch { $o.metricas = "erro: $_" } }
+    $o
+}
+Passo 'mcp_metricas_pela_ponte' {
+    if (-not $registro) { throw 'sem captura para ler' }
+    $msgs = @(
+        '{"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}', '{"jsonrpc":"2.0","method":"notifications/initialized"}',
+        (@{ jsonrpc = '2.0'; id = 2; method = 'tools/call'; params = @{ name = 'cfx_get_metrics'; arguments = @{ id = $registro } } } | ConvertTo-Json -Depth 6 -Compress)
+    )
+    [IO.File]::WriteAllText("$L\entrada2.txt", (($msgs -join "`n") + "`n"), (New-Object Text.UTF8Encoding($false)))
+    cmd /c "type $L\entrada2.txt | powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\trat\local\capframex\mcp-leitura.ps1 > $L\saida2.txt 2> $L\erro2.txt"
+    [ordered]@{ respostas = @(Texto "$L\saida2.txt" | ForEach-Object { $_.Substring(0, [math]::Min(1500, $_.Length)) }); erro = @(Texto "$L\erro2.txt" 20) }
+}
+function Claude($arg, $limite = 180) {
+    $p = Start-Process $script:claude $arg -PassThru -WindowStyle Hidden -WorkingDirectory $L -RedirectStandardOutput "$L\cc.txt" -RedirectStandardError "$L\cc_erro.txt"
+    $null = $p.Handle
+    if (-not $p.WaitForExit($limite * 1000)) { $p.Kill(); return "passou de $limite s" }
+    [ordered]@{ codigo = $p.ExitCode; saida = @(Texto "$L\cc.txt" 40); erro = @(Texto "$L\cc_erro.txt" 15) }
+}
+Passo 'claude_code' {
+    $s = (& powershell.exe -NoProfile -ExecutionPolicy Bypass -Command 'irm https://claude.ai/install.ps1 | iex' 2>&1 | Out-String -Width 200)
+    $script:claude = "$env:USERPROFILE\.local\bin\claude.exe"
+    if (-not (Test-Path $claude)) { throw "instalador não criou $claude : $s" }
+    [ordered]@{ instalador = $s; assinatura = "$((Get-AuthenticodeSignature $claude).Status)"; assinante = "$((Get-AuthenticodeSignature $claude).SignerCertificate.Subject)"; versao = Claude '--version' }
+}
+Passo 'claude_code_mcp' {
+    $o = [ordered]@{}
+    $o.ponte = Claude 'mcp add --scope user capframex-leitura -- powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\trat\local\capframex\mcp-leitura.ps1'
+    $o.direto = Claude 'mcp add --scope user --transport http capframex-direto http://localhost:1337/mcp'
+    $o.lista = Claude 'mcp list' 240
+    $o.detalhe = Claude 'mcp get capframex-leitura' 120
+    $o.remover = Claude 'mcp remove --scope user capframex-direto'
     $o
 }
 'fim' | Set-Content "$L\fim.txt"

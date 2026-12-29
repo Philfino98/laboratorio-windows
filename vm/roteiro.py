@@ -8,7 +8,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lab import VM, copiar, derivar
 
 base, trab, saida, script, pasta, limite = sys.argv[1:7]
-arquivos = sys.argv[7:]
+extras = [a for a in sys.argv[7:] if a.startswith('testes/')]
+arquivos = [a for a in sys.argv[7:] if a not in extras]
 raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 nome = os.path.basename(script).rsplit('.', 1)[0]
 os.makedirs(trab + '/ferr', exist_ok=True)
@@ -20,7 +21,7 @@ def diz(t):
     print('[%6.0fs] %s' % (time.time() - t0, t), flush=True)
 
 
-subprocess.run('cd "%s" && zip -qr "%s/ferr/f.zip" local biblioteca "%s"' % (raiz, trab, script), shell=True, check=True)
+subprocess.run('cd "%s" && zip -qr "%s/ferr/f.zip" local biblioteca %s' % (raiz, trab, ' '.join([script] + extras)), shell=True, check=True)
 subprocess.run(['xorriso', '-as', 'mkisofs', '-quiet', '-J', '-R', '-V', 'FERRAMENTAS', '-o', trab + '/ferr.iso', trab + '/ferr'], check=True)
 derivar(base + '/base.qcow2', trab + '/r.qcow2')
 copiar(base + '/vars.fd', trab + '/r.fd')
@@ -45,7 +46,8 @@ while time.time() < fim:
         except Exception as x:
             diz('ainda sem resultado: %s' % str(x)[:120])
     try:
-        if 'True' in vm.ps("Test-Path '%s\\fim.txt'" % pasta, 60)[1]:
+        o = vm.ps("(Test-Path '%s\\fim.txt'); (Get-ScheduledTask LAB_ROT).State" % pasta, 60)[1]
+        if 'True' in o or (n > 4 and 'Ready' in o):
             break
     except TimeoutError as x:
         diz(str(x)[:120])

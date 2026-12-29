@@ -2,7 +2,7 @@ name: etapa10
 on:
   push:
     branches: [laboratorio]
-    paths: ['.github/workflows/etapa10.yml', 'vm/etapa10.py', 'testes/etapa10.ps1']
+    paths: ['.github/workflows/etapa10.yml', 'testes/etapa10.ps1', 'testes/quadros_d3d11.cs']
   workflow_dispatch:
 permissions:
   contents: write
@@ -26,11 +26,11 @@ jobs:
           run-id: 52414292173
           github-token: ${{ github.token }}
       - run: cd "$RUNNER_TEMP/base" && cat base.parte.* > base.qcow2 && rm base.parte.*
-      - run: mkdir -p "$RUNNER_TEMP/trab" && python3 vm/etapa10.py "$RUNNER_TEMP/base" "$RUNNER_TEMP/trab" "$RUNNER_TEMP/saida"
+      - run: mkdir -p "$RUNNER_TEMP/trab" && python3 vm/roteiro.py "$RUNNER_TEMP/base" "$RUNNER_TEMP/trab" "$RUNNER_TEMP/saida" testes/etapa10.ps1 'C:\lab\e10' 2700 testes/quadros_d3d11.cs sensores.csv saida.txt saida2.txt animacao.txt 'medidas\antes-01.csv' 'medidas\antes-01.json'
       - if: always()
         run: |
           mkdir -p "$RUNNER_TEMP/saida" && cd "$RUNNER_TEMP/saida" && ls -la
           git clone -q --depth 1 --branch resultados "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/res"
           cd "$RUNNER_TEMP/res" && git config user.name laboratorio && git config user.email laboratorio@users.noreply.github.com
-          mkdir -p etapa10 && cp -r "$RUNNER_TEMP/saida/." etapa10/ && git add etapa10 && git commit -qm "Etapa 10: ferramentas em VM" || true
+          git rm -rq --ignore-unmatch etapa10; mkdir -p etapa10 && cp -r "$RUNNER_TEMP/saida/." etapa10/ && git add etapa10 && git commit -qm "Etapa 10: ferramentas em VM" || true
           for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((i*3)); done

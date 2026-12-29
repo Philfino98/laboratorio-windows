@@ -18,11 +18,12 @@ function Baixar($u, $d) {
     $a = Get-AuthenticodeSignature $d
     [ordered]@{ url = $u; bytes = (Get-Item $d).Length; sha256 = (Get-FileHash $d -Algorithm SHA256).Hash; assinatura = "$($a.Status)"; assinante = "$($a.SignerCertificate.Subject)" }
 }
+function Texto($f, $n = 0) { if (-not (Test-Path $f)) { return @() }; $l = [IO.File]::ReadAllLines($f); if ($n -and $l.Count -gt $n) { $l = $l[($l.Count - $n)..($l.Count - 1)] }; $l }
 function Rodar($exe, $arg, $limite) {
     $p = Start-Process $exe $arg -PassThru -RedirectStandardOutput "$L\sai.txt" -RedirectStandardError "$L\err.txt" -WindowStyle Hidden
     $null = $p.Handle
     if (-not $p.WaitForExit($limite * 1000)) { $p.Kill(); throw "passou de $limite s" }
-    [ordered]@{ codigo = $p.ExitCode; saida = @(Get-Content "$L\sai.txt" -Tail 60 -ErrorAction SilentlyContinue); erro = @(Get-Content "$L\err.txt" -Tail 15 -ErrorAction SilentlyContinue) }
+    [ordered]@{ codigo = $p.ExitCode; saida = @(Texto "$L\sai.txt" 60); erro = @(Texto "$L\err.txt" 15) }
 }
 
 Passo 'wpt_baixar' { Baixar 'https://go.microsoft.com/fwlink/?linkid=2337875' "$L\adksetup.exe" }
@@ -37,7 +38,7 @@ Passo 'wpr_wpt' {
     $carga = Start-Process powershell.exe '-NoProfile -Command "$t=Get-Date; while(((Get-Date)-$t).TotalSeconds -lt 40){ $x=1..20000 | ForEach-Object { $_ * 2 } }"' -PassThru -WindowStyle Hidden
     $s = (& powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\trat\local\medicao\rastro.ps1 -Segundos 20 -Perfis 'GeneralProfile,CPU' -Saida "$L\rastro.etl" 2>&1 | Out-String -Width 200)
     $t = "$L\rastro.dpcisr.txt"
-    [ordered]@{ mb = [math]::Round((Get-Item "$L\rastro.etl" -ErrorAction SilentlyContinue).Length / 1MB, 1); texto = $s; relatorio_linhas = @(Get-Content $t -ErrorAction SilentlyContinue).Count; relatorio = @(Get-Content $t -TotalCount 90 -ErrorAction SilentlyContinue) }
+    [ordered]@{ mb = [math]::Round((Get-Item "$L\rastro.etl" -ErrorAction SilentlyContinue).Length / 1MB, 1); texto = $s; relatorio_linhas = @(Texto $t).Count; relatorio = @(Texto $t | Select-Object -First 90) }
 }
 Passo 'phoronix_baixar' {
     @(
@@ -77,7 +78,7 @@ Passo 'phoronix_resultado' {
     $f = Get-ChildItem "$casa\test-results" -Recurse -Filter composite.xml | Select-Object -First 1
     if (-not $f) { throw 'nenhum resultado gravado' }
     Copy-Item $f.FullName "$L\composite.xml"
-    $x = [xml](Get-Content $f.FullName -Raw)
+    $x = [xml][IO.File]::ReadAllText($f.FullName)
     @($x.PhoronixTestSuite.Result | ForEach-Object { [ordered]@{ teste = "$($_.Identifier)"; titulo = "$($_.Title)"; opcao = "$($_.Description)"; unidade = "$($_.Scale)"; valor = "$($_.Data.Entry.Value)"; bruto = "$($_.Data.Entry.RawString)" } })
 }
 'fim' | Set-Content "$L\fim.txt"
