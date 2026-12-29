@@ -1,0 +1,37 @@
+{
+ "nome": "w10-rede-som",
+ "win": "10",
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "nagle",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual nagle",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "limiterede",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual limiterede",
+     "limite": 1500
+    }
+   ]
+  }
+ ],
+ "rodadas": 10,
+ "carga": "r",
+ "espera_s": 120,
+ "janela_s": 10,
+ "pesado": false,
+ "saude": false,
+ "assentar_s": 120,
+ "ocioso_s": 900
+}
