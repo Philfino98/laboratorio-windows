@@ -80,5 +80,12 @@ switch ($Qual) {
     'politica0' { Gravar "$L\SOFTWARE\Policies\Microsoft\Windows\DataCollection" AllowTelemetry DWord 0 }
     'opcional' { Gravar "$L\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection" AllowTelemetry DWord 1 }
     'diagtrack' { Set-Service DiagTrack -StartupType Disabled; Stop-Service DiagTrack -Force; Get-Service DiagTrack | Select-Object Name, StartType, Status }
+    'sandbox' { Gravar "$L\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" MP_FORCE_USE_SANDBOX String '1' }
+    'redeprotegida' {
+        Set-MpPreference -EnableNetworkProtection Enabled
+        $x = (Get-MpPreference).EnableNetworkProtection
+        if ($x -ne 1) { throw "a proteção de rede ficou em $x" }
+        "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender : EnableNetworkProtection = $x"
+    }
     default { throw "tratamento desconhecido: $Qual" }
 }

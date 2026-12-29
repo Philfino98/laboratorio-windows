@@ -1,0 +1,37 @@
+{
+ "nome": "w11-defender",
+ "win": "11",
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "sandbox",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual sandbox",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "redeprotegida",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual redeprotegida",
+     "limite": 1500
+    }
+   ]
+  }
+ ],
+ "carga": "mr",
+ "rodadas": 5,
+ "espera_s": 240,
+ "janela_s": 60,
+ "pesado": false,
+ "saude": false,
+ "assentar_s": 120,
+ "ocioso_s": 900
+}

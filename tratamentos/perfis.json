@@ -1363,5 +1363,20 @@
    "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings\" /v \"TaskbarEndTask\""
   ],
   "pular": false
+ },
+ {
+  "id": "SEG-10",
+  "nome": "Isolar o Defender em uma área separada (sandbox)",
+  "cls": "B",
+  "aplicar": [
+   "setx /M MP_FORCE_USE_SANDBOX 1"
+  ],
+  "desfazer": [
+   "setx /M MP_FORCE_USE_SANDBOX 0"
+  ],
+  "verificar": [
+   "tasklist /fi \"imagename eq MsMpEngCP.exe\""
+  ],
+  "pular": false
  }
 ]

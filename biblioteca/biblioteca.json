@@ -2580,13 +2580,12 @@
  {
   "obj": "Trocar o tamanho e o tipo das fatias de tempo (0x2A, 0x16, 0x18).",
   "como": "0x2A usa fatias curtas e fixas; 0x16, longas e variáveis; 0x18, longas e fixas, como no Windows Server.",
-  "ganho": "Depende da carga.",
+  "ganho": "Nenhum na média. O 0x2A só melhorou o 0,1% mais lento, em um teste que não repeti.",
   "medido": [
    "prio2A",
-   "prio16",
    "prio18"
   ],
-  "risco": "Baixo, mas pode dar engasgos com programas em segundo plano.",
+  "risco": "Alto com fatias longas e fixas: o 0x18 derrubou os quadros quando a CPU estava ocupada.",
   "prob": "Áudio picotando com a CPU cheia: volte ao valor original.",
   "id": "CPU-06",
   "nome": "Outros valores de Win32PrioritySeparation",
@@ -3277,7 +3276,7 @@
    "compressao"
   ],
   "risco": "Nenhum: é o padrão.",
-  "prob": "Só deixa de funcionar se o SysMain estiver desativado (item SER-03).",
+  "prob": "Se o comando der erro, o SysMain está desativado. Rode sc config SysMain start= auto no Prompt de Comando, como administrador, reinicie e tente de novo.",
   "id": "RAM-01",
   "nome": "Deixar a compressão de memória ligada",
   "cat": "RAM",
@@ -8447,6 +8446,60 @@
     "arquivo": "package/Executables/AtlasModules/Scripts/Tweaks/qol/taskbar/end-task.psd1:7",
     "funcao": "qol/taskbar/end-task",
     "link": "https://github.com/Atlas-OS/Atlas/blob/b0b090c5eb/package/Executables/AtlasModules/Scripts/Tweaks/qol/taskbar/end-task.psd1#L7"
+   }
+  ]
+ },
+ {
+  "obj": "Impedir que uma falha do próprio antivírus entregue o controle do Windows.",
+  "como": "Uma variável de ambiente faz o Defender abrir os arquivos suspeitos dentro de um processo isolado, o MsMpEngCP.",
+  "ver_ok": "O processo MsMpEngCP.exe na lista, depois de reiniciar.",
+  "orig_txt": [
+   "Variável ausente: o Defender roda sem isolamento."
+  ],
+  "ganho": "Segurança, não desempenho. O Sophia Script liga isso sozinho.",
+  "nivel": "medido",
+  "risco": "Alto para a memória: no teste, o processo isolado ocupou 508 MB no Windows 11 e 509 MB no 10. Só vale com 16 GB ou mais.",
+  "dep": "Reiniciar.",
+  "prob": "Se o Sophia Script já ligou e seu PC tem 8 GB, use a linha de desfazer.",
+  "id": "SEG-10",
+  "nome": "Isolar o Defender em uma área separada (sandbox)",
+  "cat": "Segurança e estabilidade",
+  "cls": "B",
+  "perf": "",
+  "aplicar": [
+   "setx /M MP_FORCE_USE_SANDBOX 1"
+  ],
+  "desfazer": [
+   "setx /M MP_FORCE_USE_SANDBOX 0"
+  ],
+  "verificar": [
+   "tasklist /fi \"imagename eq MsMpEngCP.exe\""
+  ],
+  "original": [],
+  "projetos": [
+   "Sophia Script",
+   "Win-Debloat-Tools",
+   "Harden-Windows-Security"
+  ],
+  "n_projetos": 3,
+  "refs": [
+   {
+    "projeto": "Sophia Script",
+    "arquivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1:9830",
+    "funcao": "DefenderSandbox",
+    "link": "https://github.com/farag2/Sophia-Script-for-Windows/blob/e5f22e74d1/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L9830"
+   },
+   {
+    "projeto": "Win-Debloat-Tools",
+    "arquivo": "src/scripts/Optimize-Security.ps1:77",
+    "funcao": "Optimize-Security",
+    "link": "https://github.com/LeDragoX/Win-Debloat-Tools/blob/9de201e088/src/scripts/Optimize-Security.ps1#L77"
+   },
+   {
+    "projeto": "Harden-Windows-Security",
+    "arquivo": "Harden System Security/ViewModels/MicrosoftDefenderVM.cs:608",
+    "funcao": "MP_FORCE_USE_SANDBOX",
+    "link": "https://github.com/HotCakeX/Harden-Windows-Security/blob/ca86dde17a/Harden%20System%20Security/ViewModels/MicrosoftDefenderVM.cs#L608"
    }
   ]
  }
