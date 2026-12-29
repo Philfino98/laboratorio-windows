@@ -31,8 +31,15 @@ function Test-ComandoSeguro {
 
 function Invoke-Externo {
     param([Parameter(Mandatory)][string]$Linha)
-    $saida = (& cmd.exe /d /c $Linha 2>&1 | Out-String).Trim()
-    [pscustomobject]@{ Codigo = $LASTEXITCODE; Saida = $saida }
+    if ($Linha -match '^(reg|sc) (.+)$') { $arq = "$env:SystemRoot\System32\$($Matches[1]).exe"; $arg = $Matches[2] }
+    else { $arq = "$env:SystemRoot\System32\cmd.exe"; $arg = "/d /c $Linha" }
+    $i = New-Object System.Diagnostics.ProcessStartInfo $arq, $arg
+    $i.UseShellExecute = $false; $i.CreateNoWindow = $true; $i.RedirectStandardOutput = $true; $i.RedirectStandardError = $true
+    $p = [System.Diagnostics.Process]::Start($i)
+    $erro = $p.StandardError.ReadToEndAsync()
+    $saida = $p.StandardOutput.ReadToEnd()
+    $p.WaitForExit()
+    [pscustomobject]@{ Codigo = $p.ExitCode; Saida = ($saida + $erro.Result).Trim() }
 }
 
 function ConvertFrom-Comando {
