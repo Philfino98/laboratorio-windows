@@ -1,0 +1,115 @@
+{
+ "plano": {
+  "nome": "w11-ajustes-rede",
+  "win": "11",
+  "bracos": [
+   {
+    "nome": "controle"
+   },
+   {
+    "nome": "nagle",
+    "passos": [
+     {
+      "script": "micro.ps1",
+      "args": "-Qual nagle",
+      "limite": 1500
+     }
+    ]
+   },
+   {
+    "nome": "limiterede",
+    "passos": [
+     {
+      "script": "micro.ps1",
+      "args": "-Qual limiterede",
+      "limite": 1500
+     }
+    ]
+   },
+   {
+    "nome": "timerglobal",
+    "passos": [
+     {
+      "script": "micro.ps1",
+      "args": "-Qual timerglobal",
+      "limite": 1500
+     }
+    ]
+   },
+   {
+    "nome": "telemetria",
+    "passos": [
+     {
+      "script": "micro.ps1",
+      "args": "-Qual telemetria",
+      "limite": 1500
+     }
+    ]
+   }
+  ],
+  "carga": "tqr",
+  "rodadas": 6,
+  "espera_s": 180,
+  "janela_s": 20,
+  "pesado": false,
+  "saude": false,
+  "assentar_s": 90,
+  "ocioso_s": 900
+ },
+ "inicio": "2026-12-29T05:07:46Z",
+ "host": {
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "nucleos": "4",
+  "kernel": "7.0.0-1024-azure",
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)"
+ },
+ "bracos": {
+  "controle": {
+   "ok": false
+  },
+  "nagle": {
+   "ok": false
+  },
+  "limiterede": {
+   "ok": false
+  },
+  "timerglobal": {
+   "ok": false
+  },
+  "telemetria": {
+   "ok": false
+  }
+ },
+ "medidas": [],
+ "saude": {},
+ "erros": [
+  [
+   "manutencao",
+   "TimeoutError: sem resposta em /home/runner/work/_temp/trab/comum/qga.sock"
+  ],
+  [
+   "estado comum",
+   "TimeoutError: sem resposta em /home/runner/work/_temp/trab/comum/qga.sock"
+  ],
+  [
+   "aplicar controle",
+   "TimeoutError: sem resposta em /home/runner/work/_temp/trab/controle/qga.sock"
+  ],
+  [
+   "aplicar nagle",
+   "TimeoutError: sem resposta em /home/runner/work/_temp/trab/nagle/qga.sock"
+  ],
+  [
+   "aplicar limiterede",
+   "TimeoutError: sem resposta em /home/runner/work/_temp/trab/limiterede/qga.sock"
+  ],
+  [
+   "aplicar timerglobal",
+   "TimeoutError: sem resposta em /home/runner/work/_temp/trab/timerglobal/qga.sock"
+  ],
+  [
+   "aplicar telemetria",
+   "TimeoutError: sem resposta em /home/runner/work/_temp/trab/telemetria/qga.sock"
+  ]
+ ]
+}
