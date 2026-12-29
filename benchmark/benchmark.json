@@ -1,0 +1,292 @@
+{
+    "phoronix_baixar":  {
+                            "ok":  true,
+                            "s":  6.9,
+                            "resultado":  [
+                                              {
+                                                  "url":  "https://github.com/phoronix-test-suite/phoronix-test-suite/archive/30d8c85fe95db91ac830f4cfebf80e1716983578.zip",
+                                                  "bytes":  12462520,
+                                                  "sha256":  "691EC1704270ED0D216E51099A0467BF54BE09EF8C232C06247C3277E1405D9F",
+                                                  "assinatura":  "UnknownError",
+                                                  "assinante":  ""
+                                              },
+                                              {
+                                                  "url":  "https://cygwin.com/setup-x86_64.exe",
+                                                  "bytes":  1604240,
+                                                  "sha256":  "9D31FFC08B14EAAF5DDF15799A934F6BC1BE3D87ED986736CB1980C508ED9502",
+                                                  "assinatura":  "Valid",
+                                                  "assinante":  "CN=Jon Turney, O=Jon Turney, S=Hertfordshire, C=GB"
+                                              },
+                                              {
+                                                  "url":  "https://windows.php.net/downloads/releases/archives/php-8.2.1-Win32-vs16-x64.zip",
+                                                  "bytes":  31786971,
+                                                  "sha256":  "2EDEB82EBCFAB64A47C8DB78074D8029232D3CE37DA053C889979F1B337B4D0C",
+                                                  "assinatura":  "UnknownError",
+                                                  "assinante":  ""
+                                              },
+                                              {
+                                                  "url":  "https://aka.ms/vc14/vc_redist.x64.exe",
+                                                  "bytes":  18863152,
+                                                  "sha256":  "7ACA0477C32519E54D888102ECF02495C8C05F83D61858A73BF75958DDC29835",
+                                                  "assinatura":  "Valid",
+                                                  "assinante":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+                                              }
+                                          ]
+                        },
+    "phoronix_instalar":  {
+                              "ok":  true,
+                              "s":  126.8,
+                              "resultado":  {
+                                                "vc":  0,
+                                                "cygwin":  0,
+                                                "tem":  [
+                                                            "bash.exe: True",
+                                                            "unzip.exe: True",
+                                                            "which.exe: True",
+                                                            "7z: True"
+                                                        ],
+                                                "mb":  304
+                                            }
+                          },
+    "phoronix_configurar":  {
+                                "ok":  true,
+                                "s":  52,
+                                "resultado":  {
+                                                  "codigo":  0,
+                                                  "saida":  [
+                                                                "\u001b[1;31mMISSING\u001b[0m \u001b[1mPCNTL\u001b[0m   \u001b[3mOPTIONAL\u001b[0m -  PCNTL is highly recommended as it is required by some tests and for threading features. ",
+                                                                "\u001b[1;31mMISSING\u001b[0m \u001b[1mPOSIX\u001b[0m   \u001b[3mOPTIONAL\u001b[0m -  POSIX support is highly recommended.                                                    ",
+                                                                "     \u001b[1;31m",
+                                                                "    [NOTICE] Failed To Fetch OpenBenchmarking.org Repository Data: windows. If this issue persists, file an issue @ https://github.com/phoronix-test-suite/phoronix-test-suite/issues \u001b[0m",
+                                                                "\u001b[1;31m",
+                                                                "    [NOTICE] Failed To Fetch OpenBenchmarking.org Repository Data: pts. If this issue persists, file an issue @ https://github.com/phoronix-test-suite/phoronix-test-suite/issues \u001b[0m",
+                                                                "\u001b[1;31m",
+                                                                "    [NOTICE] Failed To Fetch OpenBenchmarking.org Repository Data: system. If this issue persists, file an issue @ https://github.com/phoronix-test-suite/phoronix-test-suite/issues \u001b[0m",
+                                                                "\u001b[1;31m",
+                                                                "    [NOTICE] Failed To Fetch OpenBenchmarking.org Repository Data: git. If this issue persists, file an issue @ https://github.com/phoronix-test-suite/phoronix-test-suite/issues \u001b[0m",
+                                                                "\u001b[1;32mPhoronix Test Suite v10.8.6\u001b[0m",
+                                                                "\u001b[1;32mSystem Information\u001b[0m",
+                                                                "\u001b[1;31m",
+                                                                "    [8192] strpos(): Passing null to parameter #1 ($haystack) of type string is deprecated in phodevi_windows_parser:38\u001b[0m",
+                                                                "\u001b[1;31m",
+                                                                "    [8192] strpos(): Passing null to parameter #1 ($haystack) of type string is deprecated in phodevi_windows_parser:38\u001b[0m",
+                                                                "\u001b[1mPROCESSOR\u001b[0m:                \u001b[1;32mAMD EPYC 9V45 96-Core @ 2.60GHz\u001b[0m",
+                                                                "    \u001b[1mCore Count\u001b[0m:           4                ",
+                                                                "    \u001b[1mCache Size\u001b[0m:           2048 MB          ",
+                                                                "    \u001b[1mCore Family\u001b[0m:          Zen 5            ",
+                                                                "\u001b[1mGRAPHICS\u001b[0m:                 \u001b[1;32mMicrosoft Basic Display\u001b[0m",
+                                                                "    \u001b[1mDisplay Driver\u001b[0m:       10.0.26100.1     ",
+                                                                "    \u001b[1mScreen\u001b[0m:               1280x800         ",
+                                                                "\u001b[1mMOTHERBOARD\u001b[0m:              \u001b[1;32m(2025.11-3ubuntu7.4 BIOS)\u001b[0m",
+                                                                "    \u001b[1mBIOS Version\u001b[0m:         2025.11-3ubuntu7.4 ",
+                                                                "    \u001b[1mAudio\u001b[0m:                HD Audio Device    ",
+                                                                "\u001b[1mMEMORY\u001b[0m:                   \u001b[1;32m1 x 8192MB 0MHz QEMU\u001b[0m",
+                                                                "\u001b[1mDISK\u001b[0m:                     \u001b[1;32m80GB QEMU NVMe Ctrl\u001b[0m",
+                                                                "    \u001b[1mFile-System\u001b[0m:          NTFS             ",
+                                                                "\u001b[1mOPERATING SYSTEM\u001b[0m:         \u001b[1;32mMicrosoft Windows 11 Enterprise Evaluation Build 26300\u001b[0m",
+                                                                "    \u001b[1mKernel\u001b[0m:               10.0.26300.9457 (x86_64)                              ",
+                                                                "    \u001b[1mSecurity\u001b[0m:             __user pointer sanitization: Disabled + VBS: Disabled"
+                                                            ],
+                                                  "erro":  [
+                                                               "Get-WmiObject : Not supported ",
+                                                               "At line:1 char:4",
+                                                               "+ $((Get-WmiObject WmiMonitorID -Namespace root\\wmi) | %{ $Name = $($_. ...",
+                                                               "+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                                                               "    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject], ManagementException",
+                                                               "    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand"
+                                                           ]
+                                              }
+                            },
+    "phoronix_compress-7zip":  {
+                                   "ok":  true,
+                                   "s":  8.7,
+                                   "resultado":  {
+                                                     "codigo":  0,
+                                                     "saida":  [
+                                                                   "     \u001b[1;31m",
+                                                                   "    [NOTICE] Failed To Fetch OpenBenchmarking.org Repository Data: windows. If this issue persists, file an issue @ https://github.com/phoronix-test-suite/phoronix-test-suite/issues \u001b[0m",
+                                                                   "\u001b[1;31m",
+                                                                   "    [NOTICE] Failed To Fetch OpenBenchmarking.org Repository Data: pts. If this issue persists, file an issue @ https://github.com/phoronix-test-suite/phoronix-test-suite/issues \u001b[0m",
+                                                                   "\u001b[1;31m",
+                                                                   "    [NOTICE] Failed To Fetch OpenBenchmarking.org Repository Data: system. If this issue persists, file an issue @ https://github.com/phoronix-test-suite/phoronix-test-suite/issues \u001b[0m",
+                                                                   "\u001b[1;31m",
+                                                                   "    [NOTICE] Failed To Fetch OpenBenchmarking.org Repository Data: git. If this issue persists, file an issue @ https://github.com/phoronix-test-suite/phoronix-test-suite/issues \u001b[0m",
+                                                                   "\u001b[1;31m",
+                                                                   "    [NOTICE] Invalid Argument: pts/compress-7zip-1.12.0 \u001b[0m",
+                                                                   "\u001b[1mCORRECT SYNTAX:\u001b[0m",
+                                                                   "phoronix-test-suite batch-benchmark \u001b[3m[Test | Suite | OpenBenchmarking ID | Test Result]  ...\u001b[0m",
+                                                                   "See available tests to run by visiting OpenBenchmarking.org or running:",
+                                                                   "    phoronix-test-suite list-tests",
+                                                                   "Tests can be installed by running:",
+                                                                   "    phoronix-test-suite install \u003ctest-name\u003e"
+                                                               ],
+                                                     "erro":  [
+
+                                                              ]
+                                                 }
+                               },
+    "phoronix_y-cruncher":  {
+                                "ok":  true,
+                                "s":  7,
+                                "resultado":  {
+                                                  "codigo":  0,
+                                                  "saida":  [
+                                                                "     \u001b[1;31m",
+                                                                "    [NOTICE] Failed To Fetch OpenBenchmarking.org Repository Data: windows. If this issue persists, file an issue @ https://github.com/phoronix-test-suite/phoronix-test-suite/issues \u001b[0m",
+                                                                "\u001b[1;31m",
+                                                                "    [NOTICE] Failed To Fetch OpenBenchmarking.org Repository Data: pts. If this issue persists, file an issue @ https://github.com/phoronix-test-suite/phoronix-test-suite/issues \u001b[0m",
+                                                                "\u001b[1;31m",
+                                                                "    [NOTICE] Failed To Fetch OpenBenchmarking.org Repository Data: system. If this issue persists, file an issue @ https://github.com/phoronix-test-suite/phoronix-test-suite/issues \u001b[0m",
+                                                                "\u001b[1;31m",
+                                                                "    [NOTICE] Failed To Fetch OpenBenchmarking.org Repository Data: git. If this issue persists, file an issue @ https://github.com/phoronix-test-suite/phoronix-test-suite/issues \u001b[0m",
+                                                                "\u001b[1;31m",
+                                                                "    [NOTICE] Invalid Argument: pts/y-cruncher-1.5.0 \u001b[0m",
+                                                                "\u001b[1mCORRECT SYNTAX:\u001b[0m",
+                                                                "phoronix-test-suite batch-benchmark \u001b[3m[Test | Suite | OpenBenchmarking ID | Test Result]  ...\u001b[0m",
+                                                                "See available tests to run by visiting OpenBenchmarking.org or running:",
+                                                                "    phoronix-test-suite list-tests",
+                                                                "Tests can be installed by running:",
+                                                                "    phoronix-test-suite install \u003ctest-name\u003e"
+                                                            ],
+                                                  "erro":  [
+
+                                                           ]
+                                              }
+                            },
+    "phoronix_resultado":  {
+                               "ok":  false,
+                               "s":  0.1,
+                               "resultado":  "nenhum resultado gravado"
+                           },
+    "wpt_baixar":  {
+                       "ok":  true,
+                       "s":  0.7,
+                       "resultado":  {
+                                         "url":  "https://go.microsoft.com/fwlink/?linkid=2337875",
+                                         "bytes":  2125288,
+                                         "sha256":  "BB52F13FFAFB108C6535D683C8C4B65DFCE2505291C77EF512AE1B7A0BDEBE0B",
+                                         "assinatura":  "Valid",
+                                         "assinante":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+                                     }
+                   },
+    "wpt_instalar":  {
+                         "ok":  true,
+                         "s":  19.6,
+                         "resultado":  {
+                                           "codigo":  0,
+                                           "arquivos":  [
+                                                            "createdump.exe 8,0,2025,41914 @Commit: 574100b692e71fa3426931adf4c1ba42e4ee5213",
+                                                            "symcachegen.exe ",
+                                                            "wpa.exe 11.8.423+3126601a4a",
+                                                            "wpaexporter.exe 11.8.423+3126601a4a",
+                                                            "wpr.exe 10.0.28000.3481",
+                                                            "WPRUI.exe 10.0.28000.3481",
+                                                            "xbootmgr.exe 10.0.28000.3481",
+                                                            "xbootmgrsleep.exe 10.0.28000.3481",
+                                                            "xperf.exe 10.0.28000.3481"
+                                                        ],
+                                           "mb":  459.6
+                                       }
+                     },
+    "wpr_wpt":  {
+                    "ok":  true,
+                    "s":  49,
+                    "resultado":  {
+                                      "mb":  135,
+                                      "texto":  "\r\nMicrosoft Windows Performance Recorder Version 10.0.26100 (CoreSystem)\r\nCopyright (c) 2024 Microsoft Corporation. All rights reserved.\r\n\r\nWPR is not recording\r\n\r\nPress Ctrl+C to cancel the stop operation.\r\nThe trace was successfully saved.\r\nC:\\lab\\bench\\rastro.etl: 135 MB\r\nInterrupçoes por driver: C:\\lab\\bench\\rastro.dpcisr.txt\r\n",
+                                      "relatorio_linhas":  303,
+                                      "relatorio":  [
+                                                        "--------------------------",
+                                                        "DPC Info",
+                                                        "--------------------------",
+                                                        "CPU Usage Summing By Module For the Whole Trace",
+                                                        "CPU Usage from 0 us to 41438239 us:",
+                                                        "     CPU 0 Usage,      CPU 1 Usage,      CPU 2 Usage,      CPU 3 Usage, ",
+                                                        "     usec      %,      usec      %,      usec      %,      usec      %, Module",
+                                                        "       89   0.00,         0   0.00,         0   0.00,         0   0.00, CLASSPNP.SYS",
+                                                        "       41   0.00,         0   0.00,         0   0.00,         0   0.00, Ntfs.sys",
+                                                        "        6   0.00,         0   0.00,         0   0.00,         0   0.00, WdFilter.sys",
+                                                        "      345   0.00,       203   0.00,       169   0.00,        86   0.00, dxgkrnl.sys",
+                                                        "      120   0.00,         0   0.00,         0   0.00,         0   0.00, dxgmms2.sys",
+                                                        "      266   0.00,         0   0.00,         0   0.00,         0   0.00, ndis.sys",
+                                                        "    33505   0.08,     18023   0.04,      9785   0.02,      9167   0.02, ntoskrnl.exe",
+                                                        "     5070   0.01,      5741   0.01,      2683   0.01,      3891   0.01, stornvme.sys",
+                                                        "     3728   0.01,      6383   0.02,      2671   0.01,      1958   0.00, storport.sys",
+                                                        "      393   0.00,       369   0.00,       228   0.00,       222   0.00, symcryptk.dll",
+                                                        "       16   0.00,        43   0.00,         7   0.00,         6   0.00, tcpip.sys",
+                                                        "        0   0.00,         0   0.00,      1795   0.00,         0   0.00, vioser.sys",
+                                                        "Total = 6216",
+                                                        "Elapsed Time, \u003e        0 usecs AND \u003c=        1 usecs,    449, or   7.22%",
+                                                        "Elapsed Time, \u003e        1 usecs AND \u003c=        2 usecs,    393, or   6.32%",
+                                                        "Elapsed Time, \u003e        2 usecs AND \u003c=        4 usecs,    715, or  11.50%",
+                                                        "Elapsed Time, \u003e        4 usecs AND \u003c=        8 usecs,    370, or   5.95%",
+                                                        "Elapsed Time, \u003e        8 usecs AND \u003c=       16 usecs,   2363, or  38.01%",
+                                                        "Elapsed Time, \u003e       16 usecs AND \u003c=       32 usecs,   1465, or  23.57%",
+                                                        "Elapsed Time, \u003e       32 usecs AND \u003c=       64 usecs,    343, or   5.52%",
+                                                        "Elapsed Time, \u003e       64 usecs AND \u003c=      128 usecs,     69, or   1.11%",
+                                                        "Elapsed Time, \u003e      128 usecs AND \u003c=      256 usecs,     35, or   0.56%",
+                                                        "Elapsed Time, \u003e      256 usecs AND \u003c=      512 usecs,      8, or   0.13%",
+                                                        "Elapsed Time, \u003e      512 usecs AND \u003c=     1024 usecs,      0, or   0.00%",
+                                                        "Elapsed Time, \u003e     1024 usecs AND \u003c=     2048 usecs,      2, or   0.03%",
+                                                        "Elapsed Time, \u003e     2048 usecs AND \u003c=     4096 usecs,      4, or   0.06%",
+                                                        "Total,                                                  6216",
+                                                        "Total = 10 for module CLASSPNP.SYS",
+                                                        "Elapsed Time, \u003e        0 usecs AND \u003c=        1 usecs,      0, or   0.00%",
+                                                        "Elapsed Time, \u003e        1 usecs AND \u003c=        2 usecs,      2, or  20.00%",
+                                                        "Elapsed Time, \u003e        2 usecs AND \u003c=        4 usecs,      3, or  30.00%",
+                                                        "Elapsed Time, \u003e        4 usecs AND \u003c=        8 usecs,      4, or  40.00%",
+                                                        "Elapsed Time, \u003e        8 usecs AND \u003c=       16 usecs,      0, or   0.00%",
+                                                        "Elapsed Time, \u003e       16 usecs AND \u003c=       32 usecs,      0, or   0.00%",
+                                                        "Elapsed Time, \u003e       32 usecs AND \u003c=       64 usecs,      1, or  10.00%",
+                                                        "Total,                                                    10",
+                                                        "Total = 4 for module Ntfs.sys",
+                                                        "Elapsed Time, \u003e        0 usecs AND \u003c=        1 usecs,      0, or   0.00%",
+                                                        "Elapsed Time, \u003e        1 usecs AND \u003c=        2 usecs,      0, or   0.00%",
+                                                        "Elapsed Time, \u003e        2 usecs AND \u003c=        4 usecs,      0, or   0.00%",
+                                                        "Elapsed Time, \u003e        4 usecs AND \u003c=        8 usecs,      3, or  75.00%",
+                                                        "Elapsed Time, \u003e        8 usecs AND \u003c=       16 usecs,      0, or   0.00%",
+                                                        "Elapsed Time, \u003e       16 usecs AND \u003c=       32 usecs,      1, or  25.00%",
+                                                        "Total,                                                     4",
+                                                        "Total = 1 for module WdFilter.sys",
+                                                        "Elapsed Time, \u003e        0 usecs AND \u003c=        1 usecs,      0, or   0.00%",
+                                                        "Elapsed Time, \u003e        1 usecs AND \u003c=        2 usecs,      0, or   0.00%",
+                                                        "Elapsed Time, \u003e        2 usecs AND \u003c=        4 usecs,      0, or   0.00%",
+                                                        "Elapsed Time, \u003e        4 usecs AND \u003c=        8 usecs,      1, or 100.00%",
+                                                        "Total,                                                     1",
+                                                        "Total = 76 for module dxgkrnl.sys",
+                                                        "Elapsed Time, \u003e        0 usecs AND \u003c=        1 usecs,      0, or   0.00%",
+                                                        "Elapsed Time, \u003e        1 usecs AND \u003c=        2 usecs,      0, or   0.00%",
+                                                        "Elapsed Time, \u003e        2 usecs AND \u003c=        4 usecs,      0, or   0.00%",
+                                                        "Elapsed Time, \u003e        4 usecs AND \u003c=        8 usecs,     21, or  27.63%",
+                                                        "Elapsed Time, \u003e        8 usecs AND \u003c=       16 usecs,     54, or  71.05%",
+                                                        "Elapsed Time, \u003e       16 usecs AND \u003c=       32 usecs,      0, or   0.00%",
+                                                        "Elapsed Time, \u003e       32 usecs AND \u003c=       64 usecs,      1, or   1.32%",
+                                                        "Total,                                                    76",
+                                                        "Total = 10 for module dxgmms2.sys",
+                                                        "Elapsed Time, \u003e        0 usecs AND \u003c=        1 usecs,      0, or   0.00%",
+                                                        "Elapsed Time, \u003e        1 usecs AND \u003c=        2 usecs,      0, or   0.00%",
+                                                        "Elapsed Time, \u003e        2 usecs AND \u003c=        4 usecs,      1, or  10.00%",
+                                                        "Elapsed Time, \u003e        4 usecs AND \u003c=        8 usecs,      4, or  40.00%",
+                                                        "Elapsed Time, \u003e        8 usecs AND \u003c=       16 usecs,      2, or  20.00%",
+                                                        "Elapsed Time, \u003e       16 usecs AND \u003c=       32 usecs,      2, or  20.00%",
+                                                        "Elapsed Time, \u003e       32 usecs AND \u003c=       64 usecs,      1, or  10.00%",
+                                                        "Total,                                                    10",
+                                                        "Total = 25 for module ndis.sys",
+                                                        "Elapsed Time, \u003e        0 usecs AND \u003c=        1 usecs,      0, or   0.00%",
+                                                        "Elapsed Time, \u003e        1 usecs AND \u003c=        2 usecs,      0, or   0.00%",
+                                                        "Elapsed Time, \u003e        2 usecs AND \u003c=        4 usecs,      0, or   0.00%",
+                                                        "Elapsed Time, \u003e        4 usecs AND \u003c=        8 usecs,     19, or  76.00%",
+                                                        "Elapsed Time, \u003e        8 usecs AND \u003c=       16 usecs,      2, or   8.00%",
+                                                        "Elapsed Time, \u003e       16 usecs AND \u003c=       32 usecs,      2, or   8.00%",
+                                                        "Elapsed Time, \u003e       32 usecs AND \u003c=       64 usecs,      2, or   8.00%",
+                                                        "Total,                                                    25",
+                                                        "Total = 4653 for module ntoskrnl.exe",
+                                                        "Elapsed Time, \u003e        0 usecs AND \u003c=        1 usecs,    445, or   9.56%",
+                                                        "Elapsed Time, \u003e        1 usecs AND \u003c=        2 usecs,    350, or   7.52%",
+                                                        "Elapsed Time, \u003e        2 usecs AND \u003c=        4 usecs,    653, or  14.03%",
+                                                        "Elapsed Time, \u003e        4 usecs AND \u003c=        8 usecs,     95, or   2.04%",
+                                                        "Elapsed Time, \u003e        8 usecs AND \u003c=       16 usecs,   1833, or  39.39%"
+                                                    ]
+                                  }
+                }
+}
