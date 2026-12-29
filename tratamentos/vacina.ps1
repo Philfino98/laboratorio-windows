@@ -1,4 +1,4 @@
-param([string]$Fase = 'esperar', [int]$Minutos = 100)
+param([string]$Fase = 'esperar', [int]$Minutos = 100, [int]$Intervalo = 1)
 $ErrorActionPreference = 'Continue'
 function Agora { $m = Get-MpComputerStatus; "$(Get-Date -Format 'HH:mm:ss') | versao $($m.AntivirusSignatureVersion) | criada $($m.AntivirusSignatureLastUpdated) | tempo real $($m.RealTimeProtectionEnabled)" }
 $exe = (Get-ChildItem 'C:\ProgramData\Microsoft\Windows Defender\Platform\*\MpCmdRun.exe', 'C:\Program Files\Windows Defender\MpCmdRun.exe' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | Select-Object -Last 1).FullName
@@ -23,6 +23,30 @@ if ($Fase -eq 'custo') {
     Medir 'Windows Update de novo, sem nada novo' '-SignatureUpdate'
     Set-MpPreference -SignatureFallbackOrder 'MMPC | MicrosoftUpdateServer'
     Medir 'ordem MMPC primeiro, sem nada novo' '-SignatureUpdate'
+    return
+}
+if ($Fase -eq 'agenda') {
+    $reg = 'HKLM:\SOFTWARE\Microsoft\Windows Defender\Signature Updates'
+    function Tentativa {
+        $p = Get-ItemProperty $reg -ErrorAction SilentlyContinue
+        foreach ($n in 'SignatureUpdateLastAttempted', 'SignaturesLastUpdated', 'LastFallbackTime') {
+            $v = $p.$n
+            if ($v -is [byte[]] -and $v.Length -ge 8) { "$n $([DateTime]::FromFileTime([BitConverter]::ToInt64($v, 0)).ToString('dd/MM HH:mm:ss'))" }
+        }
+    }
+    if ($Intervalo -gt 0) { Set-MpPreference -SignatureUpdateInterval $Intervalo }
+    Get-MpPreference | Select-Object SignatureFallbackOrder, SignatureUpdateInterval, SignatureUpdateCatchupInterval, SignatureScheduleDay, RandomizeScheduleTaskTimes, SchedulerRandomizationTime, DisableUpdateOnStartupWithoutEngine | Format-List | Out-String
+    Get-Service wuauserv, WaaSMedicSvc, WinDefend | Select-Object Name, StartType, Status | Format-Table | Out-String
+    "ligado desde $((Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToString('dd/MM HH:mm:ss'))"
+    $fim = (Get-Date).AddMinutes($Minutos)
+    while ((Get-Date) -lt $fim) { "$(Agora) | $((Tentativa) -join ' | ')"; Start-Sleep 300 }
+    "$(Agora) | $((Tentativa) -join ' | ')"
+    Get-ItemProperty $reg | Format-List | Out-String
+    Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-Windows Defender/Operational'; Id = 2000, 2001, 2002, 2003, 2010, 2011, 2012 } -ErrorAction SilentlyContinue | Sort-Object TimeCreated | Select-Object -Last 25 | ForEach-Object { $t = $_.Message -replace '\s+', ' '; "EVENTO $($_.TimeCreated.ToString('dd/MM HH:mm:ss')) | $($_.Id) | $($t.Substring(0, [Math]::Min(420, $t.Length)))" }
+    foreach ($l in 'C:\Windows\Temp\MpCmdRun.log', 'C:\Windows\ServiceProfiles\NetworkService\AppData\Local\Temp\MpCmdRun.log', 'C:\Windows\ServiceProfiles\LocalService\AppData\Local\Temp\MpCmdRun.log', 'C:\Windows\System32\config\systemprofile\AppData\Local\Temp\MpCmdRun.log') {
+        if (Test-Path $l) { "REGISTRO $l"; Get-Content $l | Select-Object -Last 260 } else { "REGISTRO $l nao existe" }
+    }
+    Get-ScheduledTask -TaskPath '\Microsoft\Windows\Windows Defender\' | ForEach-Object { $i = $_ | Get-ScheduledTaskInfo; "TAREFA $($_.TaskName) | $($_.State) | ultima $($i.LastRunTime) | resultado $($i.LastTaskResult)" }
     return
 }
 & $exe -RemoveDefinitions -All 2>&1 | Out-String
