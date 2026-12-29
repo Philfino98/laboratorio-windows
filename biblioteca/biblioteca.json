@@ -798,6 +798,9 @@
   "cls": "C",
   "perf": "",
   "nivel": "análise do código",
+  "orig_txt": [
+   "OneDrive instalado e aberto no login."
+  ],
   "aplicar": [
    "taskkill /f /im OneDrive.exe",
    "%SystemRoot%\\System32\\OneDriveSetup.exe /uninstall"
@@ -861,6 +864,15 @@
   "cls": "E",
   "perf": "",
   "nivel": "análise do código",
+  "orig_txt": [
+   "Edge e WebView2 instalados."
+  ],
+  "volta": [
+   "winget install --id Microsoft.Edge --exact",
+   "winget install --id Microsoft.EdgeWebView2Runtime --exact"
+  ],
+  "volta_ps": [],
+  "volta_nota": "",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -916,6 +928,14 @@
   "cls": "E",
   "perf": "",
   "nivel": "análise do código",
+  "orig_txt": [
+   "Loja e winget instalados."
+  ],
+  "volta": [
+   "wsreset.exe -i"
+  ],
+  "volta_ps": [],
+  "volta_nota": "Depois, procure \"Instalador de Aplicativo\" na Loja para trazer o winget de volta.",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -983,6 +1003,9 @@
   "cat": "Inicialização",
   "cls": "A",
   "perf": "EDX",
+  "orig_txt": [
+   "Cada programa decide se abre junto com o Windows."
+  ],
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -1157,6 +1180,12 @@
   "cls": "E",
   "perf": "",
   "nivel": "análise do código",
+  "orig_txt": [
+   "Cada sessão tem o próprio valor. DiagLog, WdiContextLog e as do Defender vêm com Start = 1; TCPIPLOGGER e SQMLogger, com 0."
+  ],
+  "volta": [],
+  "volta_ps": [],
+  "volta_nota": "Use o ponto de restauração ou a cópia do registro do SEG-01: o valor certo muda de uma sessão para outra.",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -1686,10 +1715,23 @@
   "cat": "Serviços",
   "cls": "E",
   "perf": "",
+  "volta": [
+   "sc config \"WerSvc\" start= demand"
+  ],
+  "volta_ps": [],
+  "volta_nota": "",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
-  "original": [],
+  "original": [
+   {
+    "item": "serviço WerSvc",
+    "w11": "manual",
+    "w10": "manual",
+    "rec": "",
+    "tipo": "serviço"
+   }
+  ],
   "projetos": [
    "winutil",
    "Win11Debloat",
@@ -1757,6 +1799,12 @@
   "cat": "Serviços",
   "cls": "E",
   "perf": "",
+  "orig_txt": [
+   "Cada serviço tem o próprio tipo de início. A aba Serviços da planilha traz o original de cada um."
+  ],
+  "volta": [],
+  "volta_ps": [],
+  "volta_nota": "Use o ponto de restauração. Sem ele, siga a aba Serviços da planilha.",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -1785,10 +1833,47 @@
   "cls": "E",
   "perf": "",
   "nivel": "análise do código",
+  "volta": [
+   "sc config \"XblAuthManager\" start= demand",
+   "sc config \"XblGameSave\" start= demand",
+   "sc config \"XboxNetApiSvc\" start= demand",
+   "sc config \"XboxGipSvc\" start= demand"
+  ],
+  "volta_ps": [],
+  "volta_nota": "",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
-  "original": [],
+  "original": [
+   {
+    "item": "serviço XblAuthManager",
+    "w11": "manual",
+    "w10": "manual",
+    "rec": "",
+    "tipo": "serviço"
+   },
+   {
+    "item": "serviço XblGameSave",
+    "w11": "manual",
+    "w10": "manual",
+    "rec": "",
+    "tipo": "serviço"
+   },
+   {
+    "item": "serviço XboxNetApiSvc",
+    "w11": "manual",
+    "w10": "manual",
+    "rec": "",
+    "tipo": "serviço"
+   },
+   {
+    "item": "serviço XboxGipSvc",
+    "w11": "manual",
+    "w10": "manual",
+    "rec": "",
+    "tipo": "serviço"
+   }
+  ],
   "projetos": [
    "optimizer",
    "privacy.sexy",
@@ -1844,10 +1929,78 @@
   "cat": "Serviços",
   "cls": "E",
   "perf": "",
+  "volta": [
+   "sc config \"Themes\" start= auto",
+   "sc config \"AppReadiness\" start= demand",
+   "sc config \"LanmanServer\" start= auto",
+   "sc config \"TimeBrokerSvc\" start= demand",
+   "sc config \"SystemEventsBroker\" start= auto",
+   "sc config \"WinHttpAutoProxySvc\" start= demand",
+   "sc config \"SstpSvc\" start= demand"
+  ],
+  "volta_ps": [],
+  "volta_nota": "",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
-  "original": [],
+  "original": [
+   {
+    "item": "serviço Themes",
+    "w11": "automático",
+    "w10": "automático",
+    "rec": "",
+    "tipo": "serviço"
+   },
+   {
+    "item": "serviço TabletInputService",
+    "w11": "não existe",
+    "w10": "manual",
+    "rec": "",
+    "tipo": "serviço"
+   },
+   {
+    "item": "serviço AppReadiness",
+    "w11": "manual",
+    "w10": "manual",
+    "rec": "",
+    "tipo": "serviço"
+   },
+   {
+    "item": "serviço LanmanServer",
+    "w11": "automático",
+    "w10": "automático",
+    "rec": "",
+    "tipo": "serviço"
+   },
+   {
+    "item": "serviço TimeBrokerSvc",
+    "w11": "manual",
+    "w10": "manual",
+    "rec": "",
+    "tipo": "serviço"
+   },
+   {
+    "item": "serviço SystemEventsBroker",
+    "w11": "automático",
+    "w10": "automático",
+    "rec": "",
+    "tipo": "serviço"
+   },
+   {
+    "item": "serviço WinHttpAutoProxySvc",
+    "w11": "manual",
+    "w10": "manual",
+    "rec": "",
+    "tipo": "serviço"
+   },
+   {
+    "item": "serviço SstpSvc",
+    "w11": "manual",
+    "w10": "manual",
+    "rec": "",
+    "tipo": "serviço"
+   }
+  ],
   "projetos": [
    "Atlas",
    "ZOICWARE",
@@ -1923,6 +2076,9 @@
   "cat": "CPU",
   "cls": "B",
   "perf": "",
+  "orig_txt": [
+   "Costuma vir ligada em instalações novas do Windows 11."
+  ],
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -2075,10 +2231,29 @@
   "cls": "E",
   "perf": "",
   "nivel": "medido",
+  "volta": [
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"SystemResponsiveness\" /t REG_DWORD /d 20 /f"
+  ],
+  "volta_ps": [],
+  "volta_nota": "",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
-  "original": [],
+  "original": [
+   {
+    "item": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\SystemResponsiveness",
+    "w11": [
+     "DWord",
+     "20"
+    ],
+    "w10": [
+     "DWord",
+     "20"
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   }
+  ],
   "projetos": [
    "optimizer",
    "Verified-Tweaks",
@@ -2133,10 +2308,71 @@
   "cls": "E",
   "perf": "",
   "nivel": "medido",
+  "volta": [
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" /v \"GPU Priority\" /t REG_DWORD /d 8 /f",
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" /v \"Priority\" /t REG_DWORD /d 2 /f",
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" /v \"Scheduling Category\" /t REG_SZ /d \"Medium\" /f",
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" /v \"SFIO Priority\" /t REG_SZ /d \"Normal\" /f"
+  ],
+  "volta_ps": [],
+  "volta_nota": "",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
-  "original": [],
+  "original": [
+   {
+    "item": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\\GPU Priority",
+    "w11": [
+     "DWord",
+     "8"
+    ],
+    "w10": [
+     "DWord",
+     "8"
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   },
+   {
+    "item": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\\Priority",
+    "w11": [
+     "DWord",
+     "2"
+    ],
+    "w10": [
+     "DWord",
+     "2"
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   },
+   {
+    "item": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\\Scheduling Category",
+    "w11": [
+     "String",
+     "Medium"
+    ],
+    "w10": [
+     "String",
+     "Medium"
+    ],
+    "rec": "",
+    "tipo": "SZ"
+   },
+   {
+    "item": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\\SFIO Priority",
+    "w11": [
+     "String",
+     "Normal"
+    ],
+    "w10": [
+     "String",
+     "Normal"
+    ],
+    "rec": "",
+    "tipo": "SZ"
+   }
+  ],
   "projetos": [
    "Winhance",
    "optimizer",
@@ -2195,10 +2431,29 @@
   "cls": "E",
   "perf": "",
   "nivel": "medido",
+  "volta": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\" /t REG_DWORD /d 2 /f"
+  ],
+  "volta_ps": [],
+  "volta_nota": "",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
-  "original": [],
+  "original": [
+   {
+    "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\\Win32PrioritySeparation",
+    "w11": [
+     "DWord",
+     "2"
+    ],
+    "w10": [
+     "DWord",
+     "2"
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   }
+  ],
   "projetos": [
    "Winhance",
    "Atlas",
@@ -2491,10 +2746,47 @@
   "cat": "CPU",
   "cls": "E",
   "perf": "",
+  "volta": [
+   "bcdedit /deletevalue {current} disabledynamictick",
+   "bcdedit /deletevalue {current} useplatformtick",
+   "bcdedit /deletevalue {current} useplatformclock",
+   "bcdedit /deletevalue {current} tscsyncpolicy"
+  ],
+  "volta_ps": [],
+  "volta_nota": "Reinicie. Se a opção não existia, o comando avisa que o elemento não foi encontrado: está certo.",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
-  "original": [],
+  "original": [
+   {
+    "item": "bcdedit disabledynamictick",
+    "w11": "não existe",
+    "w10": "não existe",
+    "rec": "",
+    "tipo": "boot"
+   },
+   {
+    "item": "bcdedit useplatformtick",
+    "w11": "não existe",
+    "w10": "não existe",
+    "rec": "",
+    "tipo": "boot"
+   },
+   {
+    "item": "bcdedit useplatformclock",
+    "w11": "não existe",
+    "w10": "não existe",
+    "rec": "",
+    "tipo": "boot"
+   },
+   {
+    "item": "bcdedit tscsyncpolicy",
+    "w11": "não existe",
+    "w10": "não existe",
+    "rec": "",
+    "tipo": "boot"
+   }
+  ],
   "projetos": [
    "optimizer",
    "ReviOS (playbook)",
@@ -2553,10 +2845,43 @@
   "cat": "CPU",
   "cls": "E",
   "perf": "",
+  "volta": [
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" /v \"FeatureSettingsOverride\" /f",
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" /v \"FeatureSettingsOverrideMask\" /f"
+  ],
+  "volta_ps": [],
+  "volta_nota": "Reinicie para as proteções voltarem.",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
-  "original": [],
+  "original": [
+   {
+    "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\FeatureSettingsOverride",
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   },
+   {
+    "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\FeatureSettingsOverrideMask",
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   }
+  ],
   "projetos": [
    "Atlas",
    "privacy.sexy",
@@ -2676,6 +3001,14 @@
   "cls": "E",
   "perf": "",
   "nivel": "análise do código",
+  "orig_txt": [
+   "PerfOptions não existe para processos do Windows."
+  ],
+  "volta": [
+   "reg delete \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\csrss.exe\\PerfOptions\" /f"
+  ],
+  "volta_ps": [],
+  "volta_nota": "Repita trocando csrss.exe por cada processo que o projeto mudou.",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -2725,6 +3058,14 @@
   "cls": "E",
   "perf": "",
   "nivel": "análise do código",
+  "orig_txt": [
+   "Definido pelo plano de energia e pelo tipo de processador."
+  ],
+  "volta": [
+   "powercfg /restoredefaultschemes"
+  ],
+  "volta_ps": [],
+  "volta_nota": "O comando apaga planos de energia personalizados.",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -2783,6 +3124,9 @@
   "cat": "CPU",
   "cls": "D",
   "perf": "",
+  "orig_txt": [
+   "Cada dispositivo usa o que o próprio driver grava."
+  ],
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -2846,6 +3190,9 @@
   "cls": "A",
   "perf": "EDX",
   "nivel": "medido",
+  "orig_txt": [
+   "Compressão ligada, no Windows 11 e no 10."
+  ],
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -2868,6 +3215,14 @@
   "cls": "E",
   "perf": "",
   "nivel": "medido",
+  "orig_txt": [
+   "Compressão ligada, no Windows 11 e no 10."
+  ],
+  "volta": [],
+  "volta_ps": [
+   "Enable-MMAgent -MemoryCompression"
+  ],
+  "volta_nota": "Rode no PowerShell e reinicie.",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -3016,6 +3371,9 @@
   "cat": "RAM",
   "cls": "A",
   "perf": "EDX",
+  "orig_txt": [
+   "Tamanho gerenciado pelo Windows."
+  ],
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -3038,10 +3396,43 @@
   "cls": "E",
   "perf": "",
   "nivel": "medido",
+  "volta": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" /v \"DisablePagingExecutive\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" /v \"LargeSystemCache\" /t REG_DWORD /d 0 /f"
+  ],
+  "volta_ps": [],
+  "volta_nota": "",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
-  "original": [],
+  "original": [
+   {
+    "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\DisablePagingExecutive",
+    "w11": [
+     "DWord",
+     "0"
+    ],
+    "w10": [
+     "DWord",
+     "0"
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   },
+   {
+    "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\LargeSystemCache",
+    "w11": [
+     "DWord",
+     "0"
+    ],
+    "w10": [
+     "DWord",
+     "0"
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   }
+  ],
   "projetos": [
    "Batlez-Tweaks",
    "Windows-11-Latency-Optimization",
@@ -3094,6 +3485,12 @@
   "cat": "RAM",
   "cls": "E",
   "perf": "",
+  "orig_txt": [
+   "Nenhum programa desse tipo vem no Windows."
+  ],
+  "volta": [],
+  "volta_ps": [],
+  "volta_nota": "Desinstale o programa e tire-o da inicialização.",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -3135,10 +3532,29 @@
   "cat": "RAM",
   "cls": "E",
   "perf": "",
+  "volta": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" /v \"ClearPageFileAtShutdown\" /t REG_DWORD /d 0 /f"
+  ],
+  "volta_ps": [],
+  "volta_nota": "",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
-  "original": [],
+  "original": [
+   {
+    "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\ClearPageFileAtShutdown",
+    "w11": [
+     "DWord",
+     "0"
+    ],
+    "w10": [
+     "DWord",
+     "0"
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   }
+  ],
   "projetos": [
    "Batlez-Tweaks",
    "windows10-latency-optimization"
@@ -3186,6 +3602,9 @@
   "cat": "RAM",
   "cls": "B",
   "perf": "EDX",
+  "orig_txt": [
+   "8 GB no seu notebook."
+  ],
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -3312,6 +3731,9 @@
   "cat": "GPU",
   "cls": "A",
   "perf": "EDX",
+  "orig_txt": [
+   "Varia conforme a instalação: confira na própria tela."
+  ],
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -3384,6 +3806,9 @@
   "cat": "GPU",
   "cls": "B",
   "perf": "EDX",
+  "orig_txt": [
+   "O Windows escolhe a placa sozinho."
+  ],
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -3510,10 +3935,43 @@
   "cat": "GPU",
   "cls": "E",
   "perf": "",
+  "volta": [
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" /v \"TdrLevel\" /f",
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" /v \"TdrDelay\" /f"
+  ],
+  "volta_ps": [],
+  "volta_nota": "",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
-  "original": [],
+  "original": [
+   {
+    "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\TdrLevel",
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   },
+   {
+    "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\TdrDelay",
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   }
+  ],
   "projetos": [
    "Batlez-Tweaks",
    "Windows-11-Latency-Optimization",
@@ -3552,6 +4010,12 @@
   "cls": "E",
   "perf": "",
   "nivel": "análise do código",
+  "orig_txt": [
+   "Os valores não existem: o driver controla a frequência."
+  ],
+  "volta": [],
+  "volta_ps": [],
+  "volta_nota": "Reinstale o driver marcando a instalação limpa.",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -3612,6 +4076,9 @@
   "cat": "SSD/HDD",
   "cls": "A",
   "perf": "EDX",
+  "orig_txt": [
+   "DisableDeleteNotification: 0, que significa TRIM ligado."
+  ],
   "aplicar": [
    "fsutil behavior set disabledeletenotify 0"
   ],
@@ -3678,6 +4145,9 @@
   "cls": "A",
   "perf": "EDX",
   "nivel": "análise do código",
+  "orig_txt": [
+   "Sensor de Armazenamento: ligado no Windows 11 limpo e desligado no Windows 10 limpo."
+  ],
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -3704,6 +4174,9 @@
   "cat": "SSD/HDD",
   "cls": "C",
   "perf": "",
+  "orig_txt": [
+   "NtfsDisableLastAccessUpdate: 0x80000002. O Windows decide, e o registro estava ligado."
+  ],
   "aplicar": [
    "fsutil behavior set disablelastaccess 1"
   ],
@@ -3772,6 +4245,9 @@
   "cat": "SSD/HDD",
   "cls": "D",
   "perf": "",
+  "orig_txt": [
+   "NtfsDisable8dot3NameCreation: 2. Cada volume decide."
+  ],
   "aplicar": [
    "fsutil behavior set disable8dot3 1"
   ],
@@ -3835,6 +4311,14 @@
   "cat": "SSD/HDD",
   "cls": "E",
   "perf": "",
+  "orig_txt": [
+   "NtfsMemoryUsage: 0."
+  ],
+  "volta": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem\" /v \"NtfsMemoryUsage\" /t REG_DWORD /d 0 /f"
+  ],
+  "volta_ps": [],
+  "volta_nota": "",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -3892,6 +4376,9 @@
   "cat": "SSD/HDD",
   "cls": "B",
   "perf": "",
+  "orig_txt": [
+   "Hibernação ligada por padrão (HibernateEnabledDefault: 1)."
+  ],
   "aplicar": [
    "powercfg /hibernate off"
   ],
@@ -3963,6 +4450,14 @@
   "cls": "E",
   "perf": "",
   "nivel": "análise do código",
+  "orig_txt": [
+   "Tarefa ativa."
+  ],
+  "volta": [
+   "schtasks /change /tn \"\\Microsoft\\Windows\\Defrag\\ScheduledDefrag\" /enable"
+  ],
+  "volta_ps": [],
+  "volta_nota": "",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -4015,10 +4510,43 @@
   "cls": "E",
   "perf": "",
   "nivel": "análise do código",
+  "volta": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters\" /v \"EnablePrefetcher\" /t REG_DWORD /d 3 /f",
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters\" /v \"EnableSuperfetch\" /f"
+  ],
+  "volta_ps": [],
+  "volta_nota": "",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
-  "original": [],
+  "original": [
+   {
+    "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters\\EnablePrefetcher",
+    "w11": [
+     "DWord",
+     "3"
+    ],
+    "w10": [
+     "DWord",
+     "3"
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   },
+   {
+    "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters\\EnableSuperfetch",
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   }
+  ],
   "projetos": [
    "Winhance",
    "optimizer",
@@ -4067,6 +4595,15 @@
   "cls": "E",
   "perf": "",
   "nivel": "análise do código",
+  "orig_txt": [
+   "Pontos de restauração e atualizações reversíveis disponíveis."
+  ],
+  "volta": [],
+  "volta_ps": [
+   "Enable-ComputerRestore -Drive 'C:\\'",
+   "Checkpoint-Computer -Description 'Novo ponto' -RestorePointType MODIFY_SETTINGS"
+  ],
+  "volta_nota": "O que foi apagado não volta. Os comandos criam um ponto novo, no PowerShell.",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -4130,6 +4667,9 @@
   "cat": "SSD/HDD",
   "cls": "B",
   "perf": "",
+  "orig_txt": [
+   "O Windows decide na instalação, conforme o espaço do disco."
+  ],
   "aplicar": [
    "compact /compactos:always"
   ],
@@ -4262,6 +4802,9 @@
   "cat": "Rede",
   "cls": "C",
   "perf": "",
+  "orig_txt": [
+   "O DNS da operadora, entregue pelo roteador."
+  ],
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -4331,6 +4874,9 @@
   "cls": "D",
   "perf": "",
   "nivel": "medido",
+  "orig_txt": [
+   "TcpAckFrequency e TCPNoDelay não existem: o Nagle fica ligado."
+  ],
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -4466,6 +5012,14 @@
   "cat": "Rede",
   "cls": "E",
   "perf": "",
+  "orig_txt": [
+   "Ajuste automático: normal."
+  ],
+  "volta": [
+   "netsh int tcp set global autotuninglevel=normal"
+  ],
+  "volta_ps": [],
+  "volta_nota": "",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -4512,6 +5066,9 @@
   "cat": "Rede",
   "cls": "B",
   "perf": "DX",
+  "orig_txt": [
+   "O Windows pode desligar a placa para economizar energia."
+  ],
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -4568,6 +5125,9 @@
   "cat": "Rede",
   "cls": "D",
   "perf": "",
+  "orig_txt": [
+   "Definido pelo driver da placa. Em geral, ligado."
+  ],
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -4624,10 +5184,29 @@
   "cat": "Rede",
   "cls": "E",
   "perf": "",
+  "volta": [
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters\" /v \"DisabledComponents\" /f"
+  ],
+  "volta_ps": [],
+  "volta_nota": "",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
-  "original": [],
+  "original": [
+   {
+    "item": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters\\DisabledComponents",
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   }
+  ],
   "projetos": [
    "winutil",
    "Batlez-Tweaks",
@@ -4673,10 +5252,29 @@
   "cat": "Rede",
   "cls": "E",
   "perf": "",
+  "volta": [
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Psched\" /v \"NonBestEffortLimit\" /f"
+  ],
+  "volta_ps": [],
+  "volta_nota": "Sem o valor, o Windows reserva banda só quando um programa pede.",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
-  "original": [],
+  "original": [
+   {
+    "item": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Psched\\NonBestEffortLimit",
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   }
+  ],
   "projetos": [
    "optimizer",
    "Batlez-Tweaks"
@@ -4708,10 +5306,71 @@
   "cat": "Rede",
   "cls": "E",
   "perf": "",
+  "volta": [
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\" /v \"MaxUserPort\" /f",
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\" /v \"TcpTimedWaitDelay\" /f",
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\" /v \"DefaultTTL\" /f",
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\" /v \"Tcp1323Opts\" /f"
+  ],
+  "volta_ps": [],
+  "volta_nota": "Repita o comando para cada valor que o projeto gravou na mesma chave.",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
-  "original": [],
+  "original": [
+   {
+    "item": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\MaxUserPort",
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   },
+   {
+    "item": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\TcpTimedWaitDelay",
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   },
+   {
+    "item": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\DefaultTTL",
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   },
+   {
+    "item": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Tcp1323Opts",
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   }
+  ],
   "projetos": [
    "ZOICWARE",
    "Batlez-Tweaks",
@@ -4774,6 +5433,9 @@
   "cat": "Energia",
   "cls": "B",
   "perf": "DX",
+  "orig_txt": [
+   "Modo Balanceado."
+  ],
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -4826,6 +5488,9 @@
   "cat": "Energia",
   "cls": "D",
   "perf": "",
+  "orig_txt": [
+   "Plano Equilibrado."
+  ],
   "aplicar": [
    "powercfg /duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 99999999-9999-9999-9999-999999999999",
    "powercfg /setactive 99999999-9999-9999-9999-999999999999"
@@ -4897,6 +5562,9 @@
   "cat": "Energia",
   "cls": "C",
   "perf": "",
+  "orig_txt": [
+   "Suspensão seletiva ligada."
+  ],
   "aplicar": [
    "powercfg /setacvalueindex scheme_current 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0",
    "powercfg /setactive scheme_current"
@@ -4956,6 +5624,9 @@
   "cat": "Energia",
   "cls": "D",
   "perf": "",
+  "orig_txt": [
+   "Economia de energia da conexão ligada no plano Equilibrado."
+  ],
   "aplicar": [
    "powercfg /setacvalueindex scheme_current sub_pciexpress aspm 0",
    "powercfg /setactive scheme_current"
@@ -5084,10 +5755,29 @@
   "cat": "Energia",
   "cls": "E",
   "perf": "",
+  "volta": [
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Power\" /v \"PlatformAoAcOverride\" /f"
+  ],
+  "volta_ps": [],
+  "volta_nota": "",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
-  "original": [],
+  "original": [
+   {
+    "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Power\\PlatformAoAcOverride",
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   }
+  ],
   "projetos": [
    "winutil",
    "optimizer",
@@ -5401,10 +6091,71 @@
   "cat": "Jogos",
   "cls": "E",
   "perf": "",
+  "volta": [
+   "reg add \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_FSEBehaviorMode\" /t REG_DWORD /d 2 /f",
+   "reg delete \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_FSEBehavior\" /f",
+   "reg add \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_HonorUserFSEBehaviorMode\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_DXGIHonorFSEWindowsCompatible\" /t REG_DWORD /d 0 /f"
+  ],
+  "volta_ps": [],
+  "volta_nota": "",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
-  "original": [],
+  "original": [
+   {
+    "item": "HKCU\\System\\GameConfigStore\\GameDVR_FSEBehaviorMode",
+    "w11": [
+     "DWord",
+     "2"
+    ],
+    "w10": [
+     "DWord",
+     "2"
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   },
+   {
+    "item": "HKCU\\System\\GameConfigStore\\GameDVR_FSEBehavior",
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   },
+   {
+    "item": "HKCU\\System\\GameConfigStore\\GameDVR_HonorUserFSEBehaviorMode",
+    "w11": [
+     "DWord",
+     "0"
+    ],
+    "w10": [
+     "DWord",
+     "0"
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   },
+   {
+    "item": "HKCU\\System\\GameConfigStore\\GameDVR_DXGIHonorFSEWindowsCompatible",
+    "w11": [
+     "DWord",
+     "0"
+    ],
+    "w10": [
+     "DWord",
+     "0"
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   }
+  ],
   "projetos": [
    "Atlas",
    "optimizer",
@@ -5832,6 +6583,14 @@
   "cat": "Jogos",
   "cls": "E",
   "perf": "",
+  "orig_txt": [
+   "Nenhuma exclusão."
+  ],
+  "volta": [],
+  "volta_ps": [
+   "Remove-MpPreference -ExclusionPath 'D:\\Jogos'"
+  ],
+  "volta_nota": "Rode no PowerShell, com a pasta que você excluiu.",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -6531,6 +7290,9 @@
   "cat": "Privacidade",
   "cls": "C",
   "perf": "DX",
+  "orig_txt": [
+   "Tarefas ativas."
+  ],
   "aplicar": [
    "schtasks /change /tn \"\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser\" /disable",
    "schtasks /change /tn \"\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater\" /disable",
@@ -6683,6 +7445,15 @@
   "cat": "Privacidade",
   "cls": "E",
   "perf": "",
+  "orig_txt": [
+   "Arquivo hosts só com comentários."
+  ],
+  "volta": [
+   "notepad %SystemRoot%\\System32\\drivers\\etc\\hosts",
+   "ipconfig /flushdns"
+  ],
+  "volta_ps": [],
+  "volta_nota": "Abra o Bloco de Notas como administrador e apague as linhas que começam com 0.0.0.0.",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -6752,6 +7523,9 @@
   "cat": "Segurança e estabilidade",
   "cls": "A",
   "perf": "EDX",
+  "orig_txt": [
+   "Pode vir desligado: o primeiro comando liga."
+  ],
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -6815,6 +7589,9 @@
   "cat": "Segurança e estabilidade",
   "cls": "A",
   "perf": "EDX",
+  "orig_txt": [
+   "Não muda nada: confere e repara."
+  ],
   "aplicar": [
    "dism /online /cleanup-image /restorehealth",
    "sfc /scannow"
@@ -7032,10 +7809,86 @@
   "cat": "Segurança e estabilidade",
   "cls": "E",
   "perf": "",
+  "volta": [
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\" /v \"DisableAntiSpyware\" /f",
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\" /v \"EnableSmartScreen\" /f",
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\" /v \"EnableLUA\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\" /v \"ConsentPromptBehaviorAdmin\" /t REG_DWORD /d 5 /f",
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\CI\\Config\" /v \"VulnerableDriverBlocklistEnable\" /t REG_DWORD /d 1 /f",
+   "netsh advfirewall set allprofiles state on"
+  ],
+  "volta_ps": [],
+  "volta_nota": "Depois, abra Segurança do Windows e ligue a proteção em tempo real.",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
-  "original": [],
+  "original": [
+   {
+    "item": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\DisableAntiSpyware",
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   },
+   {
+    "item": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\\EnableSmartScreen",
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   },
+   {
+    "item": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\EnableLUA",
+    "w11": [
+     "DWord",
+     "1"
+    ],
+    "w10": [
+     "DWord",
+     "1"
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   },
+   {
+    "item": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\ConsentPromptBehaviorAdmin",
+    "w11": [
+     "DWord",
+     "5"
+    ],
+    "w10": [
+     "DWord",
+     "5"
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   },
+   {
+    "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\CI\\Config\\VulnerableDriverBlocklistEnable",
+    "w11": [
+     "DWord",
+     "1"
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   }
+  ],
   "projetos": [
    "optimizer",
    "Sophia Script",
@@ -7096,10 +7949,53 @@
   "cat": "Segurança e estabilidade",
   "cls": "E",
   "perf": "",
+  "volta": [
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU\" /v \"NoAutoUpdate\" /f",
+   "sc config \"wuauserv\" start= demand",
+   "sc config \"UsoSvc\" start= delayed-auto",
+   "sc config \"WaaSMedicSvc\" start= demand"
+  ],
+  "volta_ps": [],
+  "volta_nota": "Reinicie e procure atualizações em Configurações > Windows Update.",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
-  "original": [],
+  "original": [
+   {
+    "item": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU\\NoAutoUpdate",
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
+    "rec": "",
+    "tipo": "DWORD"
+   },
+   {
+    "item": "serviço wuauserv",
+    "w11": "manual",
+    "w10": "manual",
+    "rec": "",
+    "tipo": "serviço"
+   },
+   {
+    "item": "serviço UsoSvc",
+    "w11": "automático (atrasado)",
+    "w10": "automático (atrasado)",
+    "rec": "",
+    "tipo": "serviço"
+   },
+   {
+    "item": "serviço WaaSMedicSvc",
+    "w11": "manual",
+    "w10": "manual",
+    "rec": "",
+    "tipo": "serviço"
+   }
+  ],
   "projetos": [
    "winutil",
    "Atlas",
@@ -7157,10 +8053,71 @@
   "cat": "Segurança e estabilidade",
   "cls": "E",
   "perf": "",
+  "volta": [
+   "reg delete \"HKCU\\Control Panel\\Desktop\" /v \"AutoEndTasks\" /f",
+   "reg delete \"HKCU\\Control Panel\\Desktop\" /v \"WaitToKillAppTimeout\" /f",
+   "reg delete \"HKCU\\Control Panel\\Desktop\" /v \"HungAppTimeout\" /f",
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\" /v \"WaitToKillServiceTimeout\" /t REG_SZ /d \"5000\" /f"
+  ],
+  "volta_ps": [],
+  "volta_nota": "",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
-  "original": [],
+  "original": [
+   {
+    "item": "HKCU\\Control Panel\\Desktop\\AutoEndTasks",
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
+    "rec": "",
+    "tipo": "SZ"
+   },
+   {
+    "item": "HKCU\\Control Panel\\Desktop\\WaitToKillAppTimeout",
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
+    "rec": "",
+    "tipo": "SZ"
+   },
+   {
+    "item": "HKCU\\Control Panel\\Desktop\\HungAppTimeout",
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
+    "rec": "",
+    "tipo": "SZ"
+   },
+   {
+    "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\WaitToKillServiceTimeout",
+    "w11": [
+     "String",
+     "5000"
+    ],
+    "w10": [
+     "String",
+     "5000"
+    ],
+    "rec": "",
+    "tipo": "SZ"
+   }
+  ],
   "projetos": [
    "Atlas",
    "optimizer",

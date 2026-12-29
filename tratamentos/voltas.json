@@ -1,0 +1,410 @@
+[
+ {
+  "id": "DEB-07",
+  "nome": "Remover o Edge ou o WebView2 à força",
+  "ruim": [],
+  "volta": [],
+  "volta_ps": []
+ },
+ {
+  "id": "DEB-08",
+  "nome": "Remover a Microsoft Store e o Instalador de Aplicativo",
+  "ruim": [],
+  "volta": [],
+  "volta_ps": []
+ },
+ {
+  "id": "INI-04",
+  "nome": "Desligar rastreamentos do sistema (Autologger) em massa",
+  "ruim": [],
+  "volta": [],
+  "volta_ps": []
+ },
+ {
+  "id": "SER-07",
+  "nome": "Desligar o Relatório de Erros (WerSvc)",
+  "ruim": [
+   "sc config \"WerSvc\" start= disabled"
+  ],
+  "volta": [
+   "sc config \"WerSvc\" start= demand"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "SER-08",
+  "nome": "Passar 200 ou mais serviços para manual",
+  "ruim": [],
+  "volta": [],
+  "volta_ps": []
+ },
+ {
+  "id": "SER-09",
+  "nome": "Desligar serviços do Xbox em um PC de jogos",
+  "ruim": [
+   "sc config \"XblAuthManager\" start= disabled",
+   "sc config \"XblGameSave\" start= disabled",
+   "sc config \"XboxNetApiSvc\" start= disabled",
+   "sc config \"XboxGipSvc\" start= disabled"
+  ],
+  "volta": [
+   "sc config \"XblAuthManager\" start= demand",
+   "sc config \"XblGameSave\" start= demand",
+   "sc config \"XboxNetApiSvc\" start= demand",
+   "sc config \"XboxGipSvc\" start= demand"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "SER-10",
+  "nome": "Desligar serviços que a Microsoft pede para manter",
+  "ruim": [
+   "sc config \"Themes\" start= disabled",
+   "sc config \"AppReadiness\" start= disabled",
+   "sc config \"LanmanServer\" start= disabled",
+   "sc config \"TimeBrokerSvc\" start= disabled",
+   "sc config \"SystemEventsBroker\" start= disabled",
+   "sc config \"WinHttpAutoProxySvc\" start= disabled",
+   "sc config \"SstpSvc\" start= disabled"
+  ],
+  "volta": [
+   "sc config \"Themes\" start= auto",
+   "sc config \"AppReadiness\" start= demand",
+   "sc config \"LanmanServer\" start= auto",
+   "sc config \"TimeBrokerSvc\" start= demand",
+   "sc config \"SystemEventsBroker\" start= auto",
+   "sc config \"WinHttpAutoProxySvc\" start= demand",
+   "sc config \"SstpSvc\" start= demand"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "CPU-03",
+  "nome": "SystemResponsiveness = 0",
+  "ruim": [
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"SystemResponsiveness\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"SystemResponsiveness\" /t REG_DWORD /d 1 /f"
+  ],
+  "volta": [
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"SystemResponsiveness\" /t REG_DWORD /d 20 /f"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "CPU-04",
+  "nome": "Valores \"Games\" do agendador multimídia",
+  "ruim": [
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" /v \"GPU Priority\" /t REG_DWORD /d 8 /f",
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" /v \"Priority\" /t REG_DWORD /d 6 /f",
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" /v \"Scheduling Category\" /t REG_SZ /d \"High\" /f",
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" /v \"SFIO Priority\" /t REG_SZ /d \"High\" /f"
+  ],
+  "volta": [
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" /v \"GPU Priority\" /t REG_DWORD /d 8 /f",
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" /v \"Priority\" /t REG_DWORD /d 2 /f",
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" /v \"Scheduling Category\" /t REG_SZ /d \"Medium\" /f",
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" /v \"SFIO Priority\" /t REG_SZ /d \"Normal\" /f"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "CPU-05",
+  "nome": "Win32PrioritySeparation = 38 (0x26)",
+  "ruim": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\" /t REG_DWORD /d 38 /f"
+  ],
+  "volta": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\" /t REG_DWORD /d 2 /f"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "CPU-09",
+  "nome": "Trocar o relógio do Windows pelo bcdedit",
+  "ruim": [
+   "bcdedit /set {current} disabledynamictick yes",
+   "bcdedit /set {current} useplatformtick yes",
+   "bcdedit /set {current} useplatformclock yes",
+   "bcdedit /set {current} tscsyncpolicy legacy"
+  ],
+  "volta": [
+   "bcdedit /deletevalue {current} disabledynamictick",
+   "bcdedit /deletevalue {current} useplatformtick",
+   "bcdedit /deletevalue {current} useplatformclock",
+   "bcdedit /deletevalue {current} tscsyncpolicy"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "CPU-10",
+  "nome": "Desligar as proteções contra Spectre e Meltdown",
+  "ruim": [],
+  "volta": [
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" /v \"FeatureSettingsOverride\" /f",
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" /v \"FeatureSettingsOverrideMask\" /f"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "CPU-12",
+  "nome": "Prioridade máxima para processos do Windows (csrss e outros)",
+  "ruim": [],
+  "volta": [
+   "reg delete \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\csrss.exe\\PerfOptions\" /f"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "CPU-13",
+  "nome": "Desligar o estacionamento de núcleos em processador híbrido",
+  "ruim": [],
+  "volta": [
+   "powercfg /restoredefaultschemes"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "RAM-02",
+  "nome": "Desligar a compressão de memória",
+  "ruim": [],
+  "volta": [],
+  "volta_ps": [
+   "Enable-MMAgent -MemoryCompression"
+  ]
+ },
+ {
+  "id": "RAM-05",
+  "nome": "DisablePagingExecutive e LargeSystemCache",
+  "ruim": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" /v \"DisablePagingExecutive\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" /v \"LargeSystemCache\" /t REG_DWORD /d 1 /f"
+  ],
+  "volta": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" /v \"DisablePagingExecutive\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" /v \"LargeSystemCache\" /t REG_DWORD /d 0 /f"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "RAM-06",
+  "nome": "Programas que limpam a memória (listas de espera)",
+  "ruim": [],
+  "volta": [],
+  "volta_ps": []
+ },
+ {
+  "id": "RAM-07",
+  "nome": "Apagar o arquivo de paginação ao desligar",
+  "ruim": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" /v \"ClearPageFileAtShutdown\" /t REG_DWORD /d 1 /f"
+  ],
+  "volta": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" /v \"ClearPageFileAtShutdown\" /t REG_DWORD /d 0 /f"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "GPU-05",
+  "nome": "Desligar a recuperação da placa de vídeo (TDR)",
+  "ruim": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" /v \"TdrLevel\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" /v \"TdrDelay\" /t REG_DWORD /d 10 /f"
+  ],
+  "volta": [
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" /v \"TdrLevel\" /f",
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" /v \"TdrDelay\" /f"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "GPU-06",
+  "nome": "Travar a placa de vídeo na frequência máxima",
+  "ruim": [],
+  "volta": [],
+  "volta_ps": []
+ },
+ {
+  "id": "SSD-05",
+  "nome": "NTFS memoryusage = 2",
+  "ruim": [
+   "fsutil behavior set memoryusage 2"
+  ],
+  "volta": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem\" /v \"NtfsMemoryUsage\" /t REG_DWORD /d 0 /f"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "SSD-07",
+  "nome": "Desligar a otimização agendada de unidades",
+  "ruim": [
+   "schtasks /change /tn \"\\Microsoft\\Windows\\Defrag\\ScheduledDefrag\" /disable"
+  ],
+  "volta": [
+   "schtasks /change /tn \"\\Microsoft\\Windows\\Defrag\\ScheduledDefrag\" /enable"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "SSD-08",
+  "nome": "Desligar o Prefetch",
+  "ruim": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters\" /v \"EnablePrefetcher\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters\" /v \"EnableSuperfetch\" /t REG_DWORD /d 0 /f"
+  ],
+  "volta": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters\" /v \"EnablePrefetcher\" /t REG_DWORD /d 3 /f",
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters\" /v \"EnableSuperfetch\" /f"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "SSD-09",
+  "nome": "Apagar pontos de restauração ou a base de atualizações",
+  "ruim": [],
+  "volta": [],
+  "volta_ps": [
+   "Enable-ComputerRestore -Drive 'C:\\'",
+   "Checkpoint-Computer -Description 'Novo ponto' -RestorePointType MODIFY_SETTINGS"
+  ]
+ },
+ {
+  "id": "RED-05",
+  "nome": "Desligar o ajuste automático da janela TCP",
+  "ruim": [
+   "netsh int tcp set global autotuninglevel=disabled"
+  ],
+  "volta": [
+   "netsh int tcp set global autotuninglevel=normal"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "RED-08",
+  "nome": "Desligar o IPv6",
+  "ruim": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters\" /v \"DisabledComponents\" /t REG_DWORD /d 255 /f"
+  ],
+  "volta": [
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters\" /v \"DisabledComponents\" /f"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "RED-09",
+  "nome": "Liberar os \"20% de banda reservados\" pelo QoS",
+  "ruim": [
+   "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Psched\" /v \"NonBestEffortLimit\" /t REG_DWORD /d 0 /f"
+  ],
+  "volta": [
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Psched\" /v \"NonBestEffortLimit\" /f"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "RED-10",
+  "nome": "Portas, TTL, IRPStackSize e outros valores antigos de TCP",
+  "ruim": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\" /v \"MaxUserPort\" /t REG_DWORD /d 65534 /f",
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\" /v \"TcpTimedWaitDelay\" /t REG_DWORD /d 30 /f",
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\" /v \"DefaultTTL\" /t REG_DWORD /d 64 /f",
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\" /v \"Tcp1323Opts\" /t REG_DWORD /d 1 /f"
+  ],
+  "volta": [
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\" /v \"MaxUserPort\" /f",
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\" /v \"TcpTimedWaitDelay\" /f",
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\" /v \"DefaultTTL\" /f",
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\" /v \"Tcp1323Opts\" /f"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "ENE-06",
+  "nome": "Desligar o Modern Standby pelo registro",
+  "ruim": [
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Power\" /v \"PlatformAoAcOverride\" /t REG_DWORD /d 0 /f"
+  ],
+  "volta": [
+   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Power\" /v \"PlatformAoAcOverride\" /f"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "JOG-04",
+  "nome": "Desligar as otimizações de tela inteira (FSE)",
+  "ruim": [
+   "reg add \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_FSEBehaviorMode\" /t REG_DWORD /d 2 /f",
+   "reg add \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_FSEBehavior\" /t REG_DWORD /d 2 /f",
+   "reg add \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_HonorUserFSEBehaviorMode\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_DXGIHonorFSEWindowsCompatible\" /t REG_DWORD /d 1 /f"
+  ],
+  "volta": [
+   "reg add \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_FSEBehaviorMode\" /t REG_DWORD /d 2 /f",
+   "reg delete \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_FSEBehavior\" /f",
+   "reg add \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_HonorUserFSEBehaviorMode\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_DXGIHonorFSEWindowsCompatible\" /t REG_DWORD /d 0 /f"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "JOG-08",
+  "nome": "Excluir a pasta dos jogos do antivírus",
+  "ruim": [],
+  "volta": [],
+  "volta_ps": [
+   "Remove-MpPreference -ExclusionPath 'D:\\Jogos'"
+  ]
+ },
+ {
+  "id": "PRI-08",
+  "nome": "Bloquear a Microsoft pelo arquivo hosts ou pelo firewall",
+  "ruim": [],
+  "volta": [
+   "ipconfig /flushdns"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "SEG-05",
+  "nome": "Desligar Defender, SmartScreen, UAC ou Firewall",
+  "ruim": [],
+  "volta": [
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\" /v \"DisableAntiSpyware\" /f",
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\" /v \"EnableSmartScreen\" /f",
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\" /v \"EnableLUA\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\" /v \"ConsentPromptBehaviorAdmin\" /t REG_DWORD /d 5 /f",
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\CI\\Config\" /v \"VulnerableDriverBlocklistEnable\" /t REG_DWORD /d 1 /f",
+   "netsh advfirewall set allprofiles state on"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "SEG-06",
+  "nome": "Desligar o Windows Update por completo",
+  "ruim": [],
+  "volta": [
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU\" /v \"NoAutoUpdate\" /f",
+   "sc config \"wuauserv\" start= demand",
+   "sc config \"UsoSvc\" start= delayed-auto",
+   "sc config \"WaaSMedicSvc\" start= demand"
+  ],
+  "volta_ps": []
+ },
+ {
+  "id": "SEG-07",
+  "nome": "Fechar programas à força para desligar mais rápido",
+  "ruim": [
+   "reg add \"HKCU\\Control Panel\\Desktop\" /v \"AutoEndTasks\" /t REG_SZ /d \"1\" /f",
+   "reg add \"HKCU\\Control Panel\\Desktop\" /v \"WaitToKillAppTimeout\" /t REG_SZ /d \"2000\" /f",
+   "reg add \"HKCU\\Control Panel\\Desktop\" /v \"HungAppTimeout\" /t REG_SZ /d \"1000\" /f",
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\" /v \"WaitToKillServiceTimeout\" /t REG_SZ /d \"2000\" /f"
+  ],
+  "volta": [
+   "reg delete \"HKCU\\Control Panel\\Desktop\" /v \"AutoEndTasks\" /f",
+   "reg delete \"HKCU\\Control Panel\\Desktop\" /v \"WaitToKillAppTimeout\" /f",
+   "reg delete \"HKCU\\Control Panel\\Desktop\" /v \"HungAppTimeout\" /f",
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\" /v \"WaitToKillServiceTimeout\" /t REG_SZ /d \"5000\" /f"
+  ],
+  "volta_ps": []
+ }
+]
