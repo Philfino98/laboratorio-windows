@@ -13,7 +13,7 @@ function Global:Show-Menu
 $m = "$p\Module\Sophia.psm1"
 $t = [IO.File]::ReadAllText($m)
 $n = ([regex]::Matches($t, [regex]::Escape('$Form.ShowDialog() | Out-Null'))).Count
-$t = $t.Replace('$Form.ShowDialog() | Out-Null', '$Form.Add_Shown({$Form.DialogResult = $true}); $Form.ShowDialog() | Out-Null')
+$t = $t.Replace('$Form.ShowDialog() | Out-Null', '$Form.Add_ContentRendered({$Form.DialogResult = $true}); $Form.ShowDialog() | Out-Null')
 [IO.File]::WriteAllText($m, $t, $bom)
 "janelas aceitas com a selecao padrao: $n"
 Set-Location $p
