@@ -1,0 +1,27 @@
+{
+ "nome": "w10-perfil-rede",
+ "win": "10",
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "desempenho",
+   "passos": [
+    {
+     "script": "perfil.ps1",
+     "args": "-Perfil D",
+     "limite": 2400
+    }
+   ]
+  }
+ ],
+ "carga": "r",
+ "rodadas": 12,
+ "espera_s": 120,
+ "janela_s": 10,
+ "pesado": false,
+ "saude": false,
+ "assentar_s": 120,
+ "ocioso_s": 900
+}
