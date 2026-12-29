@@ -501,7 +501,7 @@
   "id": "CPU-14",
   "nome": "Fixar interrupções em núcleos (MSI e afinidade)",
   "cls": "D",
-  "pular": false
+  "pular": true
  },
  {
   "id": "RAM-01",
@@ -808,7 +808,7 @@
   "id": "RED-07",
   "nome": "Moderação de interrupções e descargas da placa de rede",
   "cls": "D",
-  "pular": false
+  "pular": true
  },
  {
   "id": "RED-08",
@@ -878,7 +878,7 @@
    "powercfg /setactive scheme_current"
   ],
   "desfazer": [
-   "powercfg /setacvalueindex scheme_current sub_pciexpress aspm 2",
+   "powercfg /setacvalueindex scheme_current sub_pciexpress aspm 1",
    "powercfg /setactive scheme_current"
   ],
   "verificar": [

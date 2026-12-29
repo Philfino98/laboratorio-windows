@@ -62,18 +62,15 @@
    "sc config \"Themes\" start= disabled",
    "sc config \"AppReadiness\" start= disabled",
    "sc config \"LanmanServer\" start= disabled",
-   "sc config \"TimeBrokerSvc\" start= disabled",
-   "sc config \"SystemEventsBroker\" start= disabled",
-   "sc config \"WinHttpAutoProxySvc\" start= disabled",
    "sc config \"SstpSvc\" start= disabled"
   ],
   "volta": [
    "sc config \"Themes\" start= auto",
    "sc config \"AppReadiness\" start= demand",
    "sc config \"LanmanServer\" start= auto",
-   "sc config \"TimeBrokerSvc\" start= demand",
-   "sc config \"SystemEventsBroker\" start= auto",
-   "sc config \"WinHttpAutoProxySvc\" start= demand",
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\TimeBrokerSvc\" /v \"Start\" /t REG_DWORD /d 3 /f",
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\SystemEventsBroker\" /v \"Start\" /t REG_DWORD /d 2 /f",
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\WinHttpAutoProxySvc\" /v \"Start\" /t REG_DWORD /d 3 /f",
    "sc config \"SstpSvc\" start= demand"
   ],
   "volta_ps": []
@@ -386,7 +383,7 @@
    "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU\" /v \"NoAutoUpdate\" /f",
    "sc config \"wuauserv\" start= demand",
    "sc config \"UsoSvc\" start= delayed-auto",
-   "sc config \"WaaSMedicSvc\" start= demand"
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\WaaSMedicSvc\" /v \"Start\" /t REG_DWORD /d 3 /f"
   ],
   "volta_ps": []
  },

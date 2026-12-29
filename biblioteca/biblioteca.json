@@ -25,10 +25,11 @@
    "Microsoft.Office.OneNote",
    "Microsoft.ZuneVideo"
   ],
-  "ganho": "Menos espaço, menos atualizações da Loja e menos itens que abrem sozinhos. Não aumenta FPS.",
+  "ganho": "Menos espaço, menos atualizações da Loja e menos itens que abrem sozinhos. No Windows 10, um deles pesa bastante: o Office Hub virou o Microsoft 365 Copilot, abre com o Windows e ocupava 208 MB no teste. Não aumenta FPS.",
   "medido": [
    "apps",
-   "win11debloat"
+   "win11debloat",
+   "win11debloat10"
   ],
   "risco": "Baixo. Quem usa Teams, Outlook novo, To Do ou Clipchamp deve tirar o nome da lista antes.",
   "prob": "Uma atualização de versão do Windows pode trazer parte deles de volta: rode o passo de novo.",
@@ -682,10 +683,8 @@
   "apps": [
    "Microsoft.Copilot"
   ],
-  "ganho": "No Windows 11, pequeno: o aplicativo Copilot não abre sozinho, e o Recall só existe em computadores Copilot+ com NPU, o que não é o caso do seu notebook. No Windows 10 é diferente: o Copilot abria com o Windows no teste e ocupava 208 MB.",
-  "medido": [
-   "widgets"
-  ],
+  "ganho": "Pequeno. O aplicativo Copilot não veio instalado nos dois Windows que testei, e o Recall só existe em computadores Copilot+ com NPU, o que não é o caso do seu notebook.",
+  "nivel": "análise do código",
   "risco": "Baixo.",
   "compat": "O aplicativo existe no Windows 10 e no 11. As políticas do Recall só valem no Windows 11 24H2 ou mais novo.",
   "prob": "Uma atualização pode reinstalar o aplicativo Copilot.",
@@ -694,7 +693,6 @@
   "cat": "Debloat",
   "cls": "C",
   "perf": "DX",
-  "nivel": "medido",
   "ps": [
    "$apps = @('Microsoft.Copilot')",
    "foreach ($a in $apps) {",
@@ -871,7 +869,7 @@
  {
   "obj": "Apagar o navegador e o componente que mostra páginas dentro de outros programas.",
   "como": "Apaga pastas e serviços protegidos ou engana o desinstalador para que ele se libere.",
-  "ganho": "Libera espaço em disco. Nenhum ganho de desempenho medido depois que o DEB-04 é aplicado.",
+  "ganho": "Só espaço em disco. Com o DEB-04 aplicado, o Edge já não roda sem você abrir.",
   "risco": "Alto: Widgets, Pesquisa, Teams, instaladores e lançadores de jogos usam o WebView2. Atualizações do Windows podem falhar ou reinstalar tudo.",
   "id": "DEB-07",
   "nome": "Remover o Edge ou o WebView2 à força",
@@ -1792,7 +1790,7 @@
  },
  {
   "obj": "Reduzir serviços ativos de uma vez.",
-  "como": "Uma lista fixa troca o tipo de início de centenas de serviços. A maioria já é manual, então nada muda.",
+  "como": "Uma lista fixa troca o tipo de início de centenas de serviços. A maioria já é manual, então pouco muda. No Windows 11 limpo, a lista do sparkle tem 205 serviços e trocou só 17; seis deles passaram de manual para automático.",
   "ganho": "O próprio winutil, que popularizou a lista, cortou-a de 282 para 5 serviços entre o fim de 2024 e maio de 2026.",
   "medido": [
    "servicosmanuais"
@@ -1948,13 +1946,13 @@
    "sc config \"Themes\" start= auto",
    "sc config \"AppReadiness\" start= demand",
    "sc config \"LanmanServer\" start= auto",
-   "sc config \"TimeBrokerSvc\" start= demand",
-   "sc config \"SystemEventsBroker\" start= auto",
-   "sc config \"WinHttpAutoProxySvc\" start= demand",
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\TimeBrokerSvc\" /v \"Start\" /t REG_DWORD /d 3 /f",
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\SystemEventsBroker\" /v \"Start\" /t REG_DWORD /d 2 /f",
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\WinHttpAutoProxySvc\" /v \"Start\" /t REG_DWORD /d 3 /f",
    "sc config \"SstpSvc\" start= demand"
   ],
   "volta_ps": [],
-  "volta_nota": "",
+  "volta_nota": "O Windows nega o `sc config` em TimeBrokerSvc, SystemEventsBroker e WinHttpAutoProxySvc (\"Acesso negado\"). Por isso a volta deles é pelo Registro.",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -3125,6 +3123,16 @@
  {
   "obj": "Escolher o núcleo que atende a placa de vídeo e de rede.",
   "como": "Grava MSISupported, DevicePolicy e AssignmentSetOverride no dispositivo.",
+  "orig_txt": [
+   "Cada dispositivo usa o que o próprio driver grava."
+  ],
+  "manual": [
+   "Deixe como o driver define.",
+   "Só mexa se um rastro do WPR ou o LatencyMon apontar um driver como causa de engasgo."
+  ],
+  "manual_undo": [
+   "Apague os valores criados em \"Interrupt Management\", na chave do dispositivo, ou reinstale o driver dele."
+  ],
   "ganho": "Placas NVIDIA e AMD atuais já usam MSI. O ganho de afinidade depende de medir no seu PC.",
   "risco": "Alto: valor errado pode impedir o Windows de iniciar.",
   "nivel": "documentado",
@@ -3139,9 +3147,6 @@
   "cat": "CPU",
   "cls": "D",
   "perf": "",
-  "orig_txt": [
-   "Cada dispositivo usa o que o próprio driver grava."
-  ],
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -3731,7 +3736,7 @@
    "As chaves continuam ligadas depois de reiniciar."
   ],
   "ganho": "Menos latência em janela, segundo a Microsoft. Jogos DirectX 12 já usam esse modo.",
-  "nivel": "publicado",
+  "nivel": "documentado",
   "evid": [
    [
     "Explicação oficial do recurso.",
@@ -4669,8 +4674,8 @@
   "obj": "Ganhar espaço em SSD de 128 GB ou menos.",
   "como": "Guarda os arquivos do sistema comprimidos.",
   "ver_ok": "\"O sistema está no estado Compactado\".",
-  "ganho": "Esperado: 1 a 3 GB. Em SSD grande não compensa.",
-  "nivel": "documentado",
+  "ganho": "Medido: no Windows 11 de teste, que se instalou compactado, descompactar levou o uso do disco de 26,1 para 30,5 GB. Em SSD grande não compensa.",
+  "nivel": "medido",
   "evid": [
    [
     "Documentação do CompactOS.",
@@ -4812,7 +4817,7 @@
   "ganho": "Não muda o ping do jogo. Pode acelerar a abertura de sites se o DNS da sua operadora for lento.",
   "nivel": "hipótese",
   "risco": "Baixo.",
-  "prob": "Redes de escola ou empresa podem bloquear.",
+  "prob": "Redes de escola ou empresa podem bloquear. Se a sua rede usa IPv6, o DNS IPv6 da operadora continua valendo até você trocar também.",
   "id": "RED-02",
   "nome": "Trocar o servidor de DNS",
   "cat": "Rede",
@@ -5127,6 +5132,13 @@
  {
   "obj": "Entregar cada pacote na hora ao programa.",
   "como": "Desliga InterruptModeration, LSO, RSC e controle de fluxo nas opções avançadas.",
+  "manual": [
+   "Deixe como o driver define.",
+   "Para testar: Gerenciador de Dispositivos > Adaptadores de rede > a sua placa > Propriedades > Avançado > \"Moderação de Interrupção\" = Desabilitada. Meça antes e depois."
+  ],
+  "manual_undo": [
+   "Volte a mesma opção para \"Habilitada\"."
+  ],
   "ganho": "Microssegundos na rede local. O caminho até o servidor do jogo leva milissegundos.",
   "nivel": "documentado",
   "evid": [
@@ -5579,7 +5591,7 @@
   "cls": "C",
   "perf": "",
   "orig_txt": [
-   "Suspensão seletiva ligada."
+   "Ligada (1) na tomada e na bateria, no plano Equilibrado do Windows 11 e do 10."
   ],
   "aplicar": [
    "powercfg /setacvalueindex scheme_current 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0",
@@ -5641,14 +5653,14 @@
   "cls": "D",
   "perf": "",
   "orig_txt": [
-   "Economia de energia da conexão ligada no plano Equilibrado."
+   "Economia moderada (1) na tomada e máxima (2) na bateria, no plano Equilibrado do Windows 11 e do 10."
   ],
   "aplicar": [
    "powercfg /setacvalueindex scheme_current sub_pciexpress aspm 0",
    "powercfg /setactive scheme_current"
   ],
   "desfazer": [
-   "powercfg /setacvalueindex scheme_current sub_pciexpress aspm 2",
+   "powercfg /setacvalueindex scheme_current sub_pciexpress aspm 1",
    "powercfg /setactive scheme_current"
   ],
   "verificar": [
@@ -7982,10 +7994,10 @@
    "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU\" /v \"NoAutoUpdate\" /f",
    "sc config \"wuauserv\" start= demand",
    "sc config \"UsoSvc\" start= delayed-auto",
-   "sc config \"WaaSMedicSvc\" start= demand"
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\WaaSMedicSvc\" /v \"Start\" /t REG_DWORD /d 3 /f"
   ],
   "volta_ps": [],
-  "volta_nota": "Reinicie e procure atualizações em Configurações > Windows Update.",
+  "volta_nota": "O WaaSMedicSvc volta pelo Registro, porque o Windows nega o `sc config` nele. Reinicie e procure atualizações em Configurações > Windows Update.",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
