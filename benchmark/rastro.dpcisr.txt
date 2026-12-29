@@ -5,82 +5,71 @@ DPC Info
 --------------------------
 CPU Usage Summing By Module For the Whole Trace
 
-CPU Usage from 0 us to 45734840 us:
+CPU Usage from 0 us to 44101859 us:
 
      CPU 0 Usage,      CPU 1 Usage,      CPU 2 Usage,      CPU 3 Usage, 
      usec      %,      usec      %,      usec      %,      usec      %, Module
-     2334   0.01,       658   0.00,       118   0.00,       325   0.00, CLASSPNP.SYS
-       10   0.00,         1   0.00,         0   0.00,         0   0.00, Ndu.sys
-      158   0.00,         0   0.00,         0   0.00,         0   0.00, Ntfs.sys
-       27   0.00,         0   0.00,         0   0.00,         0   0.00, UnionFS.sys
+     3894   0.01,         0   0.00,        37   0.00,       169   0.00, CLASSPNP.SYS
+       90   0.00,         0   0.00,         0   0.00,         0   0.00, Ntfs.sys
+       13   0.00,         0   0.00,         0   0.00,         0   0.00, UnionFS.sys
        16   0.00,         0   0.00,         0   0.00,         0   0.00, WdFilter.sys
-      361   0.00,       307   0.00,       180   0.00,       215   0.00, dxgkrnl.sys
-   891175   1.95,    603234   1.32,         0   0.00,         0   0.00, ndis.sys
-   205494   0.45,     61554   0.13,     65767   0.14,     55253   0.12, ntoskrnl.exe
-   127589   0.28,    158523   0.35,    116479   0.25,     76911   0.17, stornvme.sys
-   134286   0.29,    159576   0.35,    122036   0.27,     76354   0.17, storport.sys
-      946   0.00,      1407   0.00,      1100   0.00,      1029   0.00, symcryptk.dll
-     7954   0.02,      4522   0.01,      2142   0.00,       992   0.00, tcpip.sys
-        0   0.00,         0   0.00,      4874   0.01,         0   0.00, vioser.sys
+      340   0.00,       387   0.00,       332   0.00,       199   0.00, dxgkrnl.sys
+  1098069   2.49,   1265764   2.87,         0   0.00,         0   0.00, ndis.sys
+    68384   0.16,     29596   0.07,     25177   0.06,     32929   0.07, ntoskrnl.exe
+   163521   0.37,    133229   0.30,    120652   0.27,     98213   0.22, stornvme.sys
+   115309   0.26,     94468   0.21,     83864   0.19,     64128   0.15, storport.sys
+      260   0.00,       243   0.00,       185   0.00,       197   0.00, symcryptk.dll
+     1587   0.00,      4311   0.01,      3477   0.01,       792   0.00, tcpip.sys
+        0   0.00,         0   0.00,      1240   0.00,         0   0.00, vioser.sys
 
-Total = 34347
-Elapsed Time, >        0 usecs AND <=        1 usecs,   2028, or   5.90%
-Elapsed Time, >        1 usecs AND <=        2 usecs,    487, or   1.42%
-Elapsed Time, >        2 usecs AND <=        4 usecs,   2868, or   8.35%
-Elapsed Time, >        4 usecs AND <=        8 usecs,   1632, or   4.75%
-Elapsed Time, >        8 usecs AND <=       16 usecs,   1865, or   5.43%
-Elapsed Time, >       16 usecs AND <=       32 usecs,  12268, or  35.72%
-Elapsed Time, >       32 usecs AND <=       64 usecs,   6952, or  20.24%
-Elapsed Time, >       64 usecs AND <=      128 usecs,   3383, or   9.85%
-Elapsed Time, >      128 usecs AND <=      256 usecs,   1454, or   4.23%
-Elapsed Time, >      256 usecs AND <=      512 usecs,    599, or   1.74%
-Elapsed Time, >      512 usecs AND <=     1024 usecs,    221, or   0.64%
-Elapsed Time, >     1024 usecs AND <=     2048 usecs,    306, or   0.89%
-Elapsed Time, >     2048 usecs AND <=     4096 usecs,    219, or   0.64%
-Elapsed Time, >     4096 usecs AND <=     8192 usecs,     58, or   0.17%
-Elapsed Time, >     8192 usecs AND <=    16384 usecs,      5, or   0.01%
-Elapsed Time, >    16384 usecs AND <=    32768 usecs,      2, or   0.01%
-Total,                                                 34347
+Total = 55880
+Elapsed Time, >        0 usecs AND <=        1 usecs,    608, or   1.09%
+Elapsed Time, >        1 usecs AND <=        2 usecs,    570, or   1.02%
+Elapsed Time, >        2 usecs AND <=        4 usecs,   2776, or   4.97%
+Elapsed Time, >        4 usecs AND <=        8 usecs,   3202, or   5.73%
+Elapsed Time, >        8 usecs AND <=       16 usecs,   3839, or   6.87%
+Elapsed Time, >       16 usecs AND <=       32 usecs,  22382, or  40.05%
+Elapsed Time, >       32 usecs AND <=       64 usecs,  11566, or  20.70%
+Elapsed Time, >       64 usecs AND <=      128 usecs,   4210, or   7.53%
+Elapsed Time, >      128 usecs AND <=      256 usecs,   3140, or   5.62%
+Elapsed Time, >      256 usecs AND <=      512 usecs,   2761, or   4.94%
+Elapsed Time, >      512 usecs AND <=     1024 usecs,    652, or   1.17%
+Elapsed Time, >     1024 usecs AND <=     2048 usecs,    149, or   0.27%
+Elapsed Time, >     2048 usecs AND <=     4096 usecs,     23, or   0.04%
+Elapsed Time, >     4096 usecs AND <=     8192 usecs,      2, or   0.00%
+Total,                                                 55880
 
-Total = 33 for module CLASSPNP.SYS
-Elapsed Time, >        0 usecs AND <=        1 usecs,      1, or   3.03%
-Elapsed Time, >        1 usecs AND <=        2 usecs,      5, or  15.15%
-Elapsed Time, >        2 usecs AND <=        4 usecs,      0, or   0.00%
-Elapsed Time, >        4 usecs AND <=        8 usecs,      0, or   0.00%
-Elapsed Time, >        8 usecs AND <=       16 usecs,      2, or   6.06%
-Elapsed Time, >       16 usecs AND <=       32 usecs,      2, or   6.06%
-Elapsed Time, >       32 usecs AND <=       64 usecs,      9, or  27.27%
-Elapsed Time, >       64 usecs AND <=      128 usecs,      5, or  15.15%
-Elapsed Time, >      128 usecs AND <=      256 usecs,      5, or  15.15%
-Elapsed Time, >      256 usecs AND <=      512 usecs,      3, or   9.09%
-Elapsed Time, >      512 usecs AND <=     1024 usecs,      1, or   3.03%
-Total,                                                    33
-
-Total = 2 for module Ndu.sys
+Total = 77 for module CLASSPNP.SYS
 Elapsed Time, >        0 usecs AND <=        1 usecs,      0, or   0.00%
-Elapsed Time, >        1 usecs AND <=        2 usecs,      1, or  50.00%
-Elapsed Time, >        2 usecs AND <=        4 usecs,      0, or   0.00%
-Elapsed Time, >        4 usecs AND <=        8 usecs,      0, or   0.00%
-Elapsed Time, >        8 usecs AND <=       16 usecs,      1, or  50.00%
-Total,                                                     2
+Elapsed Time, >        1 usecs AND <=        2 usecs,     22, or  28.57%
+Elapsed Time, >        2 usecs AND <=        4 usecs,     11, or  14.29%
+Elapsed Time, >        4 usecs AND <=        8 usecs,      4, or   5.19%
+Elapsed Time, >        8 usecs AND <=       16 usecs,      0, or   0.00%
+Elapsed Time, >       16 usecs AND <=       32 usecs,      4, or   5.19%
+Elapsed Time, >       32 usecs AND <=       64 usecs,     22, or  28.57%
+Elapsed Time, >       64 usecs AND <=      128 usecs,      8, or  10.39%
+Elapsed Time, >      128 usecs AND <=      256 usecs,      4, or   5.19%
+Elapsed Time, >      256 usecs AND <=      512 usecs,      1, or   1.30%
+Elapsed Time, >      512 usecs AND <=     1024 usecs,      0, or   0.00%
+Elapsed Time, >     1024 usecs AND <=     2048 usecs,      1, or   1.30%
+Total,                                                    77
 
-Total = 4 for module Ntfs.sys
+Total = 3 for module Ntfs.sys
 Elapsed Time, >        0 usecs AND <=        1 usecs,      0, or   0.00%
 Elapsed Time, >        1 usecs AND <=        2 usecs,      0, or   0.00%
 Elapsed Time, >        2 usecs AND <=        4 usecs,      0, or   0.00%
 Elapsed Time, >        4 usecs AND <=        8 usecs,      0, or   0.00%
-Elapsed Time, >        8 usecs AND <=       16 usecs,      1, or  25.00%
-Elapsed Time, >       16 usecs AND <=       32 usecs,      1, or  25.00%
-Elapsed Time, >       32 usecs AND <=       64 usecs,      2, or  50.00%
-Total,                                                     4
+Elapsed Time, >        8 usecs AND <=       16 usecs,      1, or  33.33%
+Elapsed Time, >       16 usecs AND <=       32 usecs,      1, or  33.33%
+Elapsed Time, >       32 usecs AND <=       64 usecs,      1, or  33.33%
+Total,                                                     3
 
 Total = 1 for module UnionFS.sys
 Elapsed Time, >        0 usecs AND <=        1 usecs,      0, or   0.00%
 Elapsed Time, >        1 usecs AND <=        2 usecs,      0, or   0.00%
 Elapsed Time, >        2 usecs AND <=        4 usecs,      0, or   0.00%
 Elapsed Time, >        4 usecs AND <=        8 usecs,      0, or   0.00%
-Elapsed Time, >        8 usecs AND <=       16 usecs,      0, or   0.00%
-Elapsed Time, >       16 usecs AND <=       32 usecs,      1, or 100.00%
+Elapsed Time, >        8 usecs AND <=       16 usecs,      1, or 100.00%
 Total,                                                     1
 
 Total = 1 for module WdFilter.sys
@@ -91,161 +80,144 @@ Elapsed Time, >        4 usecs AND <=        8 usecs,      0, or   0.00%
 Elapsed Time, >        8 usecs AND <=       16 usecs,      1, or 100.00%
 Total,                                                     1
 
-Total = 88 for module dxgkrnl.sys
+Total = 86 for module dxgkrnl.sys
 Elapsed Time, >        0 usecs AND <=        1 usecs,      0, or   0.00%
-Elapsed Time, >        1 usecs AND <=        2 usecs,      0, or   0.00%
-Elapsed Time, >        2 usecs AND <=        4 usecs,      0, or   0.00%
-Elapsed Time, >        4 usecs AND <=        8 usecs,     11, or  12.50%
-Elapsed Time, >        8 usecs AND <=       16 usecs,     71, or  80.68%
-Elapsed Time, >       16 usecs AND <=       32 usecs,      2, or   2.27%
-Elapsed Time, >       32 usecs AND <=       64 usecs,      3, or   3.41%
-Elapsed Time, >       64 usecs AND <=      128 usecs,      1, or   1.14%
-Total,                                                    88
-
-Total = 2732 for module ndis.sys
-Elapsed Time, >        0 usecs AND <=        1 usecs,      0, or   0.00%
-Elapsed Time, >        1 usecs AND <=        2 usecs,      0, or   0.00%
-Elapsed Time, >        2 usecs AND <=        4 usecs,      5, or   0.18%
-Elapsed Time, >        4 usecs AND <=        8 usecs,      8, or   0.29%
-Elapsed Time, >        8 usecs AND <=       16 usecs,      5, or   0.18%
-Elapsed Time, >       16 usecs AND <=       32 usecs,    635, or  23.24%
-Elapsed Time, >       32 usecs AND <=       64 usecs,    442, or  16.18%
-Elapsed Time, >       64 usecs AND <=      128 usecs,    337, or  12.34%
-Elapsed Time, >      128 usecs AND <=      256 usecs,    262, or   9.59%
-Elapsed Time, >      256 usecs AND <=      512 usecs,    355, or  12.99%
-Elapsed Time, >      512 usecs AND <=     1024 usecs,    166, or   6.08%
-Elapsed Time, >     1024 usecs AND <=     2048 usecs,    263, or   9.63%
-Elapsed Time, >     2048 usecs AND <=     4096 usecs,    197, or   7.21%
-Elapsed Time, >     4096 usecs AND <=     8192 usecs,     51, or   1.87%
-Elapsed Time, >     8192 usecs AND <=    16384 usecs,      5, or   0.18%
-Elapsed Time, >    16384 usecs AND <=    32768 usecs,      1, or   0.04%
-Total,                                                  2732
-
-Total = 11901 for module ntoskrnl.exe
-Elapsed Time, >        0 usecs AND <=        1 usecs,   2015, or  16.93%
-Elapsed Time, >        1 usecs AND <=        2 usecs,    449, or   3.77%
-Elapsed Time, >        2 usecs AND <=        4 usecs,   2641, or  22.19%
-Elapsed Time, >        4 usecs AND <=        8 usecs,    244, or   2.05%
-Elapsed Time, >        8 usecs AND <=       16 usecs,    287, or   2.41%
-Elapsed Time, >       16 usecs AND <=       32 usecs,   3655, or  30.71%
-Elapsed Time, >       32 usecs AND <=       64 usecs,   1695, or  14.24%
-Elapsed Time, >       64 usecs AND <=      128 usecs,    424, or   3.56%
-Elapsed Time, >      128 usecs AND <=      256 usecs,    416, or   3.50%
-Elapsed Time, >      256 usecs AND <=      512 usecs,     42, or   0.35%
-Elapsed Time, >      512 usecs AND <=     1024 usecs,      6, or   0.05%
-Elapsed Time, >     1024 usecs AND <=     2048 usecs,     14, or   0.12%
-Elapsed Time, >     2048 usecs AND <=     4096 usecs,      9, or   0.08%
-Elapsed Time, >     4096 usecs AND <=     8192 usecs,      3, or   0.03%
-Elapsed Time, >     8192 usecs AND <=    16384 usecs,      0, or   0.00%
-Elapsed Time, >    16384 usecs AND <=    32768 usecs,      1, or   0.01%
-Total,                                                 11901
-
-Total = 9408 for module stornvme.sys
-Elapsed Time, >        0 usecs AND <=        1 usecs,      6, or   0.06%
 Elapsed Time, >        1 usecs AND <=        2 usecs,      0, or   0.00%
 Elapsed Time, >        2 usecs AND <=        4 usecs,      0, or   0.00%
 Elapsed Time, >        4 usecs AND <=        8 usecs,      0, or   0.00%
-Elapsed Time, >        8 usecs AND <=       16 usecs,      1, or   0.01%
-Elapsed Time, >       16 usecs AND <=       32 usecs,   5683, or  60.41%
-Elapsed Time, >       32 usecs AND <=       64 usecs,   2857, or  30.37%
-Elapsed Time, >       64 usecs AND <=      128 usecs,    498, or   5.29%
-Elapsed Time, >      128 usecs AND <=      256 usecs,    227, or   2.41%
-Elapsed Time, >      256 usecs AND <=      512 usecs,     76, or   0.81%
-Elapsed Time, >      512 usecs AND <=     1024 usecs,     29, or   0.31%
-Elapsed Time, >     1024 usecs AND <=     2048 usecs,     21, or   0.22%
-Elapsed Time, >     2048 usecs AND <=     4096 usecs,      7, or   0.07%
-Elapsed Time, >     4096 usecs AND <=     8192 usecs,      3, or   0.03%
-Total,                                                  9408
+Elapsed Time, >        8 usecs AND <=       16 usecs,     75, or  87.21%
+Elapsed Time, >       16 usecs AND <=       32 usecs,      5, or   5.81%
+Elapsed Time, >       32 usecs AND <=       64 usecs,      6, or   6.98%
+Total,                                                    86
 
-Total = 9440 for module storport.sys
-Elapsed Time, >        0 usecs AND <=        1 usecs,      4, or   0.04%
-Elapsed Time, >        1 usecs AND <=        2 usecs,     30, or   0.32%
-Elapsed Time, >        2 usecs AND <=        4 usecs,    173, or   1.83%
-Elapsed Time, >        4 usecs AND <=        8 usecs,   1034, or  10.95%
-Elapsed Time, >        8 usecs AND <=       16 usecs,   1379, or  14.61%
-Elapsed Time, >       16 usecs AND <=       32 usecs,   2179, or  23.08%
-Elapsed Time, >       32 usecs AND <=       64 usecs,   1873, or  19.84%
-Elapsed Time, >       64 usecs AND <=      128 usecs,   2090, or  22.14%
-Elapsed Time, >      128 usecs AND <=      256 usecs,    536, or   5.68%
-Elapsed Time, >      256 usecs AND <=      512 usecs,    114, or   1.21%
-Elapsed Time, >      512 usecs AND <=     1024 usecs,     15, or   0.16%
-Elapsed Time, >     1024 usecs AND <=     2048 usecs,      7, or   0.07%
-Elapsed Time, >     2048 usecs AND <=     4096 usecs,      6, or   0.06%
-Total,                                                  9440
-
-Total = 134 for module symcryptk.dll
+Total = 18808 for module ndis.sys
 Elapsed Time, >        0 usecs AND <=        1 usecs,      0, or   0.00%
 Elapsed Time, >        1 usecs AND <=        2 usecs,      0, or   0.00%
-Elapsed Time, >        2 usecs AND <=        4 usecs,     14, or  10.45%
-Elapsed Time, >        4 usecs AND <=        8 usecs,     46, or  34.33%
-Elapsed Time, >        8 usecs AND <=       16 usecs,      0, or   0.00%
-Elapsed Time, >       16 usecs AND <=       32 usecs,      6, or   4.48%
-Elapsed Time, >       32 usecs AND <=       64 usecs,     57, or  42.54%
-Elapsed Time, >       64 usecs AND <=      128 usecs,      6, or   4.48%
-Elapsed Time, >      128 usecs AND <=      256 usecs,      5, or   3.73%
-Total,                                                   134
+Elapsed Time, >        2 usecs AND <=        4 usecs,      7, or   0.04%
+Elapsed Time, >        4 usecs AND <=        8 usecs,      5, or   0.03%
+Elapsed Time, >        8 usecs AND <=       16 usecs,    169, or   0.90%
+Elapsed Time, >       16 usecs AND <=       32 usecs,   5454, or  29.00%
+Elapsed Time, >       32 usecs AND <=       64 usecs,   3838, or  20.41%
+Elapsed Time, >       64 usecs AND <=      128 usecs,   3035, or  16.14%
+Elapsed Time, >      128 usecs AND <=      256 usecs,   2887, or  15.35%
+Elapsed Time, >      256 usecs AND <=      512 usecs,   2650, or  14.09%
+Elapsed Time, >      512 usecs AND <=     1024 usecs,    624, or   3.32%
+Elapsed Time, >     1024 usecs AND <=     2048 usecs,    117, or   0.62%
+Elapsed Time, >     2048 usecs AND <=     4096 usecs,     20, or   0.11%
+Elapsed Time, >     4096 usecs AND <=     8192 usecs,      2, or   0.01%
+Total,                                                 18808
 
-Total = 585 for module tcpip.sys
-Elapsed Time, >        0 usecs AND <=        1 usecs,      2, or   0.34%
-Elapsed Time, >        1 usecs AND <=        2 usecs,      2, or   0.34%
-Elapsed Time, >        2 usecs AND <=        4 usecs,     35, or   5.98%
-Elapsed Time, >        4 usecs AND <=        8 usecs,    289, or  49.40%
-Elapsed Time, >        8 usecs AND <=       16 usecs,    117, or  20.00%
-Elapsed Time, >       16 usecs AND <=       32 usecs,    103, or  17.61%
-Elapsed Time, >       32 usecs AND <=       64 usecs,     13, or   2.22%
-Elapsed Time, >       64 usecs AND <=      128 usecs,     14, or   2.39%
-Elapsed Time, >      128 usecs AND <=      256 usecs,      1, or   0.17%
-Elapsed Time, >      256 usecs AND <=      512 usecs,      7, or   1.20%
-Elapsed Time, >      512 usecs AND <=     1024 usecs,      0, or   0.00%
-Elapsed Time, >     1024 usecs AND <=     2048 usecs,      1, or   0.17%
-Elapsed Time, >     2048 usecs AND <=     4096 usecs,      0, or   0.00%
-Elapsed Time, >     4096 usecs AND <=     8192 usecs,      1, or   0.17%
-Total,                                                   585
+Total = 8858 for module ntoskrnl.exe
+Elapsed Time, >        0 usecs AND <=        1 usecs,    602, or   6.80%
+Elapsed Time, >        1 usecs AND <=        2 usecs,    495, or   5.59%
+Elapsed Time, >        2 usecs AND <=        4 usecs,   2620, or  29.58%
+Elapsed Time, >        4 usecs AND <=        8 usecs,    964, or  10.88%
+Elapsed Time, >        8 usecs AND <=       16 usecs,    753, or   8.50%
+Elapsed Time, >       16 usecs AND <=       32 usecs,   1934, or  21.83%
+Elapsed Time, >       32 usecs AND <=       64 usecs,   1295, or  14.62%
+Elapsed Time, >       64 usecs AND <=      128 usecs,    140, or   1.58%
+Elapsed Time, >      128 usecs AND <=      256 usecs,     30, or   0.34%
+Elapsed Time, >      256 usecs AND <=      512 usecs,     15, or   0.17%
+Elapsed Time, >      512 usecs AND <=     1024 usecs,      5, or   0.06%
+Elapsed Time, >     1024 usecs AND <=     2048 usecs,      5, or   0.06%
+Total,                                                  8858
+
+Total = 13456 for module stornvme.sys
+Elapsed Time, >        0 usecs AND <=        1 usecs,      5, or   0.04%
+Elapsed Time, >        1 usecs AND <=        2 usecs,      1, or   0.01%
+Elapsed Time, >        2 usecs AND <=        4 usecs,      0, or   0.00%
+Elapsed Time, >        4 usecs AND <=        8 usecs,      0, or   0.00%
+Elapsed Time, >        8 usecs AND <=       16 usecs,    145, or   1.08%
+Elapsed Time, >       16 usecs AND <=       32 usecs,   8727, or  64.86%
+Elapsed Time, >       32 usecs AND <=       64 usecs,   3715, or  27.61%
+Elapsed Time, >       64 usecs AND <=      128 usecs,    590, or   4.38%
+Elapsed Time, >      128 usecs AND <=      256 usecs,    157, or   1.17%
+Elapsed Time, >      256 usecs AND <=      512 usecs,     75, or   0.56%
+Elapsed Time, >      512 usecs AND <=     1024 usecs,     16, or   0.12%
+Elapsed Time, >     1024 usecs AND <=     2048 usecs,     23, or   0.17%
+Elapsed Time, >     2048 usecs AND <=     4096 usecs,      2, or   0.01%
+Total,                                                 13456
+
+Total = 13490 for module storport.sys
+Elapsed Time, >        0 usecs AND <=        1 usecs,      0, or   0.00%
+Elapsed Time, >        1 usecs AND <=        2 usecs,     49, or   0.36%
+Elapsed Time, >        2 usecs AND <=        4 usecs,    111, or   0.82%
+Elapsed Time, >        4 usecs AND <=        8 usecs,   1412, or  10.47%
+Elapsed Time, >        8 usecs AND <=       16 usecs,   2530, or  18.75%
+Elapsed Time, >       16 usecs AND <=       32 usecs,   6215, or  46.07%
+Elapsed Time, >       32 usecs AND <=       64 usecs,   2670, or  19.79%
+Elapsed Time, >       64 usecs AND <=      128 usecs,    421, or   3.12%
+Elapsed Time, >      128 usecs AND <=      256 usecs,     53, or   0.39%
+Elapsed Time, >      256 usecs AND <=      512 usecs,     18, or   0.13%
+Elapsed Time, >      512 usecs AND <=     1024 usecs,      7, or   0.05%
+Elapsed Time, >     1024 usecs AND <=     2048 usecs,      3, or   0.02%
+Elapsed Time, >     2048 usecs AND <=     4096 usecs,      1, or   0.01%
+Total,                                                 13490
+
+Total = 142 for module symcryptk.dll
+Elapsed Time, >        0 usecs AND <=        1 usecs,      0, or   0.00%
+Elapsed Time, >        1 usecs AND <=        2 usecs,      0, or   0.00%
+Elapsed Time, >        2 usecs AND <=        4 usecs,      2, or   1.41%
+Elapsed Time, >        4 usecs AND <=        8 usecs,    131, or  92.25%
+Elapsed Time, >        8 usecs AND <=       16 usecs,      7, or   4.93%
+Elapsed Time, >       16 usecs AND <=       32 usecs,      2, or   1.41%
+Total,                                                   142
+
+Total = 940 for module tcpip.sys
+Elapsed Time, >        0 usecs AND <=        1 usecs,      1, or   0.11%
+Elapsed Time, >        1 usecs AND <=        2 usecs,      3, or   0.32%
+Elapsed Time, >        2 usecs AND <=        4 usecs,     24, or   2.55%
+Elapsed Time, >        4 usecs AND <=        8 usecs,    686, or  72.98%
+Elapsed Time, >        8 usecs AND <=       16 usecs,    157, or  16.70%
+Elapsed Time, >       16 usecs AND <=       32 usecs,     37, or   3.94%
+Elapsed Time, >       32 usecs AND <=       64 usecs,     15, or   1.60%
+Elapsed Time, >       64 usecs AND <=      128 usecs,      7, or   0.74%
+Elapsed Time, >      128 usecs AND <=      256 usecs,      8, or   0.85%
+Elapsed Time, >      256 usecs AND <=      512 usecs,      2, or   0.21%
+Total,                                                   940
 
 Total = 18 for module vioser.sys
 Elapsed Time, >        0 usecs AND <=        1 usecs,      0, or   0.00%
 Elapsed Time, >        1 usecs AND <=        2 usecs,      0, or   0.00%
-Elapsed Time, >        2 usecs AND <=        4 usecs,      0, or   0.00%
+Elapsed Time, >        2 usecs AND <=        4 usecs,      1, or   5.56%
 Elapsed Time, >        4 usecs AND <=        8 usecs,      0, or   0.00%
 Elapsed Time, >        8 usecs AND <=       16 usecs,      0, or   0.00%
-Elapsed Time, >       16 usecs AND <=       32 usecs,      1, or   5.56%
-Elapsed Time, >       32 usecs AND <=       64 usecs,      1, or   5.56%
-Elapsed Time, >       64 usecs AND <=      128 usecs,      8, or  44.44%
-Elapsed Time, >      128 usecs AND <=      256 usecs,      2, or  11.11%
-Elapsed Time, >      256 usecs AND <=      512 usecs,      2, or  11.11%
-Elapsed Time, >      512 usecs AND <=     1024 usecs,      4, or  22.22%
+Elapsed Time, >       16 usecs AND <=       32 usecs,      3, or  16.67%
+Elapsed Time, >       32 usecs AND <=       64 usecs,      4, or  22.22%
+Elapsed Time, >       64 usecs AND <=      128 usecs,      9, or  50.00%
+Elapsed Time, >      128 usecs AND <=      256 usecs,      1, or   5.56%
 Total,                                                    18
 
-All Module =  34347,  Total = 34347,   EQUAL
+All Module =  55880,  Total = 55880,   EQUAL
 
 --------------------------
-Usage From 0 ms to 45735 ms, Summing In 1 second intervals. Intervals=46
+Usage From 0 ms to 44102 ms, Summing In 1 second intervals. Intervals=45
 
                        ,      CPU 0 Usage ,      CPU 1 Usage ,      CPU 2 Usage ,      CPU 3 Usage 
 Start (ms) End (ms)    ,    (usec)      % ,    (usec)      % ,    (usec)      % ,    (usec)      % 
-         0-1000      :,     41845   4.18,     18681   1.87,     12462   1.25,      4273   0.43
-      1000-2000      :,     26980   2.70,     34813   3.48,     27410   2.74,     16719   1.67
-      2000-3000      :,     13846   1.38,     21140   2.11,     15269   1.53,      3203   0.32
-      3000-4000      :,     14113   1.41,     21159   2.12,     12731   1.27,      3530   0.35
-      4000-5000      :,     13347   1.33,     19072   1.91,     11743   1.17,      1219   0.12
-      5000-6000      :,     36354   3.64,     37394   3.74,     16625   1.66,      7063   0.71
-      6000-7000      :,     15657   1.57,     15984   1.60,     13290   1.33,      7914   0.79
-      7000-8000      :,     31933   3.19,     17196   1.72,     11717   1.17,      8185   0.82
-      8000-9000      :,     15386   1.54,      8659   0.87,     12478   1.25,      5198   0.52
-      9000-10000     :,     11339   1.13,      4727   0.47,      3629   0.36,      2900   0.29
-     10000-11000     :,      6148   0.61,      1384   0.14,      2183   0.22,      3598   0.36
-     11000-12000     :,      5980   0.60,      1213   0.12,      1795   0.18,      3637   0.36
-     12000-13000     :,     10582   1.06,      6061   0.61,     10243   1.02,      4212   0.42
-     13000-14000     :,     24878   2.49,     35368   3.54,     18436   1.84,     13724   1.37
-     14000-15000     :,     45508   4.55,     33601   3.36,     16970   1.70,     19238   1.92
-     15000-16000     :,    120358  12.04,    131965  13.20,     26263   2.63,     21702   2.17
-     16000-17000     :,    166335  16.63,    198303  19.83,     12631   1.26,     10394   1.04
-     17000-18000     :,     65897   6.59,     47435   4.74,     12572   1.26,     10720   1.07
-     18000-19000     :,     82133   8.21,     28769   2.88,      7330   0.73,      8474   0.85
-     19000-20000     :,    105620  10.56,    112593  11.26,     33598   3.36,     27226   2.72
-     20000-21000     :,    129605  12.96,     71711   7.17,     10847   1.08,      9404   0.94
-     21000-22000     :,    214902  21.49,     68829   6.88,     15797   1.58,     12281   1.23
-     22000-23000     :,    171607  17.16,     53723   5.37,      6677   0.67,      6267   0.63
+         0-1000      :,     24745   2.47,     14820   1.48,     15827   1.58,     13970   1.40
+      1000-2000      :,     14072   1.41,     16447   1.64,     11851   1.19,     16911   1.69
+      2000-3000      :,     16780   1.68,     13666   1.37,      7477   0.75,      9178   0.92
+      3000-4000      :,      3845   0.38,      4977   0.50,      3827   0.38,      1052   0.11
+      4000-5000      :,     19832   1.98,     32447   3.24,      2395   0.24,       799   0.08
+      5000-6000      :,     80026   8.00,    114753  11.48,     10129   1.01,      6797   0.68
+      6000-7000      :,    150327  15.03,    163806  16.38,     14557   1.46,     11214   1.12
+      7000-8000      :,     47347   4.73,     55774   5.58,      7247   0.72,      5198   0.52
+      8000-9000      :,     45845   4.58,     35042   3.50,     13661   1.37,     15681   1.57
+      9000-10000     :,     57069   5.71,     60185   6.02,     10985   1.10,      8961   0.90
+     10000-11000     :,     85740   8.57,     96195   9.62,     12000   1.20,      8822   0.88
+     11000-12000     :,    104561  10.46,    117491  11.75,      8752   0.88,      8466   0.85
+     12000-13000     :,    107989  10.80,    123170  12.32,     12815   1.28,     10823   1.08
+     13000-14000     :,     79750   7.98,     87380   8.74,     12800   1.28,     11012   1.10
+     14000-15000     :,    108323  10.83,    105206  10.52,     15635   1.56,     15120   1.51
+     15000-16000     :,     57632   5.76,     54629   5.46,     17217   1.72,     12249   1.22
+     16000-17000     :,     53605   5.36,     46581   4.66,     11534   1.15,      8165   0.82
+     17000-18000     :,     52045   5.20,     47274   4.73,     13527   1.35,      5142   0.51
+     18000-19000     :,     84202   8.42,     89153   8.92,      8940   0.89,      8119   0.81
+     19000-20000     :,    127139  12.71,    108390  10.84,     10157   1.02,      7033   0.70
+     20000-21000     :,    119385  11.94,    128583  12.86,     11895   1.19,     10965   1.10
+     21000-22000     :,     11224   1.12,     12030   1.20,      1737   0.17,       950   0.09
+     22000-23000     :,         0   0.00,         0   0.00,         0   0.00,         0   0.00
      23000-24000     :,         0   0.00,         0   0.00,         0   0.00,         0   0.00
      24000-25000     :,         0   0.00,         0   0.00,         0   0.00,         0   0.00
      25000-26000     :,         0   0.00,         0   0.00,         0   0.00,         0   0.00
@@ -267,8 +239,7 @@ Start (ms) End (ms)    ,    (usec)      % ,    (usec)      % ,    (usec)      % 
      41000-42000     :,         0   0.00,         0   0.00,         0   0.00,         0   0.00
      42000-43000     :,         0   0.00,         0   0.00,         0   0.00,         0   0.00
      43000-44000     :,         0   0.00,         0   0.00,         0   0.00,         0   0.00
-     44000-45000     :,         0   0.00,         0   0.00,         0   0.00,         0   0.00
-     45000-45735     :,         0   0.00,         0   0.00,         0   0.00,         0   0.00
+     44000-44102     :,         0   0.00,         0   0.00,         0   0.00,         0   0.00
 
 --------------------------
 Interrupt Info
@@ -276,103 +247,97 @@ Interrupt Info
 --------------------------
 CPU Usage Summing By Module For the Whole Trace
 
-CPU Usage from 0 us to 45734840 us:
+CPU Usage from 0 us to 44101859 us:
 
      CPU 0 Usage,      CPU 1 Usage,      CPU 2 Usage,      CPU 3 Usage, 
      usec      %,      usec      %,      usec      %,      usec      %, Module
-   151404   0.33,    159996   0.35,         0   0.00,         0   0.00, ndis.sys
-    28249   0.06,     31635   0.07,     19485   0.04,     11420   0.02, storport.sys
-        0   0.00,         0   0.00,       105   0.00,         0   0.00, vioser.sys
+   453486   1.03,    508585   1.15,         0   0.00,         0   0.00, ndis.sys
+    13973   0.03,      8732   0.02,      7761   0.02,      5752   0.01, storport.sys
+        0   0.00,         0   0.00,        87   0.00,         0   0.00, vioser.sys
 
-Total = 13168
-Elapsed Time, >        0 usecs AND <=        1 usecs,    553, or   4.20%
-Elapsed Time, >        1 usecs AND <=        2 usecs,   6481, or  49.22%
-Elapsed Time, >        2 usecs AND <=        4 usecs,    206, or   1.56%
-Elapsed Time, >        4 usecs AND <=        8 usecs,     11, or   0.08%
-Elapsed Time, >        8 usecs AND <=       16 usecs,     54, or   0.41%
-Elapsed Time, >       16 usecs AND <=       32 usecs,   3240, or  24.61%
-Elapsed Time, >       32 usecs AND <=       64 usecs,   1683, or  12.78%
-Elapsed Time, >       64 usecs AND <=      128 usecs,    528, or   4.01%
-Elapsed Time, >      128 usecs AND <=      256 usecs,    266, or   2.02%
-Elapsed Time, >      256 usecs AND <=      512 usecs,     86, or   0.65%
-Elapsed Time, >      512 usecs AND <=     1024 usecs,     23, or   0.17%
-Elapsed Time, >     1024 usecs AND <=     2048 usecs,     13, or   0.10%
-Elapsed Time, >     2048 usecs AND <=     4096 usecs,     23, or   0.17%
-Elapsed Time, >     4096 usecs AND <=     8192 usecs,      1, or   0.01%
-Total,                                                 13168
+Total = 36598
+Elapsed Time, >        0 usecs AND <=        1 usecs,   1428, or   3.90%
+Elapsed Time, >        1 usecs AND <=        2 usecs,   8951, or  24.46%
+Elapsed Time, >        2 usecs AND <=        4 usecs,   2297, or   6.28%
+Elapsed Time, >        4 usecs AND <=        8 usecs,    188, or   0.51%
+Elapsed Time, >        8 usecs AND <=       16 usecs,    859, or   2.35%
+Elapsed Time, >       16 usecs AND <=       32 usecs,  15293, or  41.79%
+Elapsed Time, >       32 usecs AND <=       64 usecs,   4880, or  13.33%
+Elapsed Time, >       64 usecs AND <=      128 usecs,   1844, or   5.04%
+Elapsed Time, >      128 usecs AND <=      256 usecs,    589, or   1.61%
+Elapsed Time, >      256 usecs AND <=      512 usecs,    173, or   0.47%
+Elapsed Time, >      512 usecs AND <=     1024 usecs,     56, or   0.15%
+Elapsed Time, >     1024 usecs AND <=     2048 usecs,     32, or   0.09%
+Elapsed Time, >     2048 usecs AND <=     4096 usecs,      8, or   0.02%
+Total,                                                 36598
 
-Total = 3622 for module ndis.sys
+Total = 23032 for module ndis.sys
 Elapsed Time, >        0 usecs AND <=        1 usecs,      0, or   0.00%
 Elapsed Time, >        1 usecs AND <=        2 usecs,      0, or   0.00%
 Elapsed Time, >        2 usecs AND <=        4 usecs,      0, or   0.00%
 Elapsed Time, >        4 usecs AND <=        8 usecs,      0, or   0.00%
-Elapsed Time, >        8 usecs AND <=       16 usecs,      2, or   0.06%
-Elapsed Time, >       16 usecs AND <=       32 usecs,   1237, or  34.15%
-Elapsed Time, >       32 usecs AND <=       64 usecs,   1594, or  44.01%
-Elapsed Time, >       64 usecs AND <=      128 usecs,    445, or  12.29%
-Elapsed Time, >      128 usecs AND <=      256 usecs,    217, or   5.99%
-Elapsed Time, >      256 usecs AND <=      512 usecs,     75, or   2.07%
-Elapsed Time, >      512 usecs AND <=     1024 usecs,     19, or   0.52%
-Elapsed Time, >     1024 usecs AND <=     2048 usecs,     10, or   0.28%
-Elapsed Time, >     2048 usecs AND <=     4096 usecs,     22, or   0.61%
-Elapsed Time, >     4096 usecs AND <=     8192 usecs,      1, or   0.03%
-Total,                                                  3622
+Elapsed Time, >        8 usecs AND <=       16 usecs,    314, or   1.36%
+Elapsed Time, >       16 usecs AND <=       32 usecs,  15203, or  66.01%
+Elapsed Time, >       32 usecs AND <=       64 usecs,   4846, or  21.04%
+Elapsed Time, >       64 usecs AND <=      128 usecs,   1829, or   7.94%
+Elapsed Time, >      128 usecs AND <=      256 usecs,    574, or   2.49%
+Elapsed Time, >      256 usecs AND <=      512 usecs,    170, or   0.74%
+Elapsed Time, >      512 usecs AND <=     1024 usecs,     56, or   0.24%
+Elapsed Time, >     1024 usecs AND <=     2048 usecs,     32, or   0.14%
+Elapsed Time, >     2048 usecs AND <=     4096 usecs,      8, or   0.03%
+Total,                                                 23032
 
-Total = 9528 for module storport.sys
-Elapsed Time, >        0 usecs AND <=        1 usecs,    553, or   5.80%
-Elapsed Time, >        1 usecs AND <=        2 usecs,   6476, or  67.97%
-Elapsed Time, >        2 usecs AND <=        4 usecs,    202, or   2.12%
-Elapsed Time, >        4 usecs AND <=        8 usecs,      4, or   0.04%
-Elapsed Time, >        8 usecs AND <=       16 usecs,     52, or   0.55%
-Elapsed Time, >       16 usecs AND <=       32 usecs,   2001, or  21.00%
-Elapsed Time, >       32 usecs AND <=       64 usecs,     89, or   0.93%
-Elapsed Time, >       64 usecs AND <=      128 usecs,     83, or   0.87%
-Elapsed Time, >      128 usecs AND <=      256 usecs,     49, or   0.51%
-Elapsed Time, >      256 usecs AND <=      512 usecs,     11, or   0.12%
-Elapsed Time, >      512 usecs AND <=     1024 usecs,      4, or   0.04%
-Elapsed Time, >     1024 usecs AND <=     2048 usecs,      3, or   0.03%
-Elapsed Time, >     2048 usecs AND <=     4096 usecs,      1, or   0.01%
-Total,                                                  9528
+Total = 13548 for module storport.sys
+Elapsed Time, >        0 usecs AND <=        1 usecs,   1428, or  10.54%
+Elapsed Time, >        1 usecs AND <=        2 usecs,   8950, or  66.06%
+Elapsed Time, >        2 usecs AND <=        4 usecs,   2291, or  16.91%
+Elapsed Time, >        4 usecs AND <=        8 usecs,    178, or   1.31%
+Elapsed Time, >        8 usecs AND <=       16 usecs,    544, or   4.02%
+Elapsed Time, >       16 usecs AND <=       32 usecs,     90, or   0.66%
+Elapsed Time, >       32 usecs AND <=       64 usecs,     34, or   0.25%
+Elapsed Time, >       64 usecs AND <=      128 usecs,     15, or   0.11%
+Elapsed Time, >      128 usecs AND <=      256 usecs,     15, or   0.11%
+Elapsed Time, >      256 usecs AND <=      512 usecs,      3, or   0.02%
+Total,                                                 13548
 
 Total = 18 for module vioser.sys
 Elapsed Time, >        0 usecs AND <=        1 usecs,      0, or   0.00%
-Elapsed Time, >        1 usecs AND <=        2 usecs,      5, or  27.78%
-Elapsed Time, >        2 usecs AND <=        4 usecs,      4, or  22.22%
-Elapsed Time, >        4 usecs AND <=        8 usecs,      7, or  38.89%
-Elapsed Time, >        8 usecs AND <=       16 usecs,      0, or   0.00%
-Elapsed Time, >       16 usecs AND <=       32 usecs,      2, or  11.11%
+Elapsed Time, >        1 usecs AND <=        2 usecs,      1, or   5.56%
+Elapsed Time, >        2 usecs AND <=        4 usecs,      6, or  33.33%
+Elapsed Time, >        4 usecs AND <=        8 usecs,     10, or  55.56%
+Elapsed Time, >        8 usecs AND <=       16 usecs,      1, or   5.56%
 Total,                                                    18
 
-All Module =  13168,  Total = 13168,   EQUAL
+All Module =  36598,  Total = 36598,   EQUAL
 
 --------------------------
-Usage From 0 ms to 45735 ms, Summing In 1 second intervals. Intervals=46
+Usage From 0 ms to 44102 ms, Summing In 1 second intervals. Intervals=45
 
                        ,      CPU 0 Usage ,      CPU 1 Usage ,      CPU 2 Usage ,      CPU 3 Usage 
 Start (ms) End (ms)    ,    (usec)      % ,    (usec)      % ,    (usec)      % ,    (usec)      % 
-         0-1000      :,       573   0.06,      1149   0.11,       483   0.05,       192   0.02
-      1000-2000      :,      1377   0.14,      1863   0.19,      1172   0.12,       775   0.08
-      2000-3000      :,       416   0.04,      1078   0.11,       467   0.05,        96   0.01
-      3000-4000      :,       602   0.06,      1135   0.11,       382   0.04,       277   0.03
-      4000-5000      :,       326   0.03,       857   0.09,       259   0.03,        11   0.00
-      5000-6000      :,      3234   0.32,      3464   0.35,      1067   0.11,       541   0.05
-      6000-7000      :,       761   0.08,       943   0.09,       783   0.08,       423   0.04
-      7000-8000      :,      5288   0.53,      2257   0.23,       869   0.09,       242   0.02
-      8000-9000      :,      1061   0.11,       853   0.09,      1435   0.14,       210   0.02
-      9000-10000     :,       311   0.03,        36   0.00,       151   0.02,        13   0.00
-     10000-11000     :,       210   0.02,        28   0.00,        39   0.00,        55   0.01
-     11000-12000     :,       656   0.07,         8   0.00,        24   0.00,        36   0.00
-     12000-13000     :,       544   0.05,       363   0.04,       290   0.03,       224   0.02
-     13000-14000     :,      2101   0.21,      4867   0.49,      1479   0.15,       966   0.10
-     14000-15000     :,      1009   0.10,      9306   0.93,       974   0.10,       502   0.05
-     15000-16000     :,     22624   2.26,     36798   3.68,      1540   0.15,      1384   0.14
-     16000-17000     :,     21965   2.20,     48288   4.83,       594   0.06,       922   0.09
-     17000-18000     :,      9905   0.99,     10147   1.01,      1295   0.13,       813   0.08
-     18000-19000     :,     15221   1.52,      5027   0.50,       344   0.03,       505   0.05
-     19000-20000     :,     24446   2.44,     18678   1.87,      3758   0.38,      1647   0.16
-     20000-21000     :,     20894   2.09,     17121   1.71,       860   0.09,       688   0.07
-     21000-22000     :,     30334   3.03,     21708   2.17,       996   0.10,       821   0.08
-     22000-23000     :,     15795   1.58,      5658   0.57,       331   0.03,        79   0.01
+         0-1000      :,      2398   0.24,      1503   0.15,       393   0.04,       564   0.06
+      1000-2000      :,       494   0.05,       445   0.04,       417   0.04,       474   0.05
+      2000-3000      :,      1772   0.18,      1394   0.14,       293   0.03,       396   0.04
+      3000-4000      :,       325   0.03,       367   0.04,       159   0.02,         0   0.00
+      4000-5000      :,      5662   0.57,      8759   0.88,       163   0.02,        36   0.00
+      5000-6000      :,     26838   2.68,     36756   3.68,       537   0.05,       225   0.02
+      6000-7000      :,     51905   5.19,     54160   5.42,       489   0.05,       326   0.03
+      7000-8000      :,     17148   1.71,     22539   2.25,       141   0.01,       141   0.01
+      8000-9000      :,     11327   1.13,      9444   0.94,       410   0.04,       278   0.03
+      9000-10000     :,     18902   1.89,     18707   1.87,       258   0.03,       204   0.02
+     10000-11000     :,     26943   2.69,     33513   3.35,       385   0.04,       234   0.02
+     11000-12000     :,     35832   3.58,     41527   4.15,       238   0.02,       161   0.02
+     12000-13000     :,     41097   4.11,     42994   4.30,       368   0.04,       287   0.03
+     13000-14000     :,     25934   2.59,     33115   3.31,       369   0.04,       278   0.03
+     14000-15000     :,     43723   4.37,     44199   4.42,       487   0.05,       387   0.04
+     15000-16000     :,     14176   1.42,     14621   1.46,       506   0.05,       305   0.03
+     16000-17000     :,      9671   0.97,     12173   1.22,       495   0.05,       287   0.03
+     17000-18000     :,      8898   0.89,     17042   1.70,       420   0.04,       170   0.02
+     18000-19000     :,     30361   3.04,     32020   3.20,       450   0.04,       319   0.03
+     19000-20000     :,     44371   4.44,     38104   3.81,       417   0.04,       304   0.03
+     20000-21000     :,     45489   4.55,     49620   4.96,       408   0.04,       350   0.04
+     21000-22000     :,      4194   0.42,      4317   0.43,        46   0.00,        26   0.00
+     22000-23000     :,         0   0.00,         0   0.00,         0   0.00,         0   0.00
      23000-24000     :,         0   0.00,         0   0.00,         0   0.00,         0   0.00
      24000-25000     :,         0   0.00,         0   0.00,         0   0.00,         0   0.00
      25000-26000     :,         0   0.00,         0   0.00,         0   0.00,         0   0.00
@@ -394,18 +359,17 @@ Start (ms) End (ms)    ,    (usec)      % ,    (usec)      % ,    (usec)      % 
      41000-42000     :,         0   0.00,         0   0.00,         0   0.00,         0   0.00
      42000-43000     :,         0   0.00,         0   0.00,         0   0.00,         0   0.00
      43000-44000     :,         0   0.00,         0   0.00,         0   0.00,         0   0.00
-     44000-45000     :,         0   0.00,         0   0.00,         0   0.00,         0   0.00
-     45000-45735     :,         0   0.00,         0   0.00,         0   0.00,         0   0.00
+     44000-44102     :,         0   0.00,         0   0.00,         0   0.00,         0   0.00
 
 
 Distribution of number of 2000 ms intervals w.r.t. DPC/ISR usage:
 
                 ,                      CPU 0,                      CPU 1,                      CPU 2,                      CPU 3
  DPC/ISR Usage %,      DPC      ISR Combined,      DPC      ISR Combined,      DPC      ISR Combined,      DPC      ISR Combined
->=  0 AND <=   1,       12,       19,       12,       13,       19,       13,       14,       23,       14,       18,       23,       18
->   1 AND <=   5,        6,        4,        6,        6,        4,        6,        9,        0,        9,        5,        0,        5
->   5 AND <=  10,        3,        0,        2,        3,        0,        2,        0,        0,        0,        0,        0,        0
->  10 AND <=  20,        2,        0,        3,        1,        0,        2,        0,        0,        0,        0,        0,        0
+>=  0 AND <=   1,       12,       15,       12,       13,       14,       12,       16,       23,       16,       19,       23,       19
+>   1 AND <=   5,        3,        8,        2,        3,        9,        2,        7,        0,        7,        4,        0,        4
+>   5 AND <=  10,        7,        0,        4,        4,        0,        4,        0,        0,        0,        0,        0,        0
+>  10 AND <=  20,        1,        0,        5,        3,        0,        5,        0,        0,        0,        0,        0,        0
 >  20 AND <=  40,        0,        0,        0,        0,        0,        0,        0,        0,        0,        0,        0,        0
 >  40 AND <=  60,        0,        0,        0,        0,        0,        0,        0,        0,        0,        0,        0,        0
 >  60 AND <=  80,        0,        0,        0,        0,        0,        0,        0,        0,        0,        0,        0,        0
