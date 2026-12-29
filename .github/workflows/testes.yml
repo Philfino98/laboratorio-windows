@@ -29,6 +29,9 @@ jobs:
       matrix:
         plano: ${{ fromJSON(needs.plano.outputs.lista) }}
     name: ${{ matrix.plano }}
+    concurrency:
+      group: plano-${{ matrix.plano }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 358
     steps:
