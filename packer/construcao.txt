@@ -1,0 +1,34 @@
+2026-12-29T01:31:26Z: ==> qemu.windows11: Retrieving ISO
+2026-12-29T01:31:26Z: ==> qemu.windows11: Trying /home/runner/work/_temp/win11.iso
+2026-12-29T01:31:26Z: ==> qemu.windows11: Trying /home/runner/work/_temp/win11.iso?checksum=sha256%3Abc3f24086ebadc94489066b5ad78089e2cf5c3491e90e790bb81a2b199c10e38
+2026-12-29T01:31:32Z: ==> qemu.windows11: /home/runner/work/_temp/win11.iso?checksum=sha256%3Abc3f24086ebadc94489066b5ad78089e2cf5c3491e90e790bb81a2b199c10e38 => /home/runner/work/_temp/win11.iso
+2026-12-29T01:31:32Z: ==> qemu.windows11: Creating CD disk...
+2026-12-29T01:31:32Z: ==> qemu.windows11: xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+2026-12-29T01:31:32Z: ==> qemu.windows11: Drive current: -outdev 'stdio:/tmp/packer1548189846.iso'
+2026-12-29T01:31:32Z: ==> qemu.windows11: Media current: stdio file, overwriteable
+2026-12-29T01:31:32Z: ==> qemu.windows11: Media status : is blank
+2026-12-29T01:31:32Z: ==> qemu.windows11: Media summary: 0 sessions, 0 data blocks, 0 data, 96.7g free
+2026-12-29T01:31:32Z: ==> qemu.windows11: Added to ISO image: directory '/'='/tmp/packer_to_cdrom3241628543'
+2026-12-29T01:31:32Z: ==> qemu.windows11: xorriso : UPDATE :       2 files added in 1 seconds
+2026-12-29T01:31:32Z: ==> qemu.windows11: xorriso : UPDATE :       2 files added in 1 seconds
+2026-12-29T01:31:32Z: ==> qemu.windows11: ISO image produced: 187 sectors
+2026-12-29T01:31:32Z: ==> qemu.windows11: Written to medium : 187 sectors at LBA 0
+2026-12-29T01:31:32Z: ==> qemu.windows11: Writing to 'stdio:/tmp/packer1548189846.iso' completed successfully.
+2026-12-29T01:31:32Z: ==> qemu.windows11: Done copying paths from CD_dirs
+2026-12-29T01:31:32Z: ==> qemu.windows11: Found port for communicator (SSH, WinRM, etc): 2344.
+2026-12-29T01:31:32Z: ==> qemu.windows11: Looking for avai<sensitive>le port between 5900 and 6000 on 127.0.0.1
+2026-12-29T01:31:33Z: ==> qemu.windows11: Starting VM, booting from CD-ROM
+2026-12-29T01:31:33Z: ==> qemu.windows11: The VM will be run headless, without a GUI. If you want to
+==> qemu.windows11: view the screen of the VM, connect via VNC without a password to
+==> qemu.windows11: vnc://127.0.0.1:5962
+2026-12-29T01:31:33Z: ==> qemu.windows11: Overriding default Qemu arguments with qemuargs template option...
+2026-12-29T01:31:33Z: ==> qemu.windows11: Error launching VM: Qemu failed to start. Please run with PACKER_LOG=1 to get more info.
+2026-12-29T01:31:33Z: ==> qemu.windows11: Deleting output directory...
+2026-12-29T01:31:33Z: Build 'qemu.windows11' errored after 6 seconds 798 milliseconds: Build was halted.
+
+==> Wait completed after 6 seconds 798 milliseconds
+
+==> Some builds didn't complete successfully and had errors:
+--> qemu.windows11: Build was halted.
+
+==> Builds finished but no artifacts were created.
