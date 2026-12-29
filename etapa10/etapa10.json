@@ -1,0 +1,101 @@
+{
+    "baixar":  {
+                   "ok":  true,
+                   "s":  8.1,
+                   "resultado":  [
+                                     {
+                                         "url":  "https://aka.ms/dotnet/11.0/windowsdesktop-runtime-win-x64.exe",
+                                         "bytes":  62426352,
+                                         "sha256":  "65E4FC8730D6746EAAB5A30BF7D10696C54C1CD89578A4394D0BEAC791A0D367",
+                                         "assinatura":  "Valid",
+                                         "assinante":  "CN=.NET, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+                                     },
+                                     {
+                                         "url":  "https://aka.ms/vc14/vc_redist.x64.exe",
+                                         "bytes":  18863152,
+                                         "sha256":  "7ACA0477C32519E54D888102ECF02495C8C05F83D61858A73BF75958DDC29835",
+                                         "assinatura":  "Valid",
+                                         "assinante":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+                                     },
+                                     {
+                                         "url":  "https://github.com/CXWorld/CapFrameX/releases/download/v1.9.3/release_1.9.3_portable.zip",
+                                         "bytes":  80044016,
+                                         "sha256":  "09249080A2802DC61928CBE5EBDE6356F9B0F0444E50A708E890C64CDB855549",
+                                         "assinatura":  "UnknownError",
+                                         "assinante":  ""
+                                     },
+                                     {
+                                         "url":  "https://github.com/GameTechDev/PresentMon/releases/download/v2.6.1/PresentMon-2.6.1-x64.exe",
+                                         "bytes":  980320,
+                                         "sha256":  "809C339627136CB618B1C702A330045614D90BED42A9A4C74F0D817D8142845A",
+                                         "assinatura":  "Valid",
+                                         "assinante":  "CN=Intel Corporation, O=Intel Corporation, S=California, C=US"
+                                     },
+                                     {
+                                         "url":  "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/download/v0.9.6/LibreHardwareMonitor.zip",
+                                         "bytes":  6632626,
+                                         "sha256":  "086D9F1B5A99E643EDC2CFAAAC16051685B551E4C5AC0B32A57C58C0E529C001",
+                                         "assinatura":  "UnknownError",
+                                         "assinante":  ""
+                                     }
+                                 ]
+               },
+    "instalar":  {
+                     "ok":  true,
+                     "s":  38.5,
+                     "resultado":  {
+                                       "vc":  0,
+                                       "dotnet":  0,
+                                       "capframex":  [
+                                                         "C:\\lab\\e10\\cfx\\CapFrameX.exe"
+                                                     ],
+                                       "lhm":  [
+                                                   "C:\\lab\\e10\\lhm\\LibreHardwareMonitorLib.dll"
+                                               ]
+                                   }
+                 },
+    "animacao":  {
+                     "ok":  true,
+                     "s":  18.3,
+                     "resultado":  {
+                                       "compilador":  "",
+                                       "vivo":  true
+                                   }
+                 },
+    "presentmon":  {
+                       "ok":  false,
+                       "s":  14.4,
+                       "resultado":  "O PresentMon não gravou nada (código 0). Confira o nome do processo."
+                   },
+    "sensores":  {
+                     "ok":  true,
+                     "s":  9.6,
+                     "resultado":  {
+                                       "linhas":  168,
+                                       "texto":  "\r\nSensor                                                            Media Maximo\r\n------                                                            ----- ------\r\nAMD EPYC 9V74 80-Core Processor, Clock, Core #1 (Effective)           0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Core #2 (Effective)           0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Core #3 (Effective)           0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Core #4 (Effective)           0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Cores (Average Effective)     0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Cores (Average)               0      0\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core #1                 12.1   26.7\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core #2                 11.4   46.7\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core #3                  9.2     40\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core #4                    4   13.3\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core Max                15.5   46.7\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Total                    9.2   31.7\r\nAMD EPYC 9V74 80-Core Processor, Power, Core #1 (SMU)                 0      0\r\nAMD EPYC 9V74 80-Core Processor, Power, Core #2 (SMU)                 0      0\r\nAMD EPYC 9V74 80-Core Processor, Power, Core #3 (SMU)                 0      0\r\nAMD EPYC 9V74 80-Core Processor, Power, Core #4 (SMU)                 0      0\r\nAMD EPYC 9V74 80-Core Processor, Power, Package                       0      0\r\nAMD EPYC 9V74 80-Core Processor, Temperature, Core (Tctl/Tdie)        0      0\r\nTotal Memory, Data, Memory Available                                5.2    5.2\r\nTotal Memory, Data, Memory Used                                     2.8    2.8\r\nTotal Memory, Load, Memory                                         34.7   34.8\r\nVirtual Memory, Data, Memory Available                              7.3    7.4\r\nVirtual Memory, Data, Memory Used                                   2.5    2.5\r\nVirtual Memory, Load, Memory                                       25.5   25.6\r\n\r\n\r\n"
+                                   }
+                 },
+    "wpr":  {
+                "ok":  true,
+                "s":  41.1,
+                "resultado":  {
+                                  "mb":  101,
+                                  "texto":  "\r\nMicrosoft Windows Performance Recorder Version 10.0.26100 (CoreSystem)\r\nCopyright (c) 2024 Microsoft Corporation. All rights reserved.\r\n\r\nWPR is not recording\r\n\r\nPress Ctrl+C to cancel the stop operation.\r\nThe trace was successfully saved.\r\nC:\\lab\\e10\\rastro.etl: 101 MB\r\nPara abrir o arquivo, instale o Windows Performance Toolkit (faz parte do Windows ADK) e use o Windows Performance Analyzer.\r\n"
+                              }
+            },
+    "pester":  {
+                   "ok":  true,
+                   "s":  25.5,
+                   "resultado":  {
+                                     "pester":  "6.3.0",
+                                     "powershell":  "5.1.26100.9444",
+                                     "total":  255,
+                                     "passou":  254,
+                                     "falhou":  1,
+                                     "pulou":  0,
+                                     "falhas":  [
+                                                    "Registro de verdade, em uma chave descartável.restaura valor, tipo e ausência: Expected strings to be the same, but they were different.\nExpected length: 8\nActual length:   33\nStrings differ at index 0.\nExpected: \u0027%TEMP%\\x\u0027\nBut was:  \u0027C:\\Users\\lab\\AppData\\Local\\Temp\\x\u0027\n           ^"
+                                                ]
+                                 }
+               }
+}
