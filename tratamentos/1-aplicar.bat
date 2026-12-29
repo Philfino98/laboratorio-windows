@@ -333,7 +333,7 @@ $sddlTemporario = 'D:P(A;CI;KA;;;BA)(A;CI;KA;;;SY)(A;CI;KR;;;BU)(A;CI;KR;;;AC)'
 $sddlHerdar = 'D:AI'
 $privilegios = @{ Tentado = $false; Ok = $false; Detalhe = '' }
 $memoria = @{ Guardado = $null; Escolhas = $null; Tarefas = $null; Instalados = $null; Provisionados = $null; Antigo = $null }
-$loja = @{ Aberta = $false; Situacao = ''; WingetTentado = $false }
+$loja = @{ Aberta = $false; Situacao = ''; WingetTentado = $false; WingetPedido = $false }
 $wingetRecusado = -1978335138
 $wingetNaoAchou = -1978335212
 function CarregarXml([string]$arquivo) {
@@ -2403,7 +2403,31 @@ function AtualizarCacheApp($item) {
 function VersaoWinget {
     $winget = CaminhoWinget
     if (-not $winget) { return '' }
-    try { return ((& $winget --version 2>&1 | Out-String).Trim()) } catch { return '' }
+    $texto = ''
+    try { $texto = (& $winget --version 2>&1 | Out-String) } catch { return '' }
+    if ($texto -match 'v?(\d+(?:\.\d+)+)') { return ('v' + $matches[1]) }
+    return ''
+}
+function PedirWinget {
+    if ($loja.WingetPedido) { return [bool](VersaoWinget) }
+    $loja.WingetPedido = $true
+    Detalhe 'falta o winget, o instalador da Microsoft que eu uso. Peço à Loja e espero até 6 minutos...'
+    try { Add-AppxPackage -RegisterByFamilyName -MainPackage 'Microsoft.DesktopAppInstaller_8wekyb3d8bbwe' -ErrorAction Stop } catch { }
+    $versao = VersaoWinget
+    if ($versao) { Detalhe ('winget pronto: ' + $versao); return $true }
+    try {
+        Get-CimInstance -Namespace 'root\cimv2\mdm\dmmap' -ClassName 'MDM_EnterpriseModernAppManagement_AppManagement01' -ErrorAction Stop | Invoke-CimMethod -MethodName 'UpdateScanMethod' -ErrorAction Stop | Out-Null
+    } catch {
+        Detalhe ('a Loja não aceitou o pedido: ' + $_.Exception.Message)
+        return $false
+    }
+    $limite = (Get-Date).AddSeconds(360)
+    while ((Get-Date) -lt $limite) {
+        $versao = VersaoWinget
+        if ($versao) { Detalhe ('winget pronto: ' + $versao); return $true }
+        Start-Sleep -Seconds 5
+    }
+    return $false
 }
 function AtualizarWinget {
     if ($loja.WingetTentado) { return $false }
@@ -2422,7 +2446,10 @@ function AtualizarWinget {
 function InstalarPelaLoja([string]$codigoLoja) {
     foreach ($vez in 1, 2) {
         $winget = CaminhoWinget
-        if (-not $winget) { return 'sem winget' }
+        if (-not $winget) {
+            if (-not (PedirWinget)) { return 'sem winget' }
+            $winget = CaminhoWinget
+        }
         $r = RodarEspera $winget ('install --id ' + $codigoLoja + ' --source msstore --accept-package-agreements --accept-source-agreements --silent') 900
         if ($r.Erro) { return ('winget: ' + $r.Erro) }
         if ($r.Codigo -eq 0) { return '' }
