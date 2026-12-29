@@ -93,9 +93,19 @@ def json_do_guest(vm, arq):
 def explorer(vm, limite=240):
     fim = time.time() + limite
     while time.time() < fim:
-        c, o, e = vm.ps("$p=Get-Process explorer -ErrorAction SilentlyContinue|Sort-Object StartTime|Select-Object -First 1; if($p){$b=(Get-CimInstance Win32_OperatingSystem).LastBootUpTime; '{0:F2}' -f ($p.StartTime-$b).TotalSeconds}", 60)
-        if o.strip():
-            return float(o.strip().replace(',', '.'))
+        try:
+            c, o, e = vm.ps("$p=Get-Process explorer -ErrorAction SilentlyContinue|Sort-Object StartTime|Select-Object -First 1; if($p){$b=(Get-CimInstance Win32_OperatingSystem).LastBootUpTime; '{0:F2}' -f ($p.StartTime-$b).TotalSeconds}", 60)
+            if o.strip():
+                return float(o.strip().replace(',', '.'))
+        except (TimeoutError, ConnectionError, OSError):
+            if limite < 600 or not vm.vivo():
+                raise
+            diz('  Windows ocupado, esperando')
+            try:
+                vm.ga.s.close()
+            except Exception:
+                pass
+            vm.agente(max(60, fim - time.time()))
         time.sleep(3)
     return None
 
@@ -215,8 +225,15 @@ def atualizar(vm, br, d):
         vm.agente(2700)
         reg.append([i + 1, 'REINICIOU | desligar %.0f s, ligar %.0f s' % (t, time.time() - ini)])
         diz('  ' + reg[-1][1])
-        explorer(vm, 600)
-        time.sleep(90)
+        explorer(vm, 1800)
+        try:
+            c, o, e = vm.ps("$f=(Get-Date).AddMinutes(20); $k=0; while((Get-Date) -lt $f -and $k -lt 5){ $c=(Get-CimInstance Win32_Processor|Measure-Object LoadPercentage -Average).Average; if($c -lt 25){$k++}else{$k=0}; Start-Sleep 8 }; \"processador em $c%\"", 1700)
+            diz('  ' + o.strip()[:100])
+        except Exception as x:
+            erro('acalmar ' + br.n, x)
+            vm.agente(600)
+        d['disco_da_vm_gb'] = round(os.stat(br.disco).st_blocks * 512 / 1e9, 1)
+        diz('  disco da copia %.1f GB, livre no servidor %.1f GB' % (d['disco_da_vm_gb'], shutil.disk_usage(br.pasta).free / 1e9))
         salvar()
     return vm
 
@@ -377,6 +394,11 @@ for b in bracos:
     lista.append(br)
 for br in lista:
     aplicar(br)
+    if RODADAS: continue
+    if plano.get('saude', True) and R['bracos'].get(br.n, {}).get('ok') and time.time() < LIMITE - 600:
+        saude(br)
+    os.remove(br.disco)
+    diz('livre no servidor: %.1f GB' % (shutil.disk_usage(br.pasta).free / 1e9))
 vivos = [b for b in lista if R['bracos'].get(b.n, {}).get('ok')]
 for r in range(1, RODADAS + 1):
     ordem = vivos[(r - 1) % len(vivos):] + vivos[:(r - 1) % len(vivos)]
@@ -392,7 +414,7 @@ for r in range(1, RODADAS + 1):
             erro('medir %s r%d' % (br.n, r), e)
             traceback.print_exc()
             vm.matar()
-if plano.get('saude', True):
+if RODADAS and plano.get('saude', True):
     for br in vivos:
         if time.time() < LIMITE - 600:
             saude(br)
