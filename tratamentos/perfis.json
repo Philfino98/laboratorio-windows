@@ -58,14 +58,14 @@
    "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-353696Enabled\" /t REG_DWORD /d 0 /f"
   ],
   "desfazer": [
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SilentInstalledAppsEnabled\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"PreInstalledAppsEnabled\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"OemPreInstalledAppsEnabled\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SystemPaneSuggestionsEnabled\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SoftLandingEnabled\" /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SilentInstalledAppsEnabled\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"PreInstalledAppsEnabled\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"OemPreInstalledAppsEnabled\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SystemPaneSuggestionsEnabled\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SoftLandingEnabled\" /t REG_DWORD /d 1 /f",
    "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-310093Enabled\" /f",
    "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-338388Enabled\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-338389Enabled\" /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-338389Enabled\" /t REG_DWORD /d 1 /f",
    "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-338393Enabled\" /f",
    "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-353694Enabled\" /f",
    "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-353696Enabled\" /f"
@@ -212,7 +212,7 @@
    "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power\" /v \"HiberbootEnabled\" /t REG_DWORD /d 0 /f"
   ],
   "desfazer": [
-   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power\" /v \"HiberbootEnabled\" /f"
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power\" /v \"HiberbootEnabled\" /t REG_DWORD /d 1 /f"
   ],
   "verificar": [
    "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power\" /v \"HiberbootEnabled\""
@@ -245,7 +245,7 @@
  },
  {
   "id": "SER-02",
-  "nome": "Mapas offline sob demanda",
+  "nome": "Desligar o serviço de mapas offline",
   "cls": "C",
   "perf": "DX",
   "aplicar": [
@@ -253,7 +253,7 @@
    "sc stop \"MapsBroker\""
   ],
   "desfazer": [
-   "sc config \"MapsBroker\" start= auto",
+   "sc config \"MapsBroker\" start= delayed-auto",
    "sc start \"MapsBroker\""
   ],
   "verificar": [
@@ -287,7 +287,7 @@
    "sc stop \"WSearch\""
   ],
   "desfazer": [
-   "sc config \"WSearch\" start= auto",
+   "sc config \"WSearch\" start= delayed-auto",
    "sc start \"WSearch\""
   ],
   "verificar": [
@@ -321,7 +321,7 @@
    "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\" /v \"SvcHostSplitThresholdInKB\" /t REG_DWORD /d 16777216 /f"
   ],
   "desfazer": [
-   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\" /v \"SvcHostSplitThresholdInKB\" /f"
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\" /v \"SvcHostSplitThresholdInKB\" /t REG_DWORD /d 3670016 /f"
   ],
   "verificar": [
    "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\" /v \"SvcHostSplitThresholdInKB\""
@@ -366,7 +366,7 @@
    "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"SystemResponsiveness\" /t REG_DWORD /d 10 /f"
   ],
   "desfazer": [
-   "reg delete \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"SystemResponsiveness\" /f"
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"SystemResponsiveness\" /t REG_DWORD /d 20 /f"
   ],
   "verificar": [
    "reg query \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"SystemResponsiveness\""
@@ -399,7 +399,7 @@
    "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\" /t REG_DWORD /d 42 /f"
   ],
   "desfazer": [
-   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\" /f"
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\" /t REG_DWORD /d 2 /f"
   ],
   "verificar": [
    "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\""
@@ -546,7 +546,7 @@
  },
  {
   "id": "RAM-08",
-  "nome": "Usar dois pentes de memória",
+  "nome": "Memória em dois pentes (dois canais)",
   "cls": "B",
   "perf": "EDX",
   "pular": true
@@ -718,8 +718,7 @@
  {
   "id": "RED-01",
   "nome": "Não distribuir atualizações para outros computadores",
-  "cls": "A",
-  "perf": "EDX",
+  "cls": "C",
   "aplicar": [
    "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization\" /v \"DODownloadMode\" /t REG_DWORD /d 0 /f"
   ],
@@ -769,7 +768,7 @@
    "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"NetworkThrottlingIndex\" /t REG_DWORD /d 4294967295 /f"
   ],
   "desfazer": [
-   "reg delete \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"NetworkThrottlingIndex\" /f"
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"NetworkThrottlingIndex\" /t REG_DWORD /d 10 /f"
   ],
   "verificar": [
    "reg query \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"NetworkThrottlingIndex\""
@@ -922,7 +921,7 @@
    "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR\" /v \"AppCaptureEnabled\" /t REG_DWORD /d 0 /f"
   ],
   "desfazer": [
-   "reg delete \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_Enabled\" /f",
+   "reg add \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_Enabled\" /t REG_DWORD /d 1 /f",
    "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR\" /v \"AppCaptureEnabled\" /f"
   ],
   "verificar": [
@@ -967,9 +966,9 @@
    "reg add \"HKCU\\Control Panel\\Mouse\" /v \"MouseThreshold2\" /t REG_SZ /d \"0\" /f"
   ],
   "desfazer": [
-   "reg delete \"HKCU\\Control Panel\\Mouse\" /v \"MouseSpeed\" /f",
-   "reg delete \"HKCU\\Control Panel\\Mouse\" /v \"MouseThreshold1\" /f",
-   "reg delete \"HKCU\\Control Panel\\Mouse\" /v \"MouseThreshold2\" /f"
+   "reg add \"HKCU\\Control Panel\\Mouse\" /v \"MouseSpeed\" /t REG_SZ /d \"1\" /f",
+   "reg add \"HKCU\\Control Panel\\Mouse\" /v \"MouseThreshold1\" /t REG_SZ /d \"6\" /f",
+   "reg add \"HKCU\\Control Panel\\Mouse\" /v \"MouseThreshold2\" /t REG_SZ /d \"10\" /f"
   ],
   "verificar": [
    "reg query \"HKCU\\Control Panel\\Mouse\" /v \"MouseSpeed\"",
@@ -989,9 +988,9 @@
    "reg add \"HKCU\\Control Panel\\Accessibility\\Keyboard Response\" /v \"Flags\" /t REG_SZ /d \"122\" /f"
   ],
   "desfazer": [
-   "reg delete \"HKCU\\Control Panel\\Accessibility\\StickyKeys\" /v \"Flags\" /f",
-   "reg delete \"HKCU\\Control Panel\\Accessibility\\ToggleKeys\" /v \"Flags\" /f",
-   "reg delete \"HKCU\\Control Panel\\Accessibility\\Keyboard Response\" /v \"Flags\" /f"
+   "reg add \"HKCU\\Control Panel\\Accessibility\\StickyKeys\" /v \"Flags\" /t REG_SZ /d \"510\" /f",
+   "reg add \"HKCU\\Control Panel\\Accessibility\\ToggleKeys\" /v \"Flags\" /t REG_SZ /d \"62\" /f",
+   "reg add \"HKCU\\Control Panel\\Accessibility\\Keyboard Response\" /v \"Flags\" /t REG_SZ /d \"126\" /f"
   ],
   "verificar": [
    "reg query \"HKCU\\Control Panel\\Accessibility\\StickyKeys\" /v \"Flags\"",
@@ -1012,10 +1011,10 @@
    "reg add \"HKCU\\Control Panel\\Desktop\" /v \"MenuShowDelay\" /t REG_SZ /d \"100\" /f"
   ],
   "desfazer": [
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v \"EnableTransparency\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"TaskbarAnimations\" /f",
-   "reg delete \"HKCU\\Control Panel\\Desktop\\WindowMetrics\" /v \"MinAnimate\" /f",
-   "reg delete \"HKCU\\Control Panel\\Desktop\" /v \"MenuShowDelay\" /f"
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v \"EnableTransparency\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"TaskbarAnimations\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKCU\\Control Panel\\Desktop\\WindowMetrics\" /v \"MinAnimate\" /t REG_SZ /d \"1\" /f",
+   "reg add \"HKCU\\Control Panel\\Desktop\" /v \"MenuShowDelay\" /t REG_SZ /d \"400\" /f"
   ],
   "verificar": [
    "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v \"EnableTransparency\"",
@@ -1074,8 +1073,8 @@
    "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement\" /v \"ScoobeSystemSettingEnabled\" /t REG_DWORD /d 0 /f"
   ],
   "desfazer": [
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo\" /v \"Enabled\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy\" /v \"TailoredExperiencesWithDiagnosticDataEnabled\" /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo\" /v \"Enabled\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy\" /v \"TailoredExperiencesWithDiagnosticDataEnabled\" /t REG_DWORD /d 2 /f",
    "reg delete \"HKCU\\Software\\Microsoft\\Siuf\\Rules\" /v \"NumberOfSIUFInPeriod\" /f",
    "reg delete \"HKCU\\Control Panel\\International\\User Profile\" /v \"HttpAcceptLanguageOptOut\" /f",
    "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"ShowSyncProviderNotifications\" /f",
@@ -1146,10 +1145,10 @@
   ],
   "desfazer": [
    "reg delete \"HKCU\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy\" /v \"HasAccepted\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\InputPersonalization\" /v \"RestrictImplicitInkCollection\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\InputPersonalization\" /v \"RestrictImplicitTextCollection\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore\" /v \"HarvestContacts\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\Personalization\\Settings\" /v \"AcceptedPrivacyPolicy\" /f",
+   "reg add \"HKCU\\Software\\Microsoft\\InputPersonalization\" /v \"RestrictImplicitInkCollection\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\InputPersonalization\" /v \"RestrictImplicitTextCollection\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore\" /v \"HarvestContacts\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Personalization\\Settings\" /v \"AcceptedPrivacyPolicy\" /t REG_DWORD /d 1 /f",
    "reg delete \"HKCU\\Software\\Microsoft\\Input\\TIPC\" /v \"Enabled\" /f"
   ],
   "verificar": [
@@ -1201,7 +1200,7 @@
    "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location\" /v \"Value\" /t REG_SZ /d \"Deny\" /f"
   ],
   "desfazer": [
-   "reg delete \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location\" /v \"Value\" /f"
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location\" /v \"Value\" /t REG_SZ /d \"Allow\" /f"
   ],
   "verificar": [
    "reg query \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location\" /v \"Value\""
@@ -1308,7 +1307,7 @@
    "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem\" /v \"LongPathsEnabled\" /t REG_DWORD /d 1 /f"
   ],
   "desfazer": [
-   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem\" /v \"LongPathsEnabled\" /f"
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem\" /v \"LongPathsEnabled\" /t REG_DWORD /d 0 /f"
   ],
   "verificar": [
    "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem\" /v \"LongPathsEnabled\""
@@ -1325,7 +1324,7 @@
    "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings\" /v \"TaskbarEndTask\" /t REG_DWORD /d 1 /f"
   ],
   "desfazer": [
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"HideFileExt\" /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"HideFileExt\" /t REG_DWORD /d 1 /f",
    "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings\" /v \"TaskbarEndTask\" /f"
   ],
   "verificar": [

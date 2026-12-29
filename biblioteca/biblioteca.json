@@ -55,148 +55,148 @@
   "original": [
    {
     "item": "app Clipchamp.Clipchamp",
-    "w11": null,
-    "w10": null,
+    "w11": "instalado",
+    "w10": "não vem",
     "rec": "removido",
     "tipo": "app"
    },
    {
     "item": "app Microsoft.BingNews",
-    "w11": null,
-    "w10": null,
+    "w11": "instalado",
+    "w10": "não vem",
     "rec": "removido",
     "tipo": "app"
    },
    {
     "item": "app Microsoft.BingWeather",
-    "w11": null,
-    "w10": null,
+    "w11": "instalado",
+    "w10": "instalado",
     "rec": "removido",
     "tipo": "app"
    },
    {
     "item": "app Microsoft.BingSearch",
-    "w11": null,
-    "w10": null,
+    "w11": "instalado",
+    "w10": "não vem",
     "rec": "removido",
     "tipo": "app"
    },
    {
     "item": "app Microsoft.GetHelp",
-    "w11": null,
-    "w10": null,
+    "w11": "instalado",
+    "w10": "instalado",
     "rec": "removido",
     "tipo": "app"
    },
    {
     "item": "app Microsoft.MicrosoftOfficeHub",
-    "w11": null,
-    "w10": null,
+    "w11": "não vem",
+    "w10": "instalado",
     "rec": "removido",
     "tipo": "app"
    },
    {
     "item": "app Microsoft.MicrosoftSolitaireCollection",
-    "w11": null,
-    "w10": null,
+    "w11": "instalado",
+    "w10": "instalado",
     "rec": "removido",
     "tipo": "app"
    },
    {
     "item": "app Microsoft.PowerAutomateDesktop",
-    "w11": null,
-    "w10": null,
+    "w11": "instalado",
+    "w10": "não vem",
     "rec": "removido",
     "tipo": "app"
    },
    {
     "item": "app Microsoft.Todos",
-    "w11": null,
-    "w10": null,
+    "w11": "instalado",
+    "w10": "não vem",
     "rec": "removido",
     "tipo": "app"
    },
    {
     "item": "app Microsoft.WindowsFeedbackHub",
-    "w11": null,
-    "w10": null,
+    "w11": "instalado",
+    "w10": "instalado",
     "rec": "removido",
     "tipo": "app"
    },
    {
     "item": "app Microsoft.OutlookForWindows",
-    "w11": null,
-    "w10": null,
+    "w11": "instalado",
+    "w10": "não vem",
     "rec": "removido",
     "tipo": "app"
    },
    {
     "item": "app MSTeams",
-    "w11": null,
-    "w10": null,
+    "w11": "instalado",
+    "w10": "não vem",
     "rec": "removido",
     "tipo": "app"
    },
    {
     "item": "app MicrosoftCorporationII.MicrosoftFamily",
-    "w11": null,
-    "w10": null,
+    "w11": "não vem",
+    "w10": "não vem",
     "rec": "removido",
     "tipo": "app"
    },
    {
     "item": "app Microsoft.Windows.DevHome",
-    "w11": null,
-    "w10": null,
+    "w11": "instalado",
+    "w10": "não vem",
     "rec": "removido",
     "tipo": "app"
    },
    {
     "item": "app Microsoft.WindowsMaps",
-    "w11": null,
-    "w10": null,
+    "w11": "não vem",
+    "w10": "instalado",
     "rec": "removido",
     "tipo": "app"
    },
    {
     "item": "app Microsoft.People",
-    "w11": null,
-    "w10": null,
+    "w11": "não vem",
+    "w10": "instalado",
     "rec": "removido",
     "tipo": "app"
    },
    {
     "item": "app Microsoft.Microsoft3DViewer",
-    "w11": null,
-    "w10": null,
+    "w11": "não vem",
+    "w10": "instalado",
     "rec": "removido",
     "tipo": "app"
    },
    {
     "item": "app Microsoft.MixedReality.Portal",
-    "w11": null,
-    "w10": null,
+    "w11": "não vem",
+    "w10": "instalado",
     "rec": "removido",
     "tipo": "app"
    },
    {
     "item": "app Microsoft.SkypeApp",
-    "w11": null,
-    "w10": null,
+    "w11": "não vem",
+    "w10": "instalado",
     "rec": "removido",
     "tipo": "app"
    },
    {
     "item": "app Microsoft.Office.OneNote",
-    "w11": null,
-    "w10": null,
+    "w11": "não vem",
+    "w10": "instalado",
     "rec": "removido",
     "tipo": "app"
    },
    {
     "item": "app Microsoft.ZuneVideo",
-    "w11": null,
-    "w10": null,
+    "w11": "não vem",
+    "w10": "instalado",
     "rec": "removido",
     "tipo": "app"
    }
@@ -269,14 +269,14 @@
    "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-353696Enabled\" /t REG_DWORD /d 0 /f"
   ],
   "desfazer": [
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SilentInstalledAppsEnabled\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"PreInstalledAppsEnabled\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"OemPreInstalledAppsEnabled\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SystemPaneSuggestionsEnabled\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SoftLandingEnabled\" /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SilentInstalledAppsEnabled\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"PreInstalledAppsEnabled\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"OemPreInstalledAppsEnabled\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SystemPaneSuggestionsEnabled\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SoftLandingEnabled\" /t REG_DWORD /d 1 /f",
    "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-310093Enabled\" /f",
    "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-338388Enabled\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-338389Enabled\" /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-338389Enabled\" /t REG_DWORD /d 1 /f",
    "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-338393Enabled\" /f",
    "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-353694Enabled\" /f",
    "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v \"SubscribedContent-353696Enabled\" /f"
@@ -297,78 +297,144 @@
   "original": [
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SilentInstalledAppsEnabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "1"
+    ],
+    "w10": [
+     "DWord",
+     "1"
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\PreInstalledAppsEnabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "1"
+    ],
+    "w10": [
+     "DWord",
+     "1"
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\OemPreInstalledAppsEnabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "1"
+    ],
+    "w10": [
+     "DWord",
+     "1"
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SystemPaneSuggestionsEnabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "1"
+    ],
+    "w10": [
+     "DWord",
+     "1"
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SoftLandingEnabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "1"
+    ],
+    "w10": [
+     "DWord",
+     "1"
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SubscribedContent-310093Enabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SubscribedContent-338388Enabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "DWord",
+     "1"
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SubscribedContent-338389Enabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "1"
+    ],
+    "w10": [
+     "DWord",
+     "1"
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SubscribedContent-338393Enabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SubscribedContent-353694Enabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SubscribedContent-353696Enabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    }
@@ -449,47 +515,61 @@
   "original": [
    {
     "item": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh\\AllowNewsAndInterests",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    }
   ],
   "projetos": [
+   "winutil",
+   "Win11Debloat",
+   "Winhance",
+   "Atlas",
+   "Sophia Script",
+   "privacy.sexy",
    "ReviOS (playbook)",
+   "sparkle",
    "PC-Tuning",
    "FR33THY Ultimate",
+   "Win-Debloat-Tools",
    "Winslop",
    "Batlez-Tweaks",
    "Oneclick",
    "Windows",
    "GamingPCSetup"
   ],
-  "n_projetos": 8,
+  "n_projetos": 16,
   "refs": [
    {
-    "projeto": "ReviOS (playbook)",
-    "arquivo": "src/Configuration/Tasks/registry/explorer/taskbar.yml:24",
-    "funcao": "taskbar",
-    "link": "https://github.com/meetrevision/playbook/blob/c9cdbd1b7d/src/Configuration/Tasks/registry/explorer/taskbar.yml#L24"
+    "projeto": "winutil",
+    "arquivo": "config/tweaks.json:72",
+    "funcao": "WPFTweaksWidget",
+    "link": "https://github.com/ChrisTitusTech/winutil/blob/aae45786e5/config/tweaks.json#L72"
    },
    {
-    "projeto": "PC-Tuning",
-    "arquivo": "docs/registry-opts.md:405",
-    "funcao": "documentação",
-    "link": "https://github.com/valleyofdoom/PC-Tuning/blob/d991648532/docs/registry-opts.md#L405"
+    "projeto": "Win11Debloat",
+    "arquivo": "Config/Apps.json:707",
+    "funcao": "RemoveApps",
+    "link": "https://github.com/Raphire/Win11Debloat/blob/629793c0ce/Config/Apps.json#L707"
    },
    {
-    "projeto": "FR33THY Ultimate",
-    "arquivo": "6 Windows/1 Start Menu Taskbar.ps1:31",
-    "funcao": "",
-    "link": "https://github.com/FR33THYFR33THY/Ultimate/blob/a0a33a5707/6%20Windows/1%20Start%20Menu%20Taskbar.ps1#L31"
+    "projeto": "Winhance",
+    "arquivo": "src/Winhance.Core/Features/SoftwareApps/Catalogs/WindowsAppDefinitions.cs:609",
+    "funcao": "WindowsApps",
+    "link": "https://github.com/MemstechTips/Winhance/blob/5c2b70091b/src/Winhance.Core/Features/SoftwareApps/Catalogs/WindowsAppDefinitions.cs#L609"
    },
    {
-    "projeto": "Winslop",
-    "arquivo": "Winslopr.Archived/Features/Taskbar/DisableWidgets.cs:48",
-    "funcao": "Disable Widgets",
-    "link": "https://github.com/builtbybel/Winslop/blob/cc705d4e08/Winslopr.Archived/Features/Taskbar/DisableWidgets.cs#L48"
+    "projeto": "Atlas",
+    "arquivo": "package/Executables/AtlasModules/Scripts/Tweaks/qol/taskbar/disable-news-and-interests.psd1:8",
+    "funcao": "qol/taskbar/disable-news-and-interests",
+    "link": "https://github.com/Atlas-OS/Atlas/blob/b0b090c5eb/package/Executables/AtlasModules/Scripts/Tweaks/qol/taskbar/disable-news-and-interests.psd1#L8"
    }
   ]
  },
@@ -523,15 +603,27 @@
   "original": [
    {
     "item": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\StartupBoostEnabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\BackgroundModeEnabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    }
@@ -617,22 +709,34 @@
   "original": [
    {
     "item": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI\\AllowRecallEnablement",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI\\DisableAIDataAnalysis",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "1",
     "tipo": "DWORD"
    },
    {
     "item": "app Microsoft.Copilot",
-    "w11": null,
-    "w10": null,
+    "w11": "não vem",
+    "w10": "não vem",
     "rec": "removido",
     "tipo": "app"
    }
@@ -778,7 +882,7 @@
    {
     "projeto": "Win11Debloat",
     "arquivo": "Scripts/AppRemoval/Invoke-ForceRemoveEdge.ps1:85",
-    "funcao": "invoke-forceremoveedge",
+    "funcao": "Invoke-ForceRemoveEdge",
     "link": "https://github.com/Raphire/Win11Debloat/blob/629793c0ce/Scripts/AppRemoval/Invoke-ForceRemoveEdge.ps1#L85"
    },
    {
@@ -911,8 +1015,14 @@
   "original": [
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize\\StartupDelayInMSec",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    }
@@ -973,7 +1083,7 @@
    "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power\" /v \"HiberbootEnabled\" /t REG_DWORD /d 0 /f"
   ],
   "desfazer": [
-   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power\" /v \"HiberbootEnabled\" /f"
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power\" /v \"HiberbootEnabled\" /t REG_DWORD /d 1 /f"
   ],
   "verificar": [
    "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power\" /v \"HiberbootEnabled\""
@@ -981,8 +1091,14 @@
   "original": [
    {
     "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power\\HiberbootEnabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "1"
+    ],
+    "w10": [
+     "DWord",
+     "1"
+    ],
     "rec": "0",
     "tipo": "DWORD"
    }
@@ -1119,8 +1235,8 @@
   "original": [
    {
     "item": "serviço DiagTrack",
-    "w11": null,
-    "w10": null,
+    "w11": "automático",
+    "w10": "automático",
     "rec": "desativado",
     "tipo": "serviço"
    }
@@ -1189,7 +1305,7 @@
   ],
   "prob": "Aplicativos que usam mapas baixados param de mostrar o mapa.",
   "id": "SER-02",
-  "nome": "Mapas offline sob demanda",
+  "nome": "Desligar o serviço de mapas offline",
   "cat": "Serviços",
   "cls": "C",
   "perf": "DX",
@@ -1198,7 +1314,7 @@
    "sc stop \"MapsBroker\""
   ],
   "desfazer": [
-   "sc config \"MapsBroker\" start= auto",
+   "sc config \"MapsBroker\" start= delayed-auto",
    "sc start \"MapsBroker\""
   ],
   "verificar": [
@@ -1207,8 +1323,8 @@
   "original": [
    {
     "item": "serviço MapsBroker",
-    "w11": null,
-    "w10": null,
+    "w11": "automático (atrasado)",
+    "w10": "automático (atrasado)",
     "rec": "desativado",
     "tipo": "serviço"
    }
@@ -1282,8 +1398,8 @@
   "original": [
    {
     "item": "serviço SysMain",
-    "w11": null,
-    "w10": null,
+    "w11": "automático",
+    "w10": "automático",
     "rec": "desativado",
     "tipo": "serviço"
    }
@@ -1349,7 +1465,7 @@
    "sc stop \"WSearch\""
   ],
   "desfazer": [
-   "sc config \"WSearch\" start= auto",
+   "sc config \"WSearch\" start= delayed-auto",
    "sc start \"WSearch\""
   ],
   "verificar": [
@@ -1358,8 +1474,8 @@
   "original": [
    {
     "item": "serviço WSearch",
-    "w11": null,
-    "w10": null,
+    "w11": "automático (atrasado)",
+    "w10": "automático (atrasado)",
     "rec": "desativado",
     "tipo": "serviço"
    }
@@ -1435,8 +1551,8 @@
   "original": [
    {
     "item": "serviço Spooler",
-    "w11": null,
-    "w10": null,
+    "w11": "automático",
+    "w10": "automático",
     "rec": "desativado",
     "tipo": "serviço"
    }
@@ -1495,7 +1611,7 @@
    "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\" /v \"SvcHostSplitThresholdInKB\" /t REG_DWORD /d 16777216 /f"
   ],
   "desfazer": [
-   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\" /v \"SvcHostSplitThresholdInKB\" /f"
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\" /v \"SvcHostSplitThresholdInKB\" /t REG_DWORD /d 3670016 /f"
   ],
   "verificar": [
    "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\" /v \"SvcHostSplitThresholdInKB\""
@@ -1503,8 +1619,14 @@
   "original": [
    {
     "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\SvcHostSplitThresholdInKB",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "3670016"
+    ],
+    "w10": [
+     "DWord",
+     "3670016"
+    ],
     "rec": "16777216",
     "tipo": "DWORD"
    }
@@ -1614,7 +1736,7 @@
  {
   "obj": "Reduzir serviços ativos de uma vez.",
   "como": "Uma lista fixa troca o tipo de início de centenas de serviços. A maioria já é manual, então nada muda.",
-  "ganho": "O próprio winutil, que popularizou a lista, cortou-a de 294 para 5 serviços entre 2024 e 2026.",
+  "ganho": "O próprio winutil, que popularizou a lista, cortou-a de 282 para 5 serviços entre o fim de 2024 e maio de 2026.",
   "medido": [
    "servicosmanuais"
   ],
@@ -1874,7 +1996,7 @@
    "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"SystemResponsiveness\" /t REG_DWORD /d 10 /f"
   ],
   "desfazer": [
-   "reg delete \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"SystemResponsiveness\" /f"
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"SystemResponsiveness\" /t REG_DWORD /d 20 /f"
   ],
   "verificar": [
    "reg query \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"SystemResponsiveness\""
@@ -1882,8 +2004,14 @@
   "original": [
    {
     "item": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\SystemResponsiveness",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "20"
+    ],
+    "w10": [
+     "DWord",
+     "20"
+    ],
     "rec": "10",
     "tipo": "DWORD"
    }
@@ -2129,7 +2257,7 @@
    "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\" /t REG_DWORD /d 42 /f"
   ],
   "desfazer": [
-   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\" /f"
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\" /t REG_DWORD /d 2 /f"
   ],
   "verificar": [
    "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" /v \"Win32PrioritySeparation\""
@@ -2137,8 +2265,14 @@
   "original": [
    {
     "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\\Win32PrioritySeparation",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "2"
+    ],
+    "w10": [
+     "DWord",
+     "2"
+    ],
     "rec": "42",
     "tipo": "DWORD"
    }
@@ -2206,8 +2340,14 @@
   "original": [
    {
     "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling\\PowerThrottlingOff",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "1",
     "tipo": "DWORD"
    }
@@ -2282,8 +2422,14 @@
   "original": [
    {
     "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel\\GlobalTimerResolutionRequests",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "1",
     "tipo": "DWORD"
    }
@@ -2397,8 +2543,8 @@
   "nivel": "documentado",
   "evid": [
    [
-    "A Microsoft descreve os valores e o risco no artigo KB4072698.",
-    "https://support.microsoft.com/topic/kb4072698-windows-server-and-azure-stack-hci-guidance-to-protect-against-silicon-based-microarchitectural-and-speculative-execution-side-channel-vulnerabilities-2f965763-00e2-8f98-b632-0d96f30c8c8e"
+    "Guia da Microsoft para Windows 10 e 11, KB4073119.",
+    "https://support.microsoft.com/help/4073119"
    ]
   ],
   "risco": "Alto: outro programa ou uma página web pode ler senhas da memória.",
@@ -2472,8 +2618,14 @@
   "original": [
    {
     "item": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\jogo.exe\\PerfOptions\\CpuPriorityClass",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "3",
     "tipo": "DWORD"
    }
@@ -2785,8 +2937,14 @@
   "original": [
    {
     "item": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy\\LetAppsRunInBackground",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "2",
     "tipo": "DWORD"
    }
@@ -3024,7 +3182,7 @@
   ],
   "risco": "Custo e cuidado na instalação.",
   "id": "RAM-08",
-  "nome": "Usar dois pentes de memória",
+  "nome": "Memória em dois pentes (dois canais)",
   "cat": "RAM",
   "cls": "B",
   "perf": "EDX",
@@ -3075,8 +3233,14 @@
   "original": [
    {
     "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\HwSchMode",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "2",
     "tipo": "DWORD"
    }
@@ -3282,8 +3446,14 @@
   "original": [
    {
     "item": "HKLM\\SOFTWARE\\Microsoft\\Windows\\Dwm\\OverlayTestMode",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "5",
     "tipo": "DWORD"
    }
@@ -3518,9 +3688,9 @@
  },
  {
   "obj": "Evitar gravar a data toda vez que um arquivo é lido.",
-  "como": "Em discos maiores que 128 GB o Windows já vem com esse registro desligado (\"System Managed\").",
+  "como": "O Windows 10 e o 11 decidem sozinhos se gravam essa data (\"System Managed\"). Na máquina virtual, com disco de 80 GB, o registro estava ligado.",
   "ver_ok": "\"DisableLastAccess = 1\".",
-  "ganho": "Nenhum na maioria dos PCs, porque já é o padrão.",
+  "ganho": "Muito pequeno em SSD: uma gravação a menos por pasta listada.",
   "nivel": "documentado",
   "evid": [
    [
@@ -3984,14 +4154,18 @@
   ]
  },
  {
-  "obj": "Impedir que o Windows use seu upload para enviar atualizações a desconhecidos.",
+  "obj": "Baixar atualizações só da Microsoft, sem trocar pedaços com outros computadores.",
   "como": "A Otimização de Entrega passa a baixar só da Microsoft (modo 0). As atualizações continuam chegando.",
-  "ganho": "Protege o ping durante jogos em conexões com upload baixo.",
+  "ganho": "Nenhum no padrão atual: o Windows já limita essa troca à sua rede local. Vale para quem tinha escolhido compartilhar pela internet.",
   "nivel": "documentado",
   "evid": [
    [
-    "Modos de download da Otimização de Entrega.",
-    "https://learn.microsoft.com/windows/deployment/do/waas-delivery-optimization-reference"
+    "Fluxo da Otimização de Entrega: o modo padrão é o 1, só rede local.",
+    "https://learn.microsoft.com/windows/deployment/do/delivery-optimization-workflow"
+   ],
+   [
+    "Perguntas frequentes: use 0; o 99 é para PC sem internet e o 100 foi abandonado no Windows 11.",
+    "https://learn.microsoft.com/windows/deployment/do/waas-delivery-optimization-faq"
    ]
   ],
   "risco": "Nenhum.",
@@ -3999,8 +4173,8 @@
   "id": "RED-01",
   "nome": "Não distribuir atualizações para outros computadores",
   "cat": "Rede",
-  "cls": "A",
-  "perf": "EDX",
+  "cls": "C",
+  "perf": "",
   "aplicar": [
    "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization\" /v \"DODownloadMode\" /t REG_DWORD /d 0 /f"
   ],
@@ -4013,23 +4187,32 @@
   "original": [
    {
     "item": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization\\DODownloadMode",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    }
   ],
   "projetos": [
    "winutil",
+   "Winhance",
    "Atlas",
+   "optimizer",
    "privacy.sexy",
    "ReviOS (playbook)",
    "Batlez-Tweaks",
    "Oneclick",
    "Windows",
+   "Ancels-Performance-Batch",
    "Windows-Optimize-Debloat"
   ],
-  "n_projetos": 8,
+  "n_projetos": 11,
   "refs": [
    {
     "projeto": "winutil",
@@ -4038,22 +4221,22 @@
     "link": "https://github.com/ChrisTitusTech/winutil/blob/aae45786e5/config/tweaks.json#L616"
    },
    {
+    "projeto": "Winhance",
+    "arquivo": "src/Winhance.Core/Features/Optimize/Catalogs/UpdateOptimizationsCatalog.cs:213",
+    "funcao": "updates-delivery-optimization",
+    "link": "https://github.com/MemstechTips/Winhance/blob/5c2b70091b/src/Winhance.Core/Features/Optimize/Catalogs/UpdateOptimizationsCatalog.cs#L213"
+   },
+   {
     "projeto": "Atlas",
     "arquivo": "package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-delivery-optimization.psd1:5",
     "funcao": "qol/windows-update/disable-delivery-optimization",
     "link": "https://github.com/Atlas-OS/Atlas/blob/b0b090c5eb/package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-delivery-optimization.psd1#L5"
    },
    {
-    "projeto": "privacy.sexy",
-    "arquivo": "src/application/collections/windows.yaml:6435",
-    "funcao": "Disable update and app peer downloads",
-    "link": "https://github.com/undergroundwires/privacy.sexy/blob/7b956f3d8c/src/application/collections/windows.yaml#L6435"
-   },
-   {
-    "projeto": "ReviOS (playbook)",
-    "arquivo": "src/Configuration/Tasks/registry/updates/updates.yml:41",
-    "funcao": "updates",
-    "link": "https://github.com/meetrevision/playbook/blob/c9cdbd1b7d/src/Configuration/Tasks/registry/updates/updates.yml#L41"
+    "projeto": "optimizer",
+    "arquivo": "Optimizer/OptimizeHelper.cs:1310",
+    "funcao": "DisableAutomaticUpdates",
+    "link": "https://github.com/hellzerg/optimizer/blob/0a955ec2d3/Optimizer/OptimizeHelper.cs#L1310"
    }
   ]
  },
@@ -4095,7 +4278,7 @@
    {
     "projeto": "winutil",
     "arquivo": "functions/private/Set-WinUtilDNS.ps1:65",
-    "funcao": "set-winutildns",
+    "funcao": "Set-WinUtilDNS",
     "link": "https://github.com/ChrisTitusTech/winutil/blob/aae45786e5/functions/private/Set-WinUtilDNS.ps1#L65"
    },
    {
@@ -4207,7 +4390,7 @@
    "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"NetworkThrottlingIndex\" /t REG_DWORD /d 4294967295 /f"
   ],
   "desfazer": [
-   "reg delete \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"NetworkThrottlingIndex\" /f"
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"NetworkThrottlingIndex\" /t REG_DWORD /d 10 /f"
   ],
   "verificar": [
    "reg query \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"NetworkThrottlingIndex\""
@@ -4215,8 +4398,14 @@
   "original": [
    {
     "item": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\NetworkThrottlingIndex",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "10"
+    ],
+    "w10": [
+     "DWord",
+     "10"
+    ],
     "rec": "4294967295",
     "tipo": "DWORD"
    }
@@ -4613,7 +4802,7 @@
    {
     "projeto": "Win-Debloat-Tools",
     "arquivo": "src/scripts/Optimize-Performance.ps1:86",
-    "funcao": "(corpo do script)",
+    "funcao": "Optimize-Performance",
     "link": "https://github.com/LeDragoX/Win-Debloat-Tools/blob/9de201e088/src/scripts/Optimize-Performance.ps1#L86"
    },
    {
@@ -4667,7 +4856,7 @@
    {
     "projeto": "winutil",
     "arquivo": "functions/public/Invoke-WPFUltimatePerformance.ps1:13",
-    "funcao": "invoke-wpfbutton",
+    "funcao": "Invoke-WPFUltimatePerformance",
     "link": "https://github.com/ChrisTitusTech/winutil/blob/aae45786e5/functions/public/Invoke-WPFUltimatePerformance.ps1#L13"
    },
    {
@@ -4846,15 +5035,27 @@
   "original": [
    {
     "item": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9\\ACSettingIndex",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9\\DCSettingIndex",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    }
@@ -4925,13 +5126,17 @@
  },
  {
   "obj": "Deixar o Windows priorizar o jogo e adiar atualizações durante a partida.",
-  "como": "É o padrão do Windows. Três dos projetos auditados o desligam, o que contraria a orientação da Microsoft.",
-  "ganho": "Impede instalação de drivers e avisos de reinício durante o jogo.",
+  "como": "É o padrão do Windows. Cinco dos projetos auditados têm um ajuste que o desliga.",
+  "ganho": "Segura a instalação de drivers e os avisos de reinício durante o jogo. Em FPS, efeito pequeno ou nenhum.",
   "nivel": "publicado",
   "evid": [
    [
-    "Página oficial do Modo de Jogo.",
-    "https://support.xbox.com/help/games-apps/game-setup-and-play/use-game-mode-gaming-on-pc"
+    "PC Gamer cita a Microsoft: o modo segura instalações de driver e avisos de reinício durante o jogo.",
+    "https://www.pcgamer.com/latest-windows-10-update-stops-future-updates-interrupting-your-game"
+   ],
+   [
+    "Windows Latest, dezembro de 2026: nem sempre funciona, e a Microsoft prometeu melhorar em 2027.",
+    "https://www.windowslatest.com/2026/12/12/every-time-a-windows-update-nagged-you-mid-match-game-mode-was-supposed-to-stop-it-and-eight-years-later-microsoft-says-it-will-make-windows-11-gaming-less-interruptive-in-2027/"
    ]
   ],
   "risco": "Muito baixo.",
@@ -4953,8 +5158,14 @@
   "original": [
    {
     "item": "HKCU\\Software\\Microsoft\\GameBar\\AutoGameModeEnabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "1",
     "tipo": "DWORD"
    }
@@ -4999,13 +5210,7 @@
   "obj": "Garantir que o Windows não grave os últimos minutos do jogo o tempo todo.",
   "como": "Desliga a captura da Xbox Game Bar para a sua conta.",
   "ganho": "Alto se a gravação em segundo plano estava ligada; nenhum se já estava desligada, que é o padrão.",
-  "nivel": "publicado",
-  "evid": [
-   [
-    "A Microsoft avisa que a gravação em segundo plano pode afetar o jogo.",
-    "https://support.xbox.com/help/games-apps/game-setup-and-play/record-game-clips-game-bar-windows-10"
-   ]
-  ],
+  "nivel": "análise do código",
   "risco": "Baixo.",
   "prob": "Win+Alt+G deixa de salvar clipes. Use OBS ou o NVIDIA App.",
   "id": "JOG-02",
@@ -5018,7 +5223,7 @@
    "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR\" /v \"AppCaptureEnabled\" /t REG_DWORD /d 0 /f"
   ],
   "desfazer": [
-   "reg delete \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_Enabled\" /f",
+   "reg add \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_Enabled\" /t REG_DWORD /d 1 /f",
    "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR\" /v \"AppCaptureEnabled\" /f"
   ],
   "verificar": [
@@ -5028,15 +5233,27 @@
   "original": [
    {
     "item": "HKCU\\System\\GameConfigStore\\GameDVR_Enabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "1"
+    ],
+    "w10": [
+     "DWord",
+     "1"
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR\\AppCaptureEnabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    }
@@ -5068,7 +5285,7 @@
    {
     "projeto": "winutil",
     "arquivo": "functions/public/Invoke-WPFAppxRemoval.ps1:37",
-    "funcao": "invoke-wpfappxremoval",
+    "funcao": "Invoke-WPFAppxRemoval",
     "link": "https://github.com/ChrisTitusTech/winutil/blob/aae45786e5/functions/public/Invoke-WPFAppxRemoval.ps1#L37"
    },
    {
@@ -5122,8 +5339,8 @@
   "original": [
    {
     "item": "app Microsoft.XboxGamingOverlay",
-    "w11": null,
-    "w10": null,
+    "w11": "instalado",
+    "w10": "instalado",
     "rec": "removido",
     "tipo": "app"
    }
@@ -5253,9 +5470,9 @@
    "reg add \"HKCU\\Control Panel\\Mouse\" /v \"MouseThreshold2\" /t REG_SZ /d \"0\" /f"
   ],
   "desfazer": [
-   "reg delete \"HKCU\\Control Panel\\Mouse\" /v \"MouseSpeed\" /f",
-   "reg delete \"HKCU\\Control Panel\\Mouse\" /v \"MouseThreshold1\" /f",
-   "reg delete \"HKCU\\Control Panel\\Mouse\" /v \"MouseThreshold2\" /f"
+   "reg add \"HKCU\\Control Panel\\Mouse\" /v \"MouseSpeed\" /t REG_SZ /d \"1\" /f",
+   "reg add \"HKCU\\Control Panel\\Mouse\" /v \"MouseThreshold1\" /t REG_SZ /d \"6\" /f",
+   "reg add \"HKCU\\Control Panel\\Mouse\" /v \"MouseThreshold2\" /t REG_SZ /d \"10\" /f"
   ],
   "verificar": [
    "reg query \"HKCU\\Control Panel\\Mouse\" /v \"MouseSpeed\"",
@@ -5265,22 +5482,40 @@
   "original": [
    {
     "item": "HKCU\\Control Panel\\Mouse\\MouseSpeed",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "String",
+     "1"
+    ],
+    "w10": [
+     "String",
+     "1"
+    ],
     "rec": "0",
     "tipo": "SZ"
    },
    {
     "item": "HKCU\\Control Panel\\Mouse\\MouseThreshold1",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "String",
+     "6"
+    ],
+    "w10": [
+     "String",
+     "6"
+    ],
     "rec": "0",
     "tipo": "SZ"
    },
    {
     "item": "HKCU\\Control Panel\\Mouse\\MouseThreshold2",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "String",
+     "10"
+    ],
+    "w10": [
+     "String",
+     "10"
+    ],
     "rec": "0",
     "tipo": "SZ"
    }
@@ -5347,9 +5582,9 @@
    "reg add \"HKCU\\Control Panel\\Accessibility\\Keyboard Response\" /v \"Flags\" /t REG_SZ /d \"122\" /f"
   ],
   "desfazer": [
-   "reg delete \"HKCU\\Control Panel\\Accessibility\\StickyKeys\" /v \"Flags\" /f",
-   "reg delete \"HKCU\\Control Panel\\Accessibility\\ToggleKeys\" /v \"Flags\" /f",
-   "reg delete \"HKCU\\Control Panel\\Accessibility\\Keyboard Response\" /v \"Flags\" /f"
+   "reg add \"HKCU\\Control Panel\\Accessibility\\StickyKeys\" /v \"Flags\" /t REG_SZ /d \"510\" /f",
+   "reg add \"HKCU\\Control Panel\\Accessibility\\ToggleKeys\" /v \"Flags\" /t REG_SZ /d \"62\" /f",
+   "reg add \"HKCU\\Control Panel\\Accessibility\\Keyboard Response\" /v \"Flags\" /t REG_SZ /d \"126\" /f"
   ],
   "verificar": [
    "reg query \"HKCU\\Control Panel\\Accessibility\\StickyKeys\" /v \"Flags\"",
@@ -5359,22 +5594,40 @@
   "original": [
    {
     "item": "HKCU\\Control Panel\\Accessibility\\StickyKeys\\Flags",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "String",
+     "510"
+    ],
+    "w10": [
+     "String",
+     "510"
+    ],
     "rec": "506",
     "tipo": "SZ"
    },
    {
     "item": "HKCU\\Control Panel\\Accessibility\\ToggleKeys\\Flags",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "String",
+     "62"
+    ],
+    "w10": [
+     "String",
+     "62"
+    ],
     "rec": "58",
     "tipo": "SZ"
    },
    {
     "item": "HKCU\\Control Panel\\Accessibility\\Keyboard Response\\Flags",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "String",
+     "126"
+    ],
+    "w10": [
+     "String",
+     "126"
+    ],
     "rec": "122",
     "tipo": "SZ"
    }
@@ -5441,10 +5694,10 @@
    "reg add \"HKCU\\Control Panel\\Desktop\" /v \"MenuShowDelay\" /t REG_SZ /d \"100\" /f"
   ],
   "desfazer": [
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v \"EnableTransparency\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"TaskbarAnimations\" /f",
-   "reg delete \"HKCU\\Control Panel\\Desktop\\WindowMetrics\" /v \"MinAnimate\" /f",
-   "reg delete \"HKCU\\Control Panel\\Desktop\" /v \"MenuShowDelay\" /f"
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v \"EnableTransparency\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"TaskbarAnimations\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKCU\\Control Panel\\Desktop\\WindowMetrics\" /v \"MinAnimate\" /t REG_SZ /d \"1\" /f",
+   "reg add \"HKCU\\Control Panel\\Desktop\" /v \"MenuShowDelay\" /t REG_SZ /d \"400\" /f"
   ],
   "verificar": [
    "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v \"EnableTransparency\"",
@@ -5455,29 +5708,53 @@
   "original": [
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\\EnableTransparency",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "1"
+    ],
+    "w10": [
+     "DWord",
+     "1"
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarAnimations",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "1"
+    ],
+    "w10": [
+     "DWord",
+     "1"
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Control Panel\\Desktop\\WindowMetrics\\MinAnimate",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "String",
+     "1"
+    ],
+    "w10": [
+     "String",
+     "1"
+    ],
     "rec": "0",
     "tipo": "SZ"
    },
    {
     "item": "HKCU\\Control Panel\\Desktop\\MenuShowDelay",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "String",
+     "400"
+    ],
+    "w10": [
+     "String",
+     "400"
+    ],
     "rec": "100",
     "tipo": "SZ"
    }
@@ -5622,15 +5899,27 @@
   "original": [
    {
     "item": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection\\AllowTelemetry",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "1",
     "tipo": "DWORD"
    },
    {
     "item": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection\\DoNotShowFeedbackNotifications",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "1",
     "tipo": "DWORD"
    }
@@ -5699,8 +5988,8 @@
    "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement\" /v \"ScoobeSystemSettingEnabled\" /t REG_DWORD /d 0 /f"
   ],
   "desfazer": [
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo\" /v \"Enabled\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy\" /v \"TailoredExperiencesWithDiagnosticDataEnabled\" /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo\" /v \"Enabled\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy\" /v \"TailoredExperiencesWithDiagnosticDataEnabled\" /t REG_DWORD /d 2 /f",
    "reg delete \"HKCU\\Software\\Microsoft\\Siuf\\Rules\" /v \"NumberOfSIUFInPeriod\" /f",
    "reg delete \"HKCU\\Control Panel\\International\\User Profile\" /v \"HttpAcceptLanguageOptOut\" /f",
    "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"ShowSyncProviderNotifications\" /f",
@@ -5719,50 +6008,92 @@
   "original": [
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo\\Enabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "1"
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy\\TailoredExperiencesWithDiagnosticDataEnabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "2"
+    ],
+    "w10": [
+     "DWord",
+     "2"
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\Siuf\\Rules\\NumberOfSIUFInPeriod",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Control Panel\\International\\User Profile\\HttpAcceptLanguageOptOut",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "1",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\ShowSyncProviderNotifications",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\Start_IrisRecommendations",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement\\ScoobeSystemSettingEnabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    }
@@ -5821,7 +6152,7 @@
  {
   "obj": "Mostrar só programas, arquivos e configurações.",
   "como": "Política da conta: a busca deixa de enviar o que você digita para a internet.",
-  "ganho": "Resultados aparecem mais rápido e não dependem da conexão.",
+  "ganho": "A busca deixa de misturar resultados da internet e não depende da conexão.",
   "medido": [
    "widgets"
   ],
@@ -5845,8 +6176,14 @@
   "original": [
    {
     "item": "HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer\\DisableSearchBoxSuggestions",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "1",
     "tipo": "DWORD"
    }
@@ -5854,18 +6191,25 @@
   "projetos": [
    "Win11Debloat",
    "Winhance",
+   "Atlas",
    "optimizer",
    "Sophia Script",
+   "privacy.sexy",
    "ReviOS (playbook)",
    "sparkle",
    "PC-Tuning",
    "FR33THY Ultimate",
    "Winslop",
    "Batlez-Tweaks",
+   "Oneclick",
    "Windows",
+   "Ancels-Performance-Batch",
+   "GamingPCSetup",
+   "tiny11builder",
+   "Windows-Optimize-Debloat",
    "RemoveWindowsAI"
   ],
-  "n_projetos": 12,
+  "n_projetos": 19,
   "refs": [
    {
     "projeto": "Win11Debloat",
@@ -5880,16 +6224,16 @@
     "link": "https://github.com/MemstechTips/Winhance/blob/5c2b70091b/src/Winhance.Core/Features/Customize/Catalogs/StartMenuCustomizationsCatalog.cs#L440"
    },
    {
-    "projeto": "optimizer",
-    "arquivo": "Optimizer/OptimizeHelper.cs:1943",
-    "funcao": "DisableStartMenuAds",
-    "link": "https://github.com/hellzerg/optimizer/blob/0a955ec2d3/Optimizer/OptimizeHelper.cs#L1943"
+    "projeto": "Atlas",
+    "arquivo": "package/Executables/AtlasModules/Scripts/Tweaks/privacy/search-settings.psd1:18",
+    "funcao": "privacy/search-settings",
+    "link": "https://github.com/Atlas-OS/Atlas/blob/b0b090c5eb/package/Executables/AtlasModules/Scripts/Tweaks/privacy/search-settings.psd1#L18"
    },
    {
-    "projeto": "Sophia Script",
-    "arquivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1:1238",
-    "funcao": "bingsearch",
-    "link": "https://github.com/farag2/Sophia-Script-for-Windows/blob/e5f22e74d1/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L1238"
+    "projeto": "optimizer",
+    "arquivo": "Optimizer/OptimizeHelper.cs:950",
+    "funcao": "DisableCortana",
+    "link": "https://github.com/hellzerg/optimizer/blob/0a955ec2d3/Optimizer/OptimizeHelper.cs#L950"
    }
   ]
  },
@@ -5923,22 +6267,40 @@
   "original": [
    {
     "item": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\\EnableActivityFeed",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\\PublishUserActivities",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\\UploadUserActivities",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    }
@@ -6012,10 +6374,10 @@
   ],
   "desfazer": [
    "reg delete \"HKCU\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy\" /v \"HasAccepted\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\InputPersonalization\" /v \"RestrictImplicitInkCollection\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\InputPersonalization\" /v \"RestrictImplicitTextCollection\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore\" /v \"HarvestContacts\" /f",
-   "reg delete \"HKCU\\Software\\Microsoft\\Personalization\\Settings\" /v \"AcceptedPrivacyPolicy\" /f",
+   "reg add \"HKCU\\Software\\Microsoft\\InputPersonalization\" /v \"RestrictImplicitInkCollection\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\InputPersonalization\" /v \"RestrictImplicitTextCollection\" /t REG_DWORD /d 0 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore\" /v \"HarvestContacts\" /t REG_DWORD /d 1 /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Personalization\\Settings\" /v \"AcceptedPrivacyPolicy\" /t REG_DWORD /d 1 /f",
    "reg delete \"HKCU\\Software\\Microsoft\\Input\\TIPC\" /v \"Enabled\" /f"
   ],
   "verificar": [
@@ -6029,43 +6391,79 @@
   "original": [
    {
     "item": "HKCU\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy\\HasAccepted",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\InputPersonalization\\RestrictImplicitInkCollection",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "0"
+    ],
+    "w10": [
+     "DWord",
+     "0"
+    ],
     "rec": "1",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\InputPersonalization\\RestrictImplicitTextCollection",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "0"
+    ],
+    "w10": [
+     "DWord",
+     "0"
+    ],
     "rec": "1",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore\\HarvestContacts",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "1"
+    ],
+    "w10": [
+     "DWord",
+     "1"
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\Personalization\\Settings\\AcceptedPrivacyPolicy",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "1"
+    ],
+    "w10": [
+     "DWord",
+     "1"
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\Input\\TIPC\\Enabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "0",
     "tipo": "DWORD"
    }
@@ -6215,7 +6613,7 @@
    "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location\" /v \"Value\" /t REG_SZ /d \"Deny\" /f"
   ],
   "desfazer": [
-   "reg delete \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location\" /v \"Value\" /f"
+   "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location\" /v \"Value\" /t REG_SZ /d \"Allow\" /f"
   ],
   "verificar": [
    "reg query \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location\" /v \"Value\""
@@ -6223,8 +6621,14 @@
   "original": [
    {
     "item": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location\\Value",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "String",
+     "Allow"
+    ],
+    "w10": [
+     "String",
+     "Allow"
+    ],
     "rec": "Deny",
     "tipo": "SZ"
    }
@@ -6376,7 +6780,7 @@
    {
     "projeto": "Win11Debloat",
     "arquivo": "Scripts/Features/Invoke-SystemRestorePoint.ps1:63",
-    "funcao": "invoke-systemrestorepoint",
+    "funcao": "Invoke-SystemRestorePoint",
     "link": "https://github.com/Raphire/Win11Debloat/blob/629793c0ce/Scripts/Features/Invoke-SystemRestorePoint.ps1#L63"
    },
    {
@@ -6436,13 +6840,13 @@
    {
     "projeto": "winutil",
     "arquivo": "functions/public/Invoke-WPFSystemRepair.ps1:45",
-    "funcao": "invoke-wpfsystemrepair",
+    "funcao": "Invoke-WPFSystemRepair",
     "link": "https://github.com/ChrisTitusTech/winutil/blob/aae45786e5/functions/public/Invoke-WPFSystemRepair.ps1#L45"
    },
    {
     "projeto": "Atlas",
     "arquivo": "package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1:1089",
-    "funcao": "invoke-preparationrestorehealth",
+    "funcao": "Update-Windows",
     "link": "https://github.com/Atlas-OS/Atlas/blob/b0b090c5eb/package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1#L1089"
    },
    {
@@ -6488,8 +6892,14 @@
   "original": [
    {
     "item": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\ExcludeWUDriversInQualityUpdate",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "1",
     "tipo": "DWORD"
    }
@@ -6515,7 +6925,7 @@
    {
     "projeto": "winutil",
     "arquivo": "functions/public/Invoke-WPFUpdatessecurity.ps1:72",
-    "funcao": "invoke-wpfupdatessecurity",
+    "funcao": "Invoke-WPFUpdatessecurity",
     "link": "https://github.com/ChrisTitusTech/winutil/blob/aae45786e5/functions/public/Invoke-WPFUpdatessecurity.ps1#L72"
    },
    {
@@ -6562,8 +6972,14 @@
   "original": [
    {
     "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\DisableWpbtExecution",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "1",
     "tipo": "DWORD"
    }
@@ -6609,7 +7025,7 @@
   "obj": "Liberar memória e processador.",
   "como": "Políticas, permissões roubadas, exclusão de serviços e até drivers vulneráveis (no caso do ZOICWARE) para derrubar o antivírus.",
   "ganho": "Existe algum ganho em abrir programas e ler arquivos, mas não compensa.",
-  "risco": "Muito alto: cheats, mods e cracks são a porta de entrada mais comum de ladrões de senha. Anticheats como o Vanguard também exigem partes disso ligadas.",
+  "risco": "Muito alto: cheats, mods e cracks costumam trazer ladrões de senha. Anticheats como o Vanguard também exigem partes disso ligadas.",
   "nivel": "análise do código",
   "id": "SEG-05",
   "nome": "Desligar Defender, SmartScreen, UAC ou Firewall",
@@ -6701,7 +7117,7 @@
    {
     "projeto": "winutil",
     "arquivo": "functions/public/Invoke-WPFUpdatesdisable.ps1:27",
-    "funcao": "invoke-wpfupdatesdisable",
+    "funcao": "Invoke-WPFUpdatesdisable",
     "link": "https://github.com/ChrisTitusTech/winutil/blob/aae45786e5/functions/public/Invoke-WPFUpdatesdisable.ps1#L27"
    },
    {
@@ -6804,7 +7220,7 @@
    "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem\" /v \"LongPathsEnabled\" /t REG_DWORD /d 1 /f"
   ],
   "desfazer": [
-   "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem\" /v \"LongPathsEnabled\" /f"
+   "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem\" /v \"LongPathsEnabled\" /t REG_DWORD /d 0 /f"
   ],
   "verificar": [
    "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem\" /v \"LongPathsEnabled\""
@@ -6812,8 +7228,14 @@
   "original": [
    {
     "item": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem\\LongPathsEnabled",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "0"
+    ],
+    "w10": [
+     "DWord",
+     "0"
+    ],
     "rec": "1",
     "tipo": "DWORD"
    }
@@ -6874,7 +7296,7 @@
    "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings\" /v \"TaskbarEndTask\" /t REG_DWORD /d 1 /f"
   ],
   "desfazer": [
-   "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"HideFileExt\" /f",
+   "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v \"HideFileExt\" /t REG_DWORD /d 1 /f",
    "reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings\" /v \"TaskbarEndTask\" /f"
   ],
   "verificar": [
@@ -6884,15 +7306,27 @@
   "original": [
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\HideFileExt",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "DWord",
+     "1"
+    ],
+    "w10": [
+     "DWord",
+     "1"
+    ],
     "rec": "0",
     "tipo": "DWORD"
    },
    {
     "item": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings\\TaskbarEndTask",
-    "w11": null,
-    "w10": null,
+    "w11": [
+     "ausente",
+     ""
+    ],
+    "w10": [
+     "ausente",
+     ""
+    ],
     "rec": "1",
     "tipo": "DWORD"
    }
