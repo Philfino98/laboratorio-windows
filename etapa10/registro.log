@@ -1,12 +1,12 @@
 ﻿**********************
 Windows PowerShell transcript start
-Start time: 20261229042845
+Start time: 20261229045455
 Username: LAB-WIN11\lab
 RunAs User: LAB-WIN11\lab
 Configuration Name: 
 Machine: LAB-WIN11 (Microsoft Windows NT 10.0.26300.0)
 Host Application: powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\trat\testes\etapa10.ps1
-Process ID: 8708
+Process ID: 5352
 PSVersion: 5.1.26100.9444
 PSEdition: Desktop
 PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
@@ -19,10 +19,100 @@ SerializationVersion: 1.1.0.1
 ==== baixar
 ==== instalar
 ==== animacao
+==== presentmon_ao_vivo
 ==== presentmon
-PS>TerminatingError(): "O PresentMon não gravou nada (código 0). Confira o nome do processo."
->> TerminatingError(): "O PresentMon não gravou nada (código 0). Confira o nome do processo."
-FALHA: O PresentMon não gravou nada (código 0). Confira o nome do processo.
+
+
+etapa            : antes
+rodada           : 1
+processo         : animacao.exe
+data             : 2026-12-29T04:56:47
+quadros          : 666
+fps_medio        : 55.64
+fps_p1           : 30.88
+fps_p01          : 19.33
+fps_1pc_pior     : 21.46
+quadro_ms_desvio : 6.24
+latencia_tela_ms :
+
+
+etapa            : antes
+rodada           : 2
+processo         : animacao.exe
+data             : 2026-12-29T04:57:01
+quadros          : 656
+fps_medio        : 54.75
+fps_p1           : 31.49
+fps_p01          : 19.67
+fps_1pc_pior     : 25.66
+quadro_ms_desvio : 6.451
+latencia_tela_ms :
+
+
+etapa            : antes
+rodada           : 3
+processo         : animacao.exe
+data             : 2026-12-29T04:57:14
+quadros          : 663
+fps_medio        : 55.5
+fps_p1           : 30.89
+fps_p01          : 21.39
+fps_1pc_pior     : 23.99
+quadro_ms_desvio : 6.053
+latencia_tela_ms :
+
+
+etapa            : depois
+rodada           : 1
+processo         : animacao.exe
+data             : 2026-12-29T04:57:27
+quadros          : 659
+fps_medio        : 55.01
+fps_p1           : 31.57
+fps_p01          : 27.57
+fps_1pc_pior     : 29.44
+quadro_ms_desvio : 6.202
+latencia_tela_ms :
+
+
+etapa            : depois
+rodada           : 2
+processo         : animacao.exe
+data             : 2026-12-29T04:57:41
+quadros          : 655
+fps_medio        : 54.74
+fps_p1           : 31.38
+fps_p01          : 30.58
+fps_1pc_pior     : 30.89
+quadro_ms_desvio : 5.763
+latencia_tela_ms :
+
+
+etapa            : depois
+rodada           : 3
+processo         : animacao.exe
+data             : 2026-12-29T04:57:54
+quadros          : 650
+fps_medio        : 54.26
+fps_p1           : 31.54
+fps_p01          : 27.75
+fps_1pc_pior     : 29.57
+quadro_ms_desvio : 5.917
+latencia_tela_ms :
+==== presentmon_captura_real
+
+
+etapa            : real
+rodada           : 1
+processo         : PresentBench.exe
+data             : 2026-12-29T04:57:55
+quadros          : 258
+fps_medio        : 88.89
+fps_p1           : 82.52
+fps_p01          : 82.37
+fps_1pc_pior     : 82.39
+quadro_ms_desvio : 0.41
+latencia_tela_ms : 22.65
 ==== sensores
 ==== wpr
 ==== pester
@@ -108,12 +198,11 @@ PS>TerminatingError(Invoke-RestMethod): "Unable to connect to the remote server"
 ==== mcp_origem
 ==== mcp_leitura
 ==== mcp_captura
+==== mcp_captura_real
 ==== mcp_metricas_pela_ponte
-PS>TerminatingError(): "sem captura para ler"
-FALHA: sem captura para ler
 ==== claude_code
 ==== claude_code_mcp
 **********************
 Windows PowerShell transcript end
-End time: 20261229043217
+End time: 20261229050012
 **********************

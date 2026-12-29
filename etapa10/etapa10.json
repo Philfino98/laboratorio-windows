@@ -1,7 +1,7 @@
 {
     "baixar":  {
                    "ok":  true,
-                   "s":  7.4,
+                   "s":  10.9,
                    "resultado":  [
                                      {
                                          "url":  "https://aka.ms/dotnet/11.0/windowsdesktop-runtime-win-x64.exe",
@@ -37,12 +37,19 @@
                                          "sha256":  "086D9F1B5A99E643EDC2CFAAAC16051685B551E4C5AC0B32A57C58C0E529C001",
                                          "assinatura":  "UnknownError",
                                          "assinante":  ""
+                                     },
+                                     {
+                                         "url":  "https://raw.githubusercontent.com/GameTechDev/PresentMon/02aa0982242107ff8241bf05e814ffea397663be/Tests/Gold/test_case_5.etl",
+                                         "bytes":  14932057,
+                                         "sha256":  "001A0E76BDE26A189E723B30A89187B596999A3C850D204CE5129E9A1D861744",
+                                         "assinatura":  "UnknownError",
+                                         "assinante":  ""
                                      }
                                  ]
                },
     "instalar":  {
                      "ok":  true,
-                     "s":  20,
+                     "s":  36.2,
                      "resultado":  {
                                        "vc":  0,
                                        "dotnet":  0,
@@ -56,7 +63,7 @@
                  },
     "animacao":  {
                      "ok":  true,
-                     "s":  14.1,
+                     "s":  23.1,
                      "resultado":  {
                                        "compilador":  "",
                                        "vivo":  true,
@@ -64,39 +71,174 @@
                                                      "driver 1 troca 4: 0x00000000",
                                                      "nivel 0xB000 driver 1 troca 4 buffer 0x00000000 alvo 0x00000000",
                                                      "quadro 1 em 0.01 s: 0x00000000",
-                                                     "quadro 300 em 4.84 s: 0x00000000"
+                                                     "quadro 300 em 5.15 s: 0x00000000"
                                                  ]
                                    }
                  },
+    "presentmon_ao_vivo":  {
+                               "ok":  true,
+                               "s":  18.4,
+                               "resultado":  {
+                                                 "completo":  {
+                                                                  "codigo":  0,
+                                                                  "linhas":  0,
+                                                                  "por_processo":  [
+
+                                                                                   ],
+                                                                  "texto":  [
+                                                                                "Started recording.",
+                                                                                "Stopped recording."
+                                                                            ]
+                                                              },
+                                                 "sem_tela":  {
+                                                                  "codigo":  0,
+                                                                  "linhas":  878,
+                                                                  "por_processo":  [
+                                                                                       "dwm.exe: 435",
+                                                                                       "animacao.exe: 443"
+                                                                                   ],
+                                                                  "texto":  [
+                                                                                "Started recording.",
+                                                                                "Stopped recording."
+                                                                            ]
+                                                              }
+                                             }
+                           },
     "presentmon":  {
-                       "ok":  false,
-                       "s":  13.4,
-                       "resultado":  "O PresentMon não gravou nada (código 0). Confira o nome do processo."
+                       "ok":  true,
+                       "s":  80.9,
+                       "resultado":  {
+                                         "rodadas":  [
+                                                         {
+                                                             "etapa":  "antes",
+                                                             "rodada":  1,
+                                                             "processo":  "animacao.exe",
+                                                             "data":  "2026-12-29T04:56:47",
+                                                             "quadros":  666,
+                                                             "fps_medio":  55.64,
+                                                             "fps_p1":  30.88,
+                                                             "fps_p01":  19.33,
+                                                             "fps_1pc_pior":  21.46,
+                                                             "quadro_ms_desvio":  6.24,
+                                                             "latencia_tela_ms":  null
+                                                         },
+                                                         {
+                                                             "etapa":  "antes",
+                                                             "rodada":  2,
+                                                             "processo":  "animacao.exe",
+                                                             "data":  "2026-12-29T04:57:01",
+                                                             "quadros":  656,
+                                                             "fps_medio":  54.75,
+                                                             "fps_p1":  31.49,
+                                                             "fps_p01":  19.67,
+                                                             "fps_1pc_pior":  25.66,
+                                                             "quadro_ms_desvio":  6.451,
+                                                             "latencia_tela_ms":  null
+                                                         },
+                                                         {
+                                                             "etapa":  "antes",
+                                                             "rodada":  3,
+                                                             "processo":  "animacao.exe",
+                                                             "data":  "2026-12-29T04:57:14",
+                                                             "quadros":  663,
+                                                             "fps_medio":  55.5,
+                                                             "fps_p1":  30.89,
+                                                             "fps_p01":  21.39,
+                                                             "fps_1pc_pior":  23.99,
+                                                             "quadro_ms_desvio":  6.053,
+                                                             "latencia_tela_ms":  null
+                                                         },
+                                                         {
+                                                             "etapa":  "depois",
+                                                             "rodada":  1,
+                                                             "processo":  "animacao.exe",
+                                                             "data":  "2026-12-29T04:57:27",
+                                                             "quadros":  659,
+                                                             "fps_medio":  55.01,
+                                                             "fps_p1":  31.57,
+                                                             "fps_p01":  27.57,
+                                                             "fps_1pc_pior":  29.44,
+                                                             "quadro_ms_desvio":  6.202,
+                                                             "latencia_tela_ms":  null
+                                                         },
+                                                         {
+                                                             "etapa":  "depois",
+                                                             "rodada":  2,
+                                                             "processo":  "animacao.exe",
+                                                             "data":  "2026-12-29T04:57:41",
+                                                             "quadros":  655,
+                                                             "fps_medio":  54.74,
+                                                             "fps_p1":  31.38,
+                                                             "fps_p01":  30.58,
+                                                             "fps_1pc_pior":  30.89,
+                                                             "quadro_ms_desvio":  5.763,
+                                                             "latencia_tela_ms":  null
+                                                         },
+                                                         {
+                                                             "etapa":  "depois",
+                                                             "rodada":  3,
+                                                             "processo":  "animacao.exe",
+                                                             "data":  "2026-12-29T04:57:54",
+                                                             "quadros":  650,
+                                                             "fps_medio":  54.26,
+                                                             "fps_p1":  31.54,
+                                                             "fps_p01":  27.75,
+                                                             "fps_1pc_pior":  29.57,
+                                                             "quadro_ms_desvio":  5.917,
+                                                             "latencia_tela_ms":  null
+                                                         }
+                                                     ],
+                                         "colunas":  "Application,ProcessID,SwapChainAddress,PresentRuntime,SyncInterval,PresentFlags,TimeInMs,MsBetweenSimulationStart,MsBetweenPresents,MsInPresentAPI,MsRenderPresentLatency,CPUStartTimeInMs,MsBetweenAppStart,MsCPUBusy,MsCPUWait",
+                                         "comparar":  "Com menos de 5 rodadas, só diferenças grandes aparecem.\r\n\r\n\r\nMedida        : fps_medio\r\nAntes         : 55.30 ± 0.48\r\nDepois        : 54.67 ± 0.38\r\nDiferença %   : -1.1\r\nIntervalo 95% : -3.2% a +0.9%\r\nConclusao     : sem diferença comprovada\r\n\r\nMedida        : fps_p1\r\nAntes         : 31.09 ± 0.35\r\nDepois        : 31.50 ± 0.10\r\nDiferença %   : +1.3\r\nIntervalo 95% : -1.6% a +4.2%\r\nConclusao     : sem diferença comprovada\r\n\r\nMedida        : fps_p01\r\nAntes         : 20.13 ± 1.10\r\nDepois        : 28.63 ± 1.69\r\nDiferença %   : +42.2\r\nIntervalo 95% : +23.8% a +60.7%\r\nConclusao     : melhorou\r\n\r\nMedida        : fps_1pc_pior\r\nAntes         : 23.70 ± 2.11\r\nDepois        : 29.97 ± 0.80\r\nDiferença %   : +26.4\r\nIntervalo 95% : +2.7% a +50.1%\r\nConclusao     : melhorou\r\n\r\nMedida        : quadro_ms_desvio\r\nAntes         : 6.25 ± 0.20\r\nDepois        : 5.96 ± 0.22\r\nDiferença %   : -4.6\r\nIntervalo 95% : -13.4% a +4.2%\r\nConclusao     : sem diferença comprovada\r\n\r\n\r\n\r\n"
+                                     }
                    },
+    "presentmon_captura_real":  {
+                                    "ok":  true,
+                                    "s":  1.2,
+                                    "resultado":  {
+                                                      "resumo":  {
+                                                                     "etapa":  "real",
+                                                                     "rodada":  1,
+                                                                     "processo":  "PresentBench.exe",
+                                                                     "data":  "2026-12-29T04:57:55",
+                                                                     "quadros":  258,
+                                                                     "fps_medio":  88.89,
+                                                                     "fps_p1":  82.52,
+                                                                     "fps_p01":  82.37,
+                                                                     "fps_1pc_pior":  82.39,
+                                                                     "quadro_ms_desvio":  0.41,
+                                                                     "latencia_tela_ms":  22.65
+                                                                 },
+                                                      "modo":  [
+                                                                   "DXGI, Composed: Flip: 258",
+                                                                   "Other, Composed: Flip: 7"
+                                                               ]
+                                                  }
+                                },
     "sensores":  {
                      "ok":  true,
-                     "s":  9,
+                     "s":  8.8,
                      "resultado":  {
                                        "linhas":  168,
-                                       "texto":  "\r\nSensor                                                            Media Maximo\r\n------                                                            ----- ------\r\nAMD EPYC 9V74 80-Core Processor, Clock, Core #1 (Effective)           0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Core #2 (Effective)           0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Core #3 (Effective)           0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Core #4 (Effective)           0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Cores (Average Effective)     0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Cores (Average)               0      0\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core #1                   24   43.3\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core #2                 22.4     60\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core #3                  5.6    7.7\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core #4                  4.3    7.6\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core Max                  34     60\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Total                   14.1     19\r\nAMD EPYC 9V74 80-Core Processor, Power, Core #1 (SMU)                 0      0\r\nAMD EPYC 9V74 80-Core Processor, Power, Core #2 (SMU)                 0      0\r\nAMD EPYC 9V74 80-Core Processor, Power, Core #3 (SMU)                 0      0\r\nAMD EPYC 9V74 80-Core Processor, Power, Core #4 (SMU)                 0      0\r\nAMD EPYC 9V74 80-Core Processor, Power, Package                       0      0\r\nAMD EPYC 9V74 80-Core Processor, Temperature, Core (Tctl/Tdie)        0      0\r\nTotal Memory, Data, Memory Available                                5.1    5.1\r\nTotal Memory, Data, Memory Used                                     2.9    2.9\r\nTotal Memory, Load, Memory                                         35.7   35.9\r\nVirtual Memory, Data, Memory Available                              7.4    7.4\r\nVirtual Memory, Data, Memory Used                                   2.4    2.5\r\nVirtual Memory, Load, Memory                                       24.8   24.9\r\n\r\n\r\n"
+                                       "texto":  "\r\nSensor                                                            Media Maximo\r\n------                                                            ----- ------\r\nAMD EPYC 9V74 80-Core Processor, Clock, Core #1 (Effective)           0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Core #2 (Effective)           0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Core #3 (Effective)           0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Core #4 (Effective)           0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Cores (Average Effective)     0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Cores (Average)               0      0\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core #1                 14.6     40\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core #2                 12.7     40\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core #3                  7.7     20\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core #4                  3.1    6.2\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core Max                15.5     40\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Total                    9.5     25\r\nAMD EPYC 9V74 80-Core Processor, Power, Core #1 (SMU)                 0      0\r\nAMD EPYC 9V74 80-Core Processor, Power, Core #2 (SMU)                 0      0\r\nAMD EPYC 9V74 80-Core Processor, Power, Core #3 (SMU)                 0      0\r\nAMD EPYC 9V74 80-Core Processor, Power, Core #4 (SMU)                 0      0\r\nAMD EPYC 9V74 80-Core Processor, Power, Package                       0      0\r\nAMD EPYC 9V74 80-Core Processor, Temperature, Core (Tctl/Tdie)        0      0\r\nTotal Memory, Data, Memory Available                                5.3    5.3\r\nTotal Memory, Data, Memory Used                                     2.7    2.7\r\nTotal Memory, Load, Memory                                         33.7   33.7\r\nVirtual Memory, Data, Memory Available                              7.4    7.4\r\nVirtual Memory, Data, Memory Used                                   2.5    2.5\r\nVirtual Memory, Load, Memory                                       25.2   25.3\r\n\r\n\r\n"
                                    }
                  },
     "wpr":  {
                 "ok":  true,
-                "s":  43.5,
+                "s":  38.4,
                 "resultado":  {
-                                  "mb":  186,
-                                  "texto":  "\r\nMicrosoft Windows Performance Recorder Version 10.0.26100 (CoreSystem)\r\nCopyright (c) 2024 Microsoft Corporation. All rights reserved.\r\n\r\nWPR is not recording\r\n\r\nPress Ctrl+C to cancel the stop operation.\r\nThe trace was successfully saved.\r\nC:\\lab\\e10\\rastro.etl: 186 MB\r\nPara abrir o arquivo, instale o Windows Performance Toolkit (faz parte do Windows ADK) e use o Windows Performance Analyzer.\r\n"
+                                  "mb":  155,
+                                  "texto":  "\r\nMicrosoft Windows Performance Recorder Version 10.0.26100 (CoreSystem)\r\nCopyright (c) 2024 Microsoft Corporation. All rights reserved.\r\n\r\nWPR is not recording\r\n\r\nPress Ctrl+C to cancel the stop operation.\r\nThe trace was successfully saved.\r\nC:\\lab\\e10\\rastro.etl: 155 MB\r\nPara abrir o arquivo, instale o Windows Performance Toolkit (faz parte do Windows ADK) e use o Windows Performance Analyzer.\r\n"
                               }
             },
     "pester":  {
                    "ok":  true,
-                   "s":  31,
+                   "s":  21.6,
                    "resultado":  {
                                      "pester":  "6.3.0",
                                      "powershell":  "5.1.26100.9444",
-                                     "total":  259,
-                                     "passou":  259,
+                                     "total":  255,
+                                     "passou":  255,
                                      "falhou":  0,
                                      "pulou":  0,
                                      "falhas":  [
@@ -106,76 +248,135 @@
                },
     "capframex":  {
                       "ok":  true,
-                      "s":  17.9,
+                      "s":  17.2,
                       "resultado":  {
                                         "respondeu":  true,
                                         "segundos":  6,
                                         "vivo":  true,
                                         "log":  [
-                                                    "{\"@t\":\"2026-12-29T04:31:23.6794433Z\",\"@mt\":\"Overlay renderer: {renderer}\",\"renderer\":\"InGame\",\"SourceContext\":\"CapFrameX.Overlay.OverlayService\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:23.8552061Z\",\"@mt\":\"HookOverlay: created empty user compatibility profiles at {path}\",\"path\":\"C:\\\\lab\\\\e10\\\\cfx\\\\Portable\\\\Config\\\\HookCompatibilityProfiles.xml\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:23.8562447Z\",\"@mt\":\"HookOverlay: loaded {count} external compatibility profiles from {path}\",\"count\":9,\"path\":\"C:\\\\lab\\\\e10\\\\cfx\\\\HookCompatibilityProfiles.xml\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:23.8736808Z\",\"@mt\":\"HookOverlay: loaded {count} external compatibility profiles from {path}\",\"count\":0,\"path\":\"C:\\\\lab\\\\e10\\\\cfx\\\\Portable\\\\Config\\\\HookCompatibilityProfiles.xml\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:24.0763421Z\",\"@mt\":\"Device node \u0027{HardwareId}\u0027 not present; creating it.\",\"HardwareId\":\"Root\\\\PawnIO\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:24.0992364Z\",\"@mt\":\"Created device node for \u0027{HardwareId}\u0027.\",\"HardwareId\":\"Root\\\\PawnIO\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:24.4109682Z\",\"@mt\":\"HookOverlay: metrics channel \u0027{name}\u0027 created\",\"name\":\"Global\\\\CfxOsdMetricsV1\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:24.4128822Z\",\"@mt\":\"HookOverlay: placement channel \u0027{name}\u0027 created\",\"name\":\"Global\\\\CfxOsdPlacementV1\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:24.5926508Z\",\"@mt\":\"Window dimensions are {width} x {height}. Window position is {positionLeft} x {positionTop}\",\"width\":1280,\"height\":752,\"positionLeft\":0,\"positionTop\":0,\"SourceContext\":\"CapFrameX.App\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:24.6725493Z\",\"@mt\":\"LoginManager {initializationTime}s initialization time\",\"initializationTime\":0.1,\"SourceContext\":\"CapFrameX.Data.LoginManager\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:26.8252866Z\",\"@mt\":\"Driver package \u0027{Inf}\u0027 installed. RebootRequired={RebootRequired}\",\"Inf\":\"C:\\\\lab\\\\e10\\\\cfx\\\\PawnIo\\\\PawnIO.inf\",\"RebootRequired\":false}",
-                                                    "{\"@t\":\"2026-12-29T04:31:26.8260519Z\",\"@mt\":\"Driver installed successfully; device is available.\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:26.8838900Z\",\"@mt\":\"Hardware detection: {Step}\",\"Step\":\"NVIDIA GPUs\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:26.8887964Z\",\"@mt\":\"Hardware detection: {Step}\",\"Step\":\"AMD GPUs\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:26.9045881Z\",\"@mt\":\"Hardware detection: {Step}\",\"Step\":\"Intel GPUs\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:26.9080088Z\",\"@mt\":\"Hardware detection: {Step}\",\"Step\":\"Memory\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:29.3640277Z\",\"@mt\":\"WebServer (http://*:1337) State - Loading\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:29.3675325Z\",\"@mt\":\"WebServer (http://*:1337) State - Listening\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:29.4239687Z\",\"@mt\":\"CapFrameX {appVersion} is up to date on the {channel} channel. The catalog contains {releaseCount} selectable versions.\",\"appVersion\":\"1.9.3.3\",\"channel\":\"Release\",\"releaseCount\":8,\"SourceContext\":\"CapFrameX.Updater.UpdateService\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:29.4980969Z\",\"@mt\":\"Memory: no SMBus controller for the DIMMs (PawnIO modules loaded: {Modules})\",\"Modules\":0}",
-                                                    "{\"@t\":\"2026-12-29T04:31:29.4985323Z\",\"@mt\":\"Hardware detection: {Step}\",\"Step\":\"Storage\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:29.7642623Z\",\"@mt\":\"Hotkey witness: raw keyboard input registered; every hotkey press the global hook misses is logged.\",\"SourceContext\":\"CapFrameX.Hotkey\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:29.7858114Z\",\"@mt\":\"Global keyboard hook {state}.\",\"state\":\"installed\",\"SourceContext\":\"CapFrameX.Hotkey\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:29.8446125Z\",\"@mt\":\"PresentMon successfully started\",\"SourceContext\":\"CapFrameX.PresentMonInterface.PresentMonCaptureService\"}",
-                                                    "{\"@t\":\"2026-12-29T04:31:29.8451626Z\",\"@mt\":\"Capture service restarted, success: {success}\",\"success\":true,\"SourceContext\":\"CapFrameX.Data.CaptureManager\"}"
+                                                    "{\"@t\":\"2026-12-29T04:59:15.7953971Z\",\"@mt\":\"Now observing directory: {path}\",\"path\":\"C:\\\\lab\\\\e10\\\\cfx\\\\Portable\\\\Captures\",\"SourceContext\":\"CapFrameX.Data.RecordDirectoryObserver\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:15.8027318Z\",\"@mt\":\"Overlay renderer: {renderer}\",\"renderer\":\"InGame\",\"SourceContext\":\"CapFrameX.Overlay.OverlayService\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:15.9963190Z\",\"@mt\":\"HookOverlay: created empty user compatibility profiles at {path}\",\"path\":\"C:\\\\lab\\\\e10\\\\cfx\\\\Portable\\\\Config\\\\HookCompatibilityProfiles.xml\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:15.9973570Z\",\"@mt\":\"HookOverlay: loaded {count} external compatibility profiles from {path}\",\"count\":9,\"path\":\"C:\\\\lab\\\\e10\\\\cfx\\\\HookCompatibilityProfiles.xml\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:16.0037511Z\",\"@mt\":\"HookOverlay: loaded {count} external compatibility profiles from {path}\",\"count\":0,\"path\":\"C:\\\\lab\\\\e10\\\\cfx\\\\Portable\\\\Config\\\\HookCompatibilityProfiles.xml\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:16.0173939Z\",\"@mt\":\"Device node \u0027{HardwareId}\u0027 not present; creating it.\",\"HardwareId\":\"Root\\\\PawnIO\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:16.0437551Z\",\"@mt\":\"Created device node for \u0027{HardwareId}\u0027.\",\"HardwareId\":\"Root\\\\PawnIO\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:16.5705774Z\",\"@mt\":\"HookOverlay: metrics channel \u0027{name}\u0027 created\",\"name\":\"Global\\\\CfxOsdMetricsV1\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:16.5723961Z\",\"@mt\":\"HookOverlay: placement channel \u0027{name}\u0027 created\",\"name\":\"Global\\\\CfxOsdPlacementV1\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:16.7749796Z\",\"@mt\":\"Window dimensions are {width} x {height}. Window position is {positionLeft} x {positionTop}\",\"width\":1280,\"height\":752,\"positionLeft\":0,\"positionTop\":0,\"SourceContext\":\"CapFrameX.App\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:16.8550128Z\",\"@mt\":\"LoginManager {initializationTime}s initialization time\",\"initializationTime\":0,\"SourceContext\":\"CapFrameX.Data.LoginManager\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:18.8158490Z\",\"@mt\":\"Driver package \u0027{Inf}\u0027 installed. RebootRequired={RebootRequired}\",\"Inf\":\"C:\\\\lab\\\\e10\\\\cfx\\\\PawnIo\\\\PawnIO.inf\",\"RebootRequired\":false}",
+                                                    "{\"@t\":\"2026-12-29T04:59:18.8164321Z\",\"@mt\":\"Driver installed successfully; device is available.\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:18.9303518Z\",\"@mt\":\"Hardware detection: {Step}\",\"Step\":\"NVIDIA GPUs\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:18.9343915Z\",\"@mt\":\"Hardware detection: {Step}\",\"Step\":\"AMD GPUs\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:18.9396841Z\",\"@mt\":\"Hardware detection: {Step}\",\"Step\":\"Intel GPUs\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:18.9416926Z\",\"@mt\":\"Hardware detection: {Step}\",\"Step\":\"Memory\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:21.2970679Z\",\"@mt\":\"CapFrameX {appVersion} is up to date on the {channel} channel. The catalog contains {releaseCount} selectable versions.\",\"appVersion\":\"1.9.3.3\",\"channel\":\"Release\",\"releaseCount\":8,\"SourceContext\":\"CapFrameX.Updater.UpdateService\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:21.4030292Z\",\"@mt\":\"MCP endpoint available at http://localhost:{port}/mcp\",\"port\":\"1337\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:21.4046968Z\",\"@mt\":\"WebServer (http://*:1337) State - Loading\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:21.4077618Z\",\"@mt\":\"WebServer (http://*:1337) State - Listening\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:21.4382707Z\",\"@mt\":\"Memory: no SMBus controller for the DIMMs (PawnIO modules loaded: {Modules})\",\"Modules\":0}",
+                                                    "{\"@t\":\"2026-12-29T04:59:21.4386621Z\",\"@mt\":\"Hardware detection: {Step}\",\"Step\":\"Storage\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:21.7058872Z\",\"@mt\":\"Hotkey witness: raw keyboard input registered; every hotkey press the global hook misses is logged.\",\"SourceContext\":\"CapFrameX.Hotkey\"}",
+                                                    "{\"@t\":\"2026-12-29T04:59:21.7199065Z\",\"@mt\":\"Global keyboard hook {state}.\",\"state\":\"installed\",\"SourceContext\":\"CapFrameX.Hotkey\"}"
                                                 ]
                                     }
                   },
     "mcp_ferramentas":  {
                             "ok":  true,
-                            "s":  0,
+                            "s":  0.1,
                             "resultado":  {
-                                              "total":  0,
+                                              "total":  60,
                                               "nomes":  [
-                                                            null
+                                                            "cfx_analyze_bottleneck",
+                                                            "cfx_list_processes",
+                                                            "cfx_start_capture",
+                                                            "cfx_stop_capture",
+                                                            "cfx_wait_for_capture_completion",
+                                                            "cfx_get_capture_status",
+                                                            "cfx_get_capture_timeline",
+                                                            "cfx_compare_records",
+                                                            "cfx_get_config",
+                                                            "cfx_set_config",
+                                                            "cfx_get_overlay_config",
+                                                            "cfx_set_overlay_config",
+                                                            "cfx_toggle_overlay_entry",
+                                                            "cfx_set_logged_sensors",
+                                                            "cfx_set_record_comment",
+                                                            "cfx_find_regressions",
+                                                            "cfx_detect_system_drift",
+                                                            "cfx_find_outliers",
+                                                            "cfx_diagnose_capture",
+                                                            "cfx_diagnose_general",
+                                                            "cfx_get_etw_status",
+                                                            "cfx_get_frametimes",
+                                                            "cfx_find_stutters",
+                                                            "cfx_find_freezes",
+                                                            "cfx_get_low_fps_windows",
+                                                            "cfx_get_metric_over_time",
+                                                            "cfx_get_runs_consistency",
+                                                            "cfx_get_metrics",
+                                                            "cfx_get_osd_options",
+                                                            "cfx_set_osd_options",
+                                                            "cfx_get_overlay_entries",
+                                                            "cfx_set_overlay_entry",
+                                                            "cfx_ping",
+                                                            "cfx_get_pmd_summary",
+                                                            "cfx_get_pmd_time_series",
+                                                            "cfx_list_records",
+                                                            "cfx_get_record",
+                                                            "cfx_search_records",
+                                                            "cfx_get_sensor_time_series",
+                                                            "cfx_correlate_sensors_with_frametime",
+                                                            "cfx_get_live_sensor_snapshot",
+                                                            "cfx_list_sensor_sources",
+                                                            "cfx_get_logged_sensors",
+                                                            "cfx_get_sensor_summary",
+                                                            "cfx_get_current_system",
+                                                            "cfx_get_tile_design_guide",
+                                                            "cfx_list_tile_profiles",
+                                                            "cfx_list_tile_templates",
+                                                            "cfx_list_tile_sources",
+                                                            "cfx_get_tile_profile",
+                                                            "cfx_create_tile_profile",
+                                                            "cfx_update_tile_profile",
+                                                            "cfx_import_tile_profile",
+                                                            "cfx_edit_tile_profile",
+                                                            "cfx_rename_tile_profile",
+                                                            "cfx_delete_tile_profile",
+                                                            "cfx_activate_tile_profile",
+                                                            "cfx_deactivate_tile_profile",
+                                                            "cfx_render_tile_profile",
+                                                            "cfx_open_tile_editor"
                                                         ],
                                               "com_anotacao":  0
                                           }
                         },
     "mcp_consultas":  {
                           "ok":  true,
-                          "s":  0.1,
+                          "s":  3.1,
                           "resultado":  {
-                                            "cfx_ping":  "erro: Cannot index into a null array.",
-                                            "cfx_get_etw_status":  "erro: Cannot index into a null array.",
-                                            "cfx_get_current_system":  "erro: Cannot index into a null array.",
-                                            "cfx_list_processes":  "erro: Cannot index into a null array.",
-                                            "cfx_get_capture_status":  "erro: Cannot index into a null array.",
-                                            "cfx_list_records":  "erro: Cannot index into a null array."
+                                            "cfx_ping":  "pong from CapFrameX MCP",
+                                            "cfx_get_etw_status":  "{\"verdict\":\"stream-idle\",\"reasoning\":\"No frames received within the sample window â PresentMon is not currently streaming. Start a capture (cfx_start_capture) and re-check.\",\"sampleSec\":2.0,\"frameCount\":0,\"frameViewServiceRunning\":false}",
+                                            "cfx_get_current_system":  "{\"cpu\":\"AMD EPYC 9V74 80-Core Processor\",\"gpu\":\"Microsoft Basic Display Adapter\",\"os\":\"Microsoft Windows 11 Enterprise Evaluation Build 26300\",\"motherboard\":\"\",\"ram\":\"8GB (1x8GB) 0MT/s\",\"resizableBarHardware\":\"disabled\",\"resizableBarD3D\":\"disabled\",\"resizableBarVulkan\":\"unknown\",\"hardwareAcceleratedGpuScheduling\":\"unknown\",\"windowsGameMode\":\"enabled\",\"pciBarSizeHardware\":33554431}",
+                                            "cfx_list_processes":  "{\"count\":0,\"processes\":[]}",
+                                            "cfx_get_capture_status":  "{\"isCapturing\":false,\"isLocked\":false,\"delayCountdownRunning\":false,\"osdAutoDisabled\":false,\"state\":\"Stopped\"}",
+                                            "cfx_list_records":  "[]"
                                         }
                       },
     "mcp_origem":  {
                        "ok":  true,
-                       "s":  2.1,
+                       "s":  1.3,
                        "resultado":  {
                                          "http://pagina-qualquer.example":  {
                                                                                 "codigo":  200,
                                                                                 "cors":  "*",
-                                                                                "corpo":  "{\"Message\": \"Error\"}"
+                                                                                "corpo":  "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"pong from CapFrameX MCP\"}]}}"
                                                                             },
                                          "null":  {
                                                       "codigo":  200,
                                                       "cors":  "*",
-                                                      "corpo":  "{\"Message\": \"Error\"}"
+                                                      "corpo":  "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"pong from CapFrameX MCP\"}]}}"
                                                   },
                                          "escuta":  [
                                                         ":: processo System"
@@ -184,21 +385,20 @@
                    },
     "mcp_leitura":  {
                         "ok":  true,
-                        "s":  2.8,
+                        "s":  1.9,
                         "resultado":  {
-                                          "liberadas":  1,
+                                          "liberadas":  43,
                                           "escrita_visivel":  [
 
                                                               ],
-                                          "exemplo":  {
-
-                                                      },
+                                          "exemplo":  "{\"name\":\"cfx_analyze_bottleneck\",\"description\":\"Classifies the run as cpu-bound, gpu-bound, balanced, thermal-throttling, power-limited, or unknown using sensor data. Returns verdict, confidence, human-readable reasoning, and the supporting numeric signals.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"description\":\"Record id (absolute file path) from cfx_list_records\"},\"runIndex\":{\"type\":\"integer\",\"description\":\"Run index within the record (0-based). Default: 0.\"}}}}",
                                           "respostas":  [
                                                             "{\"jsonrpc\":\"2.0\",\"id\":0,\"result\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"tools\":{\"listChanged\":false}},\"serverInfo\":{\"name\":\"capframex-leitura\",\"version\":\"1.0.0\"},\"instructions\":\"Somente consulta: capturas, métricas e diagnósticos do CapFrameX. Iniciar captura e mudar configuração estão bloqueados e dependem de autoriza",
-                                                            "{\"Message\": \"Error\"}",
+                                                            "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"pong from CapFrameX MCP\"}]}}",
                                                             "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Bloqueado: \\u0027cfx_set_config\\u0027 muda o CapFrameX ou inicia uma captura, e este modo é só de leitura. Peça autorização ao usuário; para liberar, ele acrescenta -Permitir cfx_set_config na configuração.\"}],\"isError\":true}}",
                                                             "{\"jsonrpc\":\"2.0\",\"id\":4,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Bloqueado: \\u0027cfx_start_capture\\u0027 muda o CapFrameX ou inicia uma captura, e este modo é só de leitura. Peça autorização ao usuário; para liberar, ele acrescenta -Permitir cfx_start_capture na configuração.\"}],\"isError\":true}}",
-                                                            "{\"jsonrpc\":\"2.0\",\"id\":5,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"CapFrameX aberto em http://localhost:1337/mcp. Ferramentas liberadas: cfx_ping, cfx_list_records, cfx_get_record, cfx_search_records, cfx_get_metrics, cfx_compare_records, cfx_get_frametimes, cfx_find_stutters, cfx_find_freezes, cfx_get_low_fps_windows, cfx_get_"
+                                                            "{\"jsonrpc\":\"2.0\",\"id\":5,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"CapFrameX aberto e com o servidor MCP ligado em http://localhost:1337/mcp. Ferramentas liberadas: cfx_ping, cfx_list_records, cfx_get_record, cfx_search_records, cfx_get_metrics, cfx_compare_records, cfx_get_frametimes, cfx_find_stutters, cfx_find_freezes, cfx_g",
+                                                            "{\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"count\\\":168,\\\"properties\\\":[{\\\"name\\\":\\\"ActiveOverlayDesignProfileId\\\",\\\"type\\\":\\\"String\\\",\\\"settable\\\":true},{\\\"name\\\":\\\"AnalysisRangeSliderRealTime\\\",\\\"type\\\":\\\"Boolean\\\",\\\"value\\\":\\\"false\\\",\\\"settable\\\":true},{\\\"name\\\":\\\"AnalysisShowAnimationError\\\",\\\"type"
                                                         ],
                                           "erro":  [
 
@@ -209,24 +409,44 @@
                         "ok":  true,
                         "s":  20.1,
                         "resultado":  {
-                                          "esquemas":  null,
-                                          "processos":  "erro: Cannot index into a null array.",
-                                          "inicio":  "erro: Cannot index into a null array.",
-                                          "fim":  "erro: Cannot index into a null array.",
-                                          "registros":  "erro: Cannot index into a null array.",
+                                          "esquemas":  "[{\"name\":\"cfx_start_capture\",\"description\":\"Starts a capture for the given process. Mutates state: starts PresentMon, sensor logging, and writes a record on completion. If captureSeconds is 0 (default), the capture runs until cfx_stop_capture is called. Throws if a capture is already running or the process is not capture-eligible (call cfx_list_processes first).\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"processName\":{\"type\":\"string\",\"description\":\"Process name (without .exe) as returned by cfx_list_processes\"},\"captureSeconds\":{\"type\":\"number\",\"description\":\"Capture duration in seconds. 0 (default) = open-ended; stop with cfx_stop_capture.\"},\"comment\":{\"type\":\"string\",\"description\":\"Optional comment annotated on the resulting record.\"},\"delaySeconds\":{\"type\":\"number\",\"description\":\"Optional capture-start delay in seconds (countdown before capture starts).\"}}}},{\"name\":\"cfx_wait_for_capture_completion\",\"description\":\"Blocks until the active capture has been processed and written to disk (state == Stopped) or until the timeout elapses. Use after cfx_start_capture(captureSeconds=N) to await the timer-based completion before analyzing the record.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"timeoutSec\":{\"type\":\"integer\",\"description\":\"Timeout in seconds. Default 120.\"}}}},{\"name\":\"cfx_get_metrics\",\"description\":\"Computes FPS-based statistical metrics and Animation Error metrics for a record. Available metric names: Average, P99, P95, P5, P1, P0dot2, P0dot1, Median, Min, Max, AdaptiveStd, OnePercentLowAverage, ZerodotOnePercentLowAverage, ZerodotTwoPercentLowAverage, OnePercentLowIntegral, ZerodotOnePercentLowIntegral, ZerodotTwoPercentLowIntegral, AnimationErrorP99, AnimationErrorAverage. Animation Error metrics use absolute values and are returned in ms. If \\u0027metrics\\u0027 is omitted, a sensible default set is returned. If \\u0027runIndex\\u0027 is omitted, metrics for ALL runs in the record are returned. By default the FPS source follows AppSettings.UseDisplayChangeMetrics (matches the Analysis tab); set \\u0027useDisplayChangeMetrics\\u0027 to override (true = MsBetweenDisplayChange, false = MsBetweenPresents).\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"description\":\"Record id (absolute file path) from cfx_list_records\"},\"metrics\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"Metric names to compute. Omit for the default set.\"},\"runIndex\":{\"type\":\"integer\",\"description\":\"Run index within the record (0-based). Omit to get metrics for all runs.\"},\"useDisplayChangeMetrics\":{\"type\":\"boolean\",\"description\":\"Override the FPS source. true = display-change times, false = present times, omit = follow AppSettings.UseDisplayChangeMetrics.\"}}}},{\"name\":\"cfx_list_records\",\"description\":\"Lists capture records from the configured records directory. Each record is identified by its absolute file path (the \\u0027id\\u0027), which can be passed to cfx_get_record, cfx_get_metrics, etc.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"filter\":{\"type\":\"string\",\"description\":\"Optional case-insensitive substring filter on game name or process name\"},\"limit\":{\"type\":\"integer\",\"description\":\"Optional limit on number of records returned. 0 or omitted = no limit.\"}}}}]",
+                                          "processos":  "{\"count\":0,\"processes\":[]}",
+                                          "inicio":  "Process \u0027animacao\u0027 is not currently capture-eligible. Run cfx_list_processes for the current candidates.",
+                                          "fim":  "{\"timedOut\":false,\"finalState\":\"Stopped\",\"waitedSec\":0.0}",
+                                          "registros":  "[]",
                                           "arquivos":  [
 
                                                        ]
                                       }
                     },
+    "mcp_captura_real":  {
+                             "ok":  true,
+                             "s":  0.3,
+                             "resultado":  {
+                                               "cfx_get_record":  "{\"system\":{\"cpu\":null,\"gpu\":null,\"ram\":null,\"motherboard\":null,\"os\":null,\"gpuDriver\":null},\"runs\":1,\"id\":\"C:\\\\lab\\\\e10\\\\real\\\\real-01.csv\",\"game\":null,\"processName\":null,\"recordedAt\":\"0001-01-01T00:00:00\",\"durationSec\":2.89,\"hash\":\"338EB350D61DFD31F12111EE7DC4F6960B90D3C1\"}",
+                                               "cfx_get_metrics":  "{\"recordId\":\"C:\\\\lab\\\\e10\\\\real\\\\real-01.csv\",\"game\":null,\"metricSource\":\"MsBetweenPresents\",\"metricSourceWarning\":\"Present-time AdaptiveStd (3.0 fps) is 15.0Ã higher than Display-time AdaptiveStd (0.2 fps). This suggests Frame Generation (DLSS 3 / FSR 3 / XeSS-FG) or extreme frametime jitter â in those cases Display-change metrics better reflect the actual perceived smoothness. Enable AppSettings.UseDisplayChangeMetrics in CapFrameX (or pass useDisplayChangeMetrics=true) to see the gameplay-experience view.\",\"runs\":[{\"runIndex\":0,\"metrics\":[{\"metric\":\"Average\",\"value\":88.9,\"unit\":\"fps\"},{\"metric\":\"P1\",\"value\":82.4,\"unit\":\"fps\"},{\"metric\":\"P0dot2\",\"value\":82.4,\"unit\":\"fps\"},{\"metric\":\"Min\",\"value\":82.4,\"unit\":\"fps\"},{\"metric\":\"Max\",\"value\":92.4,\"unit\":\"fps\"},{\"metric\":\"AnimationErrorP99\",\"value\":7.4,\"unit\":\"ms\"},{\"metric\":\"AnimationErrorAverage\",\"value\":5.5,\"unit\":\"ms\"},{\"metric\":\"AdaptiveStd\",\"value\":3.0,\"unit\":\"fps\"},{\"metric\":\"OnePercentLowAverage\",\"value\":82.4,\"unit\":\"fps\"},{\"metric\":\"ZerodotOnePercentLowAverage\",\"value\":82.4,\"unit\":\"fps\"}]}]}",
+                                               "cfx_find_stutters":  "{\"recordId\":\"C:\\\\lab\\\\e10\\\\real\\\\real-01.csv\",\"runIndex\":0,\"factorVsMedian\":2.0,\"minMs\":8.0,\"windowFrames\":51,\"totalCount\":0,\"metricSource\":\"MsBetweenPresents\",\"metricSourceWarning\":\"Present-time AdaptiveStd (3.0 fps) is 15.0Ã higher than Display-time AdaptiveStd (0.2 fps). This suggests Frame Generation (DLSS 3 / FSR 3 / XeSS-FG) or extreme frametime jitter â in those cases Display-change metrics better reflect the actual perceived smoothness. Enable AppSettings.UseDisplayChangeMetrics in CapFrameX (or pass useDisplayChangeMetrics=true) to see the gameplay-experience view.\",\"stutters\":[]}",
+                                               "cfx_get_low_fps_windows":  "{\"recordId\":\"C:\\\\lab\\\\e10\\\\real\\\\real-01.csv\",\"runIndex\":0,\"fpsThreshold\":60.0,\"minDurationSec\":1.0,\"metricSource\":\"MsBetweenPresents\",\"metricSourceWarning\":\"Present-time AdaptiveStd (3.0 fps) is 15.0Ã higher than Display-time AdaptiveStd (0.2 fps). This suggests Frame Generation (DLSS 3 / FSR 3 / XeSS-FG) or extreme frametime jitter â in those cases Display-change metrics better reflect the actual perceived smoothness. Enable AppSettings.UseDisplayChangeMetrics in CapFrameX (or pass useDisplayChangeMetrics=true) to see the gameplay-experience view.\",\"windows\":[]}",
+                                               "cfx_analyze_bottleneck":  "{\"recordId\":\"C:\\\\lab\\\\e10\\\\real\\\\real-01.csv\",\"runIndex\":0,\"verdict\":\"unknown\",\"confidence\":\"low\",\"reasoning\":\"Insufficient GPU load and/or CPU max-thread load samples\",\"signals\":{}}",
+                                               "cfx_diagnose_capture":  "{\"logPath\":\"C:\\\\lab\\\\e10\\\\cfx\\\\Portable\\\\Logs\\\\CapFrameX.log\",\"lookbackMinutes\":30,\"entriesScanned\":53,\"issuesFound\":5,\"summary\":\"5 issue(s) in the last 30 minute(s) across 1 log file(s): 4Ã unclassified, 1Ã mcp-tool-error.\",\"issues\":[{\"when\":\"2026-12-29T04:59:28.2527768Z\",\"severity\":\"error\",\"category\":\"mcp-tool-error\",\"message\":\"MCP tool cfx_start_capture threw\",\"suggestion\":\"An MCP tool invocation failed. Check the exception detail for the offending tool name and arguments. Often caused by missing required parameters or stale record paths.\",\"exception\":\"System.InvalidOperationException: Process \u0027animacao\u0027 is not currently capture-eligible. Run cfx_list_processes for the current candidates.\\r\\n   at CapFrameX.Mcp.Tools.CaptureLifecycleTools.StartCapture(String processName, Double captureSeconds, String comment, Double delaySeconds) in C:\\\\Users\\\\Intel\\\\source\\\\repos\\\\CapFrameX\\\\temp\\\\release-1.9.3.3\\\\source\\\\CapFrameX.Mcp\\\\Tools\\\\CaptureLifecycleTools.cs:line 90\\r\\n   at CapFrameX.Mcp.Tools.McpToolRegistry.InvokeAsync(McpToolDescriptor descriptor, JObject arguâ¦\"},{\"when\":\"2026-12-29T04:59:25.0125385Z\",\"severity\":\"error\",\"category\":\"unclassified\",\"message\":\"Error while getting Resizable Bar software status.\",\"exception\":\"System.InvalidOperationException: Sequence contains no elements\\r\\n   at System.Linq.ThrowHelper.ThrowNoElementsException()\\r\\n   at System.Linq.Enumerable.Max[TSource,TResult](IEnumerable`1 source, Func`2 selector)\\r\\n   at CapFrameX.SystemInfo.NetStanda"
+                                           }
+                         },
     "mcp_metricas_pela_ponte":  {
-                                    "ok":  false,
-                                    "s":  0,
-                                    "resultado":  "sem captura para ler"
+                                    "ok":  true,
+                                    "s":  1.7,
+                                    "resultado":  {
+                                                      "respostas":  [
+                                                                        "{\"jsonrpc\":\"2.0\",\"id\":0,\"result\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"tools\":{\"listChanged\":false}},\"serverInfo\":{\"name\":\"capframex-leitura\",\"version\":\"1.0.0\"},\"instructions\":\"Somente consulta: capturas, métricas e diagnósticos do CapFrameX. Iniciar captura e mudar configuração estão bloqueados e dependem de autorização do usuário.\"}}",
+                                                                        "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"recordId\\\":\\\"C:\\\\\\\\lab\\\\\\\\e10\\\\\\\\real\\\\\\\\real-01.csv\\\",\\\"game\\\":null,\\\"metricSource\\\":\\\"MsBetweenPresents\\\",\\\"metricSourceWarning\\\":\\\"Present-time AdaptiveStd (3.0 fps) is 15.0× higher than Display-time AdaptiveStd (0.2 fps). This suggests Frame Generation (DLSS 3 / FSR 3 / XeSS-FG) or extreme frametime jitter — in those cases Display-change metrics better reflect the actual perceived smoothness. Enable AppSettings.UseDisplayChangeMetrics in CapFrameX (or pass useDisplayChangeMetrics=true) to see the gameplay-experience view.\\\",\\\"runs\\\":[{\\\"runIndex\\\":0,\\\"metrics\\\":[{\\\"metric\\\":\\\"Average\\\",\\\"value\\\":88.9,\\\"unit\\\":\\\"fps\\\"},{\\\"metric\\\":\\\"P1\\\",\\\"value\\\":82.4,\\\"unit\\\":\\\"fps\\\"},{\\\"metric\\\":\\\"P0dot2\\\",\\\"value\\\":82.4,\\\"unit\\\":\\\"fps\\\"},{\\\"metric\\\":\\\"Min\\\",\\\"value\\\":82.4,\\\"unit\\\":\\\"fps\\\"},{\\\"metric\\\":\\\"Max\\\",\\\"value\\\":92.4,\\\"unit\\\":\\\"fps\\\"},{\\\"metric\\\":\\\"AnimationErrorP99\\\",\\\"value\\\":7.4,\\\"unit\\\":\\\"ms\\\"},{\\\"metric\\\":\\\"AnimationErrorAverage\\\",\\\"value\\\":5.5,\\\"unit\\\":\\\"ms\\\"},{\\\"metric\\\":\\\"AdaptiveStd\\\",\\\"value\\\":3.0,\\\"unit\\\":\\\"fps\\\"},{\\\"metric\\\":\\\"OnePercentLowAverage\\\",\\\"value\\\":82.4,\\\"unit\\\":\\\"fps\\\"},{\\\"metric\\\":\\\"ZerodotOnePercentLowAverage\\\",\\\"value\\\":82.4,\\\"unit\\\":\\\"fps\\\"}]}]}\"}]}}"
+                                                                    ],
+                                                      "erro":  [
+
+                                                               ]
+                                                  }
                                 },
     "claude_code":  {
                         "ok":  true,
-                        "s":  21,
+                        "s":  20.7,
                         "resultado":  {
                                           "instalador":  "Setting up Claude Code...\r\n\r\nChecking installationΓÇª\r\nInstalling Claude Code native build latestΓÇª\r\nSetting up launcher and shell integrationΓÇª\r\nΓêÜ Claude Code successfully installed!\r\n\r\n  Version: 2.1.358\r\n\r\n  Location: C:\\Users\\lab\\.local\\bin\\claude.exe\r\n\r\n\r\n  Next: Run claude to get started\r\n\r\nΓÇ╝ Setup notes:\r\n  ΓùÅ Native installation exists but C:\\Users\\lab\\.local\\bin is not in your PATH. Add it by opening: System Properties ΓåÆ Environment Variables ΓåÆ Edit User PATH ΓåÆ New ΓåÆ Add the path above. Then restart your terminal.\r\n\r\n\r\n? Installation complete!\r\n\r\n",
                                           "assinatura":  "Valid",
@@ -244,7 +464,7 @@
                     },
     "claude_code_mcp":  {
                             "ok":  true,
-                            "s":  1.7,
+                            "s":  1.6,
                             "resultado":  {
                                               "ponte":  {
                                                             "codigo":  0,
@@ -271,7 +491,7 @@
                                                             "saida":  [
                                                                           "Checking MCP server health…",
                                                                           "capframex-leitura: powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\trat\\local\\capframex\\mcp-leitura.ps1 - - Not checked (folder not trusted; run `claude` here)",
-                                                                          "capframex-direto: http://localhost:1337/mcp (HTTP) - × Failed to connect — [ { \"code\": \"invalid_union\", \"errors\": [ [ { \"code\": \"invalid_value\", \"values\": [ \"2.0\" ], \"path\": [ \"jsonrpc\" ], \"message\": \"Invalid input: expected \\\"2.0\\\"\" }, { \"code\": \"invalid_union\", \"errors\": [ [ { \"expected\": \"string\", \"code\": \"invalid_type\", \"path\": [], \"message\": \"Invalid input: expected string, received undefined\" } ], [ { \"expected\": \"number\", \"code\": \"invalid_type\", \"path\": [], \"message\": \"Invalid input: expected number, received undefined\" } ] ], \"path\": [ \"id\" ], \"message\": \"Inval…"
+                                                                          "capframex-direto: http://localhost:1337/mcp (HTTP) - √ Connected"
                                                                       ],
                                                             "erro":  [
 
