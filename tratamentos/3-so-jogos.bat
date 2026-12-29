@@ -232,6 +232,7 @@ $privilegios = @{ Tentado = $false; Ok = $false; Detalhe = '' }
 $memoria = @{ Guardado = $null; Escolhas = $null; Tarefas = $null; Instalados = $null; Provisionados = $null; Antigo = $null }
 $loja = @{ Aberta = $false; Situacao = ''; WingetTentado = $false }
 $wingetRecusado = -1978335138
+$wingetNaoAchou = -1978335212
 function CarregarXml([string]$arquivo) {
     if (-not (Test-Path -LiteralPath $arquivo)) { return @{} }
     try {
@@ -967,10 +968,18 @@ function RodarEspera([string]$programa, [string]$argumentos, [int]$segundos) {
 function CompressaoLigada {
     try { return [bool](Get-MMAgent -ErrorAction Stop).MemoryCompression } catch { return $false }
 }
+function BootAtual {
+    try { return (Get-CimInstance Win32_OperatingSystem -ErrorAction Stop).LastBootUpTime.ToUniversalTime().ToString('yyyy-MM-dd HH:mm:ss') } catch { return '' }
+}
+function CompressaoPedida {
+    $extras = Guardado 'extras'
+    if (-not $extras.ContainsKey('compressao')) { return $false }
+    try { return ([Math]::Abs(([datetime][string]$extras['compressao'] - [datetime](BootAtual)).TotalMinutes) -lt 3) } catch { return $false }
+}
 function EstadoSysmain {
     if (-not (ServicoExiste 'SysMain')) { return 'naoexiste' }
     if ((ModoAtual 'SysMain') -eq 'disabled') { return 'ligado' }
-    if (CompressaoLigada) { return 'desligado' }
+    if ((CompressaoLigada) -or (CompressaoPedida)) { return 'desligado' }
     return 'parcial'
 }
 function AvisarBatAntigo {
@@ -991,15 +1000,13 @@ function AplicarSysmain {
     $r = LiberarServico 'SysMain' 'auto' $true
     if ($r.Codigo -eq 'falha' -or $r.Codigo -eq 'naoexiste') { return $r }
     AvisarBatAntigo
-    if (CompressaoLigada) { return $r }
-    try { Enable-MMAgent -MemoryCompression -ErrorAction Stop } catch { Detalhe ('compressão de memória: ' + $_.Exception.Message) }
-    if (CompressaoLigada) {
-        Detalhe 'compressão de memória: ligada'
-        $estadoRun.Reiniciar = $true
-        return (Resposta 'ok' '')
-    }
+    if ($r.Codigo -eq 'ja' -and ((CompressaoLigada) -or (CompressaoPedida))) { return $r }
+    if ($r.Codigo -ne 'ja') { Start-Sleep -Seconds 3 }
     $estadoRun.Reiniciar = $true
-    return (Resposta 'falha' 'a compressão de memória ainda não ligou. Reinicie e aplique este item de novo')
+    try { Enable-MMAgent -MemoryCompression -ErrorAction Stop } catch { return (Resposta 'falha' ('a compressão de memória não ligou: ' + $_.Exception.Message)) }
+    (Guardado 'extras')['compressao'] = BootAtual
+    Detalhe 'compressão de memória: ligada, e vale por completo depois de reiniciar'
+    return (Resposta 'ok' '')
 }
 function EstadoJanela {
     $texto = [string](LerValorReg $chaveJanela $valorJanela).Valor
@@ -1373,6 +1380,7 @@ function InstalarPelaLoja([string]$codigoLoja) {
         $r = RodarEspera $winget ('install --id ' + $codigoLoja + ' --source msstore --accept-package-agreements --accept-source-agreements --silent') 900
         if ($r.Erro) { return ('winget: ' + $r.Erro) }
         if ($r.Codigo -eq 0) { return '' }
+        if ($r.Codigo -eq $wingetNaoAchou) { return 'a Loja não achou este aplicativo pelo código dele' }
         if ($r.Codigo -ne $wingetRecusado -or -not (AtualizarWinget)) { return ('winget código ' + $r.Codigo) }
     }
     return 'a Loja recusou o winget'
@@ -1406,6 +1414,13 @@ function VoltarPacote([string]$pac) {
     } catch { }
     return (@(PacotesInstalados $pac).Count -gt 0)
 }
+function EsperarPacote([string]$pac, [int]$segundos) {
+    $limite = (Get-Date).AddSeconds($segundos)
+    while ((Get-Date) -lt $limite) {
+        if (@(PacotesInstalados $pac).Count -gt 0) { return }
+        Start-Sleep -Seconds 3
+    }
+}
 function VoltarApp($item, [bool]$exato) {
     $guardados = Guardado 'apps'
     if ($exato -and -not $guardados.ContainsKey($item.Id)) { return (Resposta 'ja' '') }
@@ -1430,7 +1445,7 @@ function VoltarApp($item, [bool]$exato) {
         LiberarLoja
         Detalhe ('baixando ' + $l.Pacote + ' da Loja, pode demorar...')
         $erro = InstalarPelaLoja ([string]$l.Codigo)
-        Start-Sleep -Seconds 1
+        if (-not $erro) { EsperarPacote ([string]$l.Pacote) 120 }
         if (@(PacotesInstalados ([string]$l.Pacote)).Count -gt 0) { $mudou = $true; Detalhe ('pacote ' + $l.Pacote + ': instalado'); continue }
         if (-not $erro) { $erro = 'a Loja terminou, mas o aplicativo não apareceu' }
         if (-not $l.Opcional) { [void]$erros.Add([string]$l.Pacote + ': ' + $erro) }

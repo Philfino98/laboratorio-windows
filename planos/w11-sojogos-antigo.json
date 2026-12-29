@@ -1,0 +1,62 @@
+{
+ "nome": "w11-sojogos-antigo",
+ "win": "11",
+ "bracos": [
+  {
+   "nome": "antigo",
+   "passos": [
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao antigo",
+     "limite": 3600
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao aplicar",
+     "limite": 3600
+    },
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao ler",
+     "limite": 3600
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao situacao",
+     "limite": 3600
+    },
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao aplicar",
+     "limite": 3600
+    },
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao desfazer-tudo",
+     "limite": 5400
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao situacao",
+     "limite": 3600
+    }
+   ]
+  }
+ ],
+ "rodadas": 0,
+ "saude": [
+  "saude",
+  "jogos"
+ ],
+ "ocioso_s": 300,
+ "assentar_s": 60
+}
