@@ -1,0 +1,475 @@
+{
+ "plano": {
+  "nome": "w10-dois-antigo",
+  "win": "10",
+  "bracos": [
+   {
+    "nome": "controle"
+   },
+   {
+    "nome": "antigo",
+    "passos": [
+     {
+      "script": "antigo.ps1",
+      "limite": 3600
+     },
+     {
+      "acao": "reiniciar"
+     },
+     {
+      "script": "dois.ps1",
+      "args": "-Acao situacao",
+      "limite": 3600
+     },
+     {
+      "script": "dois.ps1",
+      "args": "-Acao aplicar",
+      "limite": 3600
+     },
+     {
+      "script": "dois.ps1",
+      "args": "-Acao ler",
+      "limite": 3600
+     },
+     {
+      "acao": "reiniciar"
+     },
+     {
+      "script": "dois.ps1",
+      "args": "-Acao situacao",
+      "limite": 3600
+     },
+     {
+      "script": "dois.ps1",
+      "args": "-Acao ler",
+      "limite": 3600
+     },
+     {
+      "script": "dois.ps1",
+      "args": "-Acao desfazer-tudo",
+      "limite": 7200
+     },
+     {
+      "acao": "reiniciar"
+     },
+     {
+      "script": "dois.ps1",
+      "args": "-Acao situacao",
+      "limite": 3600
+     },
+     {
+      "script": "dois.ps1",
+      "args": "-Acao ler",
+      "limite": 3600
+     }
+    ]
+   }
+  ],
+  "rodadas": 0,
+  "saude": [
+   "saude",
+   "jogos"
+  ],
+  "ocioso_s": 300,
+  "assentar_s": 60
+ },
+ "inicio": "2026-12-29T18:10:55Z",
+ "host": {
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "nucleos": "4",
+  "kernel": "7.0.0-1021-aws",
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)"
+ },
+ "bracos": {
+  "controle": {
+   "aplicar_s": 0,
+   "mudou": 3,
+   "desligar_s": 6.709631681442261,
+   "ok": true
+  },
+  "antigo": {
+   "passo1_terminou": true,
+   "passo3_terminou": true,
+   "passo4_terminou": true,
+   "passo5_terminou": true,
+   "passo7_terminou": true,
+   "passo8_terminou": true,
+   "passo9_terminou": true,
+   "falhas": [
+    "FALHA         [NÃO CONSEGUI] Este Windows não tem o winget, que eu uso para instalar. Abra a Microsoft Store, procure o aplicativo e clique em Instalar.",
+    "FALHA         [NÃO CONSEGUI] Este Windows não tem o winget, que eu uso para instalar. Abra a Microsoft Store, procure o aplicativo e clique em Instalar.",
+    "FALHA         [NÃO CONSEGUI] Este Windows não tem o winget, que eu uso para instalar. Abra a Microsoft Store, procure o aplicativo e clique em Instalar.",
+    "FALHA         [NÃO CONSEGUI] Este Windows não tem o winget, que eu uso para instalar. Abra a Microsoft Store, procure o aplicativo e clique em Instalar.",
+    "FALHA         [NÃO CONSEGUI] Este Windows não tem o winget, que eu uso para instalar. Abra a Microsoft Store, procure o aplicativo e clique em Instalar.",
+    "FALHA   Não consegui: 5"
+   ],
+   "passo11_terminou": true,
+   "passo12_terminou": true,
+   "aplicar_s": 433,
+   "mudou": 99,
+   "desligar_s": 3.0072076320648193,
+   "ok": true
+  }
+ },
+ "medidas": [],
+ "saude": {
+  "controle": {
+   "internet": "Microsoft Connect Test | https 200",
+   "internet_s": 3.3,
+   "dns": 1,
+   "dns_s": 0.5,
+   "servicos_chave": {
+    "WinDefend": "Automatic/Running",
+    "MDCoreSvc": "ausente",
+    "WdNisSvc": "Manual/Running",
+    "mpssvc": "Automatic/Running",
+    "BFE": "Automatic/Running",
+    "wscsvc": "Automatic/Stopped",
+    "SecurityHealthService": "Manual/Running",
+    "wuauserv": "Manual/Stopped",
+    "UsoSvc": "Automatic/Stopped",
+    "WaaSMedicSvc": "Manual/Stopped",
+    "BITS": "Manual/Stopped",
+    "DoSvc": "Automatic/Stopped",
+    "CryptSvc": "Automatic/Running",
+    "TrustedInstaller": "Manual/Stopped",
+    "AppXSvc": "Manual/Running",
+    "ClipSVC": "Manual/Stopped",
+    "InstallService": "Manual/Stopped",
+    "LicenseManager": "Manual/Stopped",
+    "Audiosrv": "Automatic/Running",
+    "AudioEndpointBuilder": "Automatic/Running",
+    "Dhcp": "Automatic/Running",
+    "Dnscache": "Automatic/Running",
+    "NlaSvc": "Automatic/Running",
+    "netprofm": "Manual/Running",
+    "WlanSvc": "Manual/Stopped",
+    "bthserv": "Manual/Stopped",
+    "Spooler": "Automatic/Running",
+    "EventLog": "Automatic/Running",
+    "Schedule": "Automatic/Running",
+    "Themes": "Automatic/Running",
+    "WSearch": "Automatic/Running",
+    "SysMain": "Automatic/Running",
+    "DiagTrack": "Automatic/Running",
+    "DPS": "Automatic/Running",
+    "WdiServiceHost": "Manual/Running",
+    "TokenBroker": "Manual/Running",
+    "wlidsvc": "Manual/Running",
+    "XblAuthManager": "Manual/Stopped",
+    "GamingServices": "ausente",
+    "SharedAccess": "Manual/Stopped",
+    "LanmanWorkstation": "Automatic/Running",
+    "VSS": "Manual/Stopped",
+    "W32Time": "Manual/Stopped"
+   },
+   "servicos_chave_s": 0.2,
+   "automaticos_parados": [
+    "DoSvc (1077)",
+    "edgeupdate (1077)",
+    "MapsBroker (1077)",
+    "SgrmBroker (1077)",
+    "sppsvc (0)",
+    "StorSvc (1077)",
+    "UsoSvc (1077)",
+    "wscsvc (1077)",
+    "OneSyncSvc_319cc (1077)"
+   ],
+   "automaticos_parados_s": 0.2,
+   "defender": {
+    "servico": true,
+    "tempo_real": true,
+    "tamper": true,
+    "assinatura": "1.469.20.0",
+    "comportamento": true,
+    "rede": true
+   },
+   "defender_s": 0.4,
+   "defender_atualiza": "codigo 0",
+   "defender_atualiza_s": 40.4,
+   "defender_bloqueia_teste": "bloqueou",
+   "defender_bloqueia_teste_s": 12.1,
+   "firewall": "Domain=True Private=True Public=True",
+   "firewall_s": 2.5,
+   "windows_update": "resultado 2, 0 disponiveis: ",
+   "windows_update_s": 3.1,
+   "windows_update_politicas": "",
+   "windows_update_politicas_s": 0,
+   "loja": "presente 11910.1002.5.0",
+   "loja_s": 0.3,
+   "winget": "ausente",
+   "winget_s": 0,
+   "instalar_msi": "instalar 0, arquivo True, remover 0",
+   "instalar_msi_s": 2.1,
+   "audio": "Running | Line In (High Definition Audio Device)=OK ; Speakers (High Definition Audio Device)=OK",
+   "audio_s": 0.3,
+   "dispositivos_com_erro": ":  (Error)",
+   "dispositivos_com_erro_s": 0,
+   "ponto_restauracao": 0,
+   "ponto_restauracao_s": 0.2,
+   "eventos": {},
+   "eventos_s": 0.1,
+   "eventos_total": 0,
+   "eventos_total_s": 0,
+   "dism": "No component store corruption detected. The operation completed successfully.",
+   "dism_s": 71.6,
+   "sfc": "Windows Resource Protection found integrity violations.",
+   "sfc_s": 60.5,
+   "programas": {
+    "bloco_de_notas": 220,
+    "paint": 279,
+    "gerenciador_tarefas": 193,
+    "mapa_de_caracteres": 336,
+    "prompt": "sem janela em 40 s",
+    "edge": 9557,
+    "configuracoes": 1373,
+    "loja": 1942,
+    "seguranca": "sem janela em 40 s",
+    "calculadora": "sem janela em 40 s",
+    "pesquisa": "SearchApp SearchApp",
+    "menu_iniciar": "StartMenuExperienceHost"
+   }
+  },
+  "antigo": {
+   "internet": "Microsoft Connect Test | https 200",
+   "internet_s": 2.4,
+   "dns": 1,
+   "dns_s": 0.7,
+   "servicos_chave": {
+    "WinDefend": "Automatic/Running",
+    "MDCoreSvc": "Automatic/Running",
+    "WdNisSvc": "Manual/Running",
+    "mpssvc": "Automatic/Running",
+    "BFE": "Automatic/Running",
+    "wscsvc": "Automatic/Stopped",
+    "SecurityHealthService": "Manual/Running",
+    "wuauserv": "Manual/Stopped",
+    "UsoSvc": "Automatic/Stopped",
+    "WaaSMedicSvc": "Manual/Stopped",
+    "BITS": "Automatic/Stopped",
+    "DoSvc": "Manual/Stopped",
+    "CryptSvc": "Automatic/Running",
+    "TrustedInstaller": "Manual/Stopped",
+    "AppXSvc": "Manual/Running",
+    "ClipSVC": "Manual/Stopped",
+    "InstallService": "Manual/Stopped",
+    "LicenseManager": "Manual/Stopped",
+    "Audiosrv": "Automatic/Running",
+    "AudioEndpointBuilder": "Automatic/Running",
+    "Dhcp": "Automatic/Running",
+    "Dnscache": "Automatic/Running",
+    "NlaSvc": "Automatic/Running",
+    "netprofm": "Manual/Running",
+    "WlanSvc": "Manual/Stopped",
+    "bthserv": "Manual/Stopped",
+    "Spooler": "Automatic/Running",
+    "EventLog": "Automatic/Running",
+    "Schedule": "Automatic/Running",
+    "Themes": "Automatic/Running",
+    "WSearch": "Automatic/Running",
+    "SysMain": "Automatic/Running",
+    "DiagTrack": "Automatic/Running",
+    "DPS": "Automatic/Running",
+    "WdiServiceHost": "Manual/Running",
+    "TokenBroker": "Manual/Running",
+    "wlidsvc": "Manual/Running",
+    "XblAuthManager": "Manual/Stopped",
+    "GamingServices": "ausente",
+    "SharedAccess": "Manual/Stopped",
+    "LanmanWorkstation": "Automatic/Running",
+    "VSS": "Manual/Stopped",
+    "W32Time": "Manual/Stopped"
+   },
+   "servicos_chave_s": 0.2,
+   "automaticos_parados": [
+    "BITS (1077)",
+    "edgeupdate (1077)",
+    "MapsBroker (1077)",
+    "SgrmBroker (1077)",
+    "sppsvc (0)",
+    "StorSvc (1077)",
+    "UsoSvc (1077)",
+    "wscsvc (1077)",
+    "OneSyncSvc_28009 (1077)"
+   ],
+   "automaticos_parados_s": 0.2,
+   "defender": {
+    "servico": true,
+    "tempo_real": true,
+    "tamper": true,
+    "assinatura": "1.469.20.0",
+    "comportamento": true,
+    "rede": true
+   },
+   "defender_s": 0.5,
+   "defender_atualiza": "codigo 0",
+   "defender_atualiza_s": 12.4,
+   "defender_bloqueia_teste": "bloqueou",
+   "defender_bloqueia_teste_s": 12.1,
+   "firewall": "Domain=True Private=True Public=True",
+   "firewall_s": 1.9,
+   "windows_update": "resultado 2, 0 disponiveis: ",
+   "windows_update_s": 4.8,
+   "windows_update_politicas": "",
+   "windows_update_politicas_s": 0,
+   "loja": "presente 11910.1002.5.0",
+   "loja_s": 0.3,
+   "winget": "ausente",
+   "winget_s": 0,
+   "instalar_msi": "instalar 0, arquivo True, remover 0",
+   "instalar_msi_s": 2.1,
+   "audio": "Running | Line In (High Definition Audio Device)=OK ; Speakers (High Definition Audio Device)=OK",
+   "audio_s": 0.3,
+   "dispositivos_com_erro": ":  (Error)",
+   "dispositivos_com_erro_s": 0,
+   "ponto_restauracao": 1,
+   "ponto_restauracao_s": 0.2,
+   "eventos": {},
+   "eventos_s": 0.1,
+   "eventos_total": 0,
+   "eventos_total_s": 0,
+   "dism": "No component store corruption detected. The operation completed successfully.",
+   "dism_s": 68.7,
+   "sfc": "Windows Resource Protection found integrity violations.",
+   "sfc_s": 54.2,
+   "programas": {
+    "bloco_de_notas": 227,
+    "paint": 291,
+    "gerenciador_tarefas": 212,
+    "mapa_de_caracteres": 336,
+    "prompt": "sem janela em 40 s",
+    "edge": 4349,
+    "configuracoes": 1090,
+    "loja": 1685,
+    "seguranca": "sem janela em 40 s",
+    "calculadora": "sem janela em 40 s",
+    "pesquisa": "SearchApp",
+    "menu_iniciar": "StartMenuExperienceHost"
+   }
+  }
+ },
+ "erros": [
+  [
+   "antigo passo 9",
+   "RuntimeError: 6 falhas, a primeira: FALHA         [NÃO CONSEGUI] Este Windows não tem o winget, que eu uso para instalar. Abra a Microsoft Store, procure o aplicativo e clique em Instalar."
+  ]
+ ],
+ "manutencao_terminou": "False",
+ "jogos": {
+  "controle": {
+   "servicos": {
+    "XblAuthManager": "Manual/Stopped -> Running (0)",
+    "XblGameSave": "Manual/Stopped -> Running (0)",
+    "XboxNetApiSvc": "Manual/Stopped -> Running (0)",
+    "XboxGipSvc": "Manual/Stopped -> Running (0)",
+    "GameInputSvc": "nao existe",
+    "GameInputRedistService": "nao existe",
+    "hidserv": "Manual/Stopped -> Running (0)",
+    "Audiosrv": "Auto/Running -> Running (0)"
+   },
+   "aplicativos": {
+    "Microsoft.XboxGamingOverlay": true,
+    "Microsoft.XboxGameOverlay": true,
+    "Microsoft.GamingApp": false,
+    "Microsoft.XboxApp": true,
+    "Microsoft.XboxIdentityProvider": true,
+    "Microsoft.Xbox.TCUI": true,
+    "Microsoft.XboxSpeechToTextOverlay": true,
+    "Microsoft.WindowsStore": true,
+    "Microsoft.VCLibs.140.00": true
+   },
+   "direct3d11": {
+    "compilador": "",
+    "vivo": true,
+    "saida": [
+     "driver 1 troca 4: 0x00000000",
+     "nivel 0xB000 driver 1 troca 4 buffer 0x00000000 alvo 0x00000000",
+     "quadro 1 em 0.00 s: 0x00000000",
+     "quadro 300 em 7.41 s: 0x00000000"
+    ]
+   },
+   "dxdiag": [
+    "DirectX Version: DirectX 12",
+    "DirectX Database Version: 1.0.8",
+    "Sound Tab 1: No problems found.",
+    "Input Tab: No problems found.",
+    "Device Problem Code: No Problem",
+    "Driver Problem Code: Unknown",
+    "DDI Version: 12",
+    "Feature Levels: 12_1,12_0,11_1,11_0,10_1,10_0,9_3,9_2,9_1",
+    "Problem signature:"
+   ],
+   "xinput": "responde (nenhum controle ligado)",
+   "barra_de_jogos": "abre em 1 s",
+   "pagina_gaming-gamemode": "abre em 0 s",
+   "pagina_gaming-gamebar": "abre em 0 s",
+   "valores": {
+    "AutoGameModeEnabled": "ausente",
+    "AllowAutoGameMode": "ausente",
+    "GameDVR_Enabled": "1",
+    "AppCaptureEnabled": "ausente",
+    "AllowGameDVR": "ausente",
+    "HwSchMode": "ausente",
+    "DirectXUserGlobalSettings": "ausente"
+   }
+  },
+  "antigo": {
+   "servicos": {
+    "XblAuthManager": "Manual/Stopped -> Running (0)",
+    "XblGameSave": "Manual/Stopped -> Running (0)",
+    "XboxNetApiSvc": "Manual/Stopped -> Running (0)",
+    "XboxGipSvc": "Manual/Stopped -> Running (0)",
+    "GameInputSvc": "nao existe",
+    "GameInputRedistService": "nao existe",
+    "hidserv": "Manual/Stopped -> Running (0)",
+    "Audiosrv": "Auto/Running -> Running (0)"
+   },
+   "aplicativos": {
+    "Microsoft.XboxGamingOverlay": true,
+    "Microsoft.XboxGameOverlay": true,
+    "Microsoft.GamingApp": false,
+    "Microsoft.XboxApp": true,
+    "Microsoft.XboxIdentityProvider": true,
+    "Microsoft.Xbox.TCUI": true,
+    "Microsoft.XboxSpeechToTextOverlay": true,
+    "Microsoft.WindowsStore": true,
+    "Microsoft.VCLibs.140.00": true
+   },
+   "direct3d11": {
+    "compilador": "",
+    "vivo": true,
+    "saida": [
+     "driver 1 troca 4: 0x00000000",
+     "nivel 0xB000 driver 1 troca 4 buffer 0x00000000 alvo 0x00000000",
+     "quadro 1 em 0.01 s: 0x00000000",
+     "quadro 300 em 7.16 s: 0x00000000"
+    ]
+   },
+   "dxdiag": [
+    "DirectX Version: DirectX 12",
+    "DirectX Database Version: 1.0.8",
+    "Sound Tab 1: No problems found.",
+    "Input Tab: No problems found.",
+    "Device Problem Code: No Problem",
+    "Driver Problem Code: Unknown",
+    "DDI Version: 12",
+    "Feature Levels: 12_1,12_0,11_1,11_0,10_1,10_0,9_3,9_2,9_1",
+    "Problem signature:"
+   ],
+   "xinput": "responde (nenhum controle ligado)",
+   "barra_de_jogos": "abre em 1 s",
+   "pagina_gaming-gamemode": "abre em 0 s",
+   "pagina_gaming-gamebar": "abre em 0 s",
+   "valores": {
+    "AutoGameModeEnabled": "ausente",
+    "AllowAutoGameMode": "ausente",
+    "GameDVR_Enabled": "1",
+    "AppCaptureEnabled": "ausente",
+    "AllowGameDVR": "ausente",
+    "HwSchMode": "ausente",
+    "DirectXUserGlobalSettings": "ausente"
+   }
+  }
+ },
+ "fim": "2026-12-29T18:55:53Z"
+}
