@@ -1,0 +1,1038 @@
+﻿tipo,chave ou item,valor,dado,ação,sentido,nome no projeto,grupo ou função,padrão do projeto,Windows,original declarado,condição,arquivo,linha
+arquivo,⟨⟨cada item de  | ⟨⟨$bin⟩⟩.items()⟩⟩.Path,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore,SystemRestorePointCreationFrequency,0,definir,aplicar,,,,,,se $paramscheck | Where-Object { $_ } | Select-Object > se $freespace -gt $minfreespace,sos-optimize-windows.ps1,50
+sistema (PowerShell),"{""description"": ""RestorePoint ⟨$MyInvocation.MyCommand.Name⟩ ⟨Get-Date -Format \""yyyy-MM-dd HH:mm:ss\""⟩"", ""restorepointtype"": ""MODIFY_SETTINGS""}",,checkpoint-computer,checkpoint-computer,aplicar,,,,,,se $paramscheck | Where-Object { $_ } | Select-Object > se $freespace -gt $minfreespace,sos-optimize-windows.ps1,51
+imagem (dism),"/Online /NoRestart /Add-Package:⟨cada item de (Get-ChildItem ""$env:SystemRoot\servicing\Packages\Microsoft-Windows-GroupPolicy-ClientTools-Package~*.mum"").FullName⟩",,executar,executar,aplicar,,,,,,"se $paramscheck | Where-Object { $_ } | Select-Object > se (dism /online /get-packages | where-object { $_.name -like ""*Microsoft-Windows-GroupPolicy-ClientTools*"" }).count -eq 0",sos-optimize-windows.ps1,69
+imagem (dism),"/Online /NoRestart /Add-Package:⟨cada item de (Get-ChildItem ""$env:SystemRoot\servicing\Packages\Microsoft-Windows-GroupPolicy-ClientExtensions-Package~*.mum"").FullName⟩",,executar,executar,aplicar,,,,,,"se $paramscheck | Where-Object { $_ } | Select-Object > se (dism /online /get-packages | where-object { $_.name -like ""*Microsoft-Windows-GroupPolicy-ClientExtensions*"" }).count -eq 0",sos-optimize-windows.ps1,75
+programa do Windows,/g ⟨$gposdir⟩\⟨cada item de Get-ChildItem $gposdir⟩,,lgpo,lgpo,aplicar,import-gpos,,,,,,sos-optimize-windows.ps1,88
+arquivo,%SystemRoot%\System32\GroupPolicy,,apagar,apagar,aplicar,,,,,,se $cleargpos -eq $true,sos-optimize-windows.ps1,96
+arquivo,%SystemRoot%\System32\GroupPolicyUsers,,apagar,apagar,aplicar,,,,,,se $cleargpos -eq $true,sos-optimize-windows.ps1,97
+programa do Windows,/configure /cfg %SystemRoot%\inf\defltbase.inf /db defltbase.sdb /verbose,,secedit,secedit,aplicar,,,,,,se $cleargpos -eq $true,sos-optimize-windows.ps1,98
+programa do Windows,/force,,gpupdate,gpupdate,aplicar,,,,,,se $cleargpos -eq $true,sos-optimize-windows.ps1,99
+arquivo,.\Files\PowerShell Modules\*,,C:\Windows\System32\WindowsPowerShell\v1.0\Modules,copiar para pasta do sistema,aplicar,,,,,,se $installupdates -eq $true,sos-optimize-windows.ps1,108
+aplicativo,Microsoft.MicrosoftOfficeHub,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.BingNews,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.BingWeather,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.GetHelp,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.MicrosoftSolitaireCollection,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.WindowsAlarms,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.WindowsFeedbackHub,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.WindowsSoundRecorder,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.Xbox.TCUI,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.XboxGameOverlay,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.YourPhone,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.ZuneMusic,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.549981C3F5F10,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.Getstarted,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.Microsoft3DViewer,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.MixedReality.Portal,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.Office.OneNote,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.People,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.ScreenSketch,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.SkypeApp,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.WindowsCamera,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,microsoft.windowscommunicationsapps,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.WindowsMaps,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.XboxApp,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.XboxSpeechToTextOverlay,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.ZuneVideo,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.3DBuilder,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.BingFinance,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.BingSports,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.Messaging,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.NetworkSpeedTest,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.Office.Sway,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.OneConnect,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.Print3D,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,SpotifyAB.SpotifyMusic,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*ActiproSoftwareLLC*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*bingsports*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*CandyCrush*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Duolingo-LearnLanguagesforFree*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Facebook*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.GetHelp*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.Getstarted*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.MicrosoftStickyNotes*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.WindowsSoundRecorder*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.YourPhone*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.ZuneMusic*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*PandoraMediaInc*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Sway*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Twitter*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,FACEBOOK.FACEBOOK,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,king.com.CandyCrushSaga,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,king.com.CandyCrushSodaSaga,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.Appconnector,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.BingFoodAndDrink,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.BingHealthAndFitness,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.BingTranslator,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.BingTravel,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.CommsPhone,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.MicrosoftPowerBIForWindows,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.Wallet,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.Whiteboard,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.WindowsPhone,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*ACGMediaPlayer*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*AdobePhotoshopExpress*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*AdobeSystemsIncorporated.AdobePhotoshopExpress*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*BubbleWitch3Saga*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*CommsPhone*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Dolby*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*EclipseManager*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Flipboard*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*HiddenCity*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Hulu*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*LinkedInforWindows*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.549981C3F5F10*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.BingNews*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.BingWeather*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.GamingApp*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.Messaging*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.MicrosoftOfficeHub*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.MicrosoftSolitaireCollection*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.MixedReality.Portal*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.People*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.WindowsAlarms*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*microsoft.windowscommunicationsapps*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.WindowsFeedbackHub*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.WindowsMaps*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.ZuneVideo*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Netflix*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*OneCalendar*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*OneNote*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*RoyalRevolt*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Viber*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*WindowsPhone*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Wunderlist*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*XING*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,46928bounde.EclipseManager,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,4DF9E0F8.Netflix,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,9E2F88E3.Twitter,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,ActiproSoftwareLLC.562882FEEB491,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,ClearChannelRadioDigital.iHeartRadio,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,D5EA27B7.Duolingo-LearnLanguagesforFree,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,flaregamesGmbH.RoyalRevolt2,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Flipboard.Flipboard,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,king.com.BubbleWitch3Saga,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.Advertising.Xaml,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.ConnectivityStore,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.GamingServices,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.MinecraftUWP,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.WindowsReadingList,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,PandoraMediaInc.29680B314EFC2,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,ShazamEntertainmentLtd.Shazam,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*ConnectivityStore*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*empires*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*FarmHeroesSaga*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.3dbuilder*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.Advertising.Xaml_10.1712.5.0_x64__8wekyb3d8bbwe*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.Advertising.Xaml_10.1712.5.0_x86__8wekyb3d8bbwe*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.Appconnector*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.Asphalt8Airborne*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.DrawboardPDF*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.Microsoft3DViewer*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.MicrosoftOfficeOneNote*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.MSPaint*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.OneConnect*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.Print3D*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.SkypeApp*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.Wallet*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft.Whiteboard*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Microsoft3DViewer*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*MinecraftUWP*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Office.Sway*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*SpeedTest*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*spotify*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*Todos*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,*WindowsScan*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,2FE3CB00.PicsArt-PhotoStudio,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,613EBCEA.PolarrPhotoEditorAcademicEdition,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,6Wunderkinder.Wunderlist,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,7EE7776C.LinkedInforWindows,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,89006A2E.AutodeskSketchBook,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,A278AB0D.DisneyMagicKingdoms,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,A278AB0D.MarchofEmpires,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,CAF9E577.Plex,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,D52A8D61.FarmVille2CountryEscape,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,DB6EA5DB.CyberLinkMediaSuiteEssentials,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,DolbyLaboratories.DolbyAccess,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Drawboard.DrawboardPDF,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Fitbit.FitbitCoach,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,GAMELOFTSA.Asphalt8Airborne,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,KeeperSecurityInc.Keeper,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,king.com.*,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.News,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft.Office.Lens,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Microsoft3DViewer,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,NORDCURRENT.COOKINGFEVER,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,Playtika.CaesarsSlotsFreeCasino,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,SlingTVLLC.SlingTV,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,TheNewYorkTimes.NYTCrossword,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,ThumbmunkeysLtd.PhototasticCollage,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,TuneIn.TuneInRadio,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,WinZipComputing.WinZipUniversal,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,XINGAG.XING,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,130
+aplicativo,⟨Get-AppXProvisionedPackage -Online | Where-Object DisplayName -eq $WindowsApp⟩,,remover provisionado,remover provisionado,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,131
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,151
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SilentInstalledAppsEnabled,0,definir,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,153
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338389Enabled,0,definir,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,153
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,OemPreInstalledAppsEnabled,0,definir,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,153
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,PreInstalledAppsEnabled,0,definir,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,153
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338388Enabled,0,definir,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,153
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SystemPaneSuggestionsEnabled,0,definir,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,153
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,ContentDeliveryAllowed,0,definir,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,153
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,PreInstalledAppsEverEnabled,0,definir,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,153
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338387Enabled,0,definir,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,153
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338393Enabled,0,definir,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,153
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,FeatureManagementEnabled,0,definir,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,153
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContentEnabled,0,definir,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,153
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-314559Enabled,0,definir,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,153
+registro,HKLM\SOFTWARE\Policies\Microsoft\WindowsStore,AutoDownload,2,definir,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,157
+registro,HKLM\Software\Policies\Microsoft\Windows\CloudContent,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,160
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableWindowsConsumerFeatures,1,definir,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,161
+registro,HKCU\Software\Policies\Microsoft\Windows\WindowsCopilot,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,164
+registro,HKCU\Software\Policies\Microsoft\Windows\WindowsCopilot,TurnOffWindowsCopilot,1,definir,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,165
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,168
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot,TurnOffWindowsCopilot,1,definir,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,169
+aplicativo,*Windows.Copilot*,,remover,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,179
+aplicativo,*Microsoft.Copilot*,,remover,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,180
+recurso do Windows,Recall​,,desativar,desativar,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,185
+recurso do Windows,Recall,,desativar,desativar,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,186
+aplicativo,*Windows.Copilot*,,remover,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,189
+aplicativo,*Microsoft.Copilot*,,remover,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,190
+processo,OneDrive.exe,,encerrar,encerrar,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,202
+processo,explorer.exe,,encerrar,encerrar,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,203
+arquivo,%LOCALAPPDATA%\Microsoft\OneDrive,,apagar,apagar,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,214
+arquivo,%ProgramData%\Microsoft OneDrive,,apagar,apagar,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,215
+arquivo,C:\OneDriveTemp,,apagar,apagar,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,216
+arquivo,%USERPROFILE%\OneDrive,,apagar,apagar,aplicar,,,,,,"se $removebloatware -eq $true > se (Get-ChildItem ""$env:userprofile\OneDrive"" -Recurse | Measure-Object).Count -eq 0",sos-optimize-windows.ps1,219
+registro,HKLM\SOFTWARE\WOW6432Node\Policies\Microsoft\Windows\OneDrive,DisableFileSyncNGSC,1,definir,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,224
+registro,HKCR\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6},System.IsPinnedToNameSpaceTree,0,definir,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,229
+registro,HKCR\WOW6432Node\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6},System.IsPinnedToNameSpaceTree,0,definir,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,231
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,OneDriveSetup,⟨remover valor⟩,remover valor,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,237
+arquivo,%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\OneDrive.lnk,,apagar,apagar,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,241
+tarefa,OneDrive*,,excluir,excluir,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,244
+execução de programa,explorer.exe,,explorer,explorer,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,247
+arquivo,⟨$item.FullName⟩,,apagar,apagar,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,255
+aplicativo,⟨$_.PackageName⟩,,remover provisionado,remover provisionado,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,262
+aplicativo,⟨$_.PackageName⟩,,remover provisionado,remover provisionado,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,265
+aplicativo,⟨$_.PackageName⟩,,remover provisionado,remover provisionado,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,268
+aplicativo,⟨$_.PackageName⟩,,remover provisionado,remover provisionado,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,271
+aplicativo,⟨$_.PackageName⟩,,remover provisionado,remover provisionado,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,277
+aplicativo,⟨$_.PackageName⟩,,remover provisionado,remover provisionado,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,280
+aplicativo,⟨$_.PackageName⟩,,remover provisionado,remover provisionado,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,283
+aplicativo,⟨$_.PackageName⟩,,remover provisionado,remover provisionado,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,286
+aplicativo,⟨$_.InstallLocation⟩\AppXManifest.xml,,instalar ou registrar,instalar ou registrar,aplicar,,,,,,"se $removebloatware -eq $true > se !(Get-AppxPackage -AllUsers | Select-Object Microsoft.Paint3D, Microsoft.MSPaint, Microsoft.WindowsCalculator, Microsoft.WindowsStore, Micro…",sos-optimize-windows.ps1,294
+aplicativo,⟨$_.InstallLocation⟩\AppXManifest.xml,,instalar ou registrar,instalar ou registrar,aplicar,,,,,,"se $removebloatware -eq $true > se !(Get-AppxPackage -AllUsers | Select-Object Microsoft.Paint3D, Microsoft.MSPaint, Microsoft.WindowsCalculator, Microsoft.WindowsStore, Micro…",sos-optimize-windows.ps1,295
+aplicativo,⟨$_.InstallLocation⟩\AppXManifest.xml,,instalar ou registrar,instalar ou registrar,aplicar,,,,,,"se $removebloatware -eq $true > se !(Get-AppxPackage -AllUsers | Select-Object Microsoft.Paint3D, Microsoft.MSPaint, Microsoft.WindowsCalculator, Microsoft.WindowsStore, Micro…",sos-optimize-windows.ps1,296
+aplicativo,⟨$_.InstallLocation⟩\AppXManifest.xml,,instalar ou registrar,instalar ou registrar,aplicar,,,,,,"se $removebloatware -eq $true > se !(Get-AppxPackage -AllUsers | Select-Object Microsoft.Paint3D, Microsoft.MSPaint, Microsoft.WindowsCalculator, Microsoft.WindowsStore, Micro…",sos-optimize-windows.ps1,297
+aplicativo,⟨$_.InstallLocation⟩\AppXManifest.xml,,instalar ou registrar,instalar ou registrar,aplicar,,,,,,"se $removebloatware -eq $true > se !(Get-AppxPackage -AllUsers | Select-Object Microsoft.Paint3D, Microsoft.MSPaint, Microsoft.WindowsCalculator, Microsoft.WindowsStore, Micro…",sos-optimize-windows.ps1,298
+aplicativo,⟨$_.InstallLocation⟩\AppXManifest.xml,,instalar ou registrar,instalar ou registrar,aplicar,,,,,,"se $removebloatware -eq $true > se !(Get-AppxPackage -AllUsers | Select-Object Microsoft.Paint3D, Microsoft.MSPaint, Microsoft.WindowsCalculator, Microsoft.WindowsStore, Micro…",sos-optimize-windows.ps1,299
+aplicativo,⟨$_.InstallLocation⟩\AppXManifest.xml,,instalar ou registrar,instalar ou registrar,aplicar,,,,,,"se $removebloatware -eq $true > se !(Get-AppxPackage -AllUsers | Select-Object Microsoft.Paint3D, Microsoft.MSPaint, Microsoft.WindowsCalculator, Microsoft.WindowsStore, Micro…",sos-optimize-windows.ps1,300
+serviço,dmwappushservice,,automático,modo,aplicar,,,,,,"se $removebloatware -eq $true > se Get-Service -Name dmwappushservice | Where-Object { $_.StartType -eq ""Disabled"" }",sos-optimize-windows.ps1,307
+serviço,dmwappushservice,,iniciar,iniciar,aplicar,,,,,,"se $removebloatware -eq $true > se Get-Service -Name dmwappushservice | Where-Object { $_.Status -eq ""Stopped"" }",sos-optimize-windows.ps1,311
+serviço,InstallService,,iniciar,iniciar,aplicar,,,,,,"se $removebloatware -eq $true > se Get-Service -Name InstallService | Where-Object { $_.Status -eq ""Stopped"" }",sos-optimize-windows.ps1,317
+serviço,InstallService,,automático,modo,aplicar,,,,,,"se $removebloatware -eq $true > se Get-Service -Name InstallService | Where-Object { $_.Status -eq ""Stopped"" }",sos-optimize-windows.ps1,318
+aplicativo,⟨Get-AppxPackage -AllUsers | Where-Object { $_.Name -NotMatch $WhitelistedApps }⟩,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,336
+aplicativo,⟨Get-AppxPackage -AllUsers | Where-Object { $_.Name -NotMatch $WhitelistedApps }⟩,,todos os usuários,remover,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,338
+aplicativo,⟨$App.PackageName⟩,,remover provisionado,remover provisionado,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,342
+registro,HKCR\Extensions\ContractId\Windows.BackgroundTasks\PackageId\46928bounde.EclipseManager_2.2.4.51_neutral__a5h4egax66k6y,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,385
+registro,HKCR\Extensions\ContractId\Windows.BackgroundTasks\PackageId\ActiproSoftwareLLC.562882FEEB491_2.6.18.18_neutral__24pqs290vpjk0,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,385
+registro,HKCR\Extensions\ContractId\Windows.BackgroundTasks\PackageId\Microsoft.MicrosoftOfficeHub_17.7909.7600.0_x64__8wekyb3d8bbwe,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,385
+registro,HKCR\Extensions\ContractId\Windows.BackgroundTasks\PackageId\Microsoft.PPIProjection_10.0.15063.0_neutral_neutral_cw5n1h2txyewy,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,385
+registro,HKCR\Extensions\ContractId\Windows.File\PackageId\ActiproSoftwareLLC.562882FEEB491_2.6.18.18_neutral__24pqs290vpjk0,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,385
+registro,HKCR\Extensions\ContractId\Windows.Launch\PackageId\46928bounde.EclipseManager_2.2.4.51_neutral__a5h4egax66k6y,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,385
+registro,HKCR\Extensions\ContractId\Windows.Launch\PackageId\ActiproSoftwareLLC.562882FEEB491_2.6.18.18_neutral__24pqs290vpjk0,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,385
+registro,HKCR\Extensions\ContractId\Windows.Launch\PackageId\Microsoft.PPIProjection_10.0.15063.0_neutral_neutral_cw5n1h2txyewy,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,385
+registro,HKCR\Extensions\ContractId\Windows.PreInstalledConfigTask\PackageId\Microsoft.MicrosoftOfficeHub_17.7909.7600.0_x64__8wekyb3d8bbwe,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,385
+registro,HKCR\Extensions\ContractId\Windows.Protocol\PackageId\ActiproSoftwareLLC.562882FEEB491_2.6.18.18_neutral__24pqs290vpjk0,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,385
+registro,HKCR\Extensions\ContractId\Windows.Protocol\PackageId\Microsoft.PPIProjection_10.0.15063.0_neutral_neutral_cw5n1h2txyewy,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,385
+registro,HKCR\Extensions\ContractId\Windows.ShareTarget\PackageId\ActiproSoftwareLLC.562882FEEB491_2.6.18.18_neutral__24pqs290vpjk0,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $removebloatware -eq $true,sos-optimize-windows.ps1,385
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,BingSearchEnabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,399
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,CortanaConsent,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,400
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\Search,BingSearchEnabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,401
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\Search,CortanaConsent,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,402
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowCortana,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,403
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\Search,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,404
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\Search,BingSearchEnabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,405
+registro,HKLM\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\FirewallRules,{2765E0F4-2918-4A46-B9C9-43CDD8FCBA2B},BlockCortana|Action=Block|Active=TRUE|Dir=Out|App=C:\windows\systemapps\microsoft.windows.cortana_cw5n1h2txyewy\searchui.exe|Name=Search and Cortana application|AppPkgId=S-1-15-2-1861897761-1695161497-2927542615-642690995-327840285-2659745135-2630312742|,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,406
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,407
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,NoAutoUpdate,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,408
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,AUOptions,2,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,409
+registro,HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU,ScheduledInstallDay,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,410
+registro,HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU,ScheduledInstallTime,3,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,411
+registro,HKLM\Software\Microsoft\PolicyManager\current\device\Update,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,412
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Update,ExcludeWUDriversInQualityUpdate,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,413
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Update,ExcludeWUDriversInQualityUpdate,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,414
+registro,HKLM\Software\Microsoft\PolicyManager\default\Update\ExcludeWUDriversInQualityUpdates,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,415
+registro,HKLM\Software\Microsoft\PolicyManager\default\Update\ExcludeWUDriversInQualityUpdates,Value,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,416
+registro,HKLM\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings,ExcludeWUDriversInQualityUpdate,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,417
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,ExcludeWUDriversInQualityUpdate,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,418
+registro,HKLM\SOFTWARE\Policies\Microsoft\WMDRM,DisableOnline,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,419
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,BlockThirdPartyCookies,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,420
+registro,HKLM\Software\Policies\Microsoft\Edge,AutofillCreditCardEnabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,421
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,SyncDisabled,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,422
+registro,HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\Main,AllowPrelaunch,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,423
+registro,HKLM\Software\Policies\Microsoft\MicrosoftEdge\TabPreloader,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,424
+registro,HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\TabPreloader,AllowTabPreloading,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,425
+registro,HKLM\Software\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\MicrosoftEdge.exe,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,426
+registro,HKLM\Software\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\MicrosoftEdge.exe,Debugger,%windir%\System32\taskkill.exe,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,427
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,BackgroundModeEnabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,428
+registro,HKLM\Software\Microsoft,DoNotUpdateToEdgeWithChromium,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,429
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR,AllowGameDVR,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,430
+registro,HKCU\System\GameConfigStore,GameDVR_Enabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,431
+registro,HKLM\System\GameConfigStore,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,432
+registro,HKLM\System\GameConfigStore,GameDVR_Enabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,433
+registro,HKLM\Software\CurrentControlSet\Control,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,434
+registro,HKLM\Software\CurrentControlSet\Control,SvcHostSplitThresholdInKB,4000000,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,435
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,436
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR,AppCaptureEnabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,437
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR,HistoricalCaptureEnabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,438
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\GameDVR,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,439
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\GameDVR,AppCaptureEnabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,440
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\GameDVR,HistoricalCaptureEnabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,441
+serviço,Razer Game Scanner Service,,parar,parar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,444
+serviço,Razer Game Scanner Service,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,445
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CredUI,DisablePasswordReveal,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,448
+registro,HKCU\SOFTWARE\Microsoft\Office\Common\ClientTelemetry,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,461
+registro,HKCU\SOFTWARE\Microsoft\Office\16.0\Common\ClientTelemetry,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,462
+registro,HKCU\SOFTWARE\Microsoft\Office\Common\ClientTelemetry,DisableTelemetry,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,463
+registro,HKCU\SOFTWARE\Microsoft\Office\16.0\Common\ClientTelemetry,DisableTelemetry,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,464
+registro,HKCU\SOFTWARE\Microsoft\Office\Common\ClientTelemetry,VerboseLogging,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,465
+registro,HKCU\SOFTWARE\Microsoft\Office\16.0\Common\ClientTelemetry,VerboseLogging,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,466
+registro,HKCU\SOFTWARE\Microsoft\Office\15.0\Outlook\Options\Mail,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,467
+registro,HKCU\SOFTWARE\Microsoft\Office\15.0\Outlook\Options\Mail,EnableLogging,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,468
+registro,HKCU\SOFTWARE\Microsoft\Office\16.0\Outlook\Options\Mail,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,469
+registro,HKCU\SOFTWARE\Microsoft\Office\16.0\Outlook\Options\Mail,EnableLogging,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,470
+registro,HKCU\SOFTWARE\Microsoft\Office\15.0\Outlook\Options\Calendar,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,471
+registro,HKCU\SOFTWARE\Microsoft\Office\15.0\Outlook\Options\Calendar,EnableCalendarLogging,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,472
+registro,HKCU\SOFTWARE\Microsoft\Office\16.0\Outlook\Options\Calendar,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,473
+registro,HKCU\SOFTWARE\Microsoft\Office\16.0\Outlook\Options\Calendar,EnableCalendarLogging,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,474
+registro,HKCU\SOFTWARE\Microsoft\Office\15.0\Word\Options,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,475
+registro,HKCU\SOFTWARE\Microsoft\Office\15.0\Word\Options,EnableLogging,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,476
+registro,HKCU\SOFTWARE\Microsoft\Office\16.0\Word\Options,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,477
+registro,HKCU\SOFTWARE\Microsoft\Office\16.0\Word\Options,EnableLogging,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,478
+registro,HKCU\SOFTWARE\Policies\Microsoft\Office\15.0\OSM,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,479
+registro,HKCU\SOFTWARE\Policies\Microsoft\Office\15.0\OSM,EnableLogging,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,480
+registro,HKCU\SOFTWARE\Policies\Microsoft\Office\15.0\OSM,EnableUpload,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,481
+registro,HKCU\SOFTWARE\Policies\Microsoft\Office\16.0\OSM,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,482
+registro,HKCU\SOFTWARE\Policies\Microsoft\Office\16.0\OSM,EnableLogging,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,483
+registro,HKCU\SOFTWARE\Policies\Microsoft\Office\16.0\OSM,EnableUpload,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,484
+tarefa,Microsoft\Office\OfficeTelemetryAgentFallBack,,desativar,desativar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,486
+tarefa,Microsoft\Office\OfficeTelemetryAgentFallBack2016,,desativar,desativar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,487
+tarefa,Microsoft\Office\OfficeTelemetryAgentLogOn,,desativar,desativar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,488
+tarefa,Microsoft\Office\OfficeTelemetryAgentLogOn2016,,desativar,desativar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,489
+tarefa,Microsoft\Office\Office 15 Subscription Heartbeat,,desativar,desativar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,491
+tarefa,Microsoft\Office\Office 16 Subscription Heartbeat,,desativar,desativar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,492
+registro,HKCU\SOFTWARE\Microsoft\Office\15.0\Common\Feedback,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,494
+registro,HKCU\SOFTWARE\Microsoft\Office\16.0\Common\Feedback,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,495
+registro,HKCU\SOFTWARE\Microsoft\Office\15.0\Common\Feedback,Enabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,496
+registro,HKCU\SOFTWARE\Microsoft\Office\16.0\Common\Feedback,Enabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,497
+registro,HKCU\SOFTWARE\Microsoft\Office\15.0\Common,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,499
+registro,HKCU\SOFTWARE\Microsoft\Office\16.0\Common,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,500
+registro,HKCU\SOFTWARE\Microsoft\Office\15.0\Common,QMEnable,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,501
+registro,HKCU\SOFTWARE\Microsoft\Office\16.0\Common,QMEnable,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,502
+registro,HKLM\Software\WOW6432Node\Microsoft\VSCommon\14.0\SQM,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,509
+registro,HKLM\Software\WOW6432Node\Microsoft\VSCommon\15.0\SQM,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,510
+registro,HKLM\Software\WOW6432Node\Microsoft\VSCommon\16.0\SQM,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,511
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\VSCommon\14.0\SQM,OptIn,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,512
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\VSCommon\15.0\SQM,OptIn,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,513
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\VSCommon\16.0\SQM,OptIn,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,514
+registro,HKLM\Software\Microsoft\VSCommon\14.0\SQM,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,515
+registro,HKLM\Software\Microsoft\VSCommon\15.0\SQM,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,516
+registro,HKLM\Software\Microsoft\VSCommon\16.0\SQM,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,517
+registro,HKLM\SOFTWARE\Microsoft\VSCommon\14.0\SQM,OptIn,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,518
+registro,HKLM\SOFTWARE\Microsoft\VSCommon\15.0\SQM,OptIn,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,519
+registro,HKLM\SOFTWARE\Microsoft\VSCommon\16.0\SQM,OptIn,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,520
+registro,HKCU\Software\Microsoft\VisualStudio\Telemetry,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,521
+registro,HKLM\Software\Policies\Microsoft\VisualStudio\Feedback,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,522
+registro,HKCU\Software\Microsoft\VisualStudio\Telemetry,TurnOffSwitch,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,523
+registro,HKLM\SOFTWARE\Policies\Microsoft\VisualStudio\Feedback,DisableFeedbackDialog,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,524
+registro,HKLM\SOFTWARE\Policies\Microsoft\VisualStudio\Feedback,DisableEmailInput,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,525
+registro,HKLM\SOFTWARE\Policies\Microsoft\VisualStudio\Feedback,DisableScreenshotCapture,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,526
+serviço,VSStandardCollectorService150,,parar,parar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,527
+serviço,VSStandardCollectorService150,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,528
+serviço,MessagingService,,parar,parar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,531
+serviço,MessagingService,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,532
+serviço,PimIndexMaintenanceSvc,,parar,parar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,533
+serviço,PimIndexMaintenanceSvc,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,534
+serviço,RetailDemo,,parar,parar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,535
+serviço,RetailDemo,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,536
+serviço,MapsBroker,,parar,parar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,537
+serviço,MapsBroker,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,538
+serviço,DoSvc,,parar,parar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,539
+serviço,DoSvc,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,540
+serviço,OneSyncSvc,,parar,parar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,541
+serviço,OneSyncSvc,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,542
+serviço,UnistoreSvc,,parar,parar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,543
+serviço,UnistoreSvc,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,544
+registro,HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting,Disabled,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,548
+tarefa,QueueReporting,,desativar,desativar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,549
+registro,HKLM\SOFTWARE\NVIDIA Corporation\Global\FTS,EnableRID44231,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,552
+registro,HKLM\SOFTWARE\NVIDIA Corporation\Global\FTS,EnableRID64640,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,553
+registro,HKLM\SOFTWARE\NVIDIA Corporation\Global\FTS,EnableRID66610,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,554
+registro,HKLM\Software\NVIDIA Corporation\NvControlPanel2\Client,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,555
+registro,HKLM\SOFTWARE\NVIDIA Corporation\NvControlPanel2\Client,OptInOrOutPreference,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,556
+serviço,NvTelemetryContainer,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,557
+registro,HKLM\Software\NVIDIA Corporation\Global\Startup\SendTelemetryData,0,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,558
+registro,HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm\Global\Startup,SendTelemetryData,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,559
+serviço,NvTelemetryContainer,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,560
+serviço,NvTelemetryContainer,,parar,parar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,561
+serviço,NvTelemetryContainer,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,562
+arquivo,C:\System32\DriverStore\FileRepository\NvTelemetry*.dll,,apagar,apagar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,564
+arquivo,%ProgramFiles%\NVIDIA Corporation\NvTelemetry,,apagar,apagar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,565
+serviço,Razer Game Scanner Service,,parar,parar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,568
+serviço,Razer Game Scanner Service,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,569
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR,AllowGameDVR,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,572
+registro,HKCU\System\GameConfigStore,GameDVR_Enabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,573
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR,AppCaptureEnabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,574
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR,HistoricalCaptureEnabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,575
+serviço,LogiRegistryService,,parar,parar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,578
+serviço,LogiRegistryService,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,579
+registro,HKLM\SOFTWARE\Microsoft\VSCommon\14.0\SQM,OptIn,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,582
+registro,HKLM\SOFTWARE\Microsoft\VSCommon\15.0\SQM,OptIn,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,583
+registro,HKLM\SOFTWARE\Microsoft\VSCommon\16.0\SQM,OptIn,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,584
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\VSCommon\14.0\SQM,OptIn,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,585
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\VSCommon\15.0\SQM,OptIn,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,586
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\VSCommon\16.0\SQM,OptIn,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,587
+registro,HKLM\SOFTWARE\Microsoft\VSCommon\14.0\SQM,OptIn,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,588
+registro,HKLM\SOFTWARE\Microsoft\VSCommon\15.0\SQM,OptIn,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,589
+registro,HKLM\SOFTWARE\Microsoft\VSCommon\16.0\SQM,OptIn,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,590
+registro,HKLM\Software\Policies\Microsoft\VisualStudio\SQM,OptIn,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,591
+registro,HKCU\Software\Microsoft\VisualStudio\Telemetry,TurnOffSwitch,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,592
+registro,HKLM\SOFTWARE\Policies\Microsoft\VisualStudio\Feedback,DisableFeedbackDialog,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,593
+registro,HKLM\SOFTWARE\Policies\Microsoft\VisualStudio\Feedback,DisableEmailInput,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,594
+registro,HKLM\SOFTWARE\Policies\Microsoft\VisualStudio\Feedback,DisableScreenshotCapture,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,595
+registro,HKCU\Software\Microsoft\VisualStudio\Telemetry,TurnOffSwitch,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,596
+serviço,VSStandardCollectorService150,,parar,parar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,597
+serviço,VSStandardCollectorService150,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,598
+registro,HKLM\SOFTWARE\Policies\Google\Chrome,ChromeCleanupEnabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,601
+registro,HKLM\SOFTWARE\Policies\Google\Chrome,ChromeCleanupReportingEnabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,602
+registro,HKLM\SOFTWARE\Policies\Google\Chrome,MetricsReportingEnabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,603
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer,DisallowRun,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,604
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer\DisallowRun,1,software_reporter_tool.exe,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,605
+registro,HKLM\Software\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\software_reporter_tool.exe,Debugger,%windir%\System32\taskkill.exe,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,606
+registro,HKLM\SOFTWARE\Policies\Google\Chrome,ChromeCleanupEnabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,607
+registro,HKLM\SOFTWARE\Policies\Google\Chrome,ChromeCleanupReportingEnabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,608
+registro,HKLM\SOFTWARE\Policies\Google\Chrome,MetricsReportingEnabled,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,609
+registro,HKCU\Software\Adobe\Adobe ARM\1.0\ARM,iCheck,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,612
+registro,HKLM\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown,cSharePoint,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,613
+registro,HKLM\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockdown\cServices,bToggleAdobeDocumentServices,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,614
+registro,HKLM\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockdown\cServices,bToggleAdobeSign,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,615
+registro,HKLM\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockdown\cServices,bTogglePrefSync,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,616
+registro,HKLM\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockdown\cServices,bToggleWebConnectors,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,617
+registro,HKLM\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockdown\cServices,bAdobeSendPluginToggle,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,618
+registro,HKLM\Software\Policies\Adobe\Acrobat Reader\DC\FeatureLockdown\cServices,bUpdater,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,619
+registro,HKCU\Software\Adobe\Adobe ARM\1.0\ARM,iCheck,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,620
+serviço,Adobe Acrobat Update Task,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,623
+serviço,Adobe Flash Player Updater,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,624
+serviço,adobeflashplayerupdatesvc,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,625
+serviço,adobeupdateservice,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,626
+serviço,AdobeARMservice,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,627
+processo,ccleaner.exe,,encerrar,encerrar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,630
+processo,ccleaner64.exe,,encerrar,encerrar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,631
+registro,HKCU\Software\Piriform\CCleaner,HomeScreen,2,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,632
+processo,IMAGENAME eq CCleaner*,,encerrar,encerrar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,635
+tarefa,CCleaner Update,,desativar,desativar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,636
+tarefa,CCleaner Update,,desativar,desativar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,637
+registro,HKCU\Software\Piriform\CCleaner,Monitoring,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,638
+registro,HKCU\Software\Piriform\CCleaner,HelpImproveCCleaner,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,639
+registro,HKCU\Software\Piriform\CCleaner,SystemMonitoring,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,640
+registro,HKCU\Software\Piriform\CCleaner,UpdateAuto,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,641
+registro,HKCU\Software\Piriform\CCleaner,UpdateCheck,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,642
+registro,HKCU\Software\Piriform\CCleaner,CheckTrialOffer,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,643
+registro,HKLM\Software\Piriform\CCleaner,(Cfg)HealthCheck,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,644
+registro,HKLM\Software\Piriform\CCleaner,(Cfg)QuickClean,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,645
+registro,HKLM\Software\Piriform\CCleaner,(Cfg)QuickCleanIpm,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,646
+registro,HKLM\Software\Piriform\CCleaner,(Cfg)GetIpmForTrial,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,647
+registro,HKLM\Software\Piriform\CCleaner,(Cfg)SoftwareUpdater,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,648
+registro,HKLM\Software\Piriform\CCleaner,(Cfg)SoftwareUpdaterIpm,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,649
+serviço,dbupdate,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,652
+serviço,dbupdatem,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,653
+tarefa,DropboxUpdateTaskMachineCore,,desativar,desativar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,654
+tarefa,DropboxUpdateTaskMachineUA,,desativar,desativar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,655
+tarefa,GoogleUpdateTaskMachineCore,,desativar,desativar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,660
+tarefa,GoogleUpdateTaskMachineUA,,desativar,desativar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,661
+registro,HKCU\SOFTWARE\Microsoft\MediaPlayer\Preferences,UsageTracking,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,666
+registro,HKCU\Software\Policies\Microsoft\WindowsMediaPlayer,PreventCDDVDMetadataRetrieval,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,667
+registro,HKCU\Software\Policies\Microsoft\WindowsMediaPlayer,PreventMusicFileMetadataRetrieval,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,668
+registro,HKCU\Software\Policies\Microsoft\WindowsMediaPlayer,PreventRadioPresetsRetrieval,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,669
+registro,HKLM\SOFTWARE\Policies\Microsoft\WMDRM,DisableOnline,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,670
+serviço,WMPNetworkSvc,,desativado,modo,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,671
+tarefa,OfficeTelemetryAgentFallBack2016,,desativar,desativar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,674
+tarefa,OfficeTelemetryAgentLogOn2016,,desativar,desativar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,675
+registro,HKCU\SOFTWARE\Policies\Microsoft\Office\15.0\OSM,EnableLogging,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,676
+registro,HKCU\SOFTWARE\Policies\Microsoft\Office\15.0\OSM,EnableUpload,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,677
+registro,HKCU\SOFTWARE\Policies\Microsoft\Office\16.0\OSM,EnableLogging,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,678
+registro,HKCU\SOFTWARE\Policies\Microsoft\Office\16.0\OSM,EnableUpload,0,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,679
+registro,HKLM\SOFTWARE\Policies\Mozilla\Firefox,DisableTelemetry,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,682
+registro,HKLM\SOFTWARE\Policies\Mozilla\Firefox,DisableDefaultBrowserAgent,1,definir,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,684
+tarefa,Mozilla\Firefox Default Browser Agent 308046B0AF4A39CB,,desativar,desativar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,686
+tarefa,Mozilla\Firefox Default Browser Agent D2CEEC440E2074BD,,desativar,desativar,aplicar,,,,,,se $disabletelemetry -eq $true,sos-optimize-windows.ps1,687
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CDP,RomeSdkChannelUserAuthzPolicy,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,698
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors,DisableWindowsLocationProvider,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,700
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors,DisableLocationScripting,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,702
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors,DisableLocation,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,704
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Sensor\Overrides\{BFA794E4-F964-4FDB-90F6-51056BFE4B44},SensorPermissionState,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,706
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{BFA794E4-F964-4FDB-90F6-51056BFE4B44},Value,Deny,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,707
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location,Value,Deny,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,709
+registro,HKLM\SYSTEM\CurrentControlSet\Services\lfsvc\Service\Configuration,Status,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,711
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\activity,Value,Deny,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,713
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy,LetAppsAccessMotion,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,715
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy,LetAppsAccessPhone,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,718
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{C1D23ACC-752B-43E5-8448-8D0E519CD6D6},Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,721
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy,LetAppsAccessTrustedDevices,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,723
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy,LetAppsSyncWithDevices,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,726
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appDiagnostics,Value,Deny,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,728
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy,LetAppsGetDiagnosticInfo,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,730
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\contacts,Value,Deny,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,732
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{7D7E8402-7C54-4821-A34E-AEEFD62DED93},Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,734
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy,LetAppsAccessContacts,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,736
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userNotificationListener,Value,Deny,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,738
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{52079E78-A92B-413F-B213-E8FE35712E72},Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,740
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy,LetAppsAccessNotifications,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,742
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appointments,Value,Deny,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,744
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{D89823BA-7180-4B81-B50C-7E471E6121A3},Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,746
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy,LetAppsAccessCalendar,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,748
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\phoneCallHistory,Value,Deny,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,751
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{8BC668CF-7728-45BD-93F8-CF2B3B41D7AB},Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,753
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy,LetAppsAccessCallHistory,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,755
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\email,Value,Deny,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,757
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{9231CB4C-BF57-4AF3-8C55-FDA7BFCC04C5},Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,759
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy,LetAppsAccessEmail,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,761
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userDataTasks,Value,Deny,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,763
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy,LetAppsAccessTasks,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,765
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\chat,Value,Deny,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,767
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{992AFA70-6F47-4148-B3E9-3003349C1548},Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,769
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{21157C1F-2651-4CC1-90CA-1F28B02263F6},Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,770
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy,LetAppsAccessMessaging,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,772
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\radios,Value,Deny,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,774
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{A8804298-2D5F-42E3-9531-9C8C39EB29CE},Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,776
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy,LetAppsAccessRadios,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,778
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\bluetoothSync,Value,Deny,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,780
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Device Metadata,PreventDeviceMetadataFromNetwork,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,782
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Device Metadata,PreventDeviceMetadataFromNetwork,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,783
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,ExcludeWUDriversInQualityUpdate,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,785
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DriverSearching,SearchOrderConfig,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,787
+registro,HKLM\SOFTWARE\Policies\Microsoft\SQMClient\Windows,CEIPEnable,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,789
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat,AITEnable,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,791
+serviço,DiagTrack,,desativado,modo,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,793
+serviço,dmwappushsvc,,desativado,modo,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,794
+serviço,dmwappushservice,,desativado,modo,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,795
+serviço,diagnosticshub.standardcollector.service,,desativado,modo,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,796
+serviço,DiagTrack,,parar,parar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,797
+serviço,DiagTrack,,desativado,modo,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,798
+serviço,dmwappushservice,,parar,parar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,799
+serviço,dmwappushservice,,desativado,modo,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,800
+serviço,diagnosticshub.standardcollector.service,,parar,parar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,801
+serviço,diagnosticshub.standardcollector.service,,desativado,modo,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,802
+serviço,diagsvc,,parar,parar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,803
+serviço,diagsvc,,desativado,modo,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,804
+tarefa,Microsoft\Windows\Customer Experience Improvement Program\Consolidator,,desativar,desativar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,806
+tarefa,Microsoft\Windows\Customer Experience Improvement Program\KernelCeipTask,,desativar,desativar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,807
+tarefa,Microsoft\Windows\Customer Experience Improvement Program\UsbCeip,,desativar,desativar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,808
+tarefa,Microsoft\Windows\Device Information\Device,,desativar,desativar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,810
+tarefa,Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser,,desativar,desativar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,812
+tarefa,Microsoft\Windows\Application Experience\ProgramDataUpdater,,desativar,desativar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,813
+tarefa,Microsoft\Windows\Application Experience\StartupAppTask,,desativar,desativar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,814
+tarefa,Microsoft\Windows\Application Experience\AitAgent,,desativar,desativar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,815
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\CompatTelRunner.exe,Debugger,%windir%\System32\taskkill.exe,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,816
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Policies\DataCollection,AllowTelemetry,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,818
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection,AllowTelemetry,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,819
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,AllowTelemetry,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,820
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,LimitEnhancedDiagnosticDataWindowsAnalytics,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,821
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection,AllowTelemetry,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,822
+registro,HKLM\Software\Policies\Microsoft\Windows NT\CurrentVersion\Software Protection Platform,NoGenTicket,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,824
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting,Disabled,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,827
+registro,HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting,Disabled,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,828
+registro,HKLM\Software\Microsoft\Windows\Windows Error Reporting\Consent,DefaultConsent,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,830
+registro,HKLM\Software\Microsoft\Windows\Windows Error Reporting\Consent,DefaultOverrideBehavior,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,831
+registro,HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting,DontSendAdditionalData,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,833
+registro,HKLM\Software\Microsoft\Windows\Windows Error Reporting,LoggingDisabled,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,835
+tarefa,Microsoft\Windows\ErrorDetails\EnableErrorDetailsUpdate,,desativar,desativar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,836
+tarefa,Microsoft\Windows\Windows Error Reporting\QueueReporting,,desativar,desativar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,837
+serviço,WerSvc,,parar,parar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,839
+serviço,WerSvc,,desativado,modo,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,840
+serviço,wercplsupport,,parar,parar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,841
+serviço,wercplsupport,,desativado,modo,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,842
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisableSettingSync,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,844
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisableSettingSyncUserOverride,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,845
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisableSyncOnPaidNetwork,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,846
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync,SyncPolicy,5,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,847
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisableApplicationSettingSync,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,849
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisableApplicationSettingSyncUserOverride,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,850
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisableAppSyncSettingSync,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,852
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisableAppSyncSettingSyncUserOverride,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,853
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisableAppSyncSettingSync,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,855
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisableAppSyncSettingSyncUserOverride,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,856
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisableDesktopThemeSettingSync,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,858
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisableDesktopThemeSettingSyncUserOverride,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,859
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisablePersonalizationSettingSync,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,861
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisablePersonalizationSettingSyncUserOverride,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,862
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisableStartLayoutSettingSync,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,864
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisableStartLayoutSettingSyncUserOverride,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,865
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisableWebBrowserSettingSync,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,867
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisableWebBrowserSettingSyncUserOverride,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,868
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisableWindowsSettingSync,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,870
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisableWindowsSettingSyncUserOverride,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,871
+serviço,wisvc,,parar,parar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,873
+serviço,wisvc,,desativado,modo,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,874
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\PreviewBuilds,EnableExperimentation,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,876
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\PreviewBuilds,EnableConfigFlighting,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,877
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\System\AllowExperimentation,value,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,878
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\PreviewBuilds,AllowBuildPreview,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,880
+registro,HKLM\SOFTWARE\Microsoft\WindowsSelfHost\UI\Visibility,HideInsiderPage,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,882
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo,Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,884
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AdvertisingInfo,DisabledByGroupPolicy,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,885
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableSoftLanding,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,887
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableWindowsSpotlightFeatures,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,888
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableWindowsConsumerFeatures,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,889
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338389Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,891
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-310093Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,892
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338393Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,893
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-353694Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,894
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-353696Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,895
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowCortana,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,897
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Experience\AllowCortana,value,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,898
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Search,CortanaEnabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,899
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Search,CortanaEnabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,900
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Search,CanCortanaBeEnabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,901
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\Search,BingSearchEnabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,902
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowCloudSearch,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,903
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowCortana,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,904
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowCortanaAboveLock,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,905
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowSearchToUseLocation,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,906
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,ConnectedSearchUseWeb,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,907
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,CortanaConsent,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,908
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,DisableWebSearch,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,910
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,BingSearchEnabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,911
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,ConnectedSearchUseWeb,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,913
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowIndexingEncryptedStoresOrItems,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,915
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowSearchToUseLocation,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,917
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AlwaysUseAutoLangDetection,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,919
+registro,HKCU\Software\Microsoft\Personalization\Settings,AcceptedPrivacyPolicy,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,921
+registro,HKCU\Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,923
+registro,HKCU\Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy,HasAccepted,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,924
+registro,HKCU\Software\Policies\Microsoft\InputPersonalization,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,926
+registro,HKLM\SOFTWARE\Policies\Microsoft\InputPersonalization,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,927
+registro,HKCU\SOFTWARE\Policies\Microsoft\InputPersonalization,RestrictImplicitInkCollection,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,928
+registro,HKLM\SOFTWARE\Policies\Microsoft\InputPersonalization,RestrictImplicitInkCollection,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,929
+registro,HKCU\SOFTWARE\Policies\Microsoft\InputPersonalization,RestrictImplicitTextCollection,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,930
+registro,HKLM\SOFTWARE\Policies\Microsoft\InputPersonalization,RestrictImplicitTextCollection,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,931
+registro,HKCU\Software\Policies\Microsoft\Windows\HandwritingErrorReports,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,932
+registro,HKLM\Software\Policies\Microsoft\Windows\HandwritingErrorReports,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,933
+registro,HKCU\Software\Policies\Microsoft\Windows\HandwritingErrorReports,PreventHandwritingErrorReports,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,934
+registro,HKLM\Software\Policies\Microsoft\Windows\HandwritingErrorReports,PreventHandwritingErrorReports,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,935
+registro,HKCU\Software\Policies\Microsoft\Windows\TabletPC,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,936
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\TabletPC,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,937
+registro,HKCU\SOFTWARE\Policies\Microsoft\Windows\TabletPC,PreventHandwritingDataSharing,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,938
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\TabletPC,PreventHandwritingDataSharing,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,939
+registro,HKLM\SOFTWARE\Policies\Microsoft\InputPersonalization,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,940
+registro,HKCU\SOFTWARE\Microsoft\InputPersonalization\TrainedDataStore,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,941
+registro,HKLM\SOFTWARE\Policies\Microsoft\InputPersonalization,AllowInputPersonalization,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,942
+registro,HKCU\Software\Microsoft\InputPersonalization\TrainedDataStore,HarvestContacts,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,943
+registro,HKCU\Software\Microsoft\Siuf\Rules,NumberOfSIUFInPeriod,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,945
+registro,HKCU\Software\Microsoft\Siuf\Rules,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,946
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection,DoNotShowFeedbackNotifications,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,947
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,DoNotShowFeedbackNotifications,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,948
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\WiFi\AllowWiFiHotSpotReporting,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,950
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\WiFi\AllowWiFiHotSpotReporting,value,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,951
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\WiFi\AllowAutoConnectToWiFiSenseHotspots,value,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,952
+registro,HKLM\SOFTWARE\Microsoft\WcmSvc\wifinetworkmanager\config,AutoConnectAllowedOEM,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,953
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,Start_TrackProgs,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,955
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,EnableActivityFeed,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,957
+registro,HKLM\SOFTWARE\Microsoft\Input\TIPC,Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,959
+registro,HKCU\Software\Microsoft\Input\TIPC,Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,960
+registro,HKLM\SOFTWARE\Policies\Microsoft\WMDRM,DisableOnline,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,962
+registro,HKCU\System\GameConfigStore,GameDVR_Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,964
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR,AllowGameDVR,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,965
+registro,HKLM\Software\Policies\Microsoft\Windows\Maps,AllowUntriggeredNetworkTrafficOnSettingsPage,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,967
+registro,HKLM\Software\Policies\Microsoft\Windows\Maps,AutoDownloadAndUpdateMapData,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,968
+registro,HKCU\Control Panel\International\User Profile,HttpAcceptLanguageOptOut,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,970
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat,DisableInventory,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,972
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Reporting,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,974
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Reporting,DisableGenericRePorts,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,975
+registro,HKLM\SOFTWARE\Policies\Microsoft\MRT,DontReportInfectionInformation,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,977
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet,LocalSettingOverrideSpynetReporting,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,979
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet,SpynetReporting,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,981
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet,SubmitSamplesConsent,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,983
+registro,HKCU\Software\Policies\Microsoft\MicrosoftEdge\Main,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,985
+registro,HKCU\Software\Policies\Microsoft\MicrosoftEdge\Main,PreventLiveTileDataCollection,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,986
+registro,HKCU\Software\Policies\Microsoft\Windows\EdgeUI,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,988
+registro,HKCU\Software\Policies\Microsoft\Windows\EdgeUI,DisableMFUTracking,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,989
+registro,HKCU\Software\Policies\Microsoft\Windows\EdgeUI,DisableRecentApps,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,991
+registro,HKCU\Software\Policies\Microsoft\Windows\EdgeUI,TurnOffBackstack,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,993
+registro,HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\SearchScopes,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,995
+registro,HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\SearchScopes,ShowSearchSuggestionsGlobal,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,996
+registro,HKCU\Software\Policies\Microsoft\Internet Explorer\Geolocation,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,998
+registro,HKCU\Software\Policies\Microsoft\Internet Explorer\Geolocation,PolicyDisableGeolocation,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,999
+registro,HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\Safety\PrivacIE,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1001
+registro,HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\Safety\PrivacIE,DisableLogging,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1002
+registro,HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\SQM,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1004
+registro,HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\SQM,DisableCustomerImprovementProgram,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1005
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\Internet Settings,CallLegacyWCMPolicies,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1007
+registro,HKCU\SOFTWARE\Microsoft\MediaPlayer\Preferences,UsageTracking,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1009
+registro,HKCU\Software\Policies\Microsoft\WindowsMediaPlayer,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1011
+registro,HKCU\Software\Policies\Microsoft\WindowsMediaPlayer,PreventCDDVDMetadataRetrieval,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1012
+registro,HKCU\Software\Policies\Microsoft\WindowsMediaPlayer,PreventMusicFileMetadataRetrieval,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1013
+registro,HKCU\Software\Policies\Microsoft\WindowsMediaPlayer,PreventRadioPresetsRetrieval,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1014
+registro,HKLM\SOFTWARE\Policies\Microsoft\WMDRM,DisableOnline,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1015
+serviço,WMPNetworkSvc,,parar,parar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1017
+serviço,WMPNetworkSvc,,desativado,modo,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1018
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Personalization,NoLockScreenCamera,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1020
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Remote Assistance,fAllowToGetHelp,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1022
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Remote Assistance,fAllowFullControl,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1023
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer,NoDriveTypeAutoRun,255,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1025
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer,NoAutorun,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1026
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer,NoAutoplayfornonVolume,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1027
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Installer,AlwaysInstallElevated,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1029
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Lsa,LmCompatibilityLevel,5,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1031
+registro,HKLM\Software\Policies\Microsoft\Windows\WCN\UI,DisableWcnUi,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1033
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WCN\Registrars,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1034
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WCN\Registrars,DisableFlashConfigRegistrar,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1035
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WCN\Registrars,DisableInBand802DOT11Registrar,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1036
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WCN\Registrars,DisableUPnPRegistrar,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1037
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WCN\Registrars,DisableWPDRegistrar,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1038
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WCN\Registrars,EnableRegistrars,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1039
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer,AllowOnlineTips,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1041
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer,NoInternetOpenWith,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1043
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer,NoOnlinePrintsWizard,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1045
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer,NoPublishingWizard,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1047
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer,NoWebServices,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1049
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer,NoRecentDocsHistory,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1051
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1053
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer,ClearRecentDocsOnExit,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1054
+registro,HKLM\Software\Policies\Microsoft\Windows\System,DisableLockScreenAppNotifications,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1056
+registro,HKCU\Software\Policies\Microsoft\Windows\CurrentVersion\PushNotifications,NoTileApplicationNotification,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1058
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer,NoUseStoreOpenWith,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1060
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer,ShowRecent,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1062
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Explorer\HomeFolderDesktop\NameSpace\DelegateFolders\{3134ef9c-6b18-4996-ad04-ed5912e00eb5},,⟨remover chave⟩,remover chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1063
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\HomeFolderDesktop\NameSpace\DelegateFolders\{3134ef9c-6b18-4996-ad04-ed5912e00eb5},,⟨remover chave⟩,remover chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1064
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,ShowSyncProviderNotifications,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1066
+registro,HKLM\SOFTWARE\Microsoft\OEM\Device\Capture,NoPhysicalCameraLED,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1068
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Reporting,DisableGenericRePorts,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1071
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet,LocalSettingOverrideSpynetReporting,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1072
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet,SpynetReporting,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1073
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet,SubmitSamplesConsent,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1074
+registro,HKLM\SOFTWARE\Policies\Microsoft\MRT,DontReportInfectionInformation,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1075
+arquivo,C:\\Windows\\ServiceProfiles\\NetworkService\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\OneDrive.lnk,,apagar,apagar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1078
+execução de programa,C:\\Windows\\System32\\Reg.exe Load HKLM\\Temp C:\\Users\\Default\\NTUSER.DAT,,reg,reg,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1079
+registro,HKLM\SOFTWARE\Software\Microsoft\Windows\CurrentVersion\Run,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1080
+execução de programa,C:\\Windows\\System32\\Reg.exe Unload HKLM\\Temp,,reg,reg,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1081
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowCortana,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1084
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowSearchToUseLocation,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1085
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,DisableWebSearch,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1086
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,ConnectedSearchUseWeb,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1087
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Device Metadata,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1090
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Device Metadata,PreventDeviceMetadataFromNetwork,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1091
+registro,HKLM\SOFTWARE\Policies\Microsoft\FindMyDevice,AllowFindMyDevice,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1094
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,EnableFontProviders,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1097
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\PreviewBuilds,AllowBuildPreview,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1100
+registro,HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\PhishingFilter,EnabledV9,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1102
+registro,HKLM\Software\Policies\Microsoft\Internet Explorer\Geolocation,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1103
+registro,HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\Geolocation,PolicyDisableGeolocation,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1104
+registro,HKLM\Software\Policies\Microsoft\Windows\CurrentVersion\Explorer\AutoComplete,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1105
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\Explorer\AutoComplete,AutoSuggest,no,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1106
+registro,HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer,AllowServicePoweredQSA,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1107
+registro,HKLM\Software\Policies\Microsoft\Internet Explorer\Suggested Sites,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1108
+registro,HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\Suggested Sites,Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1109
+registro,HKLM\Software\Policies\Microsoft\Internet Explorer\FlipAhead,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1110
+registro,HKLM\Software\Policies\Microsoft\Internet Explorer\FlipAhead,Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1111
+registro,HKLM\Software\Policies\Microsoft\Internet Explorer\Feeds,BackgroundSyncStatus,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1112
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer,AllowOnlineTips,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1113
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\PushNotifications,NoCloudApplicationNotification,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1119
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Mail,ManualLaunchAllowed,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1122
+registro,HKLM\Software\Policies\Microsoft\Windows\Maps,AutoDownloadAndUpdateMapData,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1128
+registro,HKLM\Software\Policies\Microsoft\Windows\Maps,AllowUntriggeredNetworkTrafficOnSettingsPage,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1129
+registro,HKLM\SOFTWARE\Policies\Microsoft\SystemCertificates\AuthRoot,DisableRootAutoUpdate,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1137
+registro,HKCU\Control Panel\International\User Profile,HttpAcceptLanguageOptOut,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1140
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,Start_TrackProgs,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1143
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AdvertisingInfo,Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1146
+registro,HKLM\Software\Policies\Microsoft\Windows\AdvertisingInfo,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1147
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AdvertisingInfo,DisabledByGroupPolicy,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1148
+registro,HKCU\Control Panel\International\User Profile,HttpAcceptLanguageOptOut,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1151
+registro,HKLM\Software\Policies\Microsoft\Windows\System,EnableCdp,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1154
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy,LetAppsAccessLocation,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1157
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors,DisableLocation,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1158
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,DoNotShowFeedbackNotifications,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1161
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,AllowTelemetry,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1164
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableWindowsConsumerFeatures,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1167
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableTailoredExperiencesWithDiagnosticData,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1168
+registro,HKCU\Software\Policies\Microsoft\Windows\CloudContent,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1169
+registro,HKCU\Software\Policies\Microsoft\Windows\CloudContent,DisableTailoredExperiencesWithDiagnosticData,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1170
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy,LetAppsRunInBackground,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1173
+registro,HKLM\Software\Policies\Microsoft\Windows NT\CurrentVersion\Software Protection Platform,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1177
+registro,HKLM\Software\Policies\Microsoft\Windows NT\CurrentVersion\Software Protection Platform,NoGenTicket,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1178
+registro,HKLM\Software\Policies\Microsoft\Windows NT\CurrentVersion\Software Protection Platform,NoAcquireGT,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1179
+registro,HKCU\Software\Microsoft\Messaging,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1182
+registro,HKCU\Software\Microsoft\Messaging,CloudServiceSyncEnabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1183
+registro,HKLM\Software\Microsoft\Messaging,CloudServiceSyncEnabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1184
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisableSettingSync,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1185
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisableSettingSyncUserOverride,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1186
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization,DODownloadMode,99,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1193
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userAccountInformation,Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1195
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appointments,Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1197
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\phoneCallHistory,Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1199
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\contacts,Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1201
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appDiagnostics,Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1203
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\documentsLibrary,Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1205
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\email,Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1207
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\broadFileSystemAccess,Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1209
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location,Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1211
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\chat,Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1213
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\activity,Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1215
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userNotificationListener,Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1217
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\bluetooth,Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1219
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\bluetoothSync,Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1220
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\phoneCall,Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1222
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\picturesLibrary,Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1224
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\radios,Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1226
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userDataTasks,Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1228
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\videosLibrary,Value,DENY,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1230
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,Start_TrackProgs,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1234
+registro,HKLM\Software\Policies\Microsoft\Windows\Windows Search,BingSearchEnabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1238
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowCortana,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1241
+registro,HKLM\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\FirewallRules,,⟨criar chave⟩,criar chave,aplicar,,,,,,"se $privacy -eq $true > se !(Test-Path ""HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\FirewallRules"")",sos-optimize-windows.ps1,1243
+registro,HKLM\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\FirewallRules,{2765E0F4-2918-4A46-B9C9-43CDD8FCBA2B},BlockCortana|Action=Block|Active=TRUE|Dir=Out|App=C:\windows\systemapps\microsoft.windows.cortana_cw5n1h2txyewy\searchui.exe|Name=Search and Cortana application|AppPkgId=S-1-15-2-1861897761-1695161497-2927542615-642690995-327840285-2659745135-2630312742|,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1245
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\CabinetState,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1248
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\CabinetState,FullPath,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1249
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,FileExplorerInTouchImprovement,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1252
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1255
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,AllowTelemetry,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1256
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,,⟨criar chave⟩,criar chave,aplicar,,,,,,"se $privacy -eq $true > se !(Test-Path ""HKLM:\Software\Policies\Microsoft\Edge"")",sos-optimize-windows.ps1,1263
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,BackgroundModeEnabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1265
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,,⟨criar chave⟩,criar chave,aplicar,,,,,,"se $privacy -eq $true > se !(Test-Path ""HKLM:\Software\Policies\Microsoft\Edge"")",sos-optimize-windows.ps1,1270
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,SyncDisabled,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1272
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,,⟨criar chave⟩,criar chave,aplicar,,,,,,"se $privacy -eq $true > se !(Test-Path ""HKLM:\Software\Policies\Microsoft\Edge"")",sos-optimize-windows.ps1,1278
+registro,HKLM\Software\Policies\Microsoft\Edge,AutofillCreditCardEnabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1280
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR,,⟨criar chave⟩,criar chave,aplicar,,,,,,"se $privacy -eq $true > se !(Test-Path ""HKLM:\Software\Policies\Microsoft\Windows\GameDVR"")",sos-optimize-windows.ps1,1286
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR,AllowGameDVR,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1288
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,ContentDeliveryAllowed,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1292
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,OemPreInstalledAppsEnabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1293
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,PreInstalledAppsEnabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1294
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,PreInstalledAppsEverEnabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1295
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SilentInstalledAppsEnabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1296
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338387Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1297
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338388Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1298
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338389Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1299
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-353698Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1300
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SystemPaneSuggestionsEnabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1301
+registro,HKLM\Software\Policies\Microsoft\Windows\CloudContent,,⟨criar chave⟩,criar chave,aplicar,,,,,,"se $privacy -eq $true > se !(Test-Path ""HKLM:\Software\Policies\Microsoft\Windows\CloudContent"")",sos-optimize-windows.ps1,1303
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableWindowsConsumerFeatures,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1305
+registro,HKCU\Software\Microsoft\Clipboard,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1309
+registro,HKCU\Software\Microsoft\Clipboard,EnableClipboardHistory,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1310
+registro,HKLM\Software\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\CompatTelRunner.exe,,⟨criar chave⟩,criar chave,aplicar,,,,,,"se $privacy -eq $true > se !(Test-Path ""HKLM:\Software\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\CompatTelRunner.exe"")",sos-optimize-windows.ps1,1316
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\CompatTelRunner.exe,Debugger,%windir%\System32\taskkill.exe,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1318
+tarefa,"Microsoft\Windows\Customer Experience Improvement Program\⟨Get-ScheduledTask -TaskPath ""\Microsoft\Windows\Customer Experience Improvement Program\""⟩",,desativar,desativar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1322
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location,,⟨criar chave⟩,criar chave,aplicar,,,,,,"se $privacy -eq $true > se !(Test-Path ""HKLM:\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location"")",sos-optimize-windows.ps1,1327
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location,Value,Deny,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1329
+registro,HKLM\Software\Policies\Microsoft\Windows,DataCollection,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1333
+serviço,DiagTrack,,desativado,modo,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1335
+serviço,DiagTrack,,parar,parar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1336
+serviço,DiagTrack,,desativado,modo,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1337
+registro,HKLM\SYSTEM\CurrentControlSet\Services\dmwappushsvc,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1339
+serviço,dmwappushsvc,,desativado,modo,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1340
+serviço,dmwappushservice,,parar,parar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1341
+serviço,dmwappushservice,,desativado,modo,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1342
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,EnableActivityFeed,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1345
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableSoftLanding,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1348
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableWindowsSpotlightFeatures,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1349
+registro,HKLM\Software\Policies\Microsoft\Windows\CloudContent,DisableWindowsConsumerFeature,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1350
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,DoNotShowFeedbackNotifications,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1351
+registro,HKCU\Software\Microsoft\Siuf\Rules,PeriodInNanoSeconds,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1356
+registro,HKCU\Software\Microsoft\Siuf\Rules,NumberOfSIUFInPeriod,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1357
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy,TailoredExperiencesWithDiagnosticDataEnabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1360
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo,Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1364
+registro,HKLM\SOFTWARE\Policies\Microsoft\InputPersonalization,AllowInputPersonalization,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1367
+registro,HKLM\SOFTWARE\Policies\Microsoft\InputPersonalization,RestrictImplicitInkCollection,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1368
+registro,HKLM\SOFTWARE\Policies\Microsoft\InputPersonalization,RestrictImplicitTextCollection,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1369
+registro,HKLM\Software\Policies\Microsoft\Windows\HandwritingErrorReports,PreventHandwritingErrorReports,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1370
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\TabletPC,PreventHandwritingDataSharing,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1371
+registro,HKLM\Software\Policies\Microsoft\Windows\CredUI,,⟨criar chave⟩,criar chave,aplicar,,,,,,"se $privacy -eq $true > se !(Test-Path ""HKLM:\Software\Policies\Microsoft\Windows\CredUI"")",sos-optimize-windows.ps1,1376
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CredUI,DisablePasswordReveal,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1378
+registro,HKLM\Software\Policies\Microsoft\WMDRM,,⟨criar chave⟩,criar chave,aplicar,,,,,,"se $privacy -eq $true > se !(Test-Path ""HKLM:\Software\Policies\Microsoft\WMDRM"")",sos-optimize-windows.ps1,1384
+registro,HKLM\SOFTWARE\Policies\Microsoft\WMDRM,DisableOnline,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1386
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,NoAutoUpdate,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1390
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,AUOptions,2,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1391
+registro,HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU,ScheduledInstallDay,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1392
+registro,HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU,ScheduledInstallTime,3,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1393
+registro,HKLM\Software\Policies\Microsoft\Windows\DeliveryOptimization,,⟨criar chave⟩,criar chave,aplicar,,,,,,"se $privacy -eq $true > se !(Test-Path ""HKLM:\Software\Policies\Microsoft\Windows\DeliveryOptimization"")",sos-optimize-windows.ps1,1405
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization,DODownloadMode,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1407
+sistema (PowerShell),"{""enablewebresultssetting"": false}",,set-windowssearchsetting,set-windowssearchsetting,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1411
+registro,HKCU\Control Panel\International\User Profile,HttpAcceptLanguageOptOut,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1415
+registro,HKCU\Printers\Defaults,,⟨criar chave⟩,criar chave,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1418
+registro,HKCU\Printers\Defaults,NetID,{00000000-0000-0000-0000-000000000000},definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1419
+registro,HKCU\Software\Microsoft\Input\TIPC,Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1422
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo,Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1425
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\AppHost,EnableWebContentEvaluation,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1427
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\SettingSync,BackupPolicy,60,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1431
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\SettingSync,DeviceMetadataUploaded,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1432
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\SettingSync,PriorLogons,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1433
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Language,Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1448
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Credentials,Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1448
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Accessibility,Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1448
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\BrowserSettings,Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1448
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Personalization,Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1448
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Windows,Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1448
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\AppSync,Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1448
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\DesktopTheme,Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1448
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\PackageState,Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1448
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\StartLayout,Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1448
+registro,HKCU\Software\Microsoft\Personalization\Settings,AcceptedPrivacyPolicy,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1455
+registro,HKCU\Software\Microsoft\InputPersonalization\TrainedDataStore,HarvestContacts,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1460
+registro,HKCU\Software\Microsoft\InputPersonalization,RestrictImplicitInkCollection,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1465
+registro,HKCU\Software\Microsoft\InputPersonalization,RestrictImplicitTextCollection,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1466
+registro,HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppContainer\Storage\microsoft.microsoftedge_8wekyb3d8bbwe\MicrosoftEdge\Main,DoNotTrack,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1470
+registro,HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppContainer\Storage\microsoft.microsoftedge_8wekyb3d8bbwe\MicrosoftEdge\User\Default\SearchScopes,ShowSearchSuggestionsGlobal,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1472
+registro,HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppContainer\Storage\microsoft.microsoftedge_8wekyb3d8bbwe\MicrosoftEdge\FlipAhead,FPEnabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1474
+registro,HKCU\SOFTWARE\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppContainer\Storage\microsoft.microsoftedge_8wekyb3d8bbwe\MicrosoftEdge\PhishingFilter,EnabledV9,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1476
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications\⟨$key.PSChildName⟩,Disabled,1,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1480
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\LooselyCoupled,Type,LooselyCoupled,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1485
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\LooselyCoupled,Value,Deny,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1486
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\LooselyCoupled,InitialAppValue,Unspecified,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1487
+registro,HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Sensor\Permissions\{BFA794E4-F964-4FDB-90F6-51056BFE4B44},SensorPermissionState,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1491
+registro,HKLM\SOFTWARE\Microsoft\Windows Defender\Spynet,SpyNetReporting,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1495
+registro,HKLM\SOFTWARE\Microsoft\Windows Defender\Spynet,SubmitSamplesConsent,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1496
+registro,HKLM\Software\Microsoft\WcmSvc\wifinetworkmanager\features\⟨$user.Translate([System.Security.Principal.SecurityIdentifier]).value⟩,FeatureStates,828,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1502
+registro,HKLM\Software\Microsoft\WcmSvc\wifinetworkmanager\features,WiFiSenseCredShared,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1503
+registro,HKLM\SOFTWARE\Microsoft\WcmSvc\wifinetworkmanager\features,WiFiSenseOpen,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1504
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AdvertisingInfo,Enabled,0,definir,aplicar,,,,,,se $privacy -eq $true > se Test-Path $Advertising,sos-optimize-windows.ps1,1513
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowCortana,0,definir,aplicar,,,,,,se $privacy -eq $true > se Test-Path $Search,sos-optimize-windows.ps1,1520
+registro,HKCU\Software\Microsoft\Siuf\Rules\PeriodInNanoSeconds,PeriodInNanoSeconds,0,definir,aplicar,,,,,,se $privacy -eq $true > se !(Test-Path $Period3),sos-optimize-windows.ps1,1532
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableWindowsConsumerFeatures,1,definir,aplicar,,,,,,se $privacy -eq $true > se !(Test-Path $registryPath),sos-optimize-windows.ps1,1540
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Holographic,FirstRunSucceeded,0,definir,aplicar,,,,,,se $privacy -eq $true > se Test-Path $Holo,sos-optimize-windows.ps1,1546
+registro,HKCU\Software\Policies\Microsoft\Windows\CurrentVersion\PushNotifications,NoTileApplicationNotification,1,definir,aplicar,,,,,,se $privacy -eq $true > se !(Test-Path $Live),sos-optimize-windows.ps1,1554
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection,AllowTelemetry,0,definir,aplicar,,,,,,se $privacy -eq $true > se Test-Path $DataCollection,sos-optimize-windows.ps1,1561
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\People,PeopleBand,0,definir,aplicar,,,,,,se $privacy -eq $true > se Test-Path $People,sos-optimize-windows.ps1,1568
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SystemPaneSuggestionsEnabled,0,definir,aplicar,,,,,,se $privacy -eq $true > se Test-Path $Suggestions,sos-optimize-windows.ps1,1575
+processo,explorer.exe,,encerrar,encerrar,aplicar,,,,,,se $privacy -eq $true > se Test-Path $CloudStore,sos-optimize-windows.ps1,1582
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CloudStore,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $privacy -eq $true > se Test-Path $CloudStore,sos-optimize-windows.ps1,1583
+execução de programa,explorer.exe,,explorer,explorer,aplicar,,,,,,se $privacy -eq $true > se Test-Path $CloudStore,sos-optimize-windows.ps1,1584
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SystemPaneSuggestionsEnabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1589
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,PreInstalledAppsEnabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1590
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,OemPreInstalledAppsEnabled,0,definir,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1591
+tarefa,Consolidator,,desativar,desativar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1598
+tarefa,UsbCeip,,desativar,desativar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1599
+tarefa,DmClient,,desativar,desativar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1600
+tarefa,DmClientOnScenarioDownload,,desativar,desativar,aplicar,,,,,,se $privacy -eq $true,sos-optimize-windows.ps1,1601
+arquivo,c:\,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1616
+arquivo,%ProgramData%\Microsoft\Windows\RetailDemo\*,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1619
+arquivo,%SystemRoot%\Temp\*,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1622
+arquivo,%ProgramData%\Microsoft\Windows\WER\Temp\*,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1625
+arquivo,%ProgramData%\Microsoft\Windows\WER\ReportArchive\*,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1626
+arquivo,%ProgramData%\Microsoft\Windows\WER\ReportQueue\*,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1627
+arquivo,%temp%\*,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1630
+sistema (PowerShell),{},,clear-recyclebin,clear-recyclebin,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1633
+conta,defaultuser0 /delete,,net user,net user,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1642
+arquivo,%LOCALAPPDATA%\Microsoft\Windows\Explorer\*.db,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1644
+arquivo,%LOCALAPPDATA%\Temp\*,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1646
+arquivo,%SystemRoot%\Temp,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1647
+arquivo,%TEMP%,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1648
+permissão de arquivo,/f %ProgramData%\Microsoft\Diagnosis\ETLLogs\AutoLogger\AutoLogger-Diagtrack-Listener.etl /r -Value y,,takeown,takeown,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1650
+permissão de arquivo,%ProgramData%\Microsoft\Diagnosis\ETLLogs\AutoLogger\AutoLogger-Diagtrack-Listener.etl,,/grant administrators:F /t,icacls,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1651
+arquivo,%SYSTEMROOT%\DtcInstall.log,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1655
+arquivo,%SYSTEMROOT%\comsetup.log,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1657
+arquivo,%SYSTEMROOT%\PFRO.log,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1659
+arquivo,%SYSTEMROOT%\setupact.log,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1661
+arquivo,%SYSTEMROOT%\setuperr.log,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1662
+arquivo,%SYSTEMROOT%\setupapi.log,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1664
+arquivo,%SystemRoot%\Panther\*,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1665
+arquivo,%SYSTEMROOT%\inf\setupapi.app.log,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1666
+arquivo,%SYSTEMROOT%\inf\setupapi.dev.log,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1667
+arquivo,%SYSTEMROOT%\inf\setupapi.offline.log,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1668
+arquivo,%SYSTEMROOT%\Performance\WinSAT\winsat.log,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1670
+arquivo,%SYSTEMROOT%\debug\PASSWD.LOG,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1672
+arquivo,%LOCALAPPDATA%\Microsoft\Windows\WebCache\*.*,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1674
+arquivo,%SystemRoot%\ServiceProfiles\LocalService\AppData\Local\Temp\*.*,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1676
+arquivo,%SystemRoot%\Logs\CBS\CBS.log,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1678
+arquivo,%SystemRoot%\Logs\DISM\DISM.log,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1679
+arquivo,%SystemRoot%\Logs\SIH\*,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1681
+arquivo,%LOCALAPPDATA%\Microsoft\CLR_v4.0\UsageTraces\*,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1683
+arquivo,%LOCALAPPDATA%\Microsoft\CLR_v4.0_32\UsageTraces\*,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1684
+arquivo,%SystemRoot%\Logs\NetSetup\*,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1686
+arquivo,%SystemRoot%\System32\LogFiles\setupcln\*,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1688
+arquivo,%SystemRoot%\Temp\CBS\*,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1690
+permissão de arquivo,/f %SystemRoot%\Logs\waasmedic /r -Value y,,takeown,takeown,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1692
+permissão de arquivo,%SystemRoot%\Logs\waasmedic,,/grant administrators:F /t,icacls,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1693
+arquivo,%SystemRoot%\Logs\waasmedic,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1694
+arquivo,%SYSTEMROOT%\System32\catroot2\dberr.txt,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1696
+arquivo,%SYSTEMROOT%\System32\catroot2.log,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1697
+arquivo,%SYSTEMROOT%\System32\catroot2.jrs,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1698
+arquivo,%SYSTEMROOT%\System32\catroot2.edb,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1699
+arquivo,%SYSTEMROOT%\System32\catroot2.chk,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1700
+arquivo,%SystemRoot%\Logs\SIH\*,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1702
+arquivo,%SystemRoot%\Traces\WindowsUpdate\*,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1704
+arquivo,%LOCALAPPDATA%\Microsoft\Windows\INetCache\IE\*,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1706
+registro,HKCU\SOFTWARE\Microsoft\Internet Explorer\TypedURLs,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1707
+registro,HKCU\SOFTWARE\Microsoft\Internet Explorer\TypedURLsTime,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1708
+arquivo,%LOCALAPPDATA%\Microsoft\Internet Explorer,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1709
+arquivo,%APPDATA%\Microsoft\Windows\Cookies,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1710
+arquivo,%USERPROFILE%\Cookies,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1711
+arquivo,%USERPROFILE%\Local Settings\Traces,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1712
+arquivo,%LOCALAPPDATA%\Temporary Internet Files,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1713
+arquivo,%LOCALAPPDATA%\Microsoft\Windows\Temporary Internet Files,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1714
+arquivo,%LOCALAPPDATA%\Microsoft\Windows\INetCookies\PrivacIE,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1715
+arquivo,%LOCALAPPDATA%\Microsoft\Feeds Cache,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1716
+arquivo,%LOCALAPPDATA%\Microsoft\InternetExplorer\DOMStore,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1717
+arquivo,%LOCALAPPDATA%\Google\Software Reporter Tool\*.log,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1719
+arquivo,%USERPROFILE%\Local Settings\Application Data\Google\Chrome\User Data,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1720
+arquivo,%LOCALAPPDATA%\Google\Chrome\User Data,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1721
+arquivo,%LOCALAPPDATA%\Google\CrashReports\,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1722
+arquivo,%LOCALAPPDATA%\Google\Chrome\User Data\Crashpad\reports\,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1723
+arquivo,%USERPROFILE%\AppData\Local\Opera\Opera,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1725
+arquivo,%APPDATA%\Opera\Opera,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1726
+arquivo,%USERPROFILE%\Local Settings\Application Data\Opera\Opera,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1727
+arquivo,%USERPROFILE%\AppData\Local\Apple Computer\Safari\Traces,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1729
+arquivo,%APPDATA%\Apple Computer\Safari,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1730
+arquivo,%USERPROFILE%\AppData\Local\Apple Computer\Safari\Cache.db,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1731
+arquivo,%USERPROFILE%\AppData\Local\Apple Computer\Safari\WebpageIcons.db,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1732
+arquivo,%USERPROFILE%\Local Settings\Application Data\Apple Computer\Safari\Traces,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1733
+arquivo,%USERPROFILE%\Local Settings\Application Data\Apple Computer\Safari\Cache.db,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1734
+arquivo,%USERPROFILE%\Local Settings\Application Data\Safari\WebpageIcons.db,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1735
+arquivo,%APPDATA%\Listary\UserData,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1737
+arquivo,%APPDATA%\Sun\Java\Deployment\cache,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1739
+arquivo,%APPDATA%\Macromedia\Flash Player,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1741
+arquivo,%ProgramFiles,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1743
+arquivo,%ProgramFiles,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1744
+arquivo,%ProgramFiles,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1745
+arquivo,%APPDATA%\vstelemetry,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1747
+arquivo,%LOCALAPPDATA%\Microsoft\VSApplicationInsights,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1748
+arquivo,%PROGRAMDATA%\Microsoft\VSApplicationInsights,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1749
+arquivo,%TEMP%\Microsoft\VSApplicationInsights,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1750
+arquivo,%TEMP%\VSFaultInfo,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1751
+arquivo,%TEMP%\VSFeedbackPerfWatsonData,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1752
+arquivo,%TEMP%\VSFeedbackVSRTCLogs,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1753
+arquivo,%TEMP%\VSRemoteControl,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1754
+arquivo,%TEMP%\VSTelem,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1755
+arquivo,%TEMP%\VSTelem.Out,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1756
+arquivo,%USERPROFILE%\.dotnet\TelemetryStorageService,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1758
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Applets\Regedit,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1760
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Applets\Regedit,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1761
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Applets\Regedit\Favorites,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1763
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Applets\Regedit\Favorites,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1764
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1766
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRULegacy,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1767
+registro,HKCU\Software\Adobe\MediaBrowser\MRU,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1769
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Applets\Paint\Recent File List,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1771
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Applets\Paint\Recent File List,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1772
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Applets\Wordpad\Recent File List,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1774
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Map Network Drive MRU,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1776
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Map Network Drive MRU,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1777
+registro,HKCU\Software\Microsoft\Search Assistant\ACMru,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1779
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1781
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1782
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\OpenSaveMRU,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1783
+registro,HKCU\Software\Microsoft\MediaPlayer\Player\RecentFileList,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1785
+registro,HKCU\Software\Microsoft\MediaPlayer\Player\RecentURLList,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1786
+registro,HKLM\SOFTWARE\Microsoft\MediaPlayer\Player\RecentFileList,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1787
+registro,HKLM\SOFTWARE\Microsoft\MediaPlayer\Player\RecentURLList,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1788
+registro,HKCU\Software\Microsoft\Direct3D\MostRecentApplication,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1790
+registro,HKLM\SOFTWARE\Microsoft\Direct3D\MostRecentApplication,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1791
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1793
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\TypedPaths,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1794
+arquivo,%APPDATA%\Microsoft\Windows\Recent\AutomaticDestinations\*,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1796
+arquivo,%APPDATA%\Microsoft\Windows\Recent\CustomDestinations\*,,apagar,apagar,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1798
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Applets\Regedit,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1800
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Applets\Regedit,,⟨remover todos os valores⟩,remover todos os valores,aplicar,,,,,,se $imagecleanup -eq $true,sos-optimize-windows.ps1,1801
+CIM/WMI,"{""arguments"": {""IndexingEnabled"": ""False""}}",,"Get-WmiObject -Class Win32_Volume -Filter ""DriveLetter='⟨cada item de $DriveLetters⟩'""",set-wmiinstance,aplicar,,,,,,"se $diskcompression -eq $true > se -not ([string]::IsNullOrEmpty($Drive)) > se ""$indexing"" -eq $True",sos-optimize-windows.ps1,1820
+programa do Windows,/force,,gpupdate,gpupdate,aplicar,,,,,,,sos-optimize-windows.ps1,1850

@@ -1,0 +1,245 @@
+﻿tipo,chave ou item,valor,dado,ação,sentido,nome no projeto,grupo ou função,padrão do projeto,Windows,original declarado,condição,arquivo,linha
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\EOSNotify,DiscontinueEOS,1,definir,aplicar,disable computer is out of support message,disable computer is out of support message,opção do guia,max_version 9600,,,bin/apply-registry.ps1,12
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,WUServer,,definir,aplicar,disable windows update,disable windows update,opção do guia,,,,bin/apply-registry.ps1,20
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,WUStatusServer,,definir,aplicar,disable windows update,disable windows update,opção do guia,,,,bin/apply-registry.ps1,25
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,UpdateServiceUrlAlternate,,definir,aplicar,disable windows update,disable windows update,opção do guia,,,,bin/apply-registry.ps1,30
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,DisableWindowsUpdateAccess,1,definir,aplicar,disable windows update,disable windows update,opção do guia,,,,bin/apply-registry.ps1,35
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,DisableOSUpgrade,1,definir,aplicar,disable windows update,disable windows update,opção do guia,min_version 9200,,,bin/apply-registry.ps1,40
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,SetDisableUXWUAccess,1,definir,aplicar,disable windows update,disable windows update,opção do guia,min_version 10240,,,bin/apply-registry.ps1,46
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,ExcludeWUDriversInQualityUpdate,1,definir,aplicar,disable windows update + disable driver installation via windows update,disable windows update + disable driver installation via windows update,opção do guia,min_version 10240,,,bin/apply-registry.ps1,52
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,DoNotConnectToWindowsUpdateInternetLocations,1,definir,aplicar,disable windows update,disable windows update,opção do guia,min_version 9600,,,bin/apply-registry.ps1,61
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,TargetReleaseVersion,1,definir,aplicar,disable feature updates,disable feature updates,opção do guia,min_version 17134,,,bin/apply-registry.ps1,67
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,ProductVersion,<dynamic value>,definir,aplicar,disable feature updates,disable feature updates,opção do guia,min_version 19041,,,bin/apply-registry.ps1,73
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,TargetReleaseVersionInfo,<dynamic value>,definir,aplicar,disable feature updates,disable feature updates,opção do guia,min_version 17134,,,bin/apply-registry.ps1,79
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,NoAutoUpdate,1,definir,aplicar,disable windows update + disable automatic windows updates,disable windows update + disable automatic windows updates,opção do guia,,,,bin/apply-registry.ps1,87
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,UseWUServer,1,definir,aplicar,disable windows update,disable windows update,opção do guia,,,,bin/apply-registry.ps1,95
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update,AUOptions,1,definir,aplicar,disable windows update,disable windows update,opção do guia,max_version 9600,,,bin/apply-registry.ps1,103
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update,SetupWizardLaunchTime,⟨remover valor⟩,remover valor,aplicar,disable windows update,disable windows update,opção do guia,max_version 9600,,,bin/apply-registry.ps1,109
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update,AcceleratedInstallRequired,⟨remover valor⟩,remover valor,aplicar,disable windows update,disable windows update,opção do guia,max_version 9600,,,bin/apply-registry.ps1,114
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DriverSearching,SearchOrderConfig,0,definir,aplicar,disable windows update + disable driver installation via windows update,disable windows update + disable driver installation via windows update,opção do guia,,,,bin/apply-registry.ps1,121
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Device Metadata,PreventDeviceMetadataFromNetwork,1,definir,aplicar,disable windows update + disable driver installation via windows update,disable windows update + disable driver installation via windows update,opção do guia,,,,bin/apply-registry.ps1,131
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DriverSearching,SearchOrderConfig,0,definir,aplicar,disable windows update + disable driver installation via windows update,disable windows update + disable driver installation via windows update,opção do guia,,,,bin/apply-registry.ps1,141
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DriverSearching,DontSearchWindowsUpdate,1,definir,aplicar,disable windows update + disable driver installation via windows update,disable windows update + disable driver installation via windows update,opção do guia,,,,bin/apply-registry.ps1,149
+registro,HKLM\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings,ExcludeWUDriversInQualityUpdate,1,definir,aplicar,disable windows update + disable driver installation via windows update,disable windows update + disable driver installation via windows update,opção do guia,,,,bin/apply-registry.ps1,159
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System,DisableAutomaticRestartSignOn,1,definir,aplicar,disable sign-in and lock last interactive user after a restart,disable sign-in and lock last interactive user after a restart,opção do guia,min_version 18362,,,bin/apply-registry.ps1,169
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\Maintenance,MaintenanceDisabled,1,definir,aplicar,disable automatic maintenance,disable automatic maintenance,opção do guia,,,,bin/apply-registry.ps1,177
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments,SaveZoneInformation,1,definir,aplicar,disable windows marking file attachments with information about their zone of origin,disable windows marking file attachments with information about their zone of origin,opção do guia,,,,bin/apply-registry.ps1,184
+registro,HKLM\SOFTWARE\Microsoft\SQMClient\Windows,CEIPEnable,0,definir,aplicar,disable customer experience improvement program,disable customer experience improvement program,opção do guia,,,,bin/apply-registry.ps1,191
+registro,HKLM\SOFTWARE\Policies\Microsoft\SQMClient\Windows,CEIPEnable,0,definir,aplicar,disable customer experience improvement program,disable customer experience improvement program,opção do guia,,,,bin/apply-registry.ps1,198
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\VSCommon\15.0\SQM,OptIn,0,definir,aplicar,disable customer experience improvement program,disable customer experience improvement program,opção do guia,,,,bin/apply-registry.ps1,205
+registro,HKLM\SOFTWARE\Policies\Microsoft\Messenger\Client,CEIP,2,definir,aplicar,disable customer experience improvement program,disable customer experience improvement program,opção do guia,,,,bin/apply-registry.ps1,212
+registro,HKCU\Control Panel\Accessibility\StickyKeys,Flags,506,definir,aplicar,disable sticky keys,disable sticky keys,opção do guia,,,,bin/apply-registry.ps1,219
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender,DisableAntiSpyware,1,definir,aplicar,disable windows defender,disable windows defender,opção do guia,,,,bin/apply-registry.ps1,226
+registro,HKLM\SOFTWARE\Policies\Microsoft\Microsoft Antimalware\Real-Time Protection,DisableScanOnRealtimeEnable,1,definir,aplicar,disable windows defender,disable windows defender,opção do guia,,,,bin/apply-registry.ps1,233
+registro,HKLM\SOFTWARE\Policies\Microsoft\Microsoft Antimalware\Real-Time Protection,DisableOnAccessProtection,1,definir,aplicar,disable windows defender,disable windows defender,opção do guia,,,,bin/apply-registry.ps1,238
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableScanOnRealtimeEnable,1,definir,aplicar,disable windows defender,disable windows defender,opção do guia,,,,bin/apply-registry.ps1,245
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableBehaviorMonitoring,1,definir,aplicar,disable windows defender,disable windows defender,opção do guia,min_version 9200,,,bin/apply-registry.ps1,250
+serviço,WinDefend,,desativado,modo,aplicar,disable windows defender,disable windows defender,opção do guia,,,,bin/apply-registry.ps1,258
+serviço,MsSecCore,,desativado,modo,aplicar,disable windows defender,disable windows defender,opção do guia,min_version 22000,,,bin/apply-registry.ps1,265
+serviço,wscsvc,,desativado,modo,aplicar,disable windows defender,disable windows defender,opção do guia,,,,bin/apply-registry.ps1,273
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Environment,POWERSHELL_TELEMETRY_OPTOUT,1,definir,aplicar,disable telemetry,disable telemetry,opção do guia,,,,bin/apply-registry.ps1,280
+registro,HKCU\Control Panel\Mouse,MouseSpeed,0,definir,aplicar,disable pointer acceleration,disable pointer acceleration,opção do guia,,,,bin/apply-registry.ps1,287
+registro,HKCU\Control Panel\Mouse,MouseThreshold1,0,definir,aplicar,disable pointer acceleration,disable pointer acceleration,opção do guia,,,,bin/apply-registry.ps1,292
+registro,HKCU\Control Panel\Mouse,MouseThreshold2,0,definir,aplicar,disable pointer acceleration,disable pointer acceleration,opção do guia,,,,bin/apply-registry.ps1,297
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power,HiberbootEnabled,0,definir,aplicar,disable fast startup,disable fast startup,opção do guia,,,,bin/apply-registry.ps1,304
+registro,HKLM\SOFTWARE\Policies\Microsoft\PCHealth\ErrorReporting,DoReport,0,definir,aplicar,disable windows error reporting,disable windows error reporting,opção do guia,,,,bin/apply-registry.ps1,311
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting\Consent,DefaultConsent,1,definir,aplicar,disable windows error reporting,disable windows error reporting,opção do guia,max_version 9600,,,bin/apply-registry.ps1,318
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting,Disabled,1,definir,aplicar,disable windows error reporting,disable windows error reporting,opção do guia,,,,bin/apply-registry.ps1,326
+registro,HKCU\Software\Microsoft\Windows\Windows Error Reporting,DontSendAdditionalData,1,definir,aplicar,disable windows error reporting,disable windows error reporting,opção do guia,,,,bin/apply-registry.ps1,333
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Remote Assistance,fAllowToGetHelp,0,definir,aplicar,disable remote assistance,disable remote assistance,opção do guia,,,,bin/apply-registry.ps1,340
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,HideFileExt,0,definir,aplicar,show file extensions,show file extensions,opção do guia,,,,bin/apply-registry.ps1,347
+serviço,WdFilter,,desativado,modo,aplicar,disable windows defender,disable windows defender,opção do guia,min_version 9200,,,bin/apply-registry.ps1,354
+serviço,WdBoot,,desativado,modo,aplicar,disable windows defender,disable windows defender,opção do guia,min_version 9200,,,bin/apply-registry.ps1,362
+serviço,WdNisSvc,,desativado,modo,aplicar,disable windows defender,disable windows defender,opção do guia,min_version 9200,,,bin/apply-registry.ps1,370
+serviço,WdNisDrv,,desativado,modo,aplicar,disable windows defender,disable windows defender,opção do guia,min_version 9200,,,bin/apply-registry.ps1,378
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowCortana,0,definir,aplicar,disable suggestions and web results in the search box and in search home,disable suggestions and web results in the search box and in search home,opção do guia,min_version 10240,,,bin/apply-registry.ps1,386
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\PushNotifications,NoCloudApplicationNotification,1,definir,aplicar,disable notifications network usage,disable notifications network usage,opção do guia,min_version 9200,,,bin/apply-registry.ps1,394
+serviço,SecurityHealthService,,desativado,modo,aplicar,disable windows defender,disable windows defender,opção do guia,min_version 10240,,,bin/apply-registry.ps1,402
+serviço,Sense,,desativado,modo,aplicar,disable windows defender,disable windows defender,opção do guia,min_version 10240,,,bin/apply-registry.ps1,410
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,SecurityHealth,⟨remover valor⟩,remover valor,aplicar,disable windows defender,disable windows defender,opção do guia,min_version 10240,,,bin/apply-registry.ps1,418
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,WindowsDefender,⟨remover valor⟩,remover valor,aplicar,disable windows defender,disable windows defender,opção do guia,min_version 10240,,,bin/apply-registry.ps1,423
+registro,HKLM\SOFTWARE\Microsoft\Windows Defender\Spynet,SpyNetReporting,0,definir,aplicar,disable windows defender,disable windows defender,opção do guia,min_version 10240,,,bin/apply-registry.ps1,430
+registro,HKLM\SOFTWARE\Microsoft\Windows Defender\Spynet,SubmitSamplesConsent,0,definir,aplicar,disable windows defender,disable windows defender,opção do guia,min_version 10240,,,bin/apply-registry.ps1,436
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer,SmartScreenEnabled,Off,definir,aplicar,disable windows defender,disable windows defender,opção do guia,min_version 10240,,,bin/apply-registry.ps1,444
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\AppHost,EnableWebContentEvaluation,0,definir,aplicar,disable windows defender,disable windows defender,opção do guia,min_version 10240,,,bin/apply-registry.ps1,452
+registro,HKCU\SOFTWARE\Microsoft\Edge\SmartScreenEnabled,@,0,definir,aplicar,disable windows defender,disable windows defender,opção do guia,min_version 10240,,,bin/apply-registry.ps1,460
+registro,HKLM\SOFTWARE\Microsoft\WindowsRuntime\ActivatableClassId\Windows.Gaming.GameBar.PresenceServer.Internal.PresenceWriter,ActivationType,0,definir,aplicar,disable gamebarpresencewriter,disable gamebarpresencewriter,opção do guia,min_version 10240,,,bin/apply-registry.ps1,468
+serviço,DiagTrack,,desativado,modo,aplicar,disable telemetry,disable telemetry,opção do guia,min_version 10240,,,bin/apply-registry.ps1,476
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,AllowTelemetry,0,definir,aplicar,disable telemetry,disable telemetry,opção do guia,min_version 10240,,,bin/apply-registry.ps1,484
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,LimitDiagnosticLogCollection,1,definir,aplicar,disable telemetry,disable telemetry,opção do guia,min_version 18363,,,bin/apply-registry.ps1,490
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,LimitDumpCollection,1,definir,aplicar,disable telemetry,disable telemetry,opção do guia,min_version 18363,,,bin/apply-registry.ps1,496
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,LimitEnhancedDiagnosticDataWindowsAnalytics,0,definir,aplicar,disable telemetry,disable telemetry,opção do guia,min_version 16299,,,bin/apply-registry.ps1,502
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,DoNotShowFeedbackNotifications,1,definir,aplicar,disable telemetry,disable telemetry,opção do guia,min_version 10240,,,bin/apply-registry.ps1,508
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer,AllowOnlineTips,0,definir,aplicar,disable retrieval of online tips and help in the immersive control panel,disable retrieval of online tips and help in the immersive control panel,opção do guia,min_version 16299,,,bin/apply-registry.ps1,516
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer,NoDriveTypeAutoRun,255,definir,aplicar,disable autoplay,disable autoplay,opção do guia,,,,bin/apply-registry.ps1,522
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer,NoAutorun,1,definir,aplicar,disable autoplay,disable autoplay,opção do guia,,,,bin/apply-registry.ps1,527
+registro,HKCU\Software\Microsoft\Input\Settings,InsightsEnabled,0,definir,aplicar,disable typing insights,disable typing insights,opção do guia,min_version 10240,,,bin/apply-registry.ps1,534
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy,LetAppsRunInBackground,2,definir,aplicar,disable background apps,disable background apps,opção do guia,min_version 10240,,,bin/apply-registry.ps1,542
+registro,HKCU\Software\Policies\Microsoft\Windows\Explorer,DisableSearchBoxSuggestions,1,definir,aplicar,disable suggestions and web results in the search box and in search home,disable suggestions and web results in the search box and in search home,opção do guia,,,,bin/apply-registry.ps1,550
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WTDS\Components,ServiceEnabled,0,definir,aplicar,disable windows defender,disable windows defender,opção do guia,min_version 22000,,,bin/apply-registry.ps1,557
+registro,HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy,VerifiedAndReputablePolicyState,0,definir,aplicar,disable windows defender,disable windows defender,opção do guia,min_version 22000,,,bin/apply-registry.ps1,565
+registro,HKLM\SOFTWARE\Policies\Microsoft\MRT,DontOfferThroughWUAU,1,definir,aplicar,disable malicious software removal tool updates,disable malicious software removal tool updates,opção do guia,,,,bin/apply-registry.ps1,573
+registro,HKLM\SOFTWARE\Policies\Microsoft\Dsh,AllowNewsAndInterests,0,definir,aplicar,disable widgets,disable widgets,opção do guia,min_version 10240,,,bin/apply-registry.ps1,580
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize,EnableTransparency,0,definir,aplicar,disable transparency effects,disable transparency effects,opção do guia,min_version 10240,,,bin/apply-registry.ps1,588
+registro,HKLM\SOFTWARE\Policies\Microsoft\WindowsStore,AutoDownload,2,definir,aplicar,disable automatic store app updates,disable automatic store app updates,opção do guia,min_version 9600,,,bin/apply-registry.ps1,596
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,AllowClipboardHistory,0,definir,aplicar,disable clipboard history,disable clipboard history,opção do guia,min_version 10240,,,bin/apply-registry.ps1,604
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,AllowCrossDeviceClipboard,0,definir,aplicar,disable clipboard history,disable clipboard history,opção do guia,min_version 10240,,,bin/apply-registry.ps1,610
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,EnableActivityFeed,0,definir,aplicar,disable activity feed,disable activity feed,opção do guia,min_version 10240,,,bin/apply-registry.ps1,616
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,PublishUserActivities,0,definir,aplicar,disable activity feed,disable activity feed,opção do guia,min_version 10240,,,bin/apply-registry.ps1,622
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,UploadUserActivities,0,definir,aplicar,disable activity feed,disable activity feed,opção do guia,min_version 10240,,,bin/apply-registry.ps1,628
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AdvertisingInfo,DisabledByGroupPolicy,1,definir,aplicar,disable advertising id,disable advertising id,opção do guia,min_version 9600,,,bin/apply-registry.ps1,636
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer,NoAutoplayfornonVolume,1,definir,aplicar,disable autoplay,disable autoplay,opção do guia,,,,bin/apply-registry.ps1,644
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableCloudOptimizedContent,1,definir,aplicar,disable cloud content,disable cloud content,opção do guia,min_version 18363,,,bin/apply-registry.ps1,651
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableConsumerAccountStateContent,1,definir,aplicar,disable cloud content,disable cloud content,opção do guia,min_version 18363,,,bin/apply-registry.ps1,657
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableSoftLanding,1,definir,aplicar,disable cloud content,disable cloud content,opção do guia,min_version 10240,,,bin/apply-registry.ps1,663
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableWindowsConsumerFeatures,1,definir,aplicar,disable cloud content,disable cloud content,opção do guia,min_version 10240,,,bin/apply-registry.ps1,669
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\TextInput,AllowLinguisticDataCollection,0,definir,aplicar,disable sending inking and typing data to microsoft,disable sending inking and typing data to microsoft,opção do guia,min_version 17134,,,bin/apply-registry.ps1,677
+registro,HKLM\SOFTWARE\Microsoft\FTH,Enabled,0,definir,aplicar,disable fault tolerant heap,disable fault tolerant heap,opção do guia,,,,bin/apply-registry.ps1,685
+registro,⟨$filePath⟩,,⟨importar arquivo⟩,importar arquivo,aplicar,apply-registry,,,,,,bin/apply-registry.ps1,704
+processo,Rw,,encerrar,encerrar,aplicar,main,,,,,,bin/XHCI-IMOD-Interval.ps1,109
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,DisableDynamicPstate,1,definir,aplicar,documentação,,texto do guia,,,,docs/configure-nvidia.md,76
+imagem (dism),/Image:%MOUNT_DIR% /Add-Package /PackagePath=<path\to\update,,executar,executar,aplicar,documentação,,texto do guia,,,,docs/image-customization.md,111
+recurso do Windows,NetFx3,,ativar,ativar,aplicar,documentação,,texto do guia,,,,docs/image-customization.md,119
+arquivo,%MOUNT_DIR%,,/s /q,apagar,aplicar,documentação,,texto do guia,,,,docs/image-customization.md,135
+arquivo,%EXTRACTED_ISO%\sources\install.wim,,/f /q,apagar,aplicar,documentação,,texto do guia,,,,docs/image-customization.md,143
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,WUServer, ,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,9
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,WUStatusServer, ,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,10
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,UpdateServiceUrlAlternate, ,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,11
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,DisableWindowsUpdateAccess,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,12
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,DisableOSUpgrade,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,13
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,SetDisableUXWUAccess,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,14
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,ExcludeWUDriversInQualityUpdate,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,15
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,DoNotConnectToWindowsUpdateInternetLocations,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,16
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,NoAutoUpdate,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,19
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,UseWUServer,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,20
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update,AUOptions,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,23
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update,SetupWizardLaunchTime,- ; Windows 8.1 9600 and earlier,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,24
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update,AcceleratedInstallRequired,- ; Windows 8.1 9600 and earlier,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,25
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DriverSearching,SearchOrderConfig,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,28
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Device Metadata,PreventDeviceMetadataFromNetwork,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,31
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DriverSearching,SearchOrderConfig,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,34
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DriverSearching,DontSearchWindowsUpdate,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,35
+registro,HKLM\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings,ExcludeWUDriversInQualityUpdate,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,38
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,NoAutoUpdate,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,47
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,TargetReleaseVersion,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,56
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,ProductVersion,<dynamic value>,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,57
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,TargetReleaseVersionInfo,<dynamic value>,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,58
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,ExcludeWUDriversInQualityUpdate,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,67
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DriverSearching,SearchOrderConfig,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,70
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Device Metadata,PreventDeviceMetadataFromNetwork,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,73
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DriverSearching,SearchOrderConfig,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,76
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DriverSearching,DontSearchWindowsUpdate,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,77
+registro,HKLM\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings,ExcludeWUDriversInQualityUpdate,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,80
+registro,HKLM\SOFTWARE\Policies\Microsoft\WindowsStore,AutoDownload,2,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,89
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender,DisableAntiSpyware,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,98
+registro,HKLM\SOFTWARE\Policies\Microsoft\Microsoft Antimalware\Real-Time Protection,DisableScanOnRealtimeEnable,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,101
+registro,HKLM\SOFTWARE\Policies\Microsoft\Microsoft Antimalware\Real-Time Protection,DisableOnAccessProtection,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,102
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableScanOnRealtimeEnable,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,105
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableBehaviorMonitoring,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,106
+serviço,WinDefend,,desativado,modo,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,109
+serviço,MsSecCore,,desativado,modo,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,112
+serviço,wscsvc,,desativado,modo,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,115
+serviço,WdFilter,,desativado,modo,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,118
+serviço,WdBoot,,desativado,modo,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,121
+serviço,WdNisSvc,,desativado,modo,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,124
+serviço,WdNisDrv,,desativado,modo,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,127
+serviço,SecurityHealthService,,desativado,modo,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,130
+serviço,Sense,,desativado,modo,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,133
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,SecurityHealth,- ; Windows 10 10240 and later,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,136
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,WindowsDefender,- ; Windows 10 10240 and later,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,137
+registro,HKLM\SOFTWARE\Microsoft\Windows Defender\Spynet,SpyNetReporting,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,140
+registro,HKLM\SOFTWARE\Microsoft\Windows Defender\Spynet,SubmitSamplesConsent,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,141
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer,SmartScreenEnabled,Off,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,144
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\AppHost,EnableWebContentEvaluation,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,147
+registro,HKCU\SOFTWARE\Microsoft\Edge\SmartScreenEnabled,(padrão),0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,150
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WTDS\Components,ServiceEnabled,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,153
+registro,HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy,VerifiedAndReputablePolicyState,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,156
+registro,HKLM\SOFTWARE\Microsoft\WindowsRuntime\ActivatableClassId\Windows.Gaming.GameBar.PresenceServer.Internal.PresenceWriter,ActivationType,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,165
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy,LetAppsRunInBackground,2,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,174
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize,EnableTransparency,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,183
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\PushNotifications,NoCloudApplicationNotification,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,192
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments,SaveZoneInformation,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,201
+registro,HKLM\SOFTWARE\Policies\Microsoft\MRT,DontOfferThroughWUAU,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,210
+registro,HKCU\Control Panel\Accessibility\StickyKeys,Flags,506,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,219
+registro,HKCU\Control Panel\Mouse,MouseSpeed,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,228
+registro,HKCU\Control Panel\Mouse,MouseThreshold1,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,229
+registro,HKCU\Control Panel\Mouse,MouseThreshold2,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,230
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power,HiberbootEnabled,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,239
+registro,HKLM\SOFTWARE\Microsoft\SQMClient\Windows,CEIPEnable,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,248
+registro,HKLM\SOFTWARE\Policies\Microsoft\SQMClient\Windows,CEIPEnable,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,251
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\VSCommon\15.0\SQM,OptIn,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,254
+registro,HKLM\SOFTWARE\Policies\Microsoft\Messenger\Client,CEIP,2,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,257
+registro,HKLM\SOFTWARE\Policies\Microsoft\PCHealth\ErrorReporting,DoReport,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,266
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting\Consent,DefaultConsent,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,269
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting,Disabled,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,272
+registro,HKCU\Software\Microsoft\Windows\Windows Error Reporting,DontSendAdditionalData,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,275
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,AllowClipboardHistory,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,284
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,AllowCrossDeviceClipboard,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,285
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,EnableActivityFeed,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,294
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,PublishUserActivities,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,295
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,UploadUserActivities,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,296
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AdvertisingInfo,DisabledByGroupPolicy,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,305
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer,NoDriveTypeAutoRun,255,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,314
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer,NoAutorun,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,315
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer,NoAutoplayfornonVolume,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,318
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableCloudOptimizedContent,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,327
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableConsumerAccountStateContent,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,328
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableSoftLanding,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,329
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableWindowsConsumerFeatures,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,330
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowCortana,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,339
+registro,HKCU\Software\Policies\Microsoft\Windows\Explorer,DisableSearchBoxSuggestions,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,342
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\TextInput,AllowLinguisticDataCollection,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,351
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\Maintenance,MaintenanceDisabled,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,360
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\EOSNotify,DiscontinueEOS,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,369
+registro,HKLM\SOFTWARE\Microsoft\FTH,Enabled,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,378
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System,DisableAutomaticRestartSignOn,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,387
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,HideFileExt,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,396
+registro,HKLM\SOFTWARE\Policies\Microsoft\Dsh,AllowNewsAndInterests,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,405
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Remote Assistance,fAllowToGetHelp,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,414
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Environment,POWERSHELL_TELEMETRY_OPTOUT,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,423
+serviço,DiagTrack,,desativado,modo,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,426
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,AllowTelemetry,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,429
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,LimitDiagnosticLogCollection,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,430
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,LimitDumpCollection,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,431
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,LimitEnhancedDiagnosticDataWindowsAnalytics,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,432
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,DoNotShowFeedbackNotifications,1,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,433
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer,AllowOnlineTips,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,442
+registro,HKCU\Software\Microsoft\Input\Settings,InsightsEnabled,0,definir,aplicar,documentação,,texto do guia,,,,docs/registry-opts.md,451
+boot (bcdedit),tscsyncpolicy``,,deletevalue,deletevalue,aplicar,documentação,,texto do guia,,,,docs/research.md,36
+boot (bcdedit),tscsyncpolicy,,default,definir,aplicar,documentação,,texto do guia,,,,docs/research.md,43
+boot (bcdedit),tscsyncpolicy,,legacy,definir,aplicar,documentação,,texto do guia,,,,docs/research.md,50
+boot (bcdedit),tscsyncpolicy,,enhanced,definir,aplicar,documentação,,texto do guia,,,,docs/research.md,57
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel,GlobalTimerResolutionRequests,1,definir,aplicar,documentação,,texto do guia,,,,docs/research.md,148
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Configuration\<id>,Scaling,2,definir,aplicar,documentação,,texto do guia,,,,docs/research.md,344
+energia (powercfg),off,,h,h,aplicar,documentação,,texto do guia,,,,README.md,372
+registro,HKLM\SYSTEM\Setup\LabConfig,BypassTPMCheck,1,definir,aplicar,documentação,,texto do guia,,,,README.md,706
+registro,HKLM\SYSTEM\Setup\LabConfig,BypassRAMCheck,1,definir,aplicar,documentação,,texto do guia,,,,README.md,707
+registro,HKLM\SYSTEM\Setup\LabConfig,BypassSecureBootCheck,1,definir,aplicar,documentação,,texto do guia,,,,README.md,708
+armazenamento (fsutil),8dot3name set <drive letter,,executar,executar,aplicar,documentação,,texto do guia,,,,README.md,720
+armazenamento (fsutil),8dot3name set <drive letter,,executar,executar,aplicar,documentação,,texto do guia,,,,README.md,763
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE,BypassNRO,1,definir,aplicar,documentação,,texto do guia,,,,README.md,786
+armazenamento (fsutil),8dot3name set 1,,executar,executar,aplicar,documentação,,texto do guia,,,,README.md,802
+armazenamento (fsutil),behavior set disablelastaccess 1,,executar,executar,aplicar,documentação,,texto do guia,,,,README.md,814
+serviço,WSearch,,desativado,modo,aplicar,documentação,,texto do guia,,,,README.md,966
+serviço,SysMain,,desativado,modo,aplicar,documentação,,texto do guia,,,,README.md,1021
+boot (bcdedit),description,,OS_NAME,definir,aplicar,documentação,,texto do guia,,,,README.md,1032
+energia (powercfg),off,,h,h,aplicar,documentação,,texto do guia,,,,README.md,1048
+recurso do Windows,NetFx3,,ativar,ativar,aplicar,documentação,,texto do guia,,,,README.md,1116
+serviço,msisadrv,,desativado,modo,aplicar,documentação,,texto do guia,,,,README.md,1335
+registro,HKLM\SYSTEM\CurrentControlSet\Control\CI\Config,VulnerableDriverBlocklistEnable,0,definir,aplicar,documentação,,texto do guia,,,,README.md,1354
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR,AppCaptureEnabled,1,definir,aplicar,documentação,,texto do guia,,,,README.md,1376
+registro,HKCU\System\GameConfigStore,GameDVR_Enabled,1,definir,aplicar,documentação,,texto do guia,,,,README.md,1377
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR,AppCaptureEnabled,0,definir,aplicar,documentação,,texto do guia,,,,README.md,1383
+registro,HKCU\System\GameConfigStore,GameDVR_Enabled,0,definir,aplicar,documentação,,texto do guia,,,,README.md,1384
+registro,HKCU\System\GameConfigStore,GameDVR_DXGIHonorFSEWindowsCompatible,1,definir,aplicar,documentação,,texto do guia,,,,README.md,1439
+registro,HKCU\System\GameConfigStore,GameDVR_FSEBehavior,2,definir,aplicar,documentação,,texto do guia,,,,README.md,1443
+registro,HKLM\SOFTWARE\Microsoft\Windows\Dwm,OverlayTestMode,5,definir,aplicar,documentação,,texto do guia,,,,README.md,1449
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\QoS,Do not use NLA,1,definir,aplicar,documentação,,texto do guia,,,,README.md,1482
+registro,HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity,Enabled,0,definir,aplicar,documentação,,texto do guia,,,,README.md,1587
+energia (powercfg),scheme_current,,setactive,setactive,aplicar,documentação,,texto do guia,,,,README.md,1611
+energia (powercfg),scheme_current sub_processor 5d76a2ca-e8c0-402f-a133-2158492d58ad 0,,setacvalueindex,setacvalueindex,aplicar,documentação,,texto do guia,,,,README.md,1611
+energia (powercfg),scheme_current,,setactive,setactive,aplicar,documentação,,texto do guia,,,,README.md,1617
+energia (powercfg),scheme_current sub_processor 5d76a2ca-e8c0-402f-a133-2158492d58ad 1,,setacvalueindex,setacvalueindex,aplicar,documentação,,texto do guia,,,,README.md,1617
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel,GlobalTimerResolutionRequests,1,definir,aplicar,documentação,,texto do guia,,,,README.md,1633
+registro,HKCU\Control Panel\Mouse,RawMouseThrottleDuration,8,definir,aplicar,documentação,,texto do guia,,,,README.md,1655
+imagem (dism),/Online /Cleanup-Image /StartComponentCleanup /ResetBase,,executar,executar,aplicar,documentação,,texto do guia,,,,README.md,1700

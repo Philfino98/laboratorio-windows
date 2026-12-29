@@ -1,0 +1,370 @@
+﻿tipo,chave ou item,valor,dado,ação,sentido,nome no projeto,grupo ou função,padrão do projeto,Windows,original declarado,condição,arquivo,linha
+rede: download ou requisição,christitus.com/win,,invoke-restmethod,invoke-restmethod,aplicar,,,,,,,plugins/ChrisTitusApp.ps1,1
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,BingSearchEnabled,0,definir,aplicar,,,,,,,plugins/DemoPluginPack.ps1,26
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,BingSearchEnabled,1,definir,aplicar,,,,,,,plugins/DemoPluginPack.ps1,27
+registro,HKCU\Software\Piriform\CCleaner,CheckTrialOffer,0,definir,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,4
+registro,HKCU\Software\Piriform\CCleaner,HelpImproveCCleaner,0,definir,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,4
+registro,HKCU\Software\Piriform\CCleaner,SystemMonitoring,0,definir,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,4
+registro,HKCU\Software\Piriform\CCleaner,UpdateAuto,0,definir,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,4
+registro,HKCU\Software\Piriform\CCleaner,UpdateCheck,0,definir,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,4
+registro,HKLM\Software\Piriform\CCleaner,(Cfg)GetIpmForTrial,0,definir,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,4
+registro,HKLM\Software\Piriform\CCleaner,(Cfg)HealthCheck,0,definir,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,4
+registro,HKLM\Software\Piriform\CCleaner,(Cfg)QuickClean,0,definir,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,4
+registro,HKLM\Software\Piriform\CCleaner,(Cfg)QuickCleanIpm,0,definir,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,4
+registro,HKLM\Software\Piriform\CCleaner,(Cfg)SoftwareUpdater,0,definir,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,4
+registro,HKLM\Software\Piriform\CCleaner,(Cfg)SoftwareUpdaterIpm,0,definir,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,4
+registro,HKCU\Software\Piriform\CCleaner,CheckTrialOffer,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,5
+registro,HKCU\Software\Piriform\CCleaner,HelpImproveCCleaner,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,5
+registro,HKCU\Software\Piriform\CCleaner,SystemMonitoring,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,5
+registro,HKCU\Software\Piriform\CCleaner,UpdateAuto,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,5
+registro,HKCU\Software\Piriform\CCleaner,UpdateCheck,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,5
+registro,HKLM\Software\Piriform\CCleaner,(Cfg)GetIpmForTrial,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,5
+registro,HKLM\Software\Piriform\CCleaner,(Cfg)HealthCheck,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,5
+registro,HKLM\Software\Piriform\CCleaner,(Cfg)QuickClean,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,5
+registro,HKLM\Software\Piriform\CCleaner,(Cfg)QuickCleanIpm,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,5
+registro,HKLM\Software\Piriform\CCleaner,(Cfg)SoftwareUpdater,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,5
+registro,HKLM\Software\Piriform\CCleaner,(Cfg)SoftwareUpdaterIpm,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,5
+aviso da análise,Unexpected token 'HealthCheck=0x0' in expression or statement.,,erro de sintaxe,erro de sintaxe,aplicar,,,,,,,plugins/Disable CCleaner Telemetry.ps1,14
+registro,HKLM\SOFTWARE\NVIDIA Corporation\Global\FTS,EnableRID44231,0,definir,aplicar,,,,,,,plugins/Disable NVIDIA Telemetry.ps1,4
+registro,HKLM\SOFTWARE\NVIDIA Corporation\Global\FTS,EnableRID64640,0,definir,aplicar,,,,,,,plugins/Disable NVIDIA Telemetry.ps1,4
+registro,HKLM\SOFTWARE\NVIDIA Corporation\Global\FTS,EnableRID66610,0,definir,aplicar,,,,,,,plugins/Disable NVIDIA Telemetry.ps1,4
+registro,HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm\Global\Startup,SendTelemetryData,0,definir,aplicar,,,,,,,plugins/Disable NVIDIA Telemetry.ps1,4
+tarefa,NvTmMon_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8},,desativar,desativar,aplicar,,,,,,,plugins/Disable NVIDIA Telemetry.ps1,4
+tarefa,NvTmRep_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8},,desativar,desativar,aplicar,,,,,,,plugins/Disable NVIDIA Telemetry.ps1,4
+tarefa,NvTmRepOnLogon_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8},,desativar,desativar,aplicar,,,,,,,plugins/Disable NVIDIA Telemetry.ps1,4
+registro,HKLM\SOFTWARE\NVIDIA Corporation\Global\FTS,EnableRID44231,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable NVIDIA Telemetry.ps1,5
+registro,HKLM\SOFTWARE\NVIDIA Corporation\Global\FTS,EnableRID64640,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable NVIDIA Telemetry.ps1,5
+registro,HKLM\SOFTWARE\NVIDIA Corporation\Global\FTS,EnableRID66610,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable NVIDIA Telemetry.ps1,5
+registro,HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm\Global\Startup,SendTelemetryData,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable NVIDIA Telemetry.ps1,5
+tarefa,NvTmMon_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8},,ativar,ativar,aplicar,,,,,,,plugins/Disable NVIDIA Telemetry.ps1,5
+tarefa,NvTmRep_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8},,ativar,ativar,aplicar,,,,,,,plugins/Disable NVIDIA Telemetry.ps1,5
+tarefa,NvTmRepOnLogon_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8},,ativar,ativar,aplicar,,,,,,,plugins/Disable NVIDIA Telemetry.ps1,5
+processo,/f /im explorer.exe,,encerrar,encerrar,aplicar,,,,,,,plugins/Disable Snap Assist Flyout (NX).ps1,12
+execução de programa,explorer.exe,,explorer,explorer,aplicar,,,,,,,plugins/Disable Snap Assist Flyout (NX).ps1,12
+processo,/f /im explorer.exe,,encerrar,encerrar,aplicar,,,,,,,plugins/Disable Snap Assist Flyout (NX).ps1,13
+execução de programa,explorer.exe,,explorer,explorer,aplicar,,,,,,,plugins/Disable Snap Assist Flyout (NX).ps1,13
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\VSCommon\15.0\SQM,OptIn,0,definir,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,4
+registro,HKCU\Software\Microsoft\VisualStudio\Telemetry,TurnOffSwitch,1,definir,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,4
+registro,HKLM\SOFTWARE\Policies\Microsoft\VisualStudio\Feedback,DisableEmailInput,1,definir,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,4
+registro,HKLM\SOFTWARE\Policies\Microsoft\VisualStudio\Feedback,DisableFeedbackDialog,1,definir,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,4
+registro,HKLM\SOFTWARE\Policies\Microsoft\VisualStudio\Feedback,DisableScreenshotCapture,1,definir,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,4
+registro,HKLM\Software\Policies\Microsoft\VisualStudio\SQM,OptIn,0,definir,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,4
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\VSCommon\16.0\SQM,OptIn,0,definir,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,4
+registro,HKCU\SOFTWARE\Microsoft\VSCommon\16.0\IntelliCode,DisableRemoteAnalysis,1,definir,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,4
+registro,HKCU\SOFTWARE\Microsoft\VSCommon\17.0\IntelliCode,DisableRemoteAnalysis,1,definir,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,4
+registro,HKLM\SOFTWARE\Policies\Microsoft\VisualStudio\IntelliCode,DisableRemoteAnalysis,1,definir,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,4
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\VSCommon\17.0\SQM,OptIn,0,definir,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,4
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\VSCommon\15.0\SQM,OptIn,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,5
+registro,HKCU\Software\Microsoft\VisualStudio\Telemetry,TurnOffSwitch,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,5
+registro,HKLM\SOFTWARE\Policies\Microsoft\VisualStudio\Feedback,DisableEmailInput,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,5
+registro,HKLM\SOFTWARE\Policies\Microsoft\VisualStudio\Feedback,DisableFeedbackDialog,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,5
+registro,HKLM\SOFTWARE\Policies\Microsoft\VisualStudio\Feedback,DisableScreenshotCapture,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,5
+registro,HKLM\Software\Policies\Microsoft\VisualStudio\SQM,OptIn,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,5
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\VSCommon\16.0\SQM,OptIn,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,5
+registro,HKCU\SOFTWARE\Microsoft\VSCommon\16.0\IntelliCode,DisableRemoteAnalysis,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,5
+registro,HKCU\SOFTWARE\Microsoft\VSCommon\17.0\IntelliCode,DisableRemoteAnalysis,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,5
+registro,HKLM\SOFTWARE\Policies\Microsoft\VisualStudio\IntelliCode,DisableRemoteAnalysis,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,5
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\VSCommon\17.0\SQM,OptIn,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Disable Visual Studio Telemetry.ps1,5
+processo,/f /im explorer.exe,,encerrar,encerrar,aplicar,,,,,,,plugins/File Extensions Visibility (NX).ps1,14
+execução de programa,explorer.exe,,explorer,explorer,aplicar,,,,,,,plugins/File Extensions Visibility (NX).ps1,14
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,ShowSuperHidden,0,definir,aplicar,,,,,,,plugins/File Extensions Visibility (NX).ps1,14
+aviso da análise,Unexpected token '&&' in expression or statement.,,erro de sintaxe,erro de sintaxe,aplicar,,,,,,,plugins/File Extensions Visibility (NX).ps1,14
+processo,/f /im explorer.exe,,encerrar,encerrar,aplicar,,,,,,,plugins/File Extensions Visibility (NX).ps1,16
+execução de programa,explorer.exe,,explorer,explorer,aplicar,,,,,,,plugins/File Extensions Visibility (NX).ps1,16
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,ShowSuperHidden,1,definir,aplicar,,,,,,,plugins/File Extensions Visibility (NX).ps1,16
+aviso da análise,"The assignment expression is not valid. The input to an assignment operator must be an object that is able to accept assignments, such as a variable or a property.",,erro de sintaxe,erro de sintaxe,aplicar,,,,,,,plugins/Remove Ask Copilot (NX).ps1,12
+aplicativo,Microsoft.MicrosoftOfficeHub,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.BingNews,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.BingWeather,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.GetHelp,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.MicrosoftSolitaireCollection,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.WindowsAlarms,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.WindowsFeedbackHub,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.WindowsSoundRecorder,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.Xbox.TCUI,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.XboxGameOverlay,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.XboxGamingOverlay,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.YourPhone,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.ZuneMusic,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.549981C3F5F10,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.Getstarted,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.Microsoft3DViewer,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.MixedReality.Portal,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.Office.OneNote,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.People,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.ScreenSketch,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.SkypeApp,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.WindowsCamera,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,microsoft.windowscommunicationsapps,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.WindowsMaps,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.XboxApp,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.XboxSpeechToTextOverlay,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.ZuneVideo,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Clipchamp.Clipchamp,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.3DBuilder,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.BingFinance,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.BingSports,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.Messaging,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.NetworkSpeedTest,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.Office.Sway,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.OneConnect,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.Print3D,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,SpotifyAB.SpotifyMusic,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,FACEBOOK.FACEBOOK,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,king.com.CandyCrushSaga,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,king.com.CandyCrushSodaSaga,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.Appconnector,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.BingFoodAndDrink,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.BingHealthAndFitness,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.BingTranslator,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.BingTravel,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.CommsPhone,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.MicrosoftPowerBIForWindows,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.Wallet,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.WindowsPhone,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,46928bounde.EclipseManager,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,4DF9E0F8.Netflix,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,9E2F88E3.Twitter,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,ActiproSoftwareLLC.562882FEEB491,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,BytedancePte.Ltd.TikTok,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,ClearChannelRadioDigital.iHeartRadio,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,D5EA27B7.Duolingo-LearnLanguagesforFree,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,flaregamesGmbH.RoyalRevolt2,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Flipboard.Flipboard,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,king.com.BubbleWitch3Saga,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.ConnectivityStore,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.GamingServices,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.MinecraftUWP,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Microsoft.WindowsReadingList,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,PandoraMediaInc.29680B314EFC2,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,ShazamEntertainmentLtd.Shazam,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,2FE3CB00.PicsArt-PhotoStudio,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,613EBCEA.PolarrPhotoEditorAcademicEdition,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,6Wunderkinder.Wunderlist,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,7EE7776C.LinkedInforWindows,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,89006A2E.AutodeskSketchBook,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,A278AB0D.DisneyMagicKingdoms,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,A278AB0D.MarchofEmpires,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,CAF9E577.Plex,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,D52A8D61.FarmVille2CountryEscape,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,DB6EA5DB.CyberLinkMediaSuiteEssentials,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,DolbyLaboratories.DolbyAccess,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Drawboard.DrawboardPDF,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Facebook.InstagramBeta,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Fitbit.FitbitCoach,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,GAMELOFTSA.Asphalt8Airborne,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,KeeperSecurityInc.Keeper,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,king.com.*,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,NORDCURRENT.COOKINGFEVER,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,Playtika.CaesarsSlotsFreeCasino,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,SlingTVLLC.SlingTV,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,ThumbmunkeysLtd.PhototasticCollage,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,TuneIn.TuneInRadio,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,WinZipComputing.WinZipUniversal,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,XINGAG.XING,,todos os usuários,remover,desfazer,,,,,,,plugins/Remove default apps.ps1,140
+aplicativo,⟨⟨($appxprovisionedpackage).Where( { $_.DisplayName -EQ $app })⟩⟩,,remover provisionado,remover provisionado,desfazer,,,,,,,plugins/Remove default apps.ps1,143
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SilentInstalledAppsEnabled,0,definir,desfazer,,,,,,,plugins/Remove default apps.ps1,165
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338389Enabled,0,definir,desfazer,,,,,,,plugins/Remove default apps.ps1,165
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,OemPreInstalledAppsEnabled,0,definir,desfazer,,,,,,,plugins/Remove default apps.ps1,165
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,PreInstalledAppsEnabled,0,definir,desfazer,,,,,,,plugins/Remove default apps.ps1,165
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338388Enabled,0,definir,desfazer,,,,,,,plugins/Remove default apps.ps1,165
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SystemPaneSuggestionsEnabled,0,definir,desfazer,,,,,,,plugins/Remove default apps.ps1,165
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,ContentDeliveryAllowed,0,definir,desfazer,,,,,,,plugins/Remove default apps.ps1,165
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,PreInstalledAppsEverEnabled,0,definir,desfazer,,,,,,,plugins/Remove default apps.ps1,165
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338387Enabled,0,definir,desfazer,,,,,,,plugins/Remove default apps.ps1,165
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338393Enabled,0,definir,desfazer,,,,,,,plugins/Remove default apps.ps1,165
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,FeatureManagementEnabled,0,definir,desfazer,,,,,,,plugins/Remove default apps.ps1,165
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContentEnabled,0,definir,desfazer,,,,,,,plugins/Remove default apps.ps1,165
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-314559Enabled,0,definir,desfazer,,,,,,,plugins/Remove default apps.ps1,165
+registro,HKLM\SOFTWARE\Policies\Microsoft\WindowsStore,AutoDownload,2,definir,desfazer,,,,,,,plugins/Remove default apps.ps1,169
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableWindowsConsumerFeatures,1,definir,desfazer,,,,,,,plugins/Remove default apps.ps1,173
+aviso da análise,"The assignment expression is not valid. The input to an assignment operator must be an object that is able to accept assignments, such as a variable or a property.",,erro de sintaxe,erro de sintaxe,aplicar,,,,,,,plugins/Remove Edit with Clipchamp (NX).ps1,12
+aviso da análise,"The assignment expression is not valid. The input to an assignment operator must be an object that is able to accept assignments, such as a variable or a property.",,erro de sintaxe,erro de sintaxe,aplicar,,,,,,,plugins/Remove Edit with Notepad (NX).ps1,12
+aviso da análise,"The assignment expression is not valid. The input to an assignment operator must be an object that is able to accept assignments, such as a variable or a property.",,erro de sintaxe,erro de sintaxe,aplicar,,,,,,,plugins/Remove Edit with Photos (NX).ps1,12
+processo,explorer,,encerrar,encerrar,aplicar,,,,,,,plugins/Restart Explorer.ps1,12
+execução de programa,"powershell.exe -File ""⟨$MyInvocation.MyCommand.Path⟩""",,powershell,powershell,desfazer,,,,,,se -not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRo…,plugins/Restore all built-in apps.ps1,6
+aplicativo,⟨$app.InstallLocation⟩\appxmanifest.xml,,instalar ou registrar,instalar ou registrar,desfazer,,,,,,,plugins/Restore all built-in apps.ps1,25
+registro,HKCU\Control Panel\Desktop,HungAppTimeout,1000,definir,aplicar,,,,,,,plugins/Shutdown Time (NX).ps1,13
+registro,HKCU\Control Panel\Desktop,HungAppTimeout,5000,definir,aplicar,,,,,,,plugins/Shutdown Time (NX).ps1,14
+execução de programa,"powershell.exe -File ""⟨$MyInvocation.MyCommand.Path⟩""",,powershell,powershell,aplicar,,,,,,se -not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRo…,plugins/Uninstall OneDrive.ps1,6
+processo,/f /im OneDrive.exe,,encerrar,encerrar,aplicar,,,,,,,plugins/Uninstall OneDrive.ps1,14
+processo,/f /im explorer.exe,,encerrar,encerrar,aplicar,,,,,,,plugins/Uninstall OneDrive.ps1,15
+arquivo,%LOCALAPPDATA%\Microsoft\OneDrive,,apagar,apagar,aplicar,,,,,,,plugins/Uninstall OneDrive.ps1,26
+arquivo,%ProgramData%\Microsoft OneDrive,,apagar,apagar,aplicar,,,,,,,plugins/Uninstall OneDrive.ps1,27
+arquivo,C:\OneDriveTemp,,apagar,apagar,aplicar,,,,,,,plugins/Uninstall OneDrive.ps1,28
+arquivo,%USERPROFILE%\OneDrive,,apagar,apagar,aplicar,,,,,,"se (Get-ChildItem ""$env:userprofile\OneDrive"" -Recurse | Measure-Object).Count -eq 0",plugins/Uninstall OneDrive.ps1,31
+registro,HKLM\SOFTWARE\WOW6432Node\Policies\Microsoft\Windows\OneDrive,DisableFileSyncNGSC,1,definir,aplicar,,,,,,,plugins/Uninstall OneDrive.ps1,36
+registro,HKCR\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6},System.IsPinnedToNameSpaceTree,0,definir,aplicar,,,,,,,plugins/Uninstall OneDrive.ps1,41
+registro,HKCR\WOW6432Node\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6},System.IsPinnedToNameSpaceTree,0,definir,aplicar,,,,,,,plugins/Uninstall OneDrive.ps1,43
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,OneDriveSetup,⟨remover valor⟩,remover valor,aplicar,,,,,,,plugins/Uninstall OneDrive.ps1,49
+arquivo,%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\OneDrive.lnk,,apagar,apagar,aplicar,,,,,,,plugins/Uninstall OneDrive.ps1,53
+tarefa,OneDrive*,,excluir,excluir,aplicar,,,,,,,plugins/Uninstall OneDrive.ps1,56
+execução de programa,explorer.exe,,explorer,explorer,aplicar,,,,,,,plugins/Uninstall OneDrive.ps1,59
+arquivo,⟨$item.FullName⟩,,apagar,apagar,aplicar,,,,,,,plugins/Uninstall OneDrive.ps1,67
+rede: download ou requisição,https://debloat.raphi.re/,,invoke-restmethod,invoke-restmethod,aplicar,,,,,,,plugins/Win11Debloat (Tool).ps1,2
+aviso da análise,The string is missing the terminator: '.,,erro de sintaxe,erro de sintaxe,aplicar,,,,,,,plugins/Win11Debloat.ps1,5
+rede: download ou requisição,christitus.com/win,,invoke-restmethod,invoke-restmethod,aplicar,,,,,,,store/ChrisTitusApp.ps1,2
+execução de programa,ie4uinit.exe -show,,ie4uinit,ie4uinit,aplicar,,,,,,,store/Clear Icon Cache.ps1,4
+processo,explorer,,encerrar,encerrar,aplicar,,,,,,,store/Clear Icon Cache.ps1,7
+arquivo,%LOCALAPPDATA%\IconCache.db,,apagar,apagar,aplicar,,,,,,se Test-Path $iconCachePath,store/Clear Icon Cache.ps1,13
+arquivo,%localappdata%\Microsoft\Windows\Explorer\iconcache*,,apagar,apagar,aplicar,,,,,,,store/Clear Icon Cache.ps1,21
+execução de programa,explorer.exe,,explorer,explorer,aplicar,,,,,,,store/Clear Icon Cache.ps1,24
+execução de programa,"powershell.exe -ExecutionPolicy Bypass -File ""%PASTA_DO_SCRIPT%""",,powershell,powershell,desfazer,,,,,,se -not $isAdmin,store/Create Restore Point.ps1,8
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore,SystemRestorePointCreationFrequency,0,definir,desfazer,,,,,,,store/Create Restore Point.ps1,15
+sistema (PowerShell),"{""drive"": ""C:\\""}",,enable-computerrestore,enable-computerrestore,desfazer,,,,,,,store/Create Restore Point.ps1,18
+sistema (PowerShell),"{""description"": ""FluentCleaner - Before Clean"", ""restorepointtype"": ""MODIFY_SETTINGS""}",,checkpoint-computer,checkpoint-computer,desfazer,,,,,,,store/Create Restore Point.ps1,21
+processo,explorer,,encerrar,encerrar,aplicar,,,,,,,store/Restart Explorer.ps1,12
+rede: download ou requisição,https://debloat.raphi.re/,,invoke-restmethod,invoke-restmethod,aplicar,,,,,,,store/Win11Debloat.ps1,2
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,ShowSyncProviderNotifications,0,definir,aplicar,Disable File Explorer Ads,Disable File Explorer Ads,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/FileExlorerAds.cs,38
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,ShowSyncProviderNotifications,1,definir,desfazer,Disable File Explorer Ads,Disable File Explorer Ads,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/FileExlorerAds.cs,54
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement,ScoobeSystemSettingEnabled,0,definir,aplicar,Disable Finish Setup Ads,Disable Finish Setup Ads,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/FinishSetupAds.cs,36
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement,ScoobeSystemSettingEnabled,1,definir,desfazer,Disable Finish Setup Ads,Disable Finish Setup Ads,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/FinishSetupAds.cs,52
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,RotatingLockScreenOverlayEnabled,0,definir,aplicar,Disable Lock Screen Tips and Ads,Disable Lock Screen Tips and Ads,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/LockScreenAds.cs,38
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338387Enabled,0,definir,aplicar,Disable Lock Screen Tips and Ads,Disable Lock Screen Tips and Ads,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/LockScreenAds.cs,39
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,RotatingLockScreenOverlayEnabled,1,definir,desfazer,Disable Lock Screen Tips and Ads,Disable Lock Screen Tips and Ads,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/LockScreenAds.cs,55
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338387Enabled,1,definir,desfazer,Disable Lock Screen Tips and Ads,Disable Lock Screen Tips and Ads,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/LockScreenAds.cs,56
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo,Enabled,0,definir,aplicar,Disable Personalized Ads,Disable Personalized Ads,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/PersonalizedAds.cs,35
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo,Enabled,1,definir,desfazer,Disable Personalized Ads,Disable Personalized Ads,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/PersonalizedAds.cs,51
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,⟨vn⟩,0,definir,aplicar,Disable Settings Ads,Disable Settings Ads,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/SettingsAds.cs,49
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,⟨vn⟩,⟨remover valor⟩,remover valor,desfazer,Disable Settings Ads,Disable Settings Ads,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/SettingsAds.cs,71
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,Start_IrisRecommendations,0,definir,aplicar,Disable Start menu Ads,Disable Start menu Ads,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/StartmenuAds.cs,41
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,Start_IrisRecommendations,1,definir,desfazer,Disable Start menu Ads,Disable Start menu Ads,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/StartmenuAds.cs,56
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy,TailoredExperiencesWithDiagnosticDataEnabled,0,definir,aplicar,Disable Tailored Experiences,Disable Tailored Experiences,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/TailoredExperiences.cs,46
+registro,HKCU\Software\Policies\Microsoft\Windows\CloudContent,DisableTailoredExperiencesWithDiagnosticData,1,definir,aplicar,Disable Tailored Experiences,Disable Tailored Experiences,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/TailoredExperiences.cs,49
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableTailoredExperiencesWithDiagnosticData,1,definir,aplicar,Disable Tailored Experiences,Disable Tailored Experiences,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/TailoredExperiences.cs,54
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy,TailoredExperiencesWithDiagnosticDataEnabled,1,definir,desfazer,Disable Tailored Experiences,Disable Tailored Experiences,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/TailoredExperiences.cs,76
+registro,HKCU\⟨subKey⟩,⟨valueName⟩,⟨remover valor⟩,remover valor,desfazer,Disable Tailored Experiences,Disable Tailored Experiences,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/TailoredExperiences.cs,95
+registro,HKLM\⟨subKey⟩,⟨valueName⟩,⟨remover valor⟩,remover valor,desfazer,Disable Tailored Experiences,Disable Tailored Experiences,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/TailoredExperiences.cs,105
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338389Enabled,0,definir,aplicar,Disable General Tips and Ads,Disable General Tips and Ads,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/TipsAndSuggestions.cs,36
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338389Enabled,1,definir,desfazer,Disable General Tips and Ads,Disable General Tips and Ads,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/TipsAndSuggestions.cs,52
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-310093Enabled,0,definir,aplicar,Disable Welcome Experience Ads,Disable Welcome Experience Ads,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/WelcomeExperienceAds.cs,35
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-310093Enabled,1,definir,desfazer,Disable Welcome Experience Ads,Disable Welcome Experience Ads,recomendado pelo programa,,,,Winslopr.Archived/Features/Ads/WelcomeExperienceAds.cs,51
+registro,HKCU\Software\Microsoft\Windows\Shell\ClickToDo,DisableClickToDo,1,definir,aplicar,Disable Click to Do (Only Copilot+ PCs),Disable Click to Do (Only Copilot+ PCs),recomendado pelo programa,,,,Winslopr.Archived/Features/AI/ClickToDo.cs,55
+registro,HKCU\Software\Microsoft\Windows\Shell\ClickToDo,DisableClickToDo,0,definir,desfazer,Disable Click to Do (Only Copilot+ PCs),Disable Click to Do (Only Copilot+ PCs),recomendado pelo programa,,,,Winslopr.Archived/Features/AI/ClickToDo.cs,69
+registro,HKCU\Software\Policies\Microsoft\Windows\WindowsCopilot,TurnOffWindowsCopilot,1,definir,aplicar,Don't Show Copilot in Taskbar,Don't Show Copilot in Taskbar,recomendado pelo programa,,,,Winslopr.Archived/Features/AI/CopilotTaskbar.cs,39
+registro,HKCU\Software\Policies\Microsoft\Windows\WindowsCopilot,TurnOffWindowsCopilot,0,definir,desfazer,Don't Show Copilot in Taskbar,Don't Show Copilot in Taskbar,recomendado pelo programa,,,,Winslopr.Archived/Features/AI/CopilotTaskbar.cs,54
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI,AllowRecallEnablement,0,definir,aplicar,Turn off Recall in Windows 11,Turn off Recall in Windows 11,recomendado pelo programa,,,,Winslopr.Archived/Features/AI/Recall.cs,58
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI,AllowRecallEnablement,1,definir,desfazer,Turn off Recall in Windows 11,Turn off Recall in Windows 11,recomendado pelo programa,,,,Winslopr.Archived/Features/AI/Recall.cs,74
+registro,HKCU\Software\Policies\Microsoft\Windows\Explorer,DisableSearchBoxSuggestions,1,definir,aplicar,Disable Bing search results,Disable Bing search results,recomendado pelo programa,,,,Winslopr.Archived/Features/AI/SearchBoxSuggestions.cs,38
+registro,HKCU\Software\Policies\Microsoft\Windows\Explorer,DisableSearchBoxSuggestions,0,definir,desfazer,Disable Bing search results,Disable Bing search results,recomendado pelo programa,,,,Winslopr.Archived/Features/AI/SearchBoxSuggestions.cs,52
+registro,HKLM\Software\Policies\Microsoft\Edge,BrowserSignin,0,definir,aplicar,Disable Browser sign in and sync services,Disable Browser sign in and sync services,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/BrowserSignin.cs,35
+registro,HKLM\Software\Policies\Microsoft\Edge,BrowserSignin,1,definir,desfazer,Disable Browser sign in and sync services,Disable Browser sign in and sync services,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/BrowserSignin.cs,51
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,NewTabPageHideDefaultTopSites,1,definir,aplicar,Don't Show Sponsored links in new tab page,Don't Show Sponsored links in new tab page,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/DefaultTopSites.cs,35
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,NewTabPageHideDefaultTopSites,0,definir,desfazer,Don't Show Sponsored links in new tab page,Don't Show Sponsored links in new tab page,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/DefaultTopSites.cs,51
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,DefaultBrowserSettingEnabled,0,definir,aplicar,Disable Microsoft Edge as default browser,Disable Microsoft Edge as default browser,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/DefautBrowserSetting.cs,35
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,DefaultBrowserSettingEnabled,1,definir,desfazer,Disable Microsoft Edge as default browser,Disable Microsoft Edge as default browser,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/DefautBrowserSetting.cs,51
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,EdgeCollectionsEnabled,0,definir,aplicar,Disable Access to Collections feature,Disable Access to Collections feature,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/EdgeCollections.cs,35
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,EdgeCollectionsEnabled,1,definir,desfazer,Disable Access to Collections feature,Disable Access to Collections feature,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/EdgeCollections.cs,51
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,EdgeShoppingAssistantEnabled,0,definir,aplicar,Disable Shopping assistant,Disable Shopping assistant,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/EdgeShoppingAssistant.cs,35
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,EdgeShoppingAssistantEnabled,1,definir,desfazer,Disable Shopping assistant,Disable Shopping assistant,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/EdgeShoppingAssistant.cs,51
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,HideFirstRunExperience,1,definir,aplicar,Don't Show First Run Experience,Don't Show First Run Experience,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/FirstRunExperience.cs,35
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,HideFirstRunExperience,0,definir,desfazer,Don't Show First Run Experience,Don't Show First Run Experience,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/FirstRunExperience.cs,51
+registro,HKLM\Software\Policies\Microsoft\Edge,GamerModeEnabled,0,definir,aplicar,Disable Gamer Mode,Disable Gamer Mode,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/GamerMode.cs,35
+registro,HKLM\Software\Policies\Microsoft\Edge,GamerModeEnabled,1,definir,desfazer,Disable Gamer Mode,Disable Gamer Mode,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/GamerMode.cs,51
+registro,HKCU\Software\Policies\Microsoft\Edge,HubsSidebarEnabled,0,definir,aplicar,Disable Copilot Symbol in Edge,Disable Copilot Symbol in Edge,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/HubsSidebar.cs,34
+registro,HKCU\Software\Policies\Microsoft\Edge,HubsSidebarEnabled,1,definir,desfazer,Disable Copilot Symbol in Edge,Disable Copilot Symbol in Edge,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/HubsSidebar.cs,50
+registro,HKLM\Software\Policies\Microsoft\Edge,ImportOnEachLaunch,0,definir,aplicar,Don't import data from other browsers at startup,Don't import data from other browsers at startup,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/ImportOnEachLaunch.cs,35
+registro,HKLM\Software\Policies\Microsoft\Edge,ImportOnEachLaunch,1,definir,desfazer,Don't import data from other browsers at startup,Don't import data from other browsers at startup,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/ImportOnEachLaunch.cs,51
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,StartupBoostEnabled,0,definir,aplicar,Disable Start Boost,Disable Start Boost,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/StartupBoost.cs,35
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,StartupBoostEnabled,1,definir,desfazer,Disable Start Boost,Disable Start Boost,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/StartupBoost.cs,51
+registro,HKLM\Software\Policies\Microsoft\Edge,NewTabPageQuickLinksEnabled,0,definir,aplicar,Don't Show Quick links in new tab page,Don't Show Quick links in new tab page,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/TabPageQuickLinks.cs,35
+registro,HKLM\Software\Policies\Microsoft\Edge,NewTabPageQuickLinksEnabled,1,definir,desfazer,Don't Show Quick links in new tab page,Don't Show Quick links in new tab page,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/TabPageQuickLinks.cs,51
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,UserFeedbackAllowed,0,definir,aplicar,Don't Submit user feedback option,Don't Submit user feedback option,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/UserFeedback.cs,35
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,UserFeedbackAllowed,1,definir,desfazer,Don't Submit user feedback option,Don't Submit user feedback option,recomendado pelo programa,,,,Winslopr.Archived/Features/Edge/UserFeedback.cs,51
+registro,HKCU\System\GameConfigStore,GameDVR_Enabled,0,definir,aplicar,Disable Game DVR,Disable Game DVR,recomendado pelo programa,,,,Winslopr.Archived/Features/Gaming/GameDVR.cs,46
+registro,HKCU\System\GameConfigStore,GameDVR_FSEBehaviorMode,2,definir,aplicar,Disable Game DVR,Disable Game DVR,recomendado pelo programa,,,,Winslopr.Archived/Features/Gaming/GameDVR.cs,47
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\ApplicationManagement\AllowGameDVR,value,0,definir,aplicar,Disable Game DVR,Disable Game DVR,recomendado pelo programa,,,,Winslopr.Archived/Features/Gaming/GameDVR.cs,48
+registro,HKCU\System\GameConfigStore,GameDVR_Enabled,1,definir,desfazer,Disable Game DVR,Disable Game DVR,recomendado pelo programa,,,,Winslopr.Archived/Features/Gaming/GameDVR.cs,64
+registro,HKCU\System\GameConfigStore,GameDVR_FSEBehaviorMode,0,definir,desfazer,Disable Game DVR,Disable Game DVR,recomendado pelo programa,,,,Winslopr.Archived/Features/Gaming/GameDVR.cs,65
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\ApplicationManagement\AllowGameDVR,value,1,definir,desfazer,Disable Game DVR,Disable Game DVR,recomendado pelo programa,,,,Winslopr.Archived/Features/Gaming/GameDVR.cs,66
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling,PowerThrottlingOff,1,definir,aplicar,Disable Power Throttling,Disable Power Throttling,recomendado pelo programa,,,,Winslopr.Archived/Features/Gaming/PowerThrotteling.cs,38
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling,PowerThrottlingOff,0,definir,desfazer,Disable Power Throttling,Disable Power Throttling,recomendado pelo programa,,,,Winslopr.Archived/Features/Gaming/PowerThrotteling.cs,54
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects,VisualFXSetting,2,definir,aplicar,Disable Visual Effects,Disable Visual Effects,recomendado pelo programa,,,,Winslopr.Archived/Features/Gaming/VisualFX.cs,39
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects,VisualFXSetting,0,definir,desfazer,Disable Visual Effects,Disable Visual Effects,recomendado pelo programa,,,,Winslopr.Archived/Features/Gaming/VisualFX.cs,55
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,PublishUserActivities,0,definir,aplicar,Disable activity history,Disable activity history,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/ActivityHistory.cs,41
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,PublishUserActivities,1,definir,desfazer,Disable activity history,Disable activity history,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/ActivityHistory.cs,56
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,Start_TrackProgs,0,definir,aplicar,Disable App Launch Tracking,Disable App Launch Tracking,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/AppLaunchTracking.cs,37
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,Start_TrackProgs,⟨remover valor⟩,remover valor,desfazer,Disable App Launch Tracking,Disable App Launch Tracking,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/AppLaunchTracking.cs,55
+registro,⟨fullKeyPath⟩,⟨valueName⟩,⟨value⟩,definir,desfazer,Reduce Diagnostic Data (Basic),Reduce Diagnostic Data (Basic),recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/DiagnosticData.cs,109
+registro,⟨fullKeyPath⟩,⟨valueName⟩,⟨value⟩,definir,desfazer,Reduce Diagnostic Data (Basic),Reduce Diagnostic Data (Basic),recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/DiagnosticData.cs,116
+registro,HKCU\⟨subKey⟩,⟨valueName⟩,⟨remover valor⟩,remover valor,desfazer,Reduce Diagnostic Data (Basic),Reduce Diagnostic Data (Basic),recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/DiagnosticData.cs,129
+registro,HKLM\⟨subKey⟩,⟨valueName⟩,⟨remover valor⟩,remover valor,desfazer,Reduce Diagnostic Data (Basic),Reduce Diagnostic Data (Basic),recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/DiagnosticData.cs,139
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\LocationAndSensors,LocationEnabled,0,definir,aplicar,Disable location tracking,Disable location tracking,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/LocationTracking.cs,38
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\LocationAndSensors,LocationEnabled,1,definir,desfazer,Disable location tracking,Disable location tracking,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/LocationTracking.cs,53
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SlideshowEnabled,0,definir,aplicar,Disable Lock Screen Slideshow,Disable Lock Screen Slideshow,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/LockScreenSlideshow.cs,37
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SlideshowEnabled,⟨remover valor⟩,remover valor,desfazer,Disable Lock Screen Slideshow,Disable Lock Screen Slideshow,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/LockScreenSlideshow.cs,55
+registro,HKCU\Software\Microsoft\Narrator\NoRoam,OnlineServicesEnabled,0,definir,aplicar,Disable Narrator Online Services,Disable Narrator Online Services,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/NarratorOnlineServices.cs,37
+registro,HKCU\Software\Microsoft\Narrator\NoRoam,OnlineServicesEnabled,⟨remover valor⟩,remover valor,desfazer,Disable Narrator Online Services,Disable Narrator Online Services,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/NarratorOnlineServices.cs,54
+registro,HKCU\Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy,HasAccepted,0,definir,aplicar,Disable Online Speech Recognition,Disable Online Speech Recognition,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/OnlineSpeechRecognition.cs,47
+registro,HKCU\SOFTWARE\Policies\Microsoft\InputPersonalization,AllowInputPersonalization,0,definir,aplicar,Disable Online Speech Recognition,Disable Online Speech Recognition,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/OnlineSpeechRecognition.cs,50
+registro,HKLM\SOFTWARE\Policies\Microsoft\InputPersonalization,AllowInputPersonalization,0,definir,aplicar,Disable Online Speech Recognition,Disable Online Speech Recognition,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/OnlineSpeechRecognition.cs,55
+registro,HKCU\Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy,HasAccepted,1,definir,desfazer,Disable Online Speech Recognition,Disable Online Speech Recognition,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/OnlineSpeechRecognition.cs,77
+registro,HKCU\⟨subKey⟩,⟨valueName⟩,⟨remover valor⟩,remover valor,desfazer,Disable Online Speech Recognition,Disable Online Speech Recognition,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/OnlineSpeechRecognition.cs,96
+registro,HKLM\⟨subKey⟩,⟨valueName⟩,⟨remover valor⟩,remover valor,desfazer,Disable Online Speech Recognition,Disable Online Speech Recognition,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/OnlineSpeechRecognition.cs,104
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\OOBE,DisablePrivacyExperience,1,definir,aplicar,Disable Privacy Settings Experience at sign-in,Disable Privacy Settings Experience at sign-in,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/PrivacyExperience.cs,37
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\OOBE,DisablePrivacyExperience,0,definir,desfazer,Disable Privacy Settings Experience at sign-in,Disable Privacy Settings Experience at sign-in,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/PrivacyExperience.cs,53
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SilentInstalledAppsEnabled,0,definir,aplicar,Prevent Silent App Installation,Prevent Silent App Installation,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/SilentAppInstallation.cs,38
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SilentInstalledAppsEnabled,1,definir,desfazer,Prevent Silent App Installation,Prevent Silent App Installation,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/SilentAppInstallation.cs,53
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,RotatingLockScreenEnabled,0,definir,aplicar,Disable Spotlight on Lock Screen,Disable Spotlight on Lock Screen,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/SpotlightLockScreen.cs,38
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,RotatingLockScreenEnabled,1,definir,desfazer,Disable Spotlight on Lock Screen,Disable Spotlight on Lock Screen,recomendado pelo programa,,,,Winslopr.Archived/Features/Privacy/SpotlightLockScreen.cs,53
+registro,HKLM\SYSTEM\CurrentControlSet\Control\CrashControl,DisplayParameters,1,definir,aplicar,Show BSOD details instead of sad smiley,Show BSOD details instead of sad smiley,recomendado pelo programa,,,,Winslopr.Archived/Features/System/BSODDetails.cs,42
+registro,HKLM\SYSTEM\CurrentControlSet\Control\CrashControl,DisableEmoticon,1,definir,aplicar,Show BSOD details instead of sad smiley,Show BSOD details instead of sad smiley,recomendado pelo programa,,,,Winslopr.Archived/Features/System/BSODDetails.cs,43
+registro,HKLM\SYSTEM\CurrentControlSet\Control\CrashControl,DisplayParameters,0,definir,desfazer,Show BSOD details instead of sad smiley,Show BSOD details instead of sad smiley,recomendado pelo programa,,,,Winslopr.Archived/Features/System/BSODDetails.cs,58
+registro,HKLM\SYSTEM\CurrentControlSet\Control\CrashControl,DisableEmoticon,0,definir,desfazer,Show BSOD details instead of sad smiley,Show BSOD details instead of sad smiley,recomendado pelo programa,,,,Winslopr.Archived/Features/System/BSODDetails.cs,59
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,HibernateEnabled,0,definir,aplicar,Disable Hibernation,Disable Hibernation,recomendado pelo programa,,,,Winslopr.Archived/Features/System/Hibernation.cs,46
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\FlyoutMenuSettings,ShowHibernateOption,0,definir,aplicar,Disable Hibernation,Disable Hibernation,recomendado pelo programa,,,,Winslopr.Archived/Features/System/Hibernation.cs,47
+energia (powercfg),off,,hibernate,hibernate,aplicar,Disable Hibernation,Disable Hibernation,recomendado pelo programa,,,,Winslopr.Archived/Features/System/Hibernation.cs,48
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,HibernateEnabled,1,definir,desfazer,Disable Hibernation,Disable Hibernation,recomendado pelo programa,,,,Winslopr.Archived/Features/System/Hibernation.cs,62
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\FlyoutMenuSettings,ShowHibernateOption,1,definir,desfazer,Disable Hibernation,Disable Hibernation,recomendado pelo programa,,,,Winslopr.Archived/Features/System/Hibernation.cs,63
+energia (powercfg),on,,hibernate,hibernate,desfazer,Disable Hibernation,Disable Hibernation,recomendado pelo programa,,,,Winslopr.Archived/Features/System/Hibernation.cs,64
+registro,HKCU\Control Panel\Desktop,MenuShowDelay,10,definir,aplicar,Speed Up Menu Show Delay,Speed Up Menu Show Delay,recomendado pelo programa,,,,Winslopr.Archived/Features/System/MenuShowDelay.cs,38
+registro,HKCU\Control Panel\Desktop,MenuShowDelay,400,definir,desfazer,Speed Up Menu Show Delay,Speed Up Menu Show Delay,recomendado pelo programa,,,,Winslopr.Archived/Features/System/MenuShowDelay.cs,53
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile,NetworkThrottlingIndex,4294967295,definir,aplicar,Disable Network Throttling,Disable Network Throttling,recomendado pelo programa,,,,Winslopr.Archived/Features/System/NetworkThrottling.cs,38
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile,NetworkThrottlingIndex,10,definir,desfazer,Disable Network Throttling,Disable Network Throttling,recomendado pelo programa,,,,Winslopr.Archived/Features/System/NetworkThrottling.cs,53
+registro,HKLM\SYSTEM\CurrentControlSet\Control,WaitToKillServiceTimeout,1000,definir,aplicar,Speed Up Shutdown Time,Speed Up Shutdown Time,recomendado pelo programa,,,,Winslopr.Archived/Features/System/SpeedUpShutdown.cs,40
+registro,HKLM\SYSTEM\CurrentControlSet\Control,WaitToKillServiceTimeout,5000,definir,desfazer,Speed Up Shutdown Time,Speed Up Shutdown Time,recomendado pelo programa,,,,Winslopr.Archived/Features/System/SpeedUpShutdown.cs,55
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile,SystemResponsiveness,10,definir,aplicar,Optimize System Responsiveness,Optimize System Responsiveness,recomendado pelo programa,,,,Winslopr.Archived/Features/System/SystemResponsiveness.cs,37
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile,SystemResponsiveness,20,definir,desfazer,Optimize System Responsiveness,Optimize System Responsiveness,recomendado pelo programa,,,,Winslopr.Archived/Features/System/SystemResponsiveness.cs,52
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System,VerboseStatus,1,definir,aplicar,Enable Verbose Logon status messages,Enable Verbose Logon status messages,recomendado pelo programa,,,,Winslopr.Archived/Features/System/VerboseStatus.cs,40
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System,VerboseStatus,0,definir,desfazer,Enable Verbose Logon status messages,Enable Verbose Logon status messages,recomendado pelo programa,,,,Winslopr.Archived/Features/System/VerboseStatus.cs,55
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer,EnableAutoTray,0,definir,aplicar,Always show all system tray icons,Always show all system tray icons,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/AlwaysShowTrayIcons.cs,51
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer,EnableAutoTray,1,definir,desfazer,Always show all system tray icons,Always show all system tray icons,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/AlwaysShowTrayIcons.cs,69
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband,Favorites,⟨newbyte[0]⟩,definir,aplicar,Clean Taskbar,Clean Taskbar,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/CleanTaskbar.cs,35
+registro,HKCU\Software\Policies\Microsoft\Windows\Windows Feeds,EnableFeeds,0,definir,aplicar,Disable News and Interests,Disable News and Interests,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/DisableNewsAndInterests .cs,52
+registro,HKLM\Software\Policies\Microsoft\Windows\Windows Feeds,EnableFeeds,0,definir,aplicar,Disable News and Interests,Disable News and Interests,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/DisableNewsAndInterests .cs,56
+registro,HKCU\Software\Policies\Microsoft\Windows\Windows Feeds,EnableFeeds,1,definir,desfazer,Disable News and Interests,Disable News and Interests,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/DisableNewsAndInterests .cs,80
+registro,HKLM\Software\Policies\Microsoft\Windows\Windows Feeds,EnableFeeds,1,definir,desfazer,Disable News and Interests,Disable News and Interests,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/DisableNewsAndInterests .cs,84
+registro,HKCU\Software\Policies\Microsoft\Dsh,AllowNewsAndInterests,0,definir,aplicar,Disable Widgets,Disable Widgets,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/DisableWidgets.cs,44
+registro,HKLM\SOFTWARE\Policies\Microsoft\Dsh,AllowNewsAndInterests,0,definir,aplicar,Disable Widgets,Disable Widgets,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/DisableWidgets.cs,48
+registro,HKCU\Software\Policies\Microsoft\Dsh,AllowNewsAndInterests,1,definir,desfazer,Disable Widgets,Disable Widgets,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/DisableWidgets.cs,73
+registro,HKLM\SOFTWARE\Policies\Microsoft\Dsh,AllowNewsAndInterests,1,definir,desfazer,Disable Widgets,Disable Widgets,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/DisableWidgets.cs,77
+registro,HKCU\Software\Policies\Microsoft\Windows\Explorer,HideSCAMeetNow,1,definir,aplicar,Remove 'Meet Now' button from system tray,Remove 'Meet Now' button from system tray,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/RemoveMeetNowButton.cs,52
+registro,HKCU\Software\Policies\Microsoft\Windows\Explorer,HideSCAMeetNow,0,definir,desfazer,Remove 'Meet Now' button from system tray,Remove 'Meet Now' button from system tray,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/RemoveMeetNowButton.cs,70
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,SearchboxTaskbarMode,0,definir,aplicar,Hide search box on taskbar,Hide search box on taskbar,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/SearchboxTaskbarMode.cs,40
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,SearchboxTaskbarMode,2,definir,desfazer,Hide search box on taskbar,Hide search box on taskbar,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/SearchboxTaskbarMode.cs,55
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,ShowTaskViewButton,0,definir,aplicar,Hide Task view button on taskbar,Hide Task view button on taskbar,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/ShowTaskViewButton.cs,40
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,ShowTaskViewButton,1,definir,desfazer,Hide Task view button on taskbar,Hide Task view button on taskbar,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/ShowTaskViewButton.cs,55
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,TaskbarAl,0,definir,aplicar,Align Start button to left,Align Start button to left,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/TaskbarAlignment.cs,40
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,TaskbarAl,1,definir,desfazer,Align Start button to left,Align Start button to left,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/TaskbarAlignment.cs,55
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings,TaskbarEndTask,1,definir,aplicar,Enable End Task,Enable End Task,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/TaskbarEndTask.cs,48
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings,TaskbarEndTask,0,definir,desfazer,Enable End Task,Enable End Task,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/TaskbarEndTask.cs,63
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,TaskbarSmallIcons,1,definir,aplicar,Make taskbar small,Make taskbar small,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/TaskbarSmallIcons.cs,46
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,TaskbarSmallIcons,0,definir,desfazer,Make taskbar small,Make taskbar small,recomendado pelo programa,,,,Winslopr.Archived/Features/Taskbar/TaskbarSmallIcons.cs,65
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,BingSearchEnabled,0,definir,aplicar,Disable Bing Search,Disable Bing Search,recomendado pelo programa,,,,Winslopr.Archived/Features/UI/BingSearch.cs,39
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,BingSearchEnabled,1,definir,desfazer,Disable Bing Search,Disable Bing Search,recomendado pelo programa,,,,Winslopr.Archived/Features/UI/BingSearch.cs,53
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize,SystemUsesLightTheme,0,definir,aplicar,Enable Dark Mode for Apps,Enable Dark Mode for Apps,recomendado pelo programa,,,,Winslopr.Archived/Features/UI/DarkMode.cs,40
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize,SystemUsesLightTheme,1,definir,desfazer,Enable Dark Mode for Apps,Enable Dark Mode for Apps,recomendado pelo programa,,,,Winslopr.Archived/Features/UI/DarkMode.cs,55
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize,SystemUsesLightTheme,0,definir,desfazer,Enable Dark Mode for Apps,Enable Dark Mode for Apps,recomendado pelo programa,,,,Winslopr.Archived/Features/UI/DarkMode.cs,99
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize,SystemUsesLightTheme,1,definir,desfazer,Enable Dark Mode for Apps,Enable Dark Mode for Apps,recomendado pelo programa,,,,Winslopr.Archived/Features/UI/DarkMode.cs,115
+registro,HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32,(padrão),,definir,aplicar,Show Full context menus in Windows 11,Show Full context menus in Windows 11,recomendado pelo programa,,,,Winslopr.Archived/Features/UI/FullContextMenus.cs,56
+registro,HKCU\?,,⟨remover chave⟩,remover chave,desfazer,Show Full context menus in Windows 11,Show Full context menus in Windows 11,recomendado pelo programa,,,,Winslopr.Archived/Features/UI/FullContextMenus.cs,70
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Personalization,NoLockScreen,1,definir,aplicar,Don't use personalized lock screen,Don't use personalized lock screen,recomendado pelo programa,,,,Winslopr.Archived/Features/UI/LockScreen.cs,40
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Personalization,NoLockScreen,0,definir,desfazer,Don't use personalized lock screen,Don't use personalized lock screen,recomendado pelo programa,,,,Winslopr.Archived/Features/UI/LockScreen.cs,55
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer,ShowOrHideMostUsedApps,2,definir,aplicar,Hide Most used apps in start menu,Hide Most used apps in start menu,recomendado pelo programa,,,,Winslopr.Archived/Features/UI/ShowOrHideMostUsedApps.cs,39
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer,ShowOrHideMostUsedApps,1,definir,desfazer,Hide Most used apps in start menu,Hide Most used apps in start menu,recomendado pelo programa,,,,Winslopr.Archived/Features/UI/ShowOrHideMostUsedApps.cs,54
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,EnableSnapAssistFlyout,0,definir,aplicar,Disable Snap Assist Flyout,Disable Snap Assist Flyout,recomendado pelo programa,,,,Winslopr.Archived/Features/UI/SnapAssistFlyout.cs,40
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,EnableSnapAssistFlyout,1,definir,desfazer,Disable Snap Assist Flyout,Disable Snap Assist Flyout,recomendado pelo programa,,,,Winslopr.Archived/Features/UI/SnapAssistFlyout.cs,55
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,Start_Layout,1,definir,aplicar,Pin more Apps on start menu,Pin more Apps on start menu,recomendado pelo programa,,,,Winslopr.Archived/Features/UI/StartLayout.cs,39
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,Start_Layout,0,definir,desfazer,Pin more Apps on start menu,Pin more Apps on start menu,recomendado pelo programa,,,,Winslopr.Archived/Features/UI/StartLayout.cs,54
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize,EnableTransparency,0,definir,aplicar,Disable Transparency Effects,Disable Transparency Effects,recomendado pelo programa,,,,Winslopr.Archived/Features/UI/Transparency.cs,40
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize,EnableTransparency,1,definir,desfazer,Disable Transparency Effects,Disable Transparency Effects,recomendado pelo programa,,,,Winslopr.Archived/Features/UI/Transparency.cs,55

@@ -1,0 +1,173 @@
+﻿tipo,chave ou item,valor,dado,ação,sentido,nome no projeto,grupo ou função,padrão do projeto,Windows,original declarado,condição,arquivo,linha
+arquivo,%TEMP%\Windows_Optimisation_Pack\DDU,,apagar,apagar,aplicar,,,,,,,scripts/Clean_GPU.ps1,17
+rede: download ou requisição,https://download.wagnardsoft.com/DDU/DDU%20v18.1.6.2.exe,,%TEMP%\Windows_Optimisation_Pack\DDU.exe,start-bitstransfer,aplicar,,,,,,,scripts/Clean_GPU.ps1,21
+execução de programa,"%TEMP%\Windows_Optimisation_Pack\DDU.exe -o""%TEMP%\Windows_Optimisation_Pack"" -y",,ddu,ddu,aplicar,,,,,,,scripts/Clean_GPU.ps1,22
+arquivo,%TEMP%\Windows_Optimisation_Pack\DDU.exe,,apagar,apagar,aplicar,,,,,,,scripts/Clean_GPU.ps1,23
+arquivo,%TEMP%\Windows_Optimisation_Pack,,DDU,renomear ou mover,aplicar,,,,,,,scripts/Clean_GPU.ps1,24
+registro,HKLM\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings,PauseUpdatesExpiryTime,"⟨$pause.ToUniversalTime().ToString( ""yyyy-MM-ddTHH:mm:ssZ"" )⟩",definir,aplicar,,,,,,,scripts/Clean_GPU.ps1,71
+registro,HKLM\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings,PauseUpdatesExpiryTime,"⟨$pause.ToUniversalTime().ToString( ""yyyy-MM-ddTHH:mm:ssZ"" )⟩",definir,aplicar,,,,,,,scripts/Clean_GPU.ps1,72
+boot (bcdedit),safeboot,,minimal,definir,aplicar,,,,,,,scripts/Clean_GPU.ps1,79
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\RunOnce,*!Normal_Boot,"cmd.exe /c ""bcdedit /deletevalue {current} safeboot""",definir,aplicar,,,,,,,scripts/Clean_GPU.ps1,81
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\RunOnce,*!Driver_Cleaner,"Powershell.exe -command ""Set-Location '%TEMP%\Windows_Optimisation_Pack\DDU';& '.\Display Driver Uninstaller.exe' -silent -removemonitors -removephysx -removegfe -removenvbroadcast -cleanallgpus -removenvcp -removeintelcp -removeamdcp -removeamddirs -restart""",definir,aplicar,,,,,,,scripts/Clean_GPU.ps1,83
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\RunOnce,*!Uninstall_Message,"powershell.exe -WindowStyle Hidden -command ""Add-Type -AssemblyName System.Windows.Forms;[System.Windows.Forms.MessageBox]::Show('Driver is being removed. Please wait, the PC restarts automatically.','Windows_Optimisation_Pack GPU Cleaner','OK','Information')""",definir,aplicar,,,,,,,scripts/Clean_GPU.ps1,85
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\RunOnce,Driver_Info,"powershell.exe -WindowStyle Hidden -command ""Add-Type -AssemblyName System.Windows.Forms;[System.Windows.Forms.MessageBox]::Show('The GPU driver was completely removed. Please install the latest driver for your graphics card now.','Windows_Optimisation_Pack GPU Cleaner','OK','Information')""",definir,aplicar,,,,,,,scripts/Clean_GPU.ps1,87
+imagem (dism),/Online /Cleanup-Image /RestoreHealth,,executar,executar,aplicar,,,,,,,scripts/Windows_Health.ps1,5
+execução de programa,sfc /SCANNOW,,sfc,sfc,aplicar,,,,,,,scripts/Windows_Health.ps1,6
+programa do Windows,delete shadows /all /quiet,,vssadmin,vssadmin,aplicar,systempoint,,,,,se $hash.Extended_Cleanup,Windows_Optimisation_Pack.ps1,19
+sistema (PowerShell),"{""drive"": ""C:""}",,enable-computerrestore,enable-computerrestore,aplicar,systempoint,,,,,,Windows_Optimisation_Pack.ps1,21
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore,SystemRestorePointCreationFrequency,0,definir,aplicar,systempoint,,,,,,Windows_Optimisation_Pack.ps1,22
+sistema (PowerShell),"{""description"": ""Windows_Optimisation_Pack"", ""restorepointtype"": ""MODIFY_SETTINGS""}",,checkpoint-computer,checkpoint-computer,aplicar,systempoint,,,,,,Windows_Optimisation_Pack.ps1,23
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore,SystemRestorePointCreationFrequency,⟨remover valor⟩,remover valor,aplicar,systempoint,,,,,,Windows_Optimisation_Pack.ps1,24
+registro,HKLM\SOFTWARE\Windows_Optimisation_Pack,,⟨criar chave⟩,criar chave,aplicar,checks_and_preperations,,,,,,Windows_Optimisation_Pack.ps1,38
+rede: download ou requisição,https://raw.githubusercontent.com/Marvin700/Windows_Optimisation_Pack/main/config/ooshutup.cfg,,%TEMP%\Windows_Optimisation_Pack\ooshutup\ooshutup.cfg,start-bitstransfer,aplicar,checks_and_preperations,,,,,,Windows_Optimisation_Pack.ps1,44
+rede: download ou requisição,https://dl5.oo-software.com/files/ooshutup10/OOSU10.exe,,%TEMP%\Windows_Optimisation_Pack\ooshutup\OOSU10.exe,start-bitstransfer,aplicar,checks_and_preperations,,,,,,Windows_Optimisation_Pack.ps1,45
+rede: download ou requisição,https://api.github.com/repos/farag2/Sophia-Script-for-Windows/releases/latest,,invoke-restmethod,invoke-restmethod,aplicar,checks_and_preperations,,,,,,Windows_Optimisation_Pack.ps1,48
+rede: download ou requisição,https://raw.githubusercontent.com/farag2/Sophia-Script-for-Windows/master/sophia_script_versions.json,,invoke-restmethod,invoke-restmethod,aplicar,checks_and_preperations,,,,,"se $WindowsVersion -match ""Microsoft Windows 11""",Windows_Optimisation_Pack.ps1,50
+rede: download ou requisição,"https://github.com/farag2/Sophia-Script-for-Windows/releases/download/⟨(Invoke-RestMethod ""https://api.github.com/repos/farag2/Sophia-Script-for-Windows/releases…⟩/Sophia.Script.for.Windows.11.v⟨(Invoke-RestMethod ""https://raw.githubusercontent.com/farag2/Sophia-Script-for-Windows/mas…⟩.zip",,%TEMP%\Sophia.zip,start-bitstransfer,aplicar,checks_and_preperations,,,,,"se $WindowsVersion -match ""Microsoft Windows 11""",Windows_Optimisation_Pack.ps1,51
+rede: download ou requisição,https://raw.githubusercontent.com/Marvin700/Windows_Optimisation_Pack/main/config/SophiaScript_Win11.ps1,,%TEMP%\Windows_Optimisation_Pack\Sophia_Script\Sophia.ps1,start-bitstransfer,aplicar,checks_and_preperations,,,,,"se $WindowsVersion -match ""Microsoft Windows 11""",Windows_Optimisation_Pack.ps1,54
+rede: download ou requisição,https://raw.githubusercontent.com/farag2/Sophia-Script-for-Windows/master/sophia_script_versions.json,,invoke-restmethod,invoke-restmethod,aplicar,checks_and_preperations,,,,,"se $WindowsVersion -match ""Microsoft Windows 10""",Windows_Optimisation_Pack.ps1,57
+rede: download ou requisição,"https://github.com/farag2/Sophia-Script-for-Windows/releases/download/⟨(Invoke-RestMethod ""https://api.github.com/repos/farag2/Sophia-Script-for-Windows/releases…⟩/Sophia.Script.for.Windows.10.v⟨(Invoke-RestMethod ""https://raw.githubusercontent.com/farag2/Sophia-Script-for-Windows/mas…⟩.zip",,%TEMP%\Sophia.zip,start-bitstransfer,aplicar,checks_and_preperations,,,,,"se $WindowsVersion -match ""Microsoft Windows 10""",Windows_Optimisation_Pack.ps1,58
+rede: download ou requisição,https://raw.githubusercontent.com/Marvin700/Windows_Optimisation_Pack/main/config/SophiaScript_Win10.ps1,,%TEMP%\Windows_Optimisation_Pack\Sophia_Script\Sophia.ps1,start-bitstransfer,aplicar,checks_and_preperations,,,,,"se $WindowsVersion -match ""Microsoft Windows 10""",Windows_Optimisation_Pack.ps1,61
+serviço,DiagTrack,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,WerSvc,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,MapsBroker,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,wisvc,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,diagnosticshub.standardcollector.service,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,diagsvc,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,dmwappushservice,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,RetailDemo,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,PhoneSvc,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,edgeupdate,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,OneSyncSvc,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,SCardSvr,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,SEMgrSvc,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,SharedAccess,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,wercplsupport,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,WpcMonSvc,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,edgeupdatem,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,Fax,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,icssvc,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,MessagingService,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,PimIndexMaintenanceSvc,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,ScDeviceEnum,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,TabletInputService,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,UnistoreSvc,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,WalletService,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,autotimesvc,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,MicrosoftEdgeElevationService,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,SharedRealitySvc,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,SmsRouter,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,MixedRealityOpenXRSvc,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,SDRSVC,,parar,parar,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,73
+serviço,DiagTrack,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,WerSvc,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,MapsBroker,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,wisvc,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,diagnosticshub.standardcollector.service,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,diagsvc,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,dmwappushservice,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,RetailDemo,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,PhoneSvc,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,edgeupdate,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,OneSyncSvc,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,SCardSvr,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,SEMgrSvc,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,SharedAccess,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,wercplsupport,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,WpcMonSvc,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,edgeupdatem,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,Fax,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,icssvc,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,MessagingService,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,PimIndexMaintenanceSvc,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,ScDeviceEnum,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,TabletInputService,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,UnistoreSvc,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,WalletService,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,autotimesvc,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,MicrosoftEdgeElevationService,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,SharedRealitySvc,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,SmsRouter,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,MixedRealityOpenXRSvc,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+serviço,SDRSVC,,desativado,modo,aplicar,windowstweaks_services,,,,,,Windows_Optimisation_Pack.ps1,74
+recurso do Windows,Recall,,desativar,desativar,aplicar,windowstweaks_features,,,,,,Windows_Optimisation_Pack.ps1,80
+recurso do Windows,WorkFolders-Client,,desativar,desativar,aplicar,windowstweaks_features,,,,,,Windows_Optimisation_Pack.ps1,80
+recurso do Windows,MicrosoftWindowsPowerShellV2,,desativar,desativar,aplicar,windowstweaks_features,,,,,,Windows_Optimisation_Pack.ps1,80
+recurso do Windows,MicrosoftWindowsPowershellV2Root,,desativar,desativar,aplicar,windowstweaks_features,,,,,,Windows_Optimisation_Pack.ps1,80
+recurso do Windows,Printing-XPSServices-Features,,desativar,desativar,aplicar,windowstweaks_features,,,,,,Windows_Optimisation_Pack.ps1,80
+recurso do Windows,MSRDC-Infrastructure,,desativar,desativar,aplicar,windowstweaks_features,,,,,,Windows_Optimisation_Pack.ps1,80
+recurso do Windows,TelnetClient,,desativar,desativar,aplicar,windowstweaks_features,,,,,,Windows_Optimisation_Pack.ps1,80
+recurso do Windows,TFTP,,desativar,desativar,aplicar,windowstweaks_features,,,,,,Windows_Optimisation_Pack.ps1,80
+recurso do Windows,WCF-TCP-PortSharing45,,desativar,desativar,aplicar,windowstweaks_features,,,,,,Windows_Optimisation_Pack.ps1,80
+recurso do Windows,SmbDirect,,desativar,desativar,aplicar,windowstweaks_features,,,,,,Windows_Optimisation_Pack.ps1,80
+componente do Windows,⟨Get-WindowsCapability -online | where-object {$_.name -like $capability}⟩,,remover,remover,aplicar,windowstweaks_features,,,,,,Windows_Optimisation_Pack.ps1,83
+tarefa,Microsoft\Windows\Application Experience\ProgramDataUpdater,,desativar,desativar,aplicar,windowstweaks_tasks,,,,,,Windows_Optimisation_Pack.ps1,87
+tarefa,Microsoft\Windows\Application Experience\StartupAppTask,,desativar,desativar,aplicar,windowstweaks_tasks,,,,,,Windows_Optimisation_Pack.ps1,88
+tarefa,Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser,,desativar,desativar,aplicar,windowstweaks_tasks,,,,,,Windows_Optimisation_Pack.ps1,89
+tarefa,"Microsoft\Windows\Customer Experience Improvement Program\⟨Get-ScheduledTask -TaskPath ""\Microsoft\Windows\Customer Experience Improvement Program\""⟩",,desativar,desativar,aplicar,windowstweaks_tasks,,,,,,Windows_Optimisation_Pack.ps1,90
+tarefa,Consolidator,,desativar,desativar,aplicar,windowstweaks_tasks,,,,,,Windows_Optimisation_Pack.ps1,93
+tarefa,DmClient,,desativar,desativar,aplicar,windowstweaks_tasks,,,,,,Windows_Optimisation_Pack.ps1,93
+tarefa,DmClientOnScenarioDownload,,desativar,desativar,aplicar,windowstweaks_tasks,,,,,,Windows_Optimisation_Pack.ps1,93
+tarefa,UsbCeip,,desativar,desativar,aplicar,windowstweaks_tasks,,,,,,Windows_Optimisation_Pack.ps1,93
+tarefa,FamilySafetyMonitor,,desativar,desativar,aplicar,windowstweaks_tasks,,,,,,Windows_Optimisation_Pack.ps1,93
+tarefa,FamilySafetyRefreshTask,,desativar,desativar,aplicar,windowstweaks_tasks,,,,,,Windows_Optimisation_Pack.ps1,93
+tarefa,FODCleanupTask,,desativar,desativar,aplicar,windowstweaks_tasks,,,,,,Windows_Optimisation_Pack.ps1,93
+tarefa,MapsToastTask,,desativar,desativar,aplicar,windowstweaks_tasks,,,,,,Windows_Optimisation_Pack.ps1,93
+tarefa,MapsUpdateTask,,desativar,desativar,aplicar,windowstweaks_tasks,,,,,,Windows_Optimisation_Pack.ps1,93
+tarefa,Microsoft-Windows-DiskDiagnosticDataCollector,,desativar,desativar,aplicar,windowstweaks_tasks,,,,,,Windows_Optimisation_Pack.ps1,93
+tarefa,ProgramDataUpdater,,desativar,desativar,aplicar,windowstweaks_tasks,,,,,,Windows_Optimisation_Pack.ps1,93
+tarefa,Proxy,,desativar,desativar,aplicar,windowstweaks_tasks,,,,,,Windows_Optimisation_Pack.ps1,93
+tarefa,XblGameSaveTask,,desativar,desativar,aplicar,windowstweaks_tasks,,,,,,Windows_Optimisation_Pack.ps1,93
+registro,HKCU\Control Panel\Mouse,SmoothMouseXCurve,"0,0,0,0,0,0,0,0,192,204,12,0,0,0,0,0,128,153,25,0,0,0,0,0,64,102,38,0,0,0,0,0,0,51,51,0,0,0,0,0",definir,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,97
+registro,HKCU\Control Panel\Mouse,SmoothMouseYCurve,"0,0,0,0,0,0,0,0,0,0,56,0,0,0,0,0,0,0,112,0,0,0,0,0,0,0,168,0,0,0,0,0,0,0,224,0,0,0,0,0",definir,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,101
+registro,HKCU\Control Panel\Mouse,MouseSensitivity,10,definir,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,105
+registro,HKCU\Control Panel\Mouse,MouseSpeed,0,definir,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,106
+registro,HKCU\Control Panel\Mouse,MouseTrails,0,definir,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,107
+registro,HKCU\Control Panel\Mouse,MouseThreshold1,0,definir,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,108
+registro,HKCU\Control Panel\Mouse,MouseThreshold2,0,definir,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,109
+registro,HKCU\Control Panel\Desktop,MenuShowDelay,0,definir,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,110
+serviço,DiagTrack,,desativado,modo,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,113
+serviço,dmwappushservice,,desativado,modo,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,114
+serviço,diagnosticshub.standardcollector.service,,desativado,modo,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,115
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Policies\DataCollection,AllowTelemetry,0,definir,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,116
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection,AllowTelemetry,0,definir,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,117
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,LimitEnhancedDiagnosticDataWindowsAnalytics,0,definir,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,118
+registro,HKLM\SOFTWARE\Microsoft\WindowsSelfHost\UI\Visibility,HideInsiderPage,1,definir,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,119
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\activity,Value,Deny,definir,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,120
+registro,HKLM\SOFTWARE\Microsoft\Windows\Dwm,OverlayTestMode,5,definir,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,123
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile,NetworkThrottlingIndex,268435455,definir,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,124
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile,SystemResponsiveness,0,definir,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,125
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games,Priority,6,definir,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,126
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games,Scheduling Category,High,definir,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,127
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games,SFIO Priority,High,definir,aplicar,windowstweaks_registry,,,,,,Windows_Optimisation_Pack.ps1,128
+CIM/WMI,"{""arguments"": {""IndexingEnabled"": ""False""}}",,"Get-WmiObject -Class Win32_Volume -Filter ""DriveLetter='⟨cada item de ⟨$drives⟩⟩'""",set-wmiinstance,aplicar,windowstweaks_index,,,,,,Windows_Optimisation_Pack.ps1,135
+execução de programa,powershell Set-Location %TEMP%\Windows_Optimisation_Pack\ooshutup;.\OOSU10.exe ooshutup.cfg /quiet,,powershell,powershell,aplicar,ooshutup,,,,,,Windows_Optimisation_Pack.ps1,143
+programa do Windows,/flushdns,,ipconfig,ipconfig,aplicar,clear_cache,,,,,,Windows_Optimisation_Pack.ps1,149
+arquivo,%APPDATA%\..\locallow\AMD\,,apagar,apagar,aplicar,clear_cache,,,,,,Windows_Optimisation_Pack.ps1,154
+arquivo,%APPDATA%\..\locallow\Intel\ShaderCache\,,apagar,apagar,aplicar,clear_cache,,,,,,Windows_Optimisation_Pack.ps1,154
+arquivo,%LOCALAPPDATA%\AMD\,,apagar,apagar,aplicar,clear_cache,,,,,,Windows_Optimisation_Pack.ps1,154
+arquivo,%LOCALAPPDATA%\CrashDumps\,,apagar,apagar,aplicar,clear_cache,,,,,,Windows_Optimisation_Pack.ps1,154
+arquivo,%LOCALAPPDATA%\NVIDIA\DXCache\,,apagar,apagar,aplicar,clear_cache,,,,,,Windows_Optimisation_Pack.ps1,154
+arquivo,%LOCALAPPDATA%\NVIDIA\GLCache\,,apagar,apagar,aplicar,clear_cache,,,,,,Windows_Optimisation_Pack.ps1,154
+arquivo,%ProgramData%\Microsoft\Windows\RetailDemo\,,apagar,apagar,aplicar,clear_cache,,,,,,Windows_Optimisation_Pack.ps1,154
+arquivo,%SystemRoot%\..\MSOCache\,,apagar,apagar,aplicar,clear_cache,,,,,,Windows_Optimisation_Pack.ps1,154
+arquivo,%SystemRoot%\Prefetch\,,apagar,apagar,aplicar,clear_cache,,,,,,Windows_Optimisation_Pack.ps1,154
+arquivo,%SystemRoot%\SoftwareDistribution\Download\,,apagar,apagar,aplicar,clear_cache,,,,,,Windows_Optimisation_Pack.ps1,154
+arquivo,%SystemRoot%\Temp\,,apagar,apagar,aplicar,clear_cache,,,,,,Windows_Optimisation_Pack.ps1,154
+arquivo,%TEMP%\,,apagar,apagar,aplicar,clear_cache,,,,,,Windows_Optimisation_Pack.ps1,154
+arquivo,C:\AMD\,,apagar,apagar,aplicar,clear_cache,,,,,,Windows_Optimisation_Pack.ps1,154
+arquivo,C:\ProgramData\Package Cache,,apagar,apagar,aplicar,clear_cache,,,,,,Windows_Optimisation_Pack.ps1,154
+programa do Windows,/R,,lodctr,lodctr,aplicar,clear_cache,,,,,,Windows_Optimisation_Pack.ps1,156
+imagem (dism),/Online /Cleanup-Image /StartComponentCleanup /NoRestart,,executar,executar,aplicar,extended_cleanup,,,,,,Windows_Optimisation_Pack.ps1,161
+registro,"HKLM\' + ⟨cada item de Get-ChildItem ""HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches""⟩.Name.Substring( 18 )",StateFlags0001,2,definir,aplicar,extended_cleanup,,,,,"se !($result.name -eq ""HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches\DownloadsFolder"")",Windows_Optimisation_Pack.ps1,166
+programa do Windows,/sagerun:1,,cleanmgr,cleanmgr,aplicar,extended_cleanup,,,,,,Windows_Optimisation_Pack.ps1,167
+execução de programa,"cmd.exe /c title Windows_Optimisation_Pack && mode con cols=40 lines=12 && echo Background tasks are processed... && echo This Step can run up to 1 Hour && echo _ && echo You can continue with your stuff :) && %windir%\system32\rundll32.exe advapi32.dll,ProcessIdleTasks",,cmd,cmd,aplicar,idle_tasks,,,,,,Windows_Optimisation_Pack.ps1,170
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing,RebootPending,1,definir,aplicar,finish,,,,,,Windows_Optimisation_Pack.ps1,177
+registro,HKLM\SOFTWARE\Windows_Optimisation_Pack,Version,2.0,definir,aplicar,finish,,,,,,Windows_Optimisation_Pack.ps1,180
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows_Optimisation_Pack,,⟨criar chave⟩,criar chave,aplicar,finish,,,,,,Windows_Optimisation_Pack.ps1,181
+registro,HKCR\AppUserModelId\Windows_Optimisation_Pack,,⟨criar chave⟩,criar chave,aplicar,finish,,,,,,Windows_Optimisation_Pack.ps1,182
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows_Optimisation_Pack,ShowInActionCenter,1,definir,aplicar,finish,,,,,,Windows_Optimisation_Pack.ps1,183
+registro,HKCR\AppUserModelId\Windows_Optimisation_Pack,DisplayName,Windows_Optimisation_Pack,definir,aplicar,finish,,,,,,Windows_Optimisation_Pack.ps1,184
+registro,HKCR\AppUserModelId\Windows_Optimisation_Pack,ShowInSettings,0,definir,aplicar,finish,,,,,,Windows_Optimisation_Pack.ps1,185
+arquivo,%TEMP%\Windows_Optimisation_Pack,,apagar,apagar,aplicar,gui,,,,,senão (!(Test-Path $ScriptFolder)),Windows_Optimisation_Pack.ps1,219
+rede: download ou requisição,https://user-images.githubusercontent.com/98750428/232198728-be7449b4-1d64-4f83-9fb1-2337af52b0c2.png,,%TEMP%\Windows_Optimisation_Pack\Logo.png,invoke-webrequest,aplicar,gui,,,,,se !(Test-Path $ScriptFolder\Logo.png),Windows_Optimisation_Pack.ps1,220

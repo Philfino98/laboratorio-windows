@@ -1,0 +1,249 @@
+﻿tipo,chave ou item,valor,dado,ação,sentido,nome no projeto,grupo ou função,padrão do projeto,Windows,original declarado,condição,arquivo,linha
+arquivo,⟨Split-Path $PSScriptRoot -Parent⟩\artifacts\package-⟨[guid]::NewGuid().ToString('N')⟩,,apagar,apagar,aplicar,,,,,,,scripts/package.ps1,86
+sistema (PowerShell),"{""executionpolicy"": ""RemoteSigned"", ""scope"": ""CurrentUser""}",,set-executionpolicy,set-executionpolicy,aplicar,,,,,,se (Get-ExecutionPolicy) -eq 'Restricted' > se $response -eq 'yes',tiny11Coremaker.ps1,5
+arquivo,C:\tiny11\sources\install.esd,IsReadOnly,False,alterar atributo,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,62
+arquivo,C:\tiny11\sources\install.esd,,apagar,apagar,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,63
+permissão de arquivo,/F C:\tiny11\sources\install.wim,,takeown,takeown,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,72
+permissão de arquivo,C:\tiny11\sources\install.wim,,/grant ⟨$adminGroup.Value⟩:(F),icacls,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,73
+arquivo,C:\tiny11\sources\install.wim,IsReadOnly,False,alterar atributo,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,75
+componente do Windows,⟨cada,,remover,remover,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,127
+componente do Windows,⟨($package,,remover,remover,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,164
+recurso do Windows,NetFx3,,ativar,ativar,aplicar,,,,,,se $input -eq 'y' > se $input -eq 'y',tiny11Coremaker.ps1,173
+arquivo,C:\scratchdir\Program Files (x86)\Microsoft\Edge,,apagar,apagar,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,183
+arquivo,C:\scratchdir\Program Files (x86)\Microsoft\EdgeUpdate,,apagar,apagar,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,184
+arquivo,C:\scratchdir\Program Files (x86)\Microsoft\EdgeCore,,apagar,apagar,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,185
+permissão de arquivo,"/f ⟨Get-ChildItem -Path ""$mainOSDrive\scratchdir\Windows\WinSxS"" -Filter ""amd64_microsoft-edge…⟩ /r",,takeown,takeown,aplicar,,,,,,se $input -eq 'y' > se $architecture -eq 'amd64' > se $folderPath,tiny11Coremaker.ps1,190
+permissão de arquivo,"⟨Get-ChildItem -Path ""$mainOSDrive\scratchdir\Windows\WinSxS"" -Filter ""amd64_microsoft-edge…⟩",,/grant ⟨$adminGroup.Value⟩:(F) /T /C,icacls,aplicar,,,,,,se $input -eq 'y' > se $architecture -eq 'amd64' > se $folderPath,tiny11Coremaker.ps1,191
+arquivo,"⟨Get-ChildItem -Path ""$mainOSDrive\scratchdir\Windows\WinSxS"" -Filter ""amd64_microsoft-edge…⟩",,apagar,apagar,aplicar,,,,,,se $input -eq 'y' > se $architecture -eq 'amd64' > se $folderPath,tiny11Coremaker.ps1,192
+permissão de arquivo,"/f ⟨Get-ChildItem -Path ""$mainOSDrive\scratchdir\Windows\WinSxS"" -Filter ""arm64_microsoft-edge…⟩ /r",,takeown,takeown,aplicar,,,,,,se $input -eq 'y' > se $architecture -eq 'arm64' > se $folderPath,tiny11Coremaker.ps1,200
+permissão de arquivo,"⟨Get-ChildItem -Path ""$mainOSDrive\scratchdir\Windows\WinSxS"" -Filter ""arm64_microsoft-edge…⟩",,/grant ⟨$adminGroup.Value⟩:(F) /T /C,icacls,aplicar,,,,,,se $input -eq 'y' > se $architecture -eq 'arm64' > se $folderPath,tiny11Coremaker.ps1,201
+arquivo,"⟨Get-ChildItem -Path ""$mainOSDrive\scratchdir\Windows\WinSxS"" -Filter ""arm64_microsoft-edge…⟩",,apagar,apagar,aplicar,,,,,,se $input -eq 'y' > se $architecture -eq 'arm64' > se $folderPath,tiny11Coremaker.ps1,202
+permissão de arquivo,/f C:\scratchdir\Windows\System32\Microsoft-Edge-Webview /r,,takeown,takeown,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,209
+permissão de arquivo,C:\scratchdir\Windows\System32\Microsoft-Edge-Webview,,/grant ⟨$adminGroup.Value⟩:(F) /T /C,icacls,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,210
+arquivo,C:\scratchdir\Windows\System32\Microsoft-Edge-Webview,,apagar,apagar,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,211
+permissão de arquivo,/f C:\scratchdir\Windows\System32\Recovery /r,,takeown,takeown,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,213
+permissão de arquivo,C:\scratchdir\Windows\System32\Recovery,,/grant Administrators:F /T /C,icacls,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,214
+arquivo,C:\scratchdir\Windows\System32\Recovery\winre.wim,,apagar,apagar,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,215
+permissão de arquivo,/f C:\scratchdir\Windows\System32\OneDriveSetup.exe,,takeown,takeown,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,218
+permissão de arquivo,C:\scratchdir\Windows\System32\OneDriveSetup.exe,,/grant ⟨$adminGroup.Value⟩:(F) /T /C,icacls,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,219
+arquivo,C:\scratchdir\Windows\System32\OneDriveSetup.exe,,apagar,apagar,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,220
+permissão de arquivo,/f C:\scratchdir\Windows\WinSxS /r,,takeown,takeown,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,225
+permissão de arquivo,C:\scratchdir\Windows\WinSxS,,/grant ⟨$adminGroup.Value⟩:(F) /T /C,icacls,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,226
+arquivo,⟨$sourceDir.FullName⟩,,C:\scratchdir\Windows\WinSxS_edit\⟨$sourceDir.Name⟩,copiar para pasta do sistema,aplicar,,,,,,"se $input -eq 'y' > se $architecture -eq ""amd64""",tiny11Coremaker.ps1,276
+arquivo,⟨$sourceDir.FullName⟩,,C:\scratchdir\Windows\WinSxS_edit\⟨$sourceDir.Name⟩,copiar para pasta do sistema,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,323
+arquivo,C:\scratchdir\Windows\WinSxS,,apagar,apagar,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,329
+arquivo,C:\scratchdir\Windows\WinSxS_edit,,C:\scratchdir\Windows\WinSxS,renomear ou mover,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,331
+registro,HKLM\zDEFAULT\Control Panel\UnsupportedHardwareNotificationCache,SV1,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,341
+registro,HKLM\zDEFAULT\Control Panel\UnsupportedHardwareNotificationCache,SV2,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,342
+registro,HKCU\Control Panel\UnsupportedHardwareNotificationCache,SV1,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,343
+registro,HKCU\Control Panel\UnsupportedHardwareNotificationCache,SV2,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,344
+registro,HKLM\SYSTEM\Setup\LabConfig,BypassCPUCheck,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,345
+registro,HKLM\SYSTEM\Setup\LabConfig,BypassRAMCheck,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,346
+registro,HKLM\SYSTEM\Setup\LabConfig,BypassSecureBootCheck,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,347
+registro,HKLM\SYSTEM\Setup\LabConfig,BypassStorageCheck,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,348
+registro,HKLM\SYSTEM\Setup\LabConfig,BypassTPMCheck,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,349
+registro,HKLM\SYSTEM\Setup\MoSetup,AllowUpgradesWithUnsupportedTPMOrCPU,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,350
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,OemPreInstalledAppsEnabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,352
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,PreInstalledAppsEnabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,353
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SilentInstalledAppsEnabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,354
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableWindowsConsumerFeatures,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,355
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,ContentDeliveryAllowed,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,356
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start,ConfigureStartPins,"{""pinnedList"": [{}]}",definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,357
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,ContentDeliveryAllowed,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,358
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,ContentDeliveryAllowed,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,359
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,FeatureManagementEnabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,360
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,OemPreInstalledAppsEnabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,361
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,PreInstalledAppsEnabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,362
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,PreInstalledAppsEverEnabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,363
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SilentInstalledAppsEnabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,364
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SoftLandingEnabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,365
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContentEnabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,366
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-310093Enabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,367
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338388Enabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,368
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338389Enabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,369
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338393Enabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,370
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-353694Enabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,371
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-353696Enabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,372
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContentEnabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,373
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SystemPaneSuggestionsEnabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,374
+registro,HKLM\Software\Policies\Microsoft\PushToInstall,DisablePushToInstall,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,375
+registro,HKLM\SOFTWARE\Policies\Microsoft\MRT,DontOfferThroughWUAU,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,376
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\Subscriptions,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,377
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SuggestedApps,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,378
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableConsumerAccountStateContent,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,379
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableCloudOptimizedContent,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,380
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE,BypassNRO,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,382
+arquivo,%PASTA_DO_SCRIPT%\autounattend.xml,,⟨$ScratchDisk⟩\scratchdir\Windows\System32\Sysprep\autounattend.xml,copiar para pasta do sistema,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,383
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\ReserveManager,ShippedWithReserves,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,385
+registro,HKLM\SYSTEM\CurrentControlSet\Control\BitLocker,PreventDeviceEncryption,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,387
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Chat,ChatIcon,3,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,389
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,TaskbarMn,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,390
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Edge,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,392
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Edge Update,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,393
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\OneDrive,DisableFileSyncNGSC,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,395
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo,Enabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,397
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy,TailoredExperiencesWithDiagnosticDataEnabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,398
+registro,HKCU\Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy,HasAccepted,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,399
+registro,HKCU\Software\Microsoft\Input\TIPC,Enabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,400
+registro,HKCU\Software\Microsoft\InputPersonalization,RestrictImplicitInkCollection,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,401
+registro,HKCU\Software\Microsoft\InputPersonalization,RestrictImplicitTextCollection,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,402
+registro,HKCU\Software\Microsoft\InputPersonalization\TrainedDataStore,HarvestContacts,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,403
+registro,HKCU\Software\Microsoft\Personalization\Settings,AcceptedPrivacyPolicy,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,404
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,AllowTelemetry,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,405
+serviço,dmwappushservice,,desativado,modo,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,406
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Orchestrator\UScheduler\OutlookUpdate,workCompleted,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,408
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Orchestrator\UScheduler\DevHomeUpdate,workCompleted,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,409
+registro,HKLM\SOFTWARE\Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\OutlookUpdate,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,410
+registro,HKLM\SOFTWARE\Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\DevHomeUpdate,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,411
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot,TurnOffWindowsCopilot,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,413
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,HubsSidebarEnabled,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,414
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer,DisableSearchBoxSuggestions,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,415
+registro,HKLM\SOFTWARE\Policies\Microsoft\Teams,DisableInstallation,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,417
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Mail,PreventRun,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,419
+arquivo,C:\scratchdir\Windows\System32\Tasks\Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser,,apagar,apagar,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,425
+arquivo,C:\scratchdir\Windows\System32\Tasks\Microsoft\Windows\Customer Experience Improvement Program,,apagar,apagar,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,428
+arquivo,C:\scratchdir\Windows\System32\Tasks\Microsoft\Windows\Application Experience\ProgramDataUpdater,,apagar,apagar,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,431
+arquivo,C:\scratchdir\Windows\System32\Tasks\Microsoft\Windows\Chkdsk\Proxy,,apagar,apagar,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,434
+arquivo,C:\scratchdir\Windows\System32\Tasks\Microsoft\Windows\Windows Error Reporting\QueueReporting,,apagar,apagar,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,437
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce,StopWUPostOOBE1,net stop wuauserv,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,441
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce,StopWUPostOOBE2,sc stop wuauserv,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,442
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce,StopWUPostOOBE3,sc config wuauserv start= disabled,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,443
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce,DisbaleWUPostOOBE1,reg add HKLM\SYSTEM\CurrentControlSet\Services\wuauserv /v Start /t REG_DWORD /d 4 /f,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,444
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce,DisbaleWUPostOOBE2,reg add HKLM\SYSTEM\ControlSet001\Services\wuauserv /v Start /t REG_DWORD /d 4 /f,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,445
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,DoNotConnectToWindowsUpdateInternetLocations,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,446
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,DisableWindowsUpdateAccess,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,447
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,WUServer,localhost,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,448
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,WUStatusServer,localhost,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,449
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,UpdateServiceUrlAlternate,localhost,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,450
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,UseWUServer,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,451
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE,DisableOnline,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,452
+serviço,wuauserv,,desativado,modo,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,453
+registro,HKLM\SYSTEM\CurrentControlSet\Services\WaaSMedicSVC,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,454
+registro,HKLM\SYSTEM\CurrentControlSet\Services\UsoSvc,,⟨remover chave⟩,remover chave,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,455
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,NoAutoUpdate,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,456
+serviço,Sense,,desativado,modo,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,468
+serviço,WdNisSvc,,desativado,modo,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,468
+serviço,WinDefend,,desativado,modo,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,468
+serviço,WdFilter,,desativado,modo,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,468
+serviço,WdNisDrv,,desativado,modo,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,468
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer,SettingsPageVisibility,hide:virus;windowsupdate,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,470
+imagem (dism),/English /image:C:\scratchdir /Cleanup-Image /StartComponentCleanup /ResetBase,,executar,executar,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,479
+arquivo,C:\tiny11\sources\install.wim,,apagar,apagar,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,486
+permissão de arquivo,/F C:\tiny11\sources\boot.wim,,takeown,takeown,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,493
+permissão de arquivo,C:\tiny11\sources\boot.wim,,/grant ⟨$adminGroup.Value⟩:(F),icacls,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,494
+arquivo,C:\tiny11\sources\boot.wim,IsReadOnly,False,alterar atributo,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,495
+registro,HKLM\zDEFAULT\Control Panel\UnsupportedHardwareNotificationCache,SV1,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,504
+registro,HKLM\zDEFAULT\Control Panel\UnsupportedHardwareNotificationCache,SV2,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,505
+registro,HKCU\Control Panel\UnsupportedHardwareNotificationCache,SV1,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,506
+registro,HKCU\Control Panel\UnsupportedHardwareNotificationCache,SV2,0,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,507
+registro,HKLM\SYSTEM\Setup\LabConfig,BypassCPUCheck,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,508
+registro,HKLM\SYSTEM\Setup\LabConfig,BypassRAMCheck,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,509
+registro,HKLM\SYSTEM\Setup\LabConfig,BypassSecureBootCheck,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,510
+registro,HKLM\SYSTEM\Setup\LabConfig,BypassStorageCheck,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,511
+registro,HKLM\SYSTEM\Setup\LabConfig,BypassTPMCheck,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,512
+registro,HKLM\SYSTEM\Setup\MoSetup,AllowUpgradesWithUnsupportedTPMOrCPU,1,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,513
+registro,HKLM\SYSTEM\Setup,CmdLine,X:\sources\setup.exe,definir,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,514
+arquivo,C:\tiny11\sources\install.wim,,apagar,apagar,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,527
+rede: download ou requisição,https://msdl.microsoft.com/download/symbols/oscdimg.exe/3D44737265000/oscdimg.exe,,%PASTA_DO_SCRIPT%\oscdimg.exe,invoke-webrequest,aplicar,,,,,,se $input -eq 'y' > senão ([System.IO.Directory]::Exists($ADKDepTools)) > se -not (Test-Path -Path $localOSCDIMGPath),tiny11Coremaker.ps1,544
+arquivo,C:\tiny11,,apagar,apagar,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,565
+arquivo,C:\scratchdir,,apagar,apagar,aplicar,,,,,,se $input -eq 'y',tiny11Coremaker.ps1,566
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy,TailoredExperiencesWithDiagnosticDataEnabled,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,AllowTelemetry,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SilentInstalledAppsEnabled,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\InputPersonalization\TrainedDataStore,HarvestContacts,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo,Enabled,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338389Enabled,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableWindowsConsumerFeatures,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\InputPersonalization,RestrictImplicitInkCollection,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\InputPersonalization,RestrictImplicitTextCollection,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy,HasAccepted,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,OemPreInstalledAppsEnabled,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,PreInstalledAppsEnabled,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-310093Enabled,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338388Enabled,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SystemPaneSuggestionsEnabled,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\Input\TIPC,Enabled,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\Personalization\Settings,AcceptedPrivacyPolicy,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,ContentDeliveryAllowed,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,PreInstalledAppsEverEnabled,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338393Enabled,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-353694Enabled,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-353696Enabled,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+serviço,dmwappushservice,,desativado,modo,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,FeatureManagementEnabled,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SoftLandingEnabled,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContentEnabled,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,TaskbarMn,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot,TurnOffWindowsCopilot,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SOFTWARE\Policies\Microsoft\Edge,HubsSidebarEnabled,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableCloudOptimizedContent,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableConsumerAccountStateContent,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\OneDrive,DisableFileSyncNGSC,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SYSTEM\CurrentControlSet\Control\BitLocker,PreventDeviceEncryption,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\ReserveManager,ShippedWithReserves,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SOFTWARE\Policies\Microsoft\MRT,DontOfferThroughWUAU,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer,DisableSearchBoxSuggestions,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SYSTEM\Setup\LabConfig,BypassRAMCheck,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SYSTEM\Setup\LabConfig,BypassSecureBootCheck,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SYSTEM\Setup\LabConfig,BypassTPMCheck,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start,ConfigureStartPins,"{""pinnedList"": [{}]}",definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE,BypassNRO,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SYSTEM\Setup\MoSetup,AllowUpgradesWithUnsupportedTPMOrCPU,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKCU\Control Panel\UnsupportedHardwareNotificationCache,SV2,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Orchestrator\UScheduler\DevHomeUpdate,workCompleted,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Orchestrator\UScheduler\OutlookUpdate,workCompleted,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SYSTEM\Setup\LabConfig,BypassCPUCheck,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SYSTEM\Setup\LabConfig,BypassStorageCheck,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,⟨$path⟩,⟨$name⟩,⟨$value⟩,definir,aplicar,set-registryvalue,,,,,,tiny11maker.ps1,51
+registro,HKCU\Control Panel\UnsupportedHardwareNotificationCache,SV1,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\Software\Policies\Microsoft\PushToInstall,DisablePushToInstall,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Chat,ChatIcon,3,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Orchestrator\UScheduler_Oobe\OutlookUpdate,workCompleted,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SOFTWARE\Policies\Microsoft\Teams,DisableInstallation,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Mail,PreventRun,1,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\zDEFAULT\Control Panel\UnsupportedHardwareNotificationCache,SV1,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\zDEFAULT\Control Panel\UnsupportedHardwareNotificationCache,SV2,0,definir,aplicar,(corpo do script),,,,,,tiny11maker.ps1,51
+registro,HKLM\SOFTWARE\Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\DevHomeUpdate,,⟨remover chave⟩,remover chave,aplicar,(corpo do script),,,,,,tiny11maker.ps1,63
+registro,HKLM\SOFTWARE\Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\OutlookUpdate,,⟨remover chave⟩,remover chave,aplicar,(corpo do script),,,,,,tiny11maker.ps1,63
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\Subscriptions,,⟨remover chave⟩,remover chave,aplicar,(corpo do script),,,,,,tiny11maker.ps1,63
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SuggestedApps,,⟨remover chave⟩,remover chave,aplicar,(corpo do script),,,,,,tiny11maker.ps1,63
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Edge,,⟨remover chave⟩,remover chave,aplicar,(corpo do script),,,,,,tiny11maker.ps1,63
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Edge Update,,⟨remover chave⟩,remover chave,aplicar,(corpo do script),,,,,,tiny11maker.ps1,63
+registro,⟨$Path⟩,,⟨remover chave⟩,remover chave,aplicar,remove-registryvalue,,,,,,tiny11maker.ps1,63
+sistema (PowerShell),"{""executionpolicy"": ""RemoteSigned"", ""scope"": ""CurrentUser""}",,set-executionpolicy,set-executionpolicy,aplicar,,,,,,se (Get-ExecutionPolicy) -eq 'Restricted' > se $response -eq 'yes',tiny11maker.ps1,76
+rede: download ou requisição,https://raw.githubusercontent.com/ntdevlabs/tiny11builder/refs/heads/main/autounattend.xml,,%PASTA_DO_SCRIPT%/autounattend.xml,invoke-restmethod,aplicar,,,,,,"se -not (Test-Path -Path ""$PSScriptRoot/autounattend.xml"")",tiny11maker.ps1,100
+registro,⟨$SCRATCH⟩:\tiny11\sources\install.esd,IsReadOnly,0,definir,aplicar,,,,,,,tiny11maker.ps1,143
+arquivo,⟨$SCRATCH⟩:\tiny11\sources\install.esd,,apagar,apagar,aplicar,,,,,,,tiny11maker.ps1,144
+permissão de arquivo,/F ⟨$SCRATCH⟩:\tiny11\sources\install.wim,,takeown,takeown,aplicar,,,,,,,tiny11maker.ps1,156
+permissão de arquivo,⟨$SCRATCH⟩:\tiny11\sources\install.wim,,/grant ⟨$adminGroup.Value⟩:(F),icacls,aplicar,,,,,,,tiny11maker.ps1,157
+registro,⟨$SCRATCH⟩:\tiny11\sources\install.wim,IsReadOnly,0,definir,aplicar,,,,,,,tiny11maker.ps1,159
+componente do Windows,⟨cada,,remover,remover,aplicar,,,,,,,tiny11maker.ps1,264
+arquivo,⟨$SCRATCH⟩:\scratchdir\Program Files (x86)\Microsoft\Edge,,apagar,apagar,aplicar,,,,,,,tiny11maker.ps1,268
+arquivo,⟨$SCRATCH⟩:\scratchdir\Program Files (x86)\Microsoft\EdgeUpdate,,apagar,apagar,aplicar,,,,,,,tiny11maker.ps1,269
+arquivo,⟨$SCRATCH⟩:\scratchdir\Program Files (x86)\Microsoft\EdgeCore,,apagar,apagar,aplicar,,,,,,,tiny11maker.ps1,270
+permissão de arquivo,/f ⟨$SCRATCH⟩:\scratchdir\Windows\System32\Microsoft-Edge-Webview /r,,takeown,takeown,aplicar,,,,,,,tiny11maker.ps1,271
+permissão de arquivo,⟨$SCRATCH⟩:\scratchdir\Windows\System32\Microsoft-Edge-Webview,,/grant ⟨$adminGroup.Value⟩:(F) /T /C,icacls,aplicar,,,,,,,tiny11maker.ps1,272
+arquivo,⟨$SCRATCH⟩:\scratchdir\Windows\System32\Microsoft-Edge-Webview,,apagar,apagar,aplicar,,,,,,,tiny11maker.ps1,273
+permissão de arquivo,/f ⟨$SCRATCH⟩:\scratchdir\Windows\System32\OneDriveSetup.exe,,takeown,takeown,aplicar,,,,,,,tiny11maker.ps1,275
+permissão de arquivo,⟨$SCRATCH⟩:\scratchdir\Windows\System32\OneDriveSetup.exe,,/grant ⟨$adminGroup.Value⟩:(F) /T /C,icacls,aplicar,,,,,,,tiny11maker.ps1,276
+arquivo,⟨$SCRATCH⟩:\scratchdir\Windows\System32\OneDriveSetup.exe,,apagar,apagar,aplicar,,,,,,,tiny11maker.ps1,277
+arquivo,%PASTA_DO_SCRIPT%\autounattend.xml,,⟨$SCRATCH⟩:\scratchdir\Windows\System32\Sysprep\autounattend.xml,copiar para pasta do sistema,aplicar,,,,,,,tiny11maker.ps1,324
+arquivo,⟨$SCRATCH⟩:\scratchdir\Windows\System32\Tasks\Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser,,apagar,apagar,aplicar,,,,,,,tiny11maker.ps1,369
+arquivo,⟨$SCRATCH⟩:\scratchdir\Windows\System32\Tasks\Microsoft\Windows\Customer Experience Improvement Program,,apagar,apagar,aplicar,,,,,,,tiny11maker.ps1,372
+arquivo,⟨$SCRATCH⟩:\scratchdir\Windows\System32\Tasks\Microsoft\Windows\Application Experience\ProgramDataUpdater,,apagar,apagar,aplicar,,,,,,,tiny11maker.ps1,375
+arquivo,⟨$SCRATCH⟩:\scratchdir\Windows\System32\Tasks\Microsoft\Windows\Chkdsk\Proxy,,apagar,apagar,aplicar,,,,,,,tiny11maker.ps1,378
+arquivo,⟨$SCRATCH⟩:\scratchdir\Windows\System32\Tasks\Microsoft\Windows\Windows Error Reporting\QueueReporting,,apagar,apagar,aplicar,,,,,,,tiny11maker.ps1,381
+imagem (dism),/Image:⟨$SCRATCH⟩:\scratchdir /Cleanup-Image /StartComponentCleanup /ResetBase,,executar,executar,aplicar,,,,,,,tiny11maker.ps1,390
+arquivo,⟨$SCRATCH⟩:\tiny11\sources\install.wim,,apagar,apagar,aplicar,,,,,,,tiny11maker.ps1,397
+permissão de arquivo,/F ⟨$SCRATCH⟩:\tiny11\sources\boot.wim,,takeown,takeown,aplicar,,,,,,,tiny11maker.ps1,404
+permissão de arquivo,⟨$SCRATCH⟩:\tiny11\sources\boot.wim,,/grant ⟨$adminGroup.Value⟩:(F),icacls,aplicar,,,,,,,tiny11maker.ps1,405
+registro,⟨$SCRATCH⟩:\tiny11\sources\boot.wim,IsReadOnly,0,definir,aplicar,,,,,,,tiny11maker.ps1,406
+rede: download ou requisição,https://msdl.microsoft.com/download/symbols/oscdimg.exe/3D44737265000/oscdimg.exe,,%PASTA_DO_SCRIPT%\oscdimg.exe,invoke-webrequest,aplicar,,,,,,senão ([System.IO.Directory]::Exists($ADKDepTools)) > se -not (Test-Path -Path $localOSCDIMGPath),tiny11maker.ps1,454
+arquivo,⟨$SCRATCH⟩:\tiny11,,apagar,apagar,aplicar,,,,,,,tiny11maker.ps1,475
+arquivo,⟨$SCRATCH⟩:\scratchdir,,apagar,apagar,aplicar,,,,,,,tiny11maker.ps1,476
+arquivo,%PASTA_DO_SCRIPT%\oscdimg.exe,,apagar,apagar,aplicar,,,,,,,tiny11maker.ps1,481
+arquivo,%PASTA_DO_SCRIPT%\autounattend.xml,,apagar,apagar,aplicar,,,,,,,tiny11maker.ps1,483
+arquivo,⟨$SCRATCH⟩:\tiny11,,apagar,apagar,aplicar,,,,,,"se Test-Path -Path ""$ScratchDisk\tiny11""",tiny11maker.ps1,488
+arquivo,⟨$SCRATCH⟩:\scratchdir,,apagar,apagar,aplicar,,,,,,"se Test-Path -Path ""$ScratchDisk\scratchdir""",tiny11maker.ps1,499
+arquivo,%PASTA_DO_SCRIPT%\oscdimg.exe,,apagar,apagar,aplicar,,,,,,"se Test-Path -Path ""$PSScriptRoot\oscdimg.exe""",tiny11maker.ps1,510
+arquivo,%PASTA_DO_SCRIPT%\autounattend.xml,,apagar,apagar,aplicar,,,,,,"se Test-Path -Path ""$PSScriptRoot\autounattend.xml""",tiny11maker.ps1,521

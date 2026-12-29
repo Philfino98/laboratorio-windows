@@ -1,0 +1,133 @@
+﻿tipo,chave ou item,valor,dado,ação,sentido,nome no projeto,grupo ou função,padrão do projeto,Windows,original declarado,condição,arquivo,linha
+imagem (dism),/online /Cleanup-Image /StartComponentCleanup,,executar,executar,aplicar,documentação,,texto do guia,,,,cleanup/docs/winsxs-folder.md,35
+imagem (dism),/Online /Cleanup-Image /StartComponentCleanup /ResetBase,,executar,executar,aplicar,documentação,,texto do guia,,,,cleanup/docs/winsxs-folder.md,36
+rede: download ou requisição,https://github.com/nohuto/nohuto/releases/download/Logo/Noverse.ico,,invoke-webrequest,invoke-webrequest,aplicar,,,,,,"se !(Test-Path ""$env:temp\Noverse.ico"")",network/assets/scripts/Blocklist-Manger.ps1,11
+arquivo,C:\Windows\System32\drivers\etc\hosts,,C:\Windows\System32\drivers\etc\hosts.noverse,copiar para pasta do sistema,aplicar,nvmod,,,,,se !(Test-Path $nvhostsb),network/assets/scripts/Blocklist-Manger.ps1,166
+rede: download ou requisição,⟨$sub.Url⟩,,invoke-restmethod,invoke-restmethod,aplicar,nvmod,,,,,se $sub.Url,network/assets/scripts/Blocklist-Manger.ps1,173
+arquivo,C:\Windows\System32\drivers\etc\hosts,,gravar,gravar,aplicar,nvmod,,,,,,network/assets/scripts/Blocklist-Manger.ps1,208
+programa do Windows,/flushdns,,ipconfig,ipconfig,aplicar,nvrest,,,,,se Test-Path $nvhostsb,network/assets/scripts/Blocklist-Manger.ps1,253
+arquivo,C:\Windows\System32\drivers\etc\hosts.noverse,,C:\Windows\System32\drivers\etc\hosts,copiar para pasta do sistema,aplicar,nvrest,,,,,se Test-Path $nvhostsb,network/assets/scripts/Blocklist-Manger.ps1,254
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\QoS\⟨Read-Host⟩,,⟨criar chave⟩,criar chave,aplicar,,,,,,"se !(Test-Path ""HKLM:\SOFTWARE\Policies\Microsoft\Windows\QoS\$nvpn"")",network/assets/scripts/QoS-Policy.ps1,25
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\QoS\⟨Read-Host⟩,Version,1.0,definir,aplicar,,,,,,,network/assets/scripts/QoS-Policy.ps1,26
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\QoS\⟨Read-Host⟩,Application Name,⟨Read-Host⟩,definir,aplicar,,,,,,,network/assets/scripts/QoS-Policy.ps1,27
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\QoS\⟨Read-Host⟩,Protocol,*,definir,aplicar,,,,,,,network/assets/scripts/QoS-Policy.ps1,28
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\QoS\⟨Read-Host⟩,Local Port,*,definir,aplicar,,,,,,,network/assets/scripts/QoS-Policy.ps1,29
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\QoS\⟨Read-Host⟩,Local IP,*,definir,aplicar,,,,,,,network/assets/scripts/QoS-Policy.ps1,30
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\QoS\⟨Read-Host⟩,Local IP Prefix Length,*,definir,aplicar,,,,,,,network/assets/scripts/QoS-Policy.ps1,31
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\QoS\⟨Read-Host⟩,Remote Port,*,definir,aplicar,,,,,,,network/assets/scripts/QoS-Policy.ps1,32
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\QoS\⟨Read-Host⟩,Remote IP,*,definir,aplicar,,,,,,,network/assets/scripts/QoS-Policy.ps1,33
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\QoS\⟨Read-Host⟩,Remote IP Prefix Length,*,definir,aplicar,,,,,,,network/assets/scripts/QoS-Policy.ps1,34
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\QoS\⟨Read-Host⟩,DSCP Value,46,definir,aplicar,,,,,,,network/assets/scripts/QoS-Policy.ps1,35
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\QoS\⟨Read-Host⟩,Throttle Rate,-1,definir,aplicar,,,,,,,network/assets/scripts/QoS-Policy.ps1,36
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\QoS,,⟨criar chave⟩,criar chave,aplicar,,,,,,"se !(Test-Path ""HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\QoS"")",network/assets/scripts/QoS-Policy.ps1,37
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\QoS,Do not use NLA,1,definir,aplicar,,,,,,,network/assets/scripts/QoS-Policy.ps1,38
+registro,HKLM\SYSTEM\CurrentControlSet\Services\NlaSvc\Parameters\Internet,ActiveWebProbeHost,ncsi.noverse.dev,definir,aplicar,documentação,,texto do guia,,,,network/docs/active-probing.md,70
+registro,HKLM\SYSTEM\CurrentControlSet\Services\NlaSvc\Parameters\Internet,ActiveWebProbePath,ncsi.txt,definir,aplicar,documentação,,texto do guia,,,,network/docs/active-probing.md,71
+registro,HKLM\SYSTEM\CurrentControlSet\Services\NlaSvc\Parameters\Internet,ActiveWebProbeContent,connect test,definir,aplicar,documentação,,texto do guia,,,,network/docs/active-probing.md,72
+registro,HKLM\SYSTEM\CurrentControlSet\Services\NlaSvc\Parameters\Internet,ActiveWebProbeHostV6,ncsi.noverse.dev,definir,aplicar,documentação,,texto do guia,,,,network/docs/active-probing.md,73
+registro,HKLM\SYSTEM\CurrentControlSet\Services\NlaSvc\Parameters\Internet,ActiveWebProbePathV6,ncsi.txt,definir,aplicar,documentação,,texto do guia,,,,network/docs/active-probing.md,74
+registro,HKLM\SYSTEM\CurrentControlSet\Services\NlaSvc\Parameters\Internet,ActiveWebProbeContentV6,connect test,definir,aplicar,documentação,,texto do guia,,,,network/docs/active-probing.md,75
+registro,HKLM\SYSTEM\CurrentControlSet\Services\NlaSvc\Parameters\Internet,ActiveWebProbeHost,www.msftconnecttest.com,definir,aplicar,documentação,,texto do guia,,,,network/docs/active-probing.md,83
+registro,HKLM\SYSTEM\CurrentControlSet\Services\NlaSvc\Parameters\Internet,ActiveWebProbePath,connecttest.txt,definir,aplicar,documentação,,texto do guia,,,,network/docs/active-probing.md,84
+registro,HKLM\SYSTEM\CurrentControlSet\Services\NlaSvc\Parameters\Internet,ActiveWebProbeContent,Microsoft Connect Test,definir,aplicar,documentação,,texto do guia,,,,network/docs/active-probing.md,85
+registro,HKLM\SYSTEM\CurrentControlSet\Services\NlaSvc\Parameters\Internet,ActiveWebProbeHostV6,ipv6.msftconnecttest.com,definir,aplicar,documentação,,texto do guia,,,,network/docs/active-probing.md,86
+registro,HKLM\SYSTEM\CurrentControlSet\Services\NlaSvc\Parameters\Internet,ActiveWebProbePathV6,connecttest.txt,definir,aplicar,documentação,,texto do guia,,,,network/docs/active-probing.md,87
+registro,HKLM\SYSTEM\CurrentControlSet\Services\NlaSvc\Parameters\Internet,ActiveWebProbeContentV6,Microsoft Connect Test,definir,aplicar,documentação,,texto do guia,,,,network/docs/active-probing.md,88
+serviço,NVDisplay.ContainerLocalSystem,,desativado,modo,aplicar,,,,,,,nvidia/assets/scripts/nvcpl.ps1,7
+serviço,NVDisplay.ContainerLocalSystem,,parar,parar,aplicar,,,,,,,nvidia/assets/scripts/nvcpl.ps1,8
+serviço,NvTelemetryContainer,,desativado,modo,aplicar,,,,,,,nvidia/assets/scripts/nvcpl.ps1,9
+serviço,NvTelemetryContainer,,parar,parar,aplicar,,,,,,,nvidia/assets/scripts/nvcpl.ps1,10
+rede: download ou requisição,https://github.com/nohuto/Files/releases/download/driver/nvcplui.exe,,%LOCALAPPDATA%\Noverse\nvcplui.exe,invoke-webrequest,aplicar,,,,,,,nvidia/assets/scripts/nvcpl.ps1,14
+rede: download ou requisição,https://github.com/nohuto/Files/releases/download/driver/Nvcpl.ico,,%LOCALAPPDATA%\Noverse\Nvcpl.ico,invoke-webrequest,aplicar,,,,,,,nvidia/assets/scripts/nvcpl.ps1,15
+arquivo,⟨$_.FullName⟩,,apagar,apagar,aplicar,nvdriver,,,,,se $_.PSIsContainer,nvidia/assets/scripts/NVIDIA-Tool.ps1,92
+arquivo,⟨$_.FullName⟩,,apagar,apagar,aplicar,nvdriver,,,,,senão ($_.PSIsContainer),nvidia/assets/scripts/NVIDIA-Tool.ps1,93
+rede: download ou requisição,https://github.com/nohuto/Files/releases/download/driver/install_bg.png,,%USERPROFILE%\Desktop\NV-Driver\NVI2\install_bg.png,invoke-webrequest,aplicar,nvdriver,,,,,,nvidia/assets/scripts/NVIDIA-Tool.ps1,128
+rede: download ou requisição,https://github.com/nohuto/Files/releases/download/driver/install_bg_rtl.png,,%USERPROFILE%\Desktop\NV-Driver\NVI2\install_bg_rtl.png,invoke-webrequest,aplicar,nvdriver,,,,,,nvidia/assets/scripts/NVIDIA-Tool.ps1,128
+rede: download ou requisição,https://github.com/nohuto/Files/releases/download/driver/presentations_bg.png,,%USERPROFILE%\Desktop\NV-Driver\NVI2\presentations_bg.png,invoke-webrequest,aplicar,nvdriver,,,,,,nvidia/assets/scripts/NVIDIA-Tool.ps1,128
+rede: download ou requisição,https://github.com/nohuto/Files/releases/download/driver/presentations_bg_rtl.png,,%USERPROFILE%\Desktop\NV-Driver\NVI2\presentations_bg_rtl.png,invoke-webrequest,aplicar,nvdriver,,,,,,nvidia/assets/scripts/NVIDIA-Tool.ps1,128
+rede: download ou requisição,https://github.com/nohuto/Files/releases/download/driver/splash.png,,%USERPROFILE%\Desktop\NV-Driver\NVI2\splash.png,invoke-webrequest,aplicar,nvdriver,,,,,,nvidia/assets/scripts/NVIDIA-Tool.ps1,128
+rede: download ou requisição,https://github.com/nohuto/Files/releases/download/driver/splash_rtl.png,,%USERPROFILE%\Desktop\NV-Driver\NVI2\splash_rtl.png,invoke-webrequest,aplicar,nvdriver,,,,,,nvidia/assets/scripts/NVIDIA-Tool.ps1,128
+rede: download ou requisição,https://github.com/nohuto/Files/releases/download/driver/uninstall_bg.png,,%USERPROFILE%\Desktop\NV-Driver\NVI2\uninstall_bg.png,invoke-webrequest,aplicar,nvdriver,,,,,,nvidia/assets/scripts/NVIDIA-Tool.ps1,128
+rede: download ou requisição,https://github.com/nohuto/Files/releases/download/driver/uninstall_bg_rtl.png,,%USERPROFILE%\Desktop\NV-Driver\NVI2\uninstall_bg_rtl.png,invoke-webrequest,aplicar,nvdriver,,,,,,nvidia/assets/scripts/NVIDIA-Tool.ps1,128
+rede: download ou requisição,https://github.com/nohuto/Files/releases/download/driver/NV-DDU.zip,,%USERPROFILE%\Desktop\NV-DDU.zip,invoke-webrequest,aplicar,nvdriver,,,,,"se $choice -match ""y""",nvidia/assets/scripts/NVIDIA-Tool.ps1,142
+rede: download ou requisição,https://github.com/nohuto/Files/releases/download/driver/NV-DDU.ps1,,%USERPROFILE%\Desktop\NV-DDU.ps1,invoke-webrequest,aplicar,nvdriver,,,,,"se $choice -match ""y""",nvidia/assets/scripts/NVIDIA-Tool.ps1,145
+boot (bcdedit),safeboot,,minimal,definir,aplicar,nvdriver,,,,,"se $choice -match ""y""",nvidia/assets/scripts/NVIDIA-Tool.ps1,146
+execução de programa,shutdown /r /t 0,,shutdown,shutdown,aplicar,nvdriver,,,,,"se $choice -match ""y""",nvidia/assets/scripts/NVIDIA-Tool.ps1,154
+execução de programa,%USERPROFILE%\Desktop\NV-Driver\setup.exe,,setup,setup,aplicar,nvinstall,,,,,,nvidia/assets/scripts/NVIDIA-Tool.ps1,165
+energia (powercfg),SUB_PROCESSOR HETEROINCREASETHRESHOLD 0 BINARY 0x14144650,,setpossiblevalue,setpossiblevalue,aplicar,documentação,,texto do guia,,,,power/assets/reference/power-settings/configuration-for-hetero-power-scheduling-heteroincreasethreshold.md,93
+energia (powercfg),scheme_current,,setactive,setactive,aplicar,documentação,,texto do guia,,,,power/assets/reference/power-settings/configuration-for-hetero-power-scheduling-heteroincreasethreshold.md,95
+energia (powercfg),"off` disables normal hibernation, hybrid sleep, and Fast Startup as a consequence.",,hibernate,hibernate,aplicar,documentação,,texto do guia,,,,power/docs/hibernation.md,11
+rede (PowerShell),name=⟨$rule.Name⟩,,disable-netfirewallrule,disable-netfirewallrule,aplicar,disable-existingrules,,,,,"se -not $disabledRuleNames.ContainsKey($rule.Name) > se $PSCmdlet.ShouldProcess($rule.DisplayName, 'Disable firewall rule')",security/assets/scripts/wfRules.ps1,217
+rede (PowerShell),name=⟨$rule.Name⟩,,remove-netfirewallrule,remove-netfirewallrule,aplicar,remove-managedrules,,,,,"se $PSCmdlet.ShouldProcess($rule.DisplayName, 'Remove firewall rule')",security/assets/scripts/wfRules.ps1,237
+rede (PowerShell),,,new-netfirewallrule,new-netfirewallrule,aplicar,add-managedrules,,,,,"se $baseParams.ContainsKey('Program') > se $PSCmdlet.ShouldProcess($params['DisplayName'], 'Create firewall rule')",security/assets/scripts/wfRules.ps1,283
+rede (PowerShell),,,new-netfirewallrule,new-netfirewallrule,aplicar,add-managedrules,,,,,"se $PSCmdlet.ShouldProcess($baseParams['DisplayName'], 'Create firewall rule')",security/assets/scripts/wfRules.ps1,291
+rede (PowerShell),"allowinboundrules=True; allowlocalfirewallrules=True; allowlocalipsecrules=True; allowunicastresponsetomulticast=False; defaultinboundaction=Block; defaultoutboundaction=Block; enabled=True; enablestealthmodeforipsec=True; logblocked=True; logfilename=%SystemRoot%\System32\LogFiles\Firewall\pfirewall.log; logignored=True; logmaxsizekilobytes=16384; notifyonlisten=False; profile=Domain,Private,P...",,set-netfirewallprofile,set-netfirewallprofile,aplicar,set-blockedprofiles,,,,,"se $PSCmdlet.ShouldProcess('Domain, Private, Public firewall profiles', 'Set inbound/outbound block defaults')",security/assets/scripts/wfRules.ps1,299
+rede (PowerShell),"defaultoutboundaction=Allow; profile=Domain,Private,Public",,set-netfirewallprofile,set-netfirewallprofile,aplicar,set-outboundprofiles,,,,,"se $PSCmdlet.ShouldProcess('Domain, Private, Public firewall profiles', 'Allow outbound connections')",security/assets/scripts/wfRules.ps1,305
+rede (netsh),advfirewall reset,,executar,executar,aplicar,reset-firewall,,,,,"se $PSCmdlet.ShouldProcess('Windows Firewall policy', 'Reset to Windows defaults')",security/assets/scripts/wfRules.ps1,311
+armazenamento (fsutil),behavior set disableencryption 1` sets:,,executar,executar,aplicar,documentação,,texto do guia,,,,security/docs/bitlocker-efs.md,20
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\TaskCache\Tree\Microsoft\Windows\Windows Defender,,⟨remover chave⟩,remover chave,aplicar,documentação,,texto do guia,,,,security/docs/windows-defender.md,94
+registro,HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot\Minimal\TrustedInstaller,,⟨remover chave⟩,remover chave,aplicar,clearbootsetup,,,,,se $removetientry,system/assets/scripts/disableWDDriversServices.ps1,38
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce,*RegKit-⟨Split-Path $directory -Leaf⟩,⟨remover valor⟩,remover valor,aplicar,clearbootsetup,,,,,,system/assets/scripts/disableWDDriversServices.ps1,40
+execução de programa,"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File ""%PASTA_DO_SCRIPT%"" -bootid ⟨$bootid⟩ -removetientry",,powershell,powershell,aplicar,,,,,,se !$admin.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator),system/assets/scripts/disableWDDriversServices.ps1,52
+rede: download ou requisição,https://github.com/nohuto/regkit/releases/download/v1.2.0/RegKit-Portable-1.2.0-x64.zip,,"%ProgramData%\RegKit-⟨[guid]::NewGuid().ToString('N').Substring(0, 8)⟩\regkit.zip",invoke-webrequest,aplicar,,,,,,se !(Test-Path -LiteralPath $regkit),system/assets/scripts/disableWDDriversServices.ps1,139
+registro,HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot\Minimal\TrustedInstaller,,⟨criar chave⟩,criar chave,aplicar,,,,,,se !(Test-Path -LiteralPath $tientry),system/assets/scripts/disableWDDriversServices.ps1,160
+registro,HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot\Minimal\TrustedInstaller,(padrão),Service,definir,aplicar,,,,,,se !(Test-Path -LiteralPath $tientry),system/assets/scripts/disableWDDriversServices.ps1,161
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\RunOnce,,⟨criar chave⟩,criar chave,aplicar,,,,,,se !(Test-Path -LiteralPath $runonce),system/assets/scripts/disableWDDriversServices.ps1,179
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce,*RegKit-⟨Split-Path $directory -Leaf⟩,"""%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"" -NoProfile -ExecutionPolicy Bypass -File ""%ProgramData%\RegKit-⟨[guid]::NewGuid().ToString('N').Substring(0, 8)⟩\resume.ps1"" -bootid ⟨[regex]::Match($copy, '\{[0-9a-fA-F-]{36}\}').Value⟩ -removetientry",definir,aplicar,,,,,,,system/assets/scripts/disableWDDriversServices.ps1,180
+rede: download ou requisição,https://github.com/nohuto/nohuto/releases/download/Logo/Noverse.ico,,invoke-webrequest,invoke-webrequest,aplicar,,,,,,"se !(Test-Path ""$env:temp\Noverse.ico"")",system/assets/scripts/heapType.ps1,14
+execução de programa,"powershell.exe -NoProfile -ExecutionPolicy Unrestricted -File ""⟨if ($PSCommandPath) { $PSCommandPath } else { $MyInvocation.MyCommand.Path }⟩"" -nohideconsole",,powershell,powershell,aplicar,,,,,,se !(test-admin),system/assets/scripts/heapType.ps1,38
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Segment Heap,,⟨criar chave⟩,criar chave,aplicar,(corpo do script),,,,,se $mode -eq 'enable' > se !(Test-Path -LiteralPath $path),system/assets/scripts/heapType.ps1,45
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Segment Heap,,⟨criar chave⟩,criar chave,aplicar,set-globalmode,,,,,se $mode -eq 'enable' > se !(Test-Path -LiteralPath $path),system/assets/scripts/heapType.ps1,45
+registro,⟨$path⟩,⟨$name⟩,"⟨[BitConverter]::ToInt32([BitConverter]::GetBytes($value), 0)⟩",definir,aplicar,set-dword,,,,,,system/assets/scripts/heapType.ps1,47
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Segment Heap,Enabled,"⟨[BitConverter]::ToInt32([BitConverter]::GetBytes($value), 0)⟩",definir,aplicar,(corpo do script),,,,,se $mode -eq 'enable',system/assets/scripts/heapType.ps1,47
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Segment Heap,Enabled,"⟨[BitConverter]::ToInt32([BitConverter]::GetBytes($value), 0)⟩",definir,aplicar,set-globalmode,,,,,se $mode -eq 'enable',system/assets/scripts/heapType.ps1,47
+registro,⟨get-ifeopath⟩,DisableHeapLookaside,"⟨[BitConverter]::ToInt32([BitConverter]::GetBytes($value), 0)⟩",definir,aplicar,(corpo do script),,,,,se get-nvcheck $disablelookaside,system/assets/scripts/heapType.ps1,47
+registro,⟨get-ifeopath⟩,FrontEndHeapDebugOptions,"⟨[BitConverter]::ToInt32([BitConverter]::GetBytes($value), 0)⟩",definir,aplicar,(corpo do script),,,,,,system/assets/scripts/heapType.ps1,47
+registro,⟨get-ifeopath⟩,GCInterval,"⟨[BitConverter]::ToInt32([BitConverter]::GetBytes($value), 0)⟩",definir,aplicar,(corpo do script),,,,,se ($lfhperfflags -or (get-nvcheck $bitchecks[22])) -and [uint32]$gcnum.Value -gt 0,system/assets/scripts/heapType.ps1,47
+registro,⟨$path⟩,⟨$name⟩,⟨remover valor⟩,remover valor,aplicar,remove-value,,,,,se Test-Path $path,system/assets/scripts/heapType.ps1,71
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Segment Heap,Enabled,⟨remover valor⟩,remover valor,aplicar,(corpo do script),,,,,se Test-Path $path,system/assets/scripts/heapType.ps1,71
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Segment Heap,Enabled,⟨remover valor⟩,remover valor,aplicar,set-globalmode,,,,,se Test-Path $path,system/assets/scripts/heapType.ps1,71
+registro,⟨get-ifeopath⟩,DisableHeapLookaside,⟨remover valor⟩,remover valor,aplicar,(corpo do script),,,,,se Test-Path $path,system/assets/scripts/heapType.ps1,71
+registro,⟨get-ifeopath⟩,FrontEndHeapDebugOptions,⟨remover valor⟩,remover valor,aplicar,(corpo do script),,,,,se Test-Path $path,system/assets/scripts/heapType.ps1,71
+registro,⟨get-ifeopath⟩,GCInterval,⟨remover valor⟩,remover valor,aplicar,(corpo do script),,,,,se Test-Path $path,system/assets/scripts/heapType.ps1,71
+registro,HKCU\Software\Classes\*\shell\Hashes,,⟨remover chave⟩,remover chave,aplicar,,,,,,se Test-Path -LiteralPath $old,visibility/assets/scripts/Add-CM.ps1,23
+registro,HKCU\Software\Classes\Directory\shell\Hashes,,⟨remover chave⟩,remover chave,aplicar,,,,,,se Test-Path -LiteralPath $old,visibility/assets/scripts/Add-CM.ps1,23
+registro,HKCU\Software\Classes\hashGen.ContextMenu,,⟨remover chave⟩,remover chave,aplicar,,,,,,se Test-Path -LiteralPath $old,visibility/assets/scripts/Add-CM.ps1,23
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell,,⟨criar chave⟩,criar chave,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,27
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\All,,⟨criar chave⟩,criar chave,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,39
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\MD5,,⟨criar chave⟩,criar chave,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,39
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\RIPEMD160,,⟨criar chave⟩,criar chave,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,39
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\SHA1,,⟨criar chave⟩,criar chave,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,39
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\SHA256,,⟨criar chave⟩,criar chave,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,39
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\SHA384,,⟨criar chave⟩,criar chave,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,39
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\SHA512,,⟨criar chave⟩,criar chave,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,39
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\All,MUIVerb,All Hashes,definir,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,40
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\MD5,MUIVerb,MD5,definir,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,40
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\RIPEMD160,MUIVerb,RIPEMD160,definir,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,40
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\SHA1,MUIVerb,SHA1,definir,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,40
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\SHA256,MUIVerb,SHA256,definir,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,40
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\SHA384,MUIVerb,SHA384,definir,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,40
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\SHA512,MUIVerb,SHA512,definir,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,40
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\All\command,,⟨criar chave⟩,criar chave,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,43
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\MD5\command,,⟨criar chave⟩,criar chave,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,43
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\RIPEMD160\command,,⟨criar chave⟩,criar chave,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,43
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\SHA1\command,,⟨criar chave⟩,criar chave,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,43
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\SHA256\command,,⟨criar chave⟩,criar chave,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,43
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\SHA384\command,,⟨criar chave⟩,criar chave,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,43
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\SHA512\command,,⟨criar chave⟩,criar chave,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,43
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\All\command,(padrão),"powershell.exe -NoExit -ExecutionPolicy Bypass -File ""%LOCALAPPDATA%\Noverse\hashGen.ps1"" -nvstringin ""%1"" -Algorithm ""All""",definir,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,45
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\MD5\command,(padrão),"powershell.exe -NoExit -ExecutionPolicy Bypass -File ""%LOCALAPPDATA%\Noverse\hashGen.ps1"" -nvstringin ""%1"" -Algorithm ""MD5""",definir,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,45
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\RIPEMD160\command,(padrão),"powershell.exe -NoExit -ExecutionPolicy Bypass -File ""%LOCALAPPDATA%\Noverse\hashGen.ps1"" -nvstringin ""%1"" -Algorithm ""RIPEMD160""",definir,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,45
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\SHA1\command,(padrão),"powershell.exe -NoExit -ExecutionPolicy Bypass -File ""%LOCALAPPDATA%\Noverse\hashGen.ps1"" -nvstringin ""%1"" -Algorithm ""SHA1""",definir,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,45
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\SHA256\command,(padrão),"powershell.exe -NoExit -ExecutionPolicy Bypass -File ""%LOCALAPPDATA%\Noverse\hashGen.ps1"" -nvstringin ""%1"" -Algorithm ""SHA256""",definir,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,45
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\SHA384\command,(padrão),"powershell.exe -NoExit -ExecutionPolicy Bypass -File ""%LOCALAPPDATA%\Noverse\hashGen.ps1"" -nvstringin ""%1"" -Algorithm ""SHA384""",definir,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,45
+registro,HKCU\Software\Classes\hashGen.ContextMenu\shell\SHA512\command,(padrão),"powershell.exe -NoExit -ExecutionPolicy Bypass -File ""%LOCALAPPDATA%\Noverse\hashGen.ps1"" -nvstringin ""%1"" -Algorithm ""SHA512""",definir,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,45
+registro,HKCU\Software\Classes\*\shell\Hashes,,⟨criar chave⟩,criar chave,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,52
+registro,HKCU\Software\Classes\Directory\shell\Hashes,,⟨criar chave⟩,criar chave,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,52
+registro,HKCU\Software\Classes\*\shell\Hashes,MUIVerb,Hashes,definir,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,53
+registro,HKCU\Software\Classes\Directory\shell\Hashes,MUIVerb,Hashes,definir,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,53
+registro,HKCU\Software\Classes\*\shell\Hashes,ExtendedSubCommandsKey,hashGen.ContextMenu,definir,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,54
+registro,HKCU\Software\Classes\Directory\shell\Hashes,ExtendedSubCommandsKey,hashGen.ContextMenu,definir,aplicar,,,,,,,visibility/assets/scripts/Add-CM.ps1,54
+rede: download ou requisição,https://github.com/nohuto/nohuto/releases/download/Logo/Noverse.ico,,invoke-webrequest,invoke-webrequest,aplicar,,,,,,"se !(Test-Path ""$env:temp\Noverse.ico"")",visibility/assets/scripts/iconSpacing.ps1,5
+registro,HKCR\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2},(padrão),File Explorer Context Menu,definir,aplicar,documentação,,texto do guia,,,,visibility/docs/classic-context-menu.md,7
+registro,HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32,(padrão),C:\Windows\System32\Windows.UI.FileExplorer.dll,definir,aplicar,documentação,,texto do guia,,,,visibility/docs/classic-context-menu.md,10

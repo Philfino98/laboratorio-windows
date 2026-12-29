@@ -1,0 +1,1266 @@
+﻿tipo,chave ou item,valor,dado,ação,sentido,nome no projeto,grupo ou função,padrão do projeto,Windows,original declarado,condição,arquivo,linha
+serviço,AMD Crash Defender Service,,desativado,modo,aplicar,,,,,,,Downloads/AMD.bat,5
+serviço,AMD External Events Utility,,desativado,modo,aplicar,,,,,,,Downloads/AMD.bat,6
+serviço,AUEPLauncher,,desativado,modo,aplicar,,,,,,,Downloads/AMD.bat,7
+tarefa,MicrosoftEdgeUpdateTaskMachineUA,,desativar,desativar,aplicar,,,,,,,Downloads/Orca.bat,2
+tarefa,MicrosoftEdgeUpdateTaskMachineCore,,desativar,desativar,aplicar,,,,,,,Downloads/Orca.bat,3
+tarefa,OneDrive Reporting Task-S-1-5-21-2240390734-3588247625-2595490332-1001,,desativar,desativar,aplicar,,,,,,,Downloads/Orca.bat,4
+tarefa,OneDrive Standalone Update Task-S-1-5-21-2240390734-3588247625-2595490332-1001,,desativar,desativar,aplicar,,,,,,,Downloads/Orca.bat,5
+tarefa,update-S-1-5-21-2240390734-3588247625-2595490332-1001,,desativar,desativar,aplicar,,,,,,,Downloads/Orca.bat,6
+tarefa,update-sys,,desativar,desativar,aplicar,,,,,,,Downloads/Orca.bat,7
+tarefa,Microsoft\Windows\UNP\RunUpdateNotificationMgr,,desativar,desativar,aplicar,,,,,,,Downloads/Orca.bat,8
+tarefa,Microsoft\Windows\UpdateOrchestrator\Schedule Maintenance Work,,desativar,desativar,aplicar,,,,,,,Downloads/Orca.bat,9
+tarefa,Microsoft\Windows\UpdateOrchestrator\Schedule Scan,,desativar,desativar,aplicar,,,,,,,Downloads/Orca.bat,10
+tarefa,Microsoft\Windows\UpdateOrchestrator\Schedule Scan Static Task,,desativar,desativar,aplicar,,,,,,,Downloads/Orca.bat,11
+tarefa,Microsoft\Windows\UpdateOrchestrator\Schedule Wake To Work,,desativar,desativar,aplicar,,,,,,,Downloads/Orca.bat,12
+tarefa,Microsoft\Windows\UpdateOrchestrator\Schedule Work,,desativar,desativar,aplicar,,,,,,,Downloads/Orca.bat,13
+tarefa,Microsoft\Windows\UpdateOrchestrator\Start Oobe Expedite Work,,desativar,desativar,aplicar,,,,,,,Downloads/Orca.bat,14
+tarefa,Microsoft\Windows\UpdateOrchestrator\Report policies,,desativar,desativar,aplicar,,,,,,,Downloads/Orca.bat,15
+tarefa,Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScan_LicenseAccepted,,desativar,desativar,aplicar,,,,,,,Downloads/Orca.bat,16
+tarefa,Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScanAfterUpdate,,desativar,desativar,aplicar,,,,,,,Downloads/Orca.bat,17
+tarefa,Microsoft\Windows\UpdateOrchestrator\USO_UxBroker,,desativar,desativar,aplicar,,,,,,,Downloads/Orca.bat,18
+tarefa,Microsoft\Windows\UpdateOrchestrator\UUS Failover Task,,desativar,desativar,aplicar,,,,,,,Downloads/Orca.bat,19
+tarefa,MicrosoftEdgeUpdateTaskMachineUA,,excluir,excluir,aplicar,,,,,,,Downloads/Orca.bat,20
+tarefa,MicrosoftEdgeUpdateTaskMachineCore,,excluir,excluir,aplicar,,,,,,,Downloads/Orca.bat,21
+tarefa,OneDrive Reporting Task-S-1-5-21-2240390734-3588247625-2595490332-1001,,excluir,excluir,aplicar,,,,,,,Downloads/Orca.bat,22
+tarefa,OneDrive Standalone Update Task-S-1-5-21-2240390734-3588247625-2595490332-1001,,excluir,excluir,aplicar,,,,,,,Downloads/Orca.bat,23
+tarefa,update-S-1-5-21-2240390734-3588247625-2595490332-1001,,excluir,excluir,aplicar,,,,,,,Downloads/Orca.bat,24
+tarefa,update-sys,,excluir,excluir,aplicar,,,,,,,Downloads/Orca.bat,25
+tarefa,Microsoft\Windows\UNP\RunUpdateNotificationMgr,,excluir,excluir,aplicar,,,,,,,Downloads/Orca.bat,26
+tarefa,Microsoft\Windows\UpdateOrchestrator\Schedule Maintenance Work,,excluir,excluir,aplicar,,,,,,,Downloads/Orca.bat,27
+tarefa,Microsoft\Windows\UpdateOrchestrator\Schedule Scan,,excluir,excluir,aplicar,,,,,,,Downloads/Orca.bat,28
+tarefa,Microsoft\Windows\UpdateOrchestrator\Schedule Scan Static Task,,excluir,excluir,aplicar,,,,,,,Downloads/Orca.bat,29
+tarefa,Microsoft\Windows\UpdateOrchestrator\Schedule Wake To Work,,excluir,excluir,aplicar,,,,,,,Downloads/Orca.bat,30
+tarefa,Microsoft\Windows\UpdateOrchestrator\Schedule Work,,excluir,excluir,aplicar,,,,,,,Downloads/Orca.bat,31
+tarefa,Microsoft\Windows\UpdateOrchestrator\Start Oobe Expedite Work,,excluir,excluir,aplicar,,,,,,,Downloads/Orca.bat,32
+tarefa,Microsoft\Windows\UpdateOrchestrator\Report policies,,excluir,excluir,aplicar,,,,,,,Downloads/Orca.bat,33
+tarefa,Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScan_LicenseAccepted,,excluir,excluir,aplicar,,,,,,,Downloads/Orca.bat,34
+tarefa,Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScanAfterUpdate,,excluir,excluir,aplicar,,,,,,,Downloads/Orca.bat,35
+tarefa,Microsoft\Windows\UpdateOrchestrator\USO_UxBroker,,excluir,excluir,aplicar,,,,,,,Downloads/Orca.bat,36
+tarefa,Microsoft\Windows\UpdateOrchestrator\UUS Failover Task,,excluir,excluir,aplicar,,,,,,,Downloads/Orca.bat,37
+sistema (PowerShell),{},,"Get-PnpDevice -FriendlyName !Device[⟨item·de·0,1,47⟩]! -ErrorAction Stop",enable-pnpdevice,desfazer,Device_Manager,,,,,,Downloads/Revert/Enable Device Manager Devices.bat,77
+recurso do Windows,NetFx3,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,WorkFolders-Client,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,LegacyComponents,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,MediaPlayback,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,MicrosoftWindowsPowerShellV2,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,MicrosoftWindowsPowershellV2Root,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,Printing-XPSServices-Features,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,DirectPlay,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,Microsoft-Windows-Subsystem-Linux,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,MSRDC-Infrastructure,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,Printing-Foundation-Features,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,Printing-Foundation-InternetPrinting-Client,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,Printing-PrintToPDFServices-Features,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,SMB1Protocol,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,TelnetClient,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,TFTP,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,VirtualMachinePlatform,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,WindowsMediaPlayer,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,HypervisorPlatform,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,Printing-Foundation-LPDPrintService,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,Printing-Foundation-LPRPortMonitor,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-ASPNET45,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-ManagementConsole,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-WebServerRole,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,SimpleTCP,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,SMB1Protocol-Client,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,SMB1Protocol-Server,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,Client-ProjFS,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-ApplicationDevelopment,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-ApplicationInit,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-ASP,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-ASPNET,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-BasicAuthentication,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-CGI,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-CommonHttpFeatures,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-CustomLogging,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-DefaultDocument,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-DirectoryBrowsing,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-FTPExtensibility,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-FTPServer,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-FTPSvc,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-HealthAndDiagnostics,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-HostableWebCore,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-HttpCompressionDynamic,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-HttpCompressionStatic,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-HttpErrors,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-HttpLogging,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-HttpRedirect,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-HttpTracing,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-IIS6ManagementCompatibility,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-IPSecurity,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-ISAPIExtensions,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-ISAPIFilter,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-LegacyScripts,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-LoggingLibraries,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-ManagementScriptingTools,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-ManagementService,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-Metabase,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-NetFxExtensibility,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-NetFxExtensibility45,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-Performance,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-RequestFiltering,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-RequestMonitor,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-Security,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-ServerSideIncludes,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-StaticContent,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-URLAuthorization,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-WebDAV,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-WebServer,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-WebServerManagementTools,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-WebSockets,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,IIS-WMICompatibility,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,MSMQ-Container,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,MSMQ-DCOMProxy,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,MSMQ-HTTP,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,MSMQ-Multicast,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,MSMQ-Server,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,MSMQ-Triggers,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,SMB1Protocol-Deprecation,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,TIFFIFilter,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,WAS-ConfigurationAPI,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,WAS-NetFxEnvironment,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,WAS-ProcessModel,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,WAS-WindowsActivationService,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,WCF-HTTP-Activation,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,WCF-HTTP-Activation45,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,WCF-MSMQ-Activation45,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,WCF-NonHTTP-Activation,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,WCF-Pipe-Activation45,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,WCF-TCP-Activation45,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+recurso do Windows,Windows-Identity-Foundation,,ativar,ativar,desfazer,Optional_Features,,,,,,Downloads/Revert/Enable Optional Features.bat,13
+serviço,LanmanWorkstation,,manual,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,62
+serviço,WdiServiceHost,,manual,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,63
+serviço,NcbService,,manual,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,64
+serviço,Ndu,,manual,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,65
+serviço,Netman,,manual,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,66
+serviço,netprofm,,manual,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,67
+serviço,WwanSvc,,manual,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,68
+serviço,Dhcp,,automático,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,69
+serviço,DPS,,automático,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,70
+serviço,lmhosts,,automático,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,71
+serviço,NlaSvc,,automático,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,72
+serviço,nsi,,automático,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,73
+serviço,RmSvc,,automático,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,74
+serviço,Wcmsvc,,automático,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,75
+serviço,Winmgmt,,automático,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,76
+serviço,WlanSvc,,automático,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,77
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\NetworkConnectivityStatusIndicator,NoActiveProbe,0,definir,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,78
+registro,HKLM\SYSTEM\CurrentControlSet\Services\NlaSvc\Parameters\Internet,EnableActiveProbing,1,definir,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,79
+serviço,BFE,,automático,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,80
+serviço,Dnscache,,automático,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,81
+serviço,WinHttpAutoProxySvc,,manual,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,82
+serviço,vwifibus,,manual,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,83
+serviço,vwififlt,,manual,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,84
+serviço,vwifimp,,manual,modo,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,85
+programa do Windows,/release,,ipconfig,ipconfig,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,86
+programa do Windows,/renew,,ipconfig,ipconfig,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,87
+programa do Windows,/flushdns,,ipconfig,ipconfig,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,91
+programa do Windows,/registerdns,,ipconfig,ipconfig,desfazer,,,,,,,Downloads/Revert/Wifi Fixer V3.5.bat,92
+processo,/F /IM RtkAudUService64.exe,,encerrar,encerrar,aplicar,,,,,,,Downloads/Sound.bat,8
+serviço,RtkAudioUniversalService,,parar,parar,aplicar,,,,,,,Downloads/Sound.bat,9
+serviço,RtkAudioUniversalService,,desativado,modo,aplicar,,,,,,,Downloads/Sound.bat,10
+arquivo,⟨item·de·'C:\Windows\System32\DriverStore\FileRepository\realtekservice.inf_amd64_*'⟩,,/s /q,apagar,aplicar,,,,,,,Downloads/Sound.bat,15
+processo,/f /im SECOMNService.exe,,encerrar,encerrar,aplicar,,,,,,,Downloads/Sound.bat,19
+processo,/f /im SECOCL.exe,,encerrar,encerrar,aplicar,,,,,,,Downloads/Sound.bat,20
+serviço,SECOMNService,,parar,parar,aplicar,,,,,,,Downloads/Sound.bat,21
+serviço,SECOMNService,,desativado,modo,aplicar,,,,,,,Downloads/Sound.bat,22
+arquivo,C:\Windows\System32\SECOMN64.exe,,/s /q,apagar,aplicar,,,,,,,Downloads/Sound.bat,23
+arquivo,C:\Windows\System32\SECOCL64.exe,,/s /q,apagar,aplicar,,,,,,,Downloads/Sound.bat,24
+arquivo,C:\Windows\System32\SECCNH64.exe,,/s /q,apagar,aplicar,,,,,,,Downloads/Sound.bat,25
+processo,/f /im VSHelper.exe,,encerrar,encerrar,aplicar,,,,,,,Downloads/Sound.bat,28
+processo,/f /im VSSrv.exe,,encerrar,encerrar,aplicar,,,,,,,Downloads/Sound.bat,29
+serviço,VSSrv,,parar,parar,aplicar,,,,,,,Downloads/Sound.bat,30
+serviço,VSSrv,,desativado,modo,aplicar,,,,,,,Downloads/Sound.bat,31
+arquivo,C:\Windows\System32\VSHelper.exe,,/s /q,apagar,aplicar,,,,,,,Downloads/Sound.bat,32
+arquivo,C:\Windows\System32\VSSrv.exe,,/s /q,apagar,aplicar,,,,,,,Downloads/Sound.bat,33
+processo,/F /IM RtkAudUService64.exe,,encerrar,encerrar,aplicar,Realtek,,,,,,Downloads/V8.0/Audio Bloat Remover V1.0.bat,28
+serviço,RtkAudioUniversalService,,parar,parar,aplicar,Realtek,,,,,,Downloads/V8.0/Audio Bloat Remover V1.0.bat,29
+serviço,RtkAudioUniversalService,,excluir,excluir,aplicar,Realtek,,,,,,Downloads/V8.0/Audio Bloat Remover V1.0.bat,30
+arquivo,⟨item·de·'C:\Windows\System32\DriverStore\FileRepository\realtekservice.inf_amd64_*'⟩,,/s /q,apagar,aplicar,Realtek,,,,,,Downloads/V8.0/Audio Bloat Remover V1.0.bat,35
+processo,/f /im SECOMNService.exe,,encerrar,encerrar,aplicar,Sound_Research,,,,,,Downloads/V8.0/Audio Bloat Remover V1.0.bat,53
+processo,/f /im SECOCL.exe,,encerrar,encerrar,aplicar,Sound_Research,,,,,,Downloads/V8.0/Audio Bloat Remover V1.0.bat,54
+serviço,SECOMNService,,parar,parar,aplicar,Sound_Research,,,,,,Downloads/V8.0/Audio Bloat Remover V1.0.bat,55
+serviço,SECOMNService,,excluir,excluir,aplicar,Sound_Research,,,,,,Downloads/V8.0/Audio Bloat Remover V1.0.bat,56
+arquivo,C:\Windows\System32\SECOMN64.exe,,/s /q,apagar,aplicar,Sound_Research,,,,,,Downloads/V8.0/Audio Bloat Remover V1.0.bat,57
+arquivo,C:\Windows\System32\SECOCL64.exe,,/s /q,apagar,aplicar,Sound_Research,,,,,,Downloads/V8.0/Audio Bloat Remover V1.0.bat,58
+arquivo,C:\Windows\System32\SECCNH64.exe,,/s /q,apagar,aplicar,Sound_Research,,,,,,Downloads/V8.0/Audio Bloat Remover V1.0.bat,59
+processo,/f /im VSHelper.exe,,encerrar,encerrar,aplicar,VisiSonics,,,,,,Downloads/V8.0/Audio Bloat Remover V1.0.bat,76
+processo,/f /im VSSrv.exe,,encerrar,encerrar,aplicar,VisiSonics,,,,,,Downloads/V8.0/Audio Bloat Remover V1.0.bat,77
+serviço,VSSrv,,parar,parar,aplicar,VisiSonics,,,,,,Downloads/V8.0/Audio Bloat Remover V1.0.bat,78
+serviço,VSSrv,,excluir,excluir,aplicar,VisiSonics,,,,,,Downloads/V8.0/Audio Bloat Remover V1.0.bat,79
+arquivo,C:\Windows\System32\VSHelper.exe,,/s /q,apagar,aplicar,VisiSonics,,,,,,Downloads/V8.0/Audio Bloat Remover V1.0.bat,80
+arquivo,C:\Windows\System32\VSSrv.exe,,/s /q,apagar,aplicar,VisiSonics,,,,,,Downloads/V8.0/Audio Bloat Remover V1.0.bat,81
+rede: download ou requisição,https://dl.google.com/chrome/install/latest/chrome_installer.exe,,curl,curl,aplicar,Download_Chrome,,,,,"if ""%option%""==""1"" > if ""%option%""==""2""",Downloads/V8.0/Browser Downloader V1.0.bat,65
+arquivo,C:\Browser Downloader,,/s /q,apagar,aplicar,Download_Chrome,,,,,"if ""%option%""==""1"" > if ""%option%""==""2"" > if exist ""C:\Browser Downloader\ChromeSetup.exe""",Downloads/V8.0/Browser Downloader V1.0.bat,73
+rede: download ou requisição,https://github.com/brave/brave-browser/releases/download/v1.86.139/BraveBrowserSetup.exe,,curl,curl,aplicar,Download_Brave,,,,,"if ""%option%""==""1"" > if ""%option%""==""2""",Downloads/V8.0/Browser Downloader V1.0.bat,95
+arquivo,C:\Browser Downloader,,/s /q,apagar,aplicar,Download_Brave,,,,,"if ""%option%""==""1"" > if ""%option%""==""2"" > if exist ""C:\Browser Downloader\BraveBrowserSetup.exe""",Downloads/V8.0/Browser Downloader V1.0.bat,103
+rede: download ou requisição,https://go.microsoft.com/fwlink/?linkid=2109047&Channel=Stable&language=en&consent=1,,curl,curl,aplicar,Download_Edge,,,,,"if ""%option%""==""1"" > if ""%option%""==""2""",Downloads/V8.0/Browser Downloader V1.0.bat,125
+arquivo,C:\Browser Downloader,,/s /q,apagar,aplicar,Download_Edge,,,,,"if ""%option%""==""1"" > if ""%option%""==""2"" > if exist ""C:\Browser Downloader\MicrosoftEdgeSetup.exe""",Downloads/V8.0/Browser Downloader V1.0.bat,133
+rede: download ou requisição,https://raw.githubusercontent.com/QuakedK/Oneclick/main/Version.md·^|·findstr·/i·,,curl,curl,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),75
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel,GlobalTimerResolutionRequests,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),146
+rede: download ou requisição,https://aka.ms/vs/17/release/vc_redist.x64.exe,,curl,curl,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),261
+arquivo,C:\VC Redist,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),271
+arquivo,C:\VC Redist,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),276
+serviço,ucpd,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),384
+tarefa,Microsoft\Windows\AppxDeploymentClient\UCPD velocity,,desativar,desativar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),387
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\RunOnce,AutorunOneclickAfterRestart,"""%~f0""",definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),418
+serviço,TrustedInstaller,,automático,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),449
+serviço,TrustedInstaller,,iniciar,iniciar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),450
+arquivo,C:\Oneclick Tools,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),458
+rede: download ou requisição,https://github.com/QuakedK/Oneclick/raw/refs/heads/main/Downloads/V8.0/OneclickTools.zip,,curl,curl,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),469
+arquivo,C:\Oneclick Tools.zip,,/q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),476
+Defender,submitsamplesconsent,,2,definir,aplicar,Disable_Defender,,,,,,Oneclick-V8.3.bat (publicado em Releases),618
+processo,/f /im SecHealthUI.exe,,encerrar,encerrar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),668
+rede: download ou requisição,https://github.com/QuakedK/Oneclick/raw/refs/heads/main/Downloads/V8.0/dControl.exe,,curl,curl,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),684
+processo,/IM dControl.exe /F,,encerrar,encerrar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),701
+arquivo,C:\Dcontrol,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),702
+arquivo,C:\Dcontrol,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),707
+arquivo,%Temp%\Skip.Loop,,apagar,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),803
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore,SystemRestorePointCreationFrequency,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),906
+registro,HKLM\SOFTWARE\Microsoft\WindowsNT\CurrentVersion\SystemRestore,RPSessionInterval,⟨remover valor⟩,remover valor,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),907
+registro,HKLM\SOFTWARE\Microsoft\WindowsNT\CurrentVersion\SystemRestore,DisableConfig,⟨remover valor⟩,remover valor,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),908
+serviço,VSS,,manual,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),912
+serviço,swprv,,manual,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),913
+sistema (PowerShell),"{""drive"": ""%SystemDrive%\\""}",,enable-computerrestore,enable-computerrestore,aplicar,Setup_Restore_Point,,,,,,Oneclick-V8.3.bat (publicado em Releases),917
+sistema (PowerShell),"{""description"": ""Oneclick V8.3 Restore Point""}",,checkpoint-computer,checkpoint-computer,aplicar,Create_Restore_Point,,,,,,Oneclick-V8.3.bat (publicado em Releases),937
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,HideFileExt,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1215
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,Hidden,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1218
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Desktop\NameSpace\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c},,⟨remover chave⟩,remover chave,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1221
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Desktop\NameSpace\{f874310e-b6b7-47dc-bc84-b9e6b38f5903},,⟨remover chave⟩,remover chave,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1222
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer,HideSCAMeetNow,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1225
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,TaskbarMn,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1226
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer,SettingsPageVisibility,hide:home,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1229
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,BingSearchEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1232
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,SearchboxTaskbarMode,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1235
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,TaskbarDa,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1238
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,ShowTaskViewButton,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1241
+registro,HKCU\Software\Policies\Microsoft\Windows\Windows Feeds,EnableFeeds,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1244
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Feeds,ShellFeedsTaskbarViewMode,2,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1245
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\NewsAndInterests,AllowNewsAndInterests,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1246
+registro,HKLM\SOFTWARE\Policies\Microsoft\Dsh,AllowNewsAndInterests,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1247
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize,EnableTransparency,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1250
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start,HideRecommendedSection,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1253
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Education,IsEducationEnvironment,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1254
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer,HideRecommendedSection,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1255
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,LaunchTo,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1258
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\OperationStatusManager,EnthusiastMode,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1259
+registro,HKLM\SYSTEM\CurrentControlSet\Control\FileSystem,LongPathsEnabled,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1260
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,TaskbarAl,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1263
+registro,HKCU\Control Panel\Desktop,DragFullWindows,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1266
+registro,HKCU\Control Panel\Desktop,MenuShowDelay,200,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1267
+registro,HKCU\Control Panel\Desktop\WindowMetrics,MinAnimate,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1268
+registro,HKCU\Software\Microsoft\Windows\DWM,EnableAeroPeek,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1269
+registro,HKCU\Control Panel\Desktop,UserPreferencesMask,9012038010000000,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1270
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,ListviewAlphaSelect,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1271
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,ListviewShadow,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1272
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,TaskbarAnimations,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1273
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects,VisualFXSetting,3,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1274
+registro,HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32,(padrão),,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1277
+registro,HKCU\Control Panel\Desktop,WallpaperStyle,10,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1282
+registro,HKCU\Control Panel\Desktop,TileWallpaper,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1283
+permissão de arquivo,/F C:\Windows\Branding\Basebrd\basebrd.dll,,takeown,takeown,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1294
+permissão de arquivo,C:\Windows\Branding\Basebrd\basebrd.dll,,/grant administrators:F,icacls,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1295
+arquivo,/Y C:\Oneclick Tools\Winver Logo\basebrd.dll C:\Windows\Branding\Basebrd,,renomear ou mover,renomear ou mover,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1312
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation,Manufacturer,Quaked Tweaks,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1321
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation,SupportURL,https://discord.gg/8NqDSMzYun,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1322
+serviço,Quaked Tweaks,,criar,criar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1325
+registro,HKCU\Software\Policies\Microsoft\Windows\Explorer,DisableNotificationCenter,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1347
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\PushNotifications,ToastEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1348
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications,GlobalUserDisabled,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1351
+registro,HKCU\Control Panel\Mouse,MouseSpeed,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1354
+registro,HKCU\Control Panel\Mouse,MouseThreshold1,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1355
+registro,HKCU\Control Panel\Mouse,MouseThreshold2,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1356
+registro,HKCU\Control Panel\Accessibility\StickyKeys,Flags,506,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1359
+registro,HKCU\Control Panel\Accessibility\ToggleKeys,Flags,58,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1360
+registro,HKCU\Control Panel\Accessibility\Keyboard Response,Flags,122,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1361
+registro,HKCU\Software\Microsoft\DirectX\UserGpuPreferences,DirectXUserGlobalSettings,SwapEffectUpgradeEnable=1;,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1364
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers,HwSchMode,2,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1367
+registro,HKCU\System\GameConfigStore,GameDVR_FSEBehaviorMode,2,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1370
+registro,HKCU\System\GameConfigStore,GameDVR_FSEBehavior,2,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1371
+registro,HKCU\System\GameConfigStore,GameDVR_DSEBehavior,2,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1372
+registro,HKCU\System\GameConfigStore,GameDVR_Enabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1373
+registro,HKCU\System\GameConfigStore,GameDVR_DXGIHonorFSEWindowsCompatible,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1374
+registro,HKCU\System\GameConfigStore,GameDVR_HonorUserFSEBehaviorMode,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1375
+registro,HKCU\System\GameConfigStore,GameDVR_EFSEFeatureFlags,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1376
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR,AllowGameDVR,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1377
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR,AppCaptureEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1378
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR,AudioCaptureEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1379
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR,CursorCaptureEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1380
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR,MicrophoneCaptureEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1381
+registro,HKCU\Software\Microsoft\GameBar,AllowAutoGameMode,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1384
+registro,HKCU\Software\Microsoft\GameBar,AutoGameModeEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1385
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy,01,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1388
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters,DisabledComponents,255,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1392
+rede (PowerShell),componentid=ms_tcpip6; name=*,,disable-netadapterbinding,disable-netadapterbinding,aplicar,Replace_Basebrd,,,,,,Oneclick-V8.3.bat (publicado em Releases),1393
+rede (netsh),interface teredo set state disabled,,executar,executar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1397
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System,EnableLUA,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1400
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile,SystemResponsiveness,10,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1403
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,EnableActivityFeed,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1440
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,PublishUserActivities,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1441
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,UploadUserActivities,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1442
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location,Value,Deny,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1445
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Sensor\Overrides\{BFA794E4-F964-4FDB-90F6-51056BFE4B44},SensorPermissionState,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1446
+registro,HKLM\SYSTEM\CurrentControlSet\Services\lfsvc\Service\Configuration,Status,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1447
+registro,HKLM\SYSTEM\Maps,AutoUpdateEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1448
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection,AllowTelemetry,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1451
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,AllowTelemetry,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1452
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,DoNotShowFeedbackNotifications,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1453
+registro,HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting,Disabled,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1454
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Device Installer,DisableCoInstallers,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1457
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DriverSearching,SearchOrderConfig,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1458
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\WiFi\AllowWiFiHotSpotReporting,value,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1461
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\WiFi\AllowAutoConnectToWiFiSenseHotspots,value,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1462
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Remote Assistance,fAllowToGetHelp,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1463
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config,DODownloadMode,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1464
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization,DODownloadMode,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1465
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\NetworkConnectivityStatusIndicator,NoActiveProbe,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1466
+registro,HKLM\SYSTEM\CurrentControlSet\Services\NlaSvc\Parameters\Internet,EnableActiveProbing,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1467
+registro,HKCU\Software\Microsoft\Siuf\Rules,NumberOfSIUFInPeriod,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1470
+registro,HKCU\Software\Microsoft\Siuf\Rules,PeriodInNanoSeconds,⟨remover valor⟩,remover valor,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1471
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,ContentDeliveryAllowed,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1474
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,OemPreInstalledAppsEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1475
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,PreInstalledAppsEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1476
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,PreInstalledAppsEverEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1477
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SilentInstalledAppsEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1478
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338387Enabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1479
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338388Enabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1480
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338389Enabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1481
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-353698Enabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1482
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SystemPaneSuggestionsEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1483
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement,ScoobeSystemSettingEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1484
+registro,HKCU\Software\Policies\Microsoft\Windows\CloudContent,DisableTailoredExperiencesWithDiagnosticData,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1485
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableWindowsConsumerFeatures,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1486
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AdvertisingInfo,DisabledByGroupPolicy,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1487
+registro,HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity,Enabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1490
+registro,HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy,VerifiedAndReputablePolicyState,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1493
+registro,HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard,EnableVirtualizationBasedSecurity,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1496
+serviço,AarSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1522
+serviço,ADPSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1523
+serviço,AJRouter,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1524
+serviço,ALG,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1525
+serviço,AppMgmt,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1526
+serviço,Appinfo,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1527
+serviço,AppReadiness,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1528
+serviço,AssignedAccessManagerSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1529
+serviço,autotimesvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1530
+serviço,AxInstSV,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1531
+serviço,BcastDVRUserService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1532
+serviço,BDESVC,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1533
+serviço,BITS,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1534
+serviço,BluetoothUserService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1535
+serviço,BTAGService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1536
+serviço,BthAvctpSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1537
+serviço,bthserv,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1538
+serviço,CaptureService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1539
+serviço,cbdhsvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1540
+serviço,CDPUserSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1541
+serviço,CDPSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1542
+serviço,CertPropSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1543
+serviço,CloudBackupRestoreSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1544
+serviço,cloudidsvc,,manual,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1545
+serviço,COMSysApp,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1546
+serviço,ConsentUxUserSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1547
+serviço,CscService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1548
+serviço,dcsvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1549
+serviço,defragsvc,,manual,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1550
+serviço,DeviceAssociationService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1551
+serviço,DeviceInstall,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1552
+serviço,DevicePickerUserSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1553
+serviço,DevicesFlowUserSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1554
+serviço,DevQueryBroker,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1555
+serviço,diagnosticshub.standardcollector.service,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1556
+serviço,DiagTrack,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1557
+serviço,diagsvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1558
+serviço,DispBrokerDesktopSvc,,automático,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1559
+serviço,DisplayEnhancementService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1560
+serviço,DmEnrollmentSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1561
+serviço,dmwappushservice,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1562
+serviço,dot3svc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1563
+serviço,DPS,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1564
+serviço,DsmSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1565
+serviço,DsSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1566
+serviço,DusmSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1567
+serviço,EapHost,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1568
+serviço,edgeupdate,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1569
+serviço,edgeupdatem,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1570
+serviço,EFS,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1571
+serviço,EventLog,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1572
+serviço,EventSystem,,manual,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1573
+serviço,fdPHost,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1574
+serviço,FDResPub,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1575
+serviço,fhsvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1576
+serviço,FontCache,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1577
+serviço,FrameServer,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1578
+serviço,FrameServerMonitor,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1579
+serviço,GameInputSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1580
+serviço,GraphicsPerfSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1581
+serviço,hpatchmon,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1582
+serviço,hidserv,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1583
+serviço,HvHost,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1584
+serviço,icssvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1585
+serviço,IKEEXT,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1586
+serviço,InstallService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1587
+serviço,InventorySvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1588
+serviço,IpxlatCfgSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1589
+serviço,KtmRm,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1590
+serviço,LanmanServer,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1591
+serviço,LanmanWorkstation,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1592
+serviço,lfsvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1593
+serviço,LocalKdc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1594
+serviço,LicenseManager,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1595
+serviço,lltdsvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1596
+serviço,lmhosts,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1597
+serviço,LxpSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1598
+serviço,MapsBroker,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1599
+serviço,McpManagementService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1600
+serviço,McmSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1601
+serviço,MessagingService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1602
+serviço,midisrv,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1603
+serviço,MSDTC,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1604
+serviço,MSiSCSI,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1605
+serviço,NaturalAuthentication,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1606
+serviço,NcaSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1607
+serviço,NcbService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1608
+serviço,NcdAutoSetup,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1609
+serviço,Netlogon,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1610
+serviço,Netman,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1611
+serviço,NetSetupSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1612
+serviço,NetTcpPortSharing,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1613
+serviço,NlaSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1614
+serviço,NPSMSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1615
+serviço,OneSyncSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1616
+serviço,p2pimsvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1617
+serviço,p2psvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1618
+serviço,P9RdrService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1619
+serviço,PcaSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1620
+serviço,PeerDistSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1621
+serviço,PenService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1622
+serviço,perceptionsimulation,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1623
+serviço,PerfHost,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1624
+serviço,PhoneSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1625
+serviço,PimIndexMaintenanceSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1626
+serviço,pla,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1627
+serviço,PNRPAutoReg,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1628
+serviço,PNRPsvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1629
+serviço,PolicyAgent,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1630
+serviço,PrintDeviceConfigurationService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1631
+serviço,PrintNotify,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1632
+serviço,PrintScanBrokerService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1633
+serviço,PushToInstall,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1634
+serviço,QWAVE,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1635
+serviço,RasAuto,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1636
+serviço,RasMan,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1637
+serviço,refsdedupsvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1638
+serviço,RemoteAccess,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1639
+serviço,RemoteRegistry,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1640
+serviço,RetailDemo,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1641
+serviço,RmSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1642
+serviço,RpcLocator,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1643
+serviço,SamSs,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1644
+serviço,SCardSvr,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1645
+serviço,ScDeviceEnum,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1646
+serviço,SCPolicySvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1647
+serviço,SDRSVC,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1648
+serviço,seclogon,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1649
+serviço,SENS,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1650
+serviço,Sense,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1651
+serviço,SensorDataService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1652
+serviço,SensorService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1653
+serviço,SensrSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1654
+serviço,SEMgrSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1655
+serviço,SessionEnv,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1656
+serviço,SharedAccess,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1657
+serviço,SharedRealitySvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1658
+serviço,ShellHWDetection,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1659
+serviço,shpamsvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1660
+serviço,SmsRouter,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1661
+serviço,smphost,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1662
+serviço,SNMPTRAP,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1663
+serviço,Spooler,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1664
+serviço,SSDPSRV,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1665
+serviço,ssh-agent,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1666
+serviço,SstpSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1667
+serviço,StiSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1668
+serviço,StorSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1669
+serviço,svsvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1670
+serviço,SysMain,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1671
+serviço,TapiSrv,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1672
+serviço,TermService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1673
+serviço,Themes,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1674
+serviço,TieringEngineService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1675
+serviço,TokenBroker,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1676
+serviço,TrkWks,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1677
+serviço,TroubleshootingSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1678
+serviço,tzautoupdate,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1679
+serviço,UevAgentService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1680
+serviço,uhssvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1681
+serviço,UmRdpService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1682
+serviço,UnistoreSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1683
+serviço,upnphost,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1684
+serviço,UserDataSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1685
+serviço,VacSvc,,manual,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1686
+serviço,VaultSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1687
+serviço,vds,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1688
+serviço,vmicguestinterface,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1689
+serviço,vmicheartbeat,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1690
+serviço,vmickvpexchange,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1691
+serviço,vmicrdv,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1692
+serviço,vmicshutdown,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1693
+serviço,vmictimesync,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1694
+serviço,vmicvmsession,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1695
+serviço,vmicvss,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1696
+serviço,w32time,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1697
+serviço,WalletService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1698
+serviço,WarpJITSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1699
+serviço,wbengine,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1700
+serviço,WbioSrvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1701
+serviço,Wcmsvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1702
+serviço,wcncsvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1703
+serviço,WdiServiceHost,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1704
+serviço,WdiSystemHost,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1705
+serviço,WebClient,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1706
+serviço,webthreatdefusersvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1707
+serviço,webthreatdefsvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1708
+serviço,Wecsvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1709
+serviço,WEPHOSTSVC,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1710
+serviço,wercplsupport,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1711
+serviço,WerSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1712
+serviço,WFDSConMgrSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1713
+serviço,whesvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1714
+serviço,WiaRpc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1715
+serviço,WinRM,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1716
+serviço,wisvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1717
+serviço,WlanSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1718
+serviço,wlidsvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1719
+serviço,wlpasvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1720
+serviço,WManSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1721
+serviço,wmiApSrv,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1722
+serviço,WMPNetworkSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1723
+serviço,workfolderssvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1724
+serviço,WpcMonSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1725
+serviço,WPDBusEnum,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1726
+serviço,WpnUserService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1727
+serviço,WpnService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1728
+serviço,wuqisvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1729
+serviço,WSAIFabricSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1730
+serviço,WSearch,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1731
+serviço,WwanSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1732
+serviço,XblAuthManager,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1733
+serviço,XblGameSave,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1734
+serviço,XboxGipSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1735
+serviço,XboxNetApiSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1736
+serviço,AppIDSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1739
+serviço,AppXSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1740
+serviço,BFE,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1741
+serviço,ClipSVC,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1742
+serviço,CredentialEnrollmentManagerUserSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1743
+serviço,DeviceAssociationBrokerSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1744
+serviço,DoSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1745
+serviço,EntAppSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1746
+serviço,embeddedmode,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1747
+serviço,PrintWorkflowUserSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1748
+serviço,SgrmBroker,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1749
+serviço,TimeBrokerSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1750
+serviço,WinHttpAutoProxySvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1751
+serviço,jhi_service,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1754
+serviço,WMIRegistrationService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1755
+serviço,ipfsvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1756
+serviço,igccservice,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1757
+serviço,cplspcon,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1758
+serviço,esifsvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1759
+serviço,LMS,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1760
+serviço,ibtsiva,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1761
+serviço,cphs,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1762
+serviço,DSAService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1763
+serviço,DSAUpdateService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1764
+serviço,RstMwService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1765
+serviço,SystemUsageReportSvc_QUEENCREEK,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1766
+serviço,iaStorAfsService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1767
+serviço,!Svc:~1!,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1774
+serviço,!Svc:~1!,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1784
+serviço,AUEPLauncher,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1792
+serviço,!Svc:~1!,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1800
+serviço,NVDisplay.ContainerLocalSystem,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1806
+serviço,NvContainerLocalSystem,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1807
+serviço,FvSVC,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1808
+serviço,!Svc:~1!,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1816
+serviço,RzActionSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1823
+serviço,CortexLauncherService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1824
+serviço,HapticService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1825
+serviço,!Svc:~1!,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1832
+serviço,logi_lamparray_service,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1838
+serviço,LGHUBUpdaterService,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1839
+registro,HKLM\SYSTEM\CurrentControlSet\Control,SvcHostSplitThresholdInKB,4294967295,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1842
+serviço,1394ohci,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1857
+serviço,AcpiDev,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1858
+serviço,acpipagr,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1859
+serviço,AcpiPmi,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1860
+serviço,acpitime,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1861
+serviço,amdsata,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1862
+serviço,amdsbs,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1863
+serviço,amdxata,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1864
+serviço,AppvVemgr,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1865
+serviço,arcsas,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1866
+serviço,atapi,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1867
+serviço,b06bdrv,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1868
+serviço,bam,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1869
+serviço,Beep,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1870
+serviço,bowser,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1871
+serviço,BthA2dp,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1872
+serviço,BthEnum,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1873
+serviço,BthHFEnum,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1874
+serviço,BthLEEnum,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1875
+serviço,BthMini,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1876
+serviço,BTHMODEM,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1877
+serviço,BTHPORT,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1878
+serviço,BTHUSB,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1879
+serviço,bttflt,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1880
+serviço,cdfs,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1881
+serviço,cdrom,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1882
+serviço,cht4tiscsi,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1883
+serviço,cht4vbd,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1884
+serviço,circlass,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1885
+serviço,CSC,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1886
+serviço,dam,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1887
+serviço,ebdrv,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1888
+serviço,fdc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1889
+serviço,flpydisk,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1890
+serviço,gencounter,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1891
+serviço,HidBth,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1892
+serviço,HidIr,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1893
+serviço,hvcrash,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1894
+serviço,hvservice,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1895
+serviço,hyperkbd,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1896
+serviço,HyperVideo,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1897
+serviço,i8042prt,,manual,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1898
+serviço,ItSas35i,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1899
+serviço,MEIx64,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1900
+serviço,Microsoft_Bluetooth_AvrcpTransport,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1901
+serviço,NdisCap,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1902
+serviço,NdisVirtualBus,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1903
+serviço,Ndu,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1904
+serviço,rdpbus,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1905
+serviço,RFCOMM,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1906
+serviço,scfilter,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1907
+serviço,sfloppy,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1908
+serviço,SgrmAgent,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1909
+serviço,SpatialGraphFilter,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1910
+serviço,Synth3dVsc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1911
+serviço,TsUsbFlt,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1912
+serviço,TsUsbGD,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1913
+serviço,tsusbhub,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1914
+serviço,udfs,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1915
+serviço,UevAgentDriver,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1916
+serviço,umbus,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1917
+serviço,usbcir,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1918
+serviço,usbprint,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1919
+serviço,Vid,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1920
+serviço,vmgid,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1921
+serviço,vwifibus,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1922
+serviço,vwififlt,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1923
+serviço,vwifimp,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1924
+serviço,WacomPen,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1925
+serviço,wanarp,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1926
+serviço,wanarpv6,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),1927
+registro,HKCU\SOFTWARE\Microsoft\DirectX\UserGpuPreferences,,⟨criar chave⟩,criar chave,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2068
+registro,HKCU\SOFTWARE\Microsoft\DirectX\UserGpuPreferences,"!games[⟨item·de·0,·1,·48⟩]!",GpuPreference=2,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2099
+registro,"HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\!games[⟨item·de·0,·1,·48⟩]!\PerfOptions",CpuPriorityClass,3,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2100
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers,"!games[⟨item·de·0,·1,·48⟩]!",~ DISABLEDXMAXIMIZEDWINDOWEDMODE HIGHDPIAWARE,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2101
+registro,HKCU\SOFTWARE\Microsoft\DirectX\UserGpuPreferences,"!apps[⟨item·de·0,·1,·16⟩]!",GpuPreference=1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2112
+registro,"HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\!apps[⟨item·de·0,·1,·16⟩]!\PerfOptions",CpuPriorityClass,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2113
+registro,"HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\!other[⟨item·de·0,·1,·19⟩]!\PerfOptions",CpuPriorityClass,3,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2121
+aplicativo,*Microsoft.Copilot*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.GetHelp*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.Getstarted*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.MicrosoftStickyNotes*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.WindowsSoundRecorder*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.YourPhone*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.ZuneMusic*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.BingNews*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.BingWeather*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.GamingApp*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.MicrosoftOfficeHub*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.MicrosoftSolitaireCollection*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.Paint*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.People*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.ScreenSketch*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.Todos*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.WindowsAlarms*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*microsoft.windowscommunicationsapps*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.WindowsFeedbackHub*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.WindowsMaps*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.ZuneVideo*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*MicrosoftCorporationII.MicrosoftFamily*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*MicrosoftCorporationII.QuickAssist*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*MicrosoftWindows.Client.WebExperience*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*MSTeams*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Clipchamp.Clipchamp*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.ApplicationCompatibilityEnhancements*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.AV1VideoExtension*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.AVCEncoderVideoExtension*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.BingSearch*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.Edge.GameAssist*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.Family*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.GamingServices*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.HEIFImageExtension*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.HEVCVideoExtension*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.MicrosoftEdge.Stable*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.MPEG2VideoExtension*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.OneDriveSync*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.OutlookForWindows*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.PowerAutomateDesktop*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.RawImageExtension*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.Services.Store.Engagement*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.StartExperiencesApp*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.StorePurchaseApp*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.VP9VideoExtensions*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.WebMediaExtensions*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.WebpImageExtension*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.WidgetsPlatformRuntime*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.Windows.DevHome*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.Windows.Photos*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.WindowsCalculator*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.WindowsCamera*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.WindowsNotepad*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.WindowsStore*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.WindowsTerminal*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.Xbox.TCUI*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.XboxGameOverlay*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.XboxGamingOverlay*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.XboxIdentityProvider*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*Microsoft.XboxSpeechToTextOverlay*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*MicrosoftWindows.CrossDevice*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+aplicativo,*MicrosoftWindows.LKG.TwinSxS*,,remover,remover,aplicar,End3,,,,,,Oneclick-V8.3.bat (publicado em Releases),2136
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run,⟨item·de·'reg·query·'HKCU\Software\Microsoft\Windows\CurrentVersion\Run'·2>nul'⟩,0300000000000000,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2217
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run,⟨item·de·'reg·query·'HKLM\Software\Microsoft\Windows\CurrentVersion\Run'·2>nul'⟩,0300000000000000,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2226
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\StartupFolder,%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\*,0300000000000000,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2234
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\StartupFolder,%ProgramData%\Microsoft\Windows\Start Menu\Programs\Startup\*,0300000000000000,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2241
+processo,/f /im MicrosoftEdgeUpdate.exe,,encerrar,encerrar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2261
+processo,/f /im msedge.exe /fi IMAGENAME eq msedge.exe,,encerrar,encerrar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2262
+arquivo,C:\Program Files (x86)\Microsoft\Edge,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2265
+arquivo,C:\Program Files (x86)\Microsoft\EdgeCore,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2266
+arquivo,C:\Program Files (x86)\Microsoft\EdgeUpdate,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2267
+arquivo,C:\Program Files (x86)\Microsoft\Temp,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2268
+arquivo,%Appdata%\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar\Microsoft Edge.lnk,,apagar,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2271
+arquivo,%ProgramData%\Microsoft\Windows\Start Menu\Programs\Microsoft Edge.lnk,,apagar,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2272
+arquivo,%AppData%\Microsoft\Internet Explorer\Quick Launch\Microsoft Edge.lnk,,apagar,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2273
+arquivo,C:\Users\Public\Desktop\Microsoft Edge.lnk,,apagar,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2274
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Edge,,⟨remover chave⟩,remover chave,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2277
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Edge Update,,⟨remover chave⟩,remover chave,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2278
+permissão de arquivo,/f C:\Windows\SystemApps\Microsoft.MicrosoftEdgeDevToolsClient_8wekyb3d8bbwe /r /d y,,takeown,takeown,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2281
+permissão de arquivo,C:\Windows\SystemApps\Microsoft.MicrosoftEdgeDevToolsClient_8wekyb3d8bbwe,,/grant Administrators:F /t,icacls,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2282
+arquivo,C:\Windows\SystemApps\Microsoft.MicrosoftEdgeDevToolsClient_8wekyb3d8bbwe,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2283
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Run,⟨item·de·'reg·query·'HKCU\Software\Microsoft\Windows\CurrentVersion\Run'·|·findstr·/I·'MicrosoftEdge'·|·fin⟩,⟨remover valor⟩,remover valor,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2290
+serviço,!Svc:~1!,,parar,parar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2299
+serviço,!Svc:~1!,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2300
+serviço,!Svc:~1!,,excluir,excluir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2301
+processo,/f /im explorer.exe,,encerrar,encerrar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2317
+processo,/f /im OneDrive.exe,,encerrar,encerrar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2320
+registro,HKCR\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6},System.IsPinnedToNameSpaceTree,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2326
+registro,HKCR\WOW6432Node\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6},System.IsPinnedToNameSpaceTree,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2327
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,OneDriveSetup,⟨remover valor⟩,remover valor,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2329
+arquivo,%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\OneDrive.lnk,,/f /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2331
+permissão de arquivo,/F C:\Windows\SystemApps\Microsoft.LockApp_cw5n1h2txyewy\LockApp.exe,,takeown,takeown,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2359
+permissão de arquivo,C:\Windows\SystemApps\Microsoft.LockApp_cw5n1h2txyewy\LockApp.exe,,/grant administrators:F,icacls,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2360
+arquivo,C:\Windows\SystemApps\Microsoft.LockApp_cw5n1h2txyewy\LockApp.exe,,/s /f /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2367
+permissão de arquivo,/F C:\Windows\System32\smartscreen.exe,,takeown,takeown,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2415
+permissão de arquivo,/F C:\Windows\SystemApps\Microsoft.Windows.AppRep.ChxApp_cw5n1h2txyewy\CHXSmartScreen.exe,,takeown,takeown,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2415
+permissão de arquivo,C:\Windows\System32\smartscreen.exe,,/grant administrators:F,icacls,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2416
+permissão de arquivo,C:\Windows\SystemApps\Microsoft.Windows.AppRep.ChxApp_cw5n1h2txyewy\CHXSmartScreen.exe,,/grant administrators:F,icacls,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2416
+arquivo,C:\Windows\System32\smartscreen.exe,,/s /f /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2423
+arquivo,C:\Windows\SystemApps\Microsoft.Windows.AppRep.ChxApp_cw5n1h2txyewy\CHXSmartScreen.exe,,/s /f /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2423
+permissão de arquivo,/F C:\Windows\System32\mobsync.exe,,takeown,takeown,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2475
+permissão de arquivo,/F C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\CrossDeviceResume.exe,,takeown,takeown,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2475
+permissão de arquivo,C:\Windows\System32\mobsync.exe,,/grant administrators:F,icacls,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2476
+permissão de arquivo,C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\CrossDeviceResume.exe,,/grant administrators:F,icacls,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2476
+arquivo,C:\Windows\System32\mobsync.exe,,/s /f /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2483
+arquivo,C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\CrossDeviceResume.exe,,/s /f /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2483
+permissão de arquivo,"/F C:\Windows\System32\!XboxItem⟨item·de·1,1,22⟩!",,takeown,takeown,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2559
+permissão de arquivo,"C:\Windows\System32\!XboxItem⟨item·de·1,1,22⟩!",,/grant administrators:F,icacls,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2560
+arquivo,"C:\Windows\System32\!XboxItem⟨item·de·1,1,22⟩!",,/s /f /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2568
+arquivo,C:\Program Files (x86)\Microsoft\EdgeWebView,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2670
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft EdgeWebView,,⟨remover chave⟩,remover chave,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2671
+serviço,UdkUserSvc,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2674
+permissão de arquivo,/F C:\Windows\System32\taskhostw.exe,,takeown,takeown,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2696
+permissão de arquivo,/F C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe,,takeown,takeown,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2696
+permissão de arquivo,/F C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe,,takeown,takeown,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2696
+permissão de arquivo,/F C:\Windows\SystemApps\ShellExperienceHost_cw5n1h2txyewy\ShellExperienceHost.exe,,takeown,takeown,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2696
+permissão de arquivo,C:\Windows\System32\taskhostw.exe,,/grant administrators:F,icacls,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2697
+permissão de arquivo,C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe,,/grant administrators:F,icacls,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2697
+permissão de arquivo,C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe,,/grant administrators:F,icacls,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2697
+permissão de arquivo,C:\Windows\SystemApps\ShellExperienceHost_cw5n1h2txyewy\ShellExperienceHost.exe,,/grant administrators:F,icacls,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2697
+arquivo,C:\Windows\System32\taskhostw.exe,,/s /f /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2704
+arquivo,C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe,,/s /f /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2704
+arquivo,C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe,,/s /f /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2704
+arquivo,C:\Windows\SystemApps\ShellExperienceHost_cw5n1h2txyewy\ShellExperienceHost.exe,,/s /f /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2704
+rede: download ou requisição,https://github.com/Open-Shell/Open-Shell-Menu/releases/download/v4.4.196/OpenShellSetup_4_4_196.exe,,curl,curl,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2745
+rede: download ou requisição,https://github.com/QuakedK/Oneclick/raw/refs/heads/main/Downloads/V8.0/OpenShellTheme.xml,,curl,curl,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2746
+arquivo,C:\Oneclick Tools\OpenShell,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2758
+rede: download ou requisição,https://github.com/QuakedK/Oneclick/raw/refs/heads/main/Downloads/V8.0/nvcplui.exe,,curl,curl,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2891
+registro,HKCR\DesktopBackground\Shell\NvidiaContainer\Shell\Nvidia Control Panel,HasLUAShield,,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2896
+registro,HKCR\DesktopBackground\Shell\NvidiaContainer\Shell\Nvidia Control Panel,MUIVerb,Nvidia Control Panel,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2897
+registro,HKCR\DesktopBackground\Shell\NvidiaContainer\Shell\Nvidia Control Panel\command,(padrão),C:\Oneclick Tools\Nvidia\Nvidia Control Panel\nvcplui.exe,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2898
+registro,HKCR\Directory\Background\shellex\ContextMenuHandlers\NvCplDesktopContext,(padrão),{},definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),2901
+programa de terceiros,-importProfile C:\Oneclick Tools\Nvidia\Nvidia Profile Inspector\NovaOS.nip,,nvidiaprofileinspector,nvidiaprofileinspector,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3013
+registro,HKCR\DesktopBackground\Shell\NvidiaContainer,Icon,"C:\Oneclick Tools\Nvidia\Nvidia Profile Inspector\nvidiaProfileInspector.exe,0",definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3021
+registro,HKCR\DesktopBackground\Shell\NvidiaContainer,MUIVerb,Nvidia Container,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3022
+registro,HKCR\DesktopBackground\Shell\NvidiaContainer,Position,Bottom,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3023
+registro,HKCR\DesktopBackground\Shell\NvidiaContainer,SubCommands,,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3024
+registro,HKCR\DesktopBackground\Shell\NvidiaContainer\Shell\EnableNvContainer,HasLUAShield,,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3025
+registro,HKCR\DesktopBackground\Shell\NvidiaContainer\Shell\EnableNvContainer,MUIVerb,Enable Container,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3026
+registro,HKCR\DesktopBackground\Shell\NvidiaContainer\Shell\EnableNvContainer\command,(padrão),C:\Oneclick Tools\Nvidia\Nvidia Container\Nvidia Container ON.bat,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3027
+registro,HKCR\DesktopBackground\Shell\NvidiaContainer\Shell\DisableNvContainer,HasLUAShield,,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3028
+registro,HKCR\DesktopBackground\Shell\NvidiaContainer\Shell\DisableNvContainer,MUIVerb,Disable Container,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3029
+registro,HKCR\DesktopBackground\Shell\NvidiaContainer\Shell\DisableNvContainer\command,(padrão),C:\Oneclick Tools\Nvidia\Nvidia Container\Nvidia Container OFF.bat,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3030
+registro,HKCU\SOFTWARE\NVIDIA Corporation\Global\GFExperience,NotifyNewDisplayUpdates,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3033
+registro,HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm\Global\NVTweak,NvDevToolsVisible,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3036
+registro,HKLM\SOFTWARE\NVIDIA Corporation\NvTray,StartOnLogin,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3039
+registro,HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm\Global\NVTweak,HideXGpuTrayIcon,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3040
+registro,HKLM\SOFTWARE\NVIDIA Corporation\Global\CoProcManager,ShowTrayIcon,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3041
+registro,HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm\Global\NVTweak,DisplayPowerSaving,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3044
+registro,HKLM\Software\NVIDIA Corporation\Global\NVTweak,DisplayPowerSaving,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3045
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",EnableRuntimePowerManagement,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3048
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmProfilingAdminOnly,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3051
+registro,HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm\Global\NVTweak,RmProfilingAdminOnly,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3052
+registro,HKLM\SOFTWARE\NVIDIA Corporation\Global\NGXCore,ShowDlssIndicator,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3055
+registro,HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm,EnableHDAudioD3Cold,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3058
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmDisableHwFaultBuffer,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3061
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMDisablePerIntrDPCQueueing,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3064
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMElcg,1431655765,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3067
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMBlcg,286331153,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3068
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMElpg,4095,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3069
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMSlcg,262131,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3070
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMFspg,15,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3071
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMGC6Feature,699050,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3074
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMGC6Parameters,85,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3075
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMDidleFeatureGC5,44731050,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3076
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMHotPlugSupportDisable,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3079
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmFbsrPagedDMA,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3082
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMDisablePostL2Compression,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3085
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmRcWatchdog,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3088
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmLogonRC,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3089
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMIntrDetailedLogs,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3090
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMCtxswLog,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3091
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMNvLog,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3092
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMSuppressGPIOIntrErrLog,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3093
+registro,HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm\Parameters,LogDisableMasks,00ffff0f01ffff0f02ffff0f03ffff0f04ffff0f05ffff0f06ffff0f07ffff0f08ffff0f09ffff0f0affff0f0bffff0f0cffff0f0dffff0f0effff0f0fffff0f10ffff0f11ffff0f12ffff0f13ffff0f14ffff0f15ffff0f16ffff0f00ffff1f01ffff1f02ffff1f03ffff1f04ffff1f05ffff1f06ffff1f07ffff1f08ffff1f09ffff1f0affff1f0bffff1f0cffff1f0dffff1f0effff1f0fffff1f00ffff2f01ffff2f02ffff2f03ffff2f04ffff2f05ffff2f06ffff2f07ffff2f08ffff2f09ffff2f0afff...,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3094
+registro,HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm\Parameters,LogWarningEntries,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3095
+registro,HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm\Parameters,LogPagingEntries,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3096
+registro,HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm\Parameters,LogEventEntries,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3097
+registro,HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm\Parameters,LogErrorEntries,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3098
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMUsbcDebugMode,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3101
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMDisableFeatureDisablement,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3104
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmBreakonRC,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3107
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMDebugSetSMCMode,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3110
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMDisableLRCCoalescing,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3113
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmEnableI2CNanny,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3116
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMPcieLtrOverride,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3119
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMPcieLtrL12ThresholdOverride,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3120
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMDeepL1EntryLatencyUsec,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3121
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmDisablePreosapps,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3124
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmPerfLimitsOverride,21,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3127
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMGCOffFeature,2,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3130
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmOverrideSupportChipsetAspm,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3133
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMEnableASPMDT,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3134
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMDisableGpuASPMFlags,3,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3135
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMEnableASPMAtLoad,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3136
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMEnableEventTracer,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3139
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",SkipSwStateErrChecks,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3142
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMAERRForceDisable,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3145
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RM580312,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3148
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmWar1760398,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3151
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMLpwrArch,349525,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3154
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmLpwrGrPgSwFilterFunction,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3155
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmLpwrCtrlMsDifrSwAsrParameters,5461,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3156
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmLpwrCacheStatsOnD3,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3157
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmPgCtrlParameters,1431655765,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3160
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmDwbMscg,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3163
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmDisableInforomBBX,15,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3166
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",PreferSystemMemoryContiguous,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3169
+registro,HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm,PreferSystemMemoryContiguous,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3170
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmSec2EnableApm,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3173
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmOverrideIdleSlowdownSettings,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3176
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMClkSlowDown,71303168,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3177
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RM2644249,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3180
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmDisableACPI,1023,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3183
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMNativePcieL1WarFlags,16,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3186
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMResetPerfMonD4,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3189
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmFbsrWDDMMode,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3192
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmFbsrFileMode,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3195
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",PerfLevelSrc,8738,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3198
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMElpgStateOnInit,3,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3201
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmMIONoPowerOff,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3204
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMDisableOptimalPowerForPadlinkPll,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3207
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmClkPowerOffDramPllWhenUnused,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3210
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMOPSB,10914,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3213
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",DisableDynamicPstate,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3216
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",DisableAsyncPstates,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3219
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",SlideMCLK,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3222
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMNvlinkUPHYInitControl,16,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3225
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmGpsGenoa,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3228
+registro,HKLM\SOFTWARE\NVIDIA Corporation\NvControlPanel2\Client,OptInOrOutPreference,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3231
+registro,HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm\Global\Startup,SendTelemetryData,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3234
+registro,HKLM\SOFTWARE\NVIDIA Corporation\Global\FTS,EnableRID44231,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3235
+registro,HKLM\SOFTWARE\NVIDIA Corporation\Global\FTS,EnableRID64640,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3236
+registro,HKLM\SOFTWARE\NVIDIA Corporation\Global\FTS,EnableRID66610,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3237
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmDisableRegistryCaching,15,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3240
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",D3PCLatency,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3243
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",EnableMsHybrid,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3246
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMDisableIntrIllegalCompstatAccess,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3249
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",SetPanelRefreshRate,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3252
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMDisableNoncontigAlloc,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3255
+programa de terceiros,-acp 0,,nvidia-smi,nvidia-smi,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3258
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RMHdcpKeyglobZero,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3261
+registro,"HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\000⟨item·de·0,1,9⟩",RmDisableHdcp22,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3262
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,NvBackend,⟨remover valor⟩,remover valor,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3272
+permissão de arquivo,/f ⟨item·de·'%SystemDrive%\Windows\System32\DriverStore\FileRepository\nv_dispig.inf_amd64_*'⟩ /r /d Y,,takeown,takeown,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3276
+permissão de arquivo,⟨item·de·'%SystemDrive%\Windows\System32\DriverStore\FileRepository\nv_dispig.inf_amd64_*'⟩,,/grant %USERNAME%:F /t,icacls,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3277
+arquivo,⟨item·de·'%SystemDrive%\Windows\System32\DriverStore\FileRepository\nv_dispig.inf_amd64_*'⟩\NvTelemetry64.dll,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3278
+arquivo,⟨item·de·'%SystemDrive%\Windows\System32\DriverStore\FileRepository\nv_dispig.inf_amd64_*'⟩\NvCamera,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3279
+arquivo,⟨item·de·'%SystemDrive%\Windows\System32\DriverStore\FileRepository\nv_dispig.inf_amd64_*'⟩\Display.NvContainer\plugins\LocalSystem\_DisplayDriverRAS.dll,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3280
+permissão de arquivo,/F C:\Windows\System32\drivers\NVIDIA Corporation /R /D Y,,takeown,takeown,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3284
+permissão de arquivo,C:\Windows\System32\drivers\NVIDIA Corporation,,/grant %USERNAME%:F /T,icacls,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3285
+arquivo,C:\Windows\System32\drivers\NVIDIA Corporation,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3286
+arquivo,%SystemDrive%\Program Files\NVIDIA Corporation\Display.NvContainer\plugins\LocalSystem\DisplayDriverRAS,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3289
+arquivo,%SystemDrive%\Program Files\NVIDIA Corporation\DisplayDriverRAS,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3290
+arquivo,%SystemDrive%\ProgramData\NVIDIA Corporation\DisplayDriverRAS,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3291
+registro,%%c,PP_Force3DPerformanceMode,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3333
+registro,%%c,PP_ForceHighDPMLevel,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3334
+registro,%%c,DisableGfxCoarseGrainLightSleep,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3337
+registro,%%c,DisableGfxCpLightSleep,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3338
+registro,%%c,DisableGfxMediumGrainLightSleep,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3339
+registro,%%c,DisableGfxRlcLightSleep,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3340
+registro,%%c,DisableDrmLightSleep,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3341
+registro,%%c,KMD_RadeonBoostEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3344
+registro,%%c,DisableGfx3DCGLS,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3347
+registro,%%c,DisableGfxCGTS,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3348
+registro,%%c,DisableGfxCGTS_LS,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3349
+registro,%%c,DisableGfxMGCGPerfMon,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3350
+registro,%%c,DisableDrmdmaMGCG,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3351
+registro,%%c,DisableDrmMGCG,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3352
+registro,%%c,DisableGfx3DCGCG,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3353
+registro,%%c,EnableUvdClockGating,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3354
+registro,%%c,EnableVceSwClockGating,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3355
+registro,%%c,EnableGfxClockGatingThruSmu,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3356
+registro,%%c,EnableSysClockGatingThruSmu,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3357
+registro,%%c,IRQMgrDisableIHClockGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3358
+registro,%%c,swGcClockGatingMask,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3359
+registro,%%c,swGcClockGatingOverride,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3360
+registro,%%c,DisableRomMediumGrainClockGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3361
+registro,%%c,DisableRomMGCGClockGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3362
+registro,%%c,DisableSamuClockGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3363
+registro,%%c,DisableSysClockGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3364
+registro,%%c,DisableVceClockGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3365
+registro,%%c,DisableGfxCoarseGrainClockGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3366
+registro,%%c,DisableGfxMediumGrainClockGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3367
+registro,%%c,DisableMcMediumGrainClockGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3368
+registro,%%c,DisableNbioMediumGrainClockGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3369
+registro,%%c,DisableGfxClockGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3370
+registro,%%c,DalDisableClockGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3371
+registro,%%c,DalFineGrainClockGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3372
+registro,%%c,DisableAllClockGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3373
+registro,%%c,DisableGfxPGCondClearStateWA,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3376
+registro,%%c,DisableCpPowerGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3377
+registro,%%c,DisableAcpPowerGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3378
+registro,%%c,DisableDrmdmaPowerGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3379
+registro,%%c,DisableDynamicGfxMGPowerGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3380
+registro,%%c,DisableGDSPowerGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3381
+registro,%%c,DisableGfxCGPowerGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3382
+registro,%%c,DisableGFXPipelinePowerGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3383
+registro,%%c,DisableUVDPowerGatingDynamic,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3384
+registro,%%c,DisablePowerGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3385
+registro,%%c,DisableQuickGfxMGPowerGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3386
+registro,%%c,DisableSAMUPowerGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3387
+registro,%%c,DisableStaticGfxMGPowerGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3388
+registro,%%c,DisableUVDPowerGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3389
+registro,%%c,DisableVCEPowerGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3390
+registro,%%c,DisableXdmaPowerGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3391
+registro,%%c,DisableXdmaSclkGating,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3392
+registro,%%c,DalPSRSkipCRTCPowerDown,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3395
+registro,%%c,PP_GPUPowerDownEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3396
+registro,%%c,DisableAspmSWL1,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3399
+registro,%%c,DisableAspmL0s,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3400
+registro,%%c,DisableAspmL1,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3401
+registro,%%c,EnableAspmL0s,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3402
+registro,%%c,EnableAspmL1,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3403
+registro,%%c,EnableAspmL1SS,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3404
+registro,%%c,AspmL0sTimeout,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3405
+registro,%%c,AspmL1Timeout,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3406
+registro,%%c,DisableClkReqSupport,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3409
+registro,%%c,DisableFBCSupport,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3412
+registro,%%c,DisableForceUvdToSclk,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3415
+registro,%%c,PipeTilingDowngrade,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3418
+registro,%%c,GroupSizeDowngrade,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3419
+registro,%%c,RowTilingDowngrade,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3420
+registro,%%c,SampleSplitDowngrade,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3421
+registro,%%c,EnableSpreadSpectrum,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3424
+registro,HKCU\Software\AMD\CN,PowerSaverAutoEnable_CUR,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3427
+registro,HKLM\System\CurrentControlSet\Services\amdwddmg,ChillEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3430
+registro,HKCU\Software\AMD\CN,AutoUpdateTriggered,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3433
+registro,HKCU\Software\AMD\CN,AutoUpdate,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3434
+registro,HKCU\Software\AMD\CN,AnimationEffect,false,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3437
+boot (bcdedit),useplatformclock,,deletevalue,deletevalue,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3485
+boot (bcdedit),useplatformtick,,no,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3488
+boot (bcdedit),disabledynamictick,,yes,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3491
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,AllowHibernate,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3505
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,EnergySaverState,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3506
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,EventProcessorEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3507
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,HibernateEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3508
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,HiberbootEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3509
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,HibernateEnabledDefault,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3510
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling,PowerThrottlingOff,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3511
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Windows,TimerCoalescing,0000000000000000000000000000000000000000000000000000000000000000,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3512
+energia (powercfg),off,,hibernate,hibernate,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3513
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,PlatformAoAcOverride,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3516
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,PlatformRoleOverride,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3517
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,MSDisabled,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3518
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Kernel,DynamicHeteroCpuPolicyMask,3,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3537
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Kernel,DefaultDynamicHeteroCpuPolicy,3,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3538
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Kernel,DynamicHeteroCpuPolicyImportant,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3539
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Kernel,DynamicHeteroCpuPolicyImportantShort,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3540
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Kernel,DynamicHeteroCpuPolicyImportantPriority,8,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3541
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Kernel,SerializeTimerExpiration,2,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3544
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Kernel,EnablePerCpuClockTickScheduling,2,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3545
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Kernel,TimerCheckFlags,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3546
+registro,HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl,Win32PrioritySeparation,42,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3572
+registro,HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl,Win32PrioritySeparation,36,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3578
+registro,HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl,Win32PrioritySeparation,26,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3584
+registro,HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl,Win32PrioritySeparation,%CustomValue%,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3631
+arquivo,C:\Oneclick Tools\DPC Checker,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3651
+arquivo,C:\Oneclick Tools\DPC Checker,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3662
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,DPC Checker,C:\Oneclick Tools\DPC Checker\dpclat.exe,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3680
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,TimerResolution,C:\Oneclick Tools\Timer Resolution\SetTimerResolution.exe --resolution 5000 --no-console,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3707
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,TimerResolution,C:\Oneclick Tools\Timer Resolution\SetTimerResolution.exe --resolution 5040 --no-console,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3713
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,TimerResolution,C:\Oneclick Tools\Timer Resolution\SetTimerResolution.exe --resolution 5070 --no-console,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3719
+arquivo,C:\Oneclick Tools\Timer Resolution,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3743
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,TimerResolution,C:\Oneclick Tools\Timer Resolution\SetTimerResolution.exe --resolution %CustomValue% --no-console,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3767
+energia (powercfg),C:\Oneclick Tools\Power Plans\Quaked Ultimate Performance.pow,,import,import,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3800
+energia (powercfg),C:\Oneclick Tools\Power Plans\Quaked Ultimate Performance Idle Off.pow,,import,import,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3804
+energia (powercfg),⟨item·de·'powercfg·/list·,,setactive,setactive,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3850
+energia (powercfg),⟨item·de·'powercfg·/list·,,setactive,setactive,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3854
+processo,/F /FI WINDOWTITLE eq Power Options,,encerrar,encerrar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3874
+arquivo,%LocalAppData%\Microsoft\Windows\WebCache,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3938
+arquivo,%LocalAppData%\Microsoft\Windows\WebCache,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3939
+arquivo,C:\Windows\Temp,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3943
+arquivo,C:\Windows\Temp,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3944
+arquivo,%TEMP%,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3948
+arquivo,%TEMP%,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3949
+arquivo,%AppData%\Discord\Cache,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3953
+arquivo,%AppData%\Discord\Cache,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3954
+arquivo,%AppData%\Discord\Code Cache,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3958
+arquivo,%AppData%\Discord\Code Cache,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3959
+arquivo,%LocalAppData%\Spotify\Data,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3963
+arquivo,%LocalAppData%\Spotify\Data,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3964
+arquivo,C:\Windows\Prefetch,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3968
+arquivo,C:\Windows\Prefetch,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3969
+arquivo,%ProgramData%\USOPrivate\UpdateStore,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3973
+arquivo,%ProgramData%\USOShared\Logs,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3974
+arquivo,C:\Windows\System32\SleepStudy,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3975
+arquivo,C:\Windows\Logs,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3976
+programa do Windows,/release,,ipconfig,ipconfig,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3989
+programa do Windows,/renew,,ipconfig,ipconfig,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3990
+programa do Windows,/flushdns,,ipconfig,ipconfig,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3994
+programa do Windows,/registerdns,,ipconfig,ipconfig,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),3995
+serviço,LanmanWorkstation,,manual,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4094
+serviço,WdiServiceHost,,manual,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4095
+serviço,NcbService,,manual,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4096
+serviço,Ndu,,manual,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4097
+serviço,Netman,,manual,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4098
+serviço,netprofm,,manual,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4099
+serviço,WwanSvc,,manual,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4100
+serviço,Dhcp,,automático,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4101
+serviço,DPS,,automático,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4102
+serviço,lmhosts,,automático,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4103
+serviço,NlaSvc,,automático,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4104
+serviço,nsi,,automático,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4105
+serviço,RmSvc,,automático,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4106
+serviço,Wcmsvc,,automático,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4107
+serviço,Winmgmt,,automático,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4108
+serviço,WlanSvc,,automático,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4109
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\NetworkConnectivityStatusIndicator,NoActiveProbe,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4110
+registro,HKLM\SYSTEM\CurrentControlSet\Services\NlaSvc\Parameters\Internet,EnableActiveProbing,1,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4111
+serviço,BFE,,automático,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4112
+serviço,Dnscache,,automático,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4113
+serviço,WinHttpAutoProxySvc,,manual,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4114
+serviço,vwifibus,,manual,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4115
+serviço,vwififlt,,manual,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4116
+serviço,vwifimp,,manual,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4117
+programa do Windows,/release,,ipconfig,ipconfig,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4118
+programa do Windows,/renew,,ipconfig,ipconfig,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4119
+programa do Windows,/flushdns,,ipconfig,ipconfig,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4123
+programa do Windows,/registerdns,,ipconfig,ipconfig,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4124
+serviço,EpicGamesUpdater,,automático,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4136
+serviço,EpicOnlineServices,,automático,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4137
+serviço,Rockstar Service,,automático,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4149
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*ReceiveBuffers,2048,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4361
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*TransmitBuffers,1024,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4366
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,EnablePME,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4371
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*DeviceSleepOnDisconnect,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4376
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*EEE,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4381
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*ModernStandbyWoLMagicPacket,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4386
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*SelectiveSuspend,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4391
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*WakeOnMagicPacket,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4396
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*WakeOnPattern,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4401
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,AutoPowerSaveModeEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4406
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,EEELinkAdvertisement,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4411
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,EeePhyEnable,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4416
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,EnableGreenEthernet,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4421
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,EnableModernStandby,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4426
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,GigaLite,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4431
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,PnPCapabilities,24,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4436
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,PowerDownPll,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4441
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,PowerSavingMode,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4446
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,ReduceSpeedOnPowerDown,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4451
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,S5WakeOnLan,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4456
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,SavePowerNowEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4461
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,ULPMode,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4466
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,WakeOnLink,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4471
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,WakeOnSlot,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4476
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,WakeUpModeCap,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4481
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,WaitAutoNegComplete,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4486
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*FlowControl,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4491
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,WolShutdownLinkSpeed,2,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4496
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,WakeOnMagicPacketFromS5,2,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4501
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*PMNSOffload,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4506
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*PMARPOffload,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4511
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*NicAutoPowerSaver,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4516
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*PMWiFiRekeyOffload,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4521
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,EnablePowerManagement,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4526
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,ForceWakeFromMagicPacketOnModernStandby,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4531
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,WakeFromS5,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4536
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,WakeOn,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4541
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,OBFFEnabled,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4546
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,DMACoalescing,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4551
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,EnableSavePowerNow,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4556
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,EnableD0PHYFlexibleSpeed,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4561
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,EnablePHYWakeUp,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4566
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,EnablePHYFlexibleSpeed,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4571
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,AllowAllSpeedsLPLU,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4576
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*EnableDynamicPowerGating,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4581
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,EnableD3ColdInS0,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4586
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,LatencyToleranceReporting,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4591
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,EnableAspm,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4596
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,LTROBFF,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4601
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,S0MgcPkt,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4606
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*TCPChecksumOffloadIPv4,3,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4611
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*TCPChecksumOffloadIPv6,3,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4616
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*TCPConnectionOffloadIPv4,3,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4621
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*TCPConnectionOffloadIPv6,3,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4626
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*TCPUDPChecksumOffloadIPv4,3,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4631
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*TCPUDPChecksumOffloadIPv6,3,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4636
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*UDPChecksumOffloadIPv4,3,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4641
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*UDPChecksumOffloadIPv6,3,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4646
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*UdpRsc,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4651
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*UsoIPv4,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4656
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*UsoIPv6,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4661
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*RscIPv6,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4666
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*RscIPv4,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4671
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*IPsecOffloadV2IPv4,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4676
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*IPsecOffloadV2,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4681
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*IPsecOffloadV1IPv4,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4686
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*LsoV1IPv4,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4691
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*LsoV2IPv4,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4696
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*LsoV2IPv6,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4701
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*IPChecksumOffloadIPv4,3,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4706
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,WakeFromPowerOff,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4711
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,LogLinkStateEvent,16,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4716
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,*InterruptModeration,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4721
+registro,⟨item·de·'reg·query·'⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc⟩,ITR,0,definir,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),4726
+recurso do Windows,NetFx3,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,WorkFolders-Client,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,LegacyComponents,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,MediaPlayback,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,MicrosoftWindowsPowerShellV2,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,MicrosoftWindowsPowershellV2Root,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,Printing-XPSServices-Features,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,DirectPlay,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,Microsoft-Windows-Subsystem-Linux,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,MSRDC-Infrastructure,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,Printing-Foundation-Features,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,Printing-Foundation-InternetPrinting-Client,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,Printing-PrintToPDFServices-Features,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,SMB1Protocol,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,TelnetClient,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,TFTP,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,VirtualMachinePlatform,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,WindowsMediaPlayer,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,HypervisorPlatform,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,Printing-Foundation-LPDPrintService,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,Printing-Foundation-LPRPortMonitor,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-ASPNET45,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-ManagementConsole,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-WebServerRole,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,SimpleTCP,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,SMB1Protocol-Client,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,SMB1Protocol-Server,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,Client-ProjFS,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-ApplicationDevelopment,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-ApplicationInit,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-ASP,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-ASPNET,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-BasicAuthentication,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-CGI,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-CommonHttpFeatures,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-CustomLogging,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-DefaultDocument,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-DirectoryBrowsing,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-FTPExtensibility,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-FTPServer,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-FTPSvc,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-HealthAndDiagnostics,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-HostableWebCore,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-HttpCompressionDynamic,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-HttpCompressionStatic,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-HttpErrors,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-HttpLogging,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-HttpRedirect,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-HttpTracing,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-IIS6ManagementCompatibility,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-IPSecurity,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-ISAPIExtensions,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-ISAPIFilter,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-LegacyScripts,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-LoggingLibraries,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-ManagementScriptingTools,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-ManagementService,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-Metabase,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-NetFxExtensibility,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-NetFxExtensibility45,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-Performance,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-RequestFiltering,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-RequestMonitor,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-Security,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-ServerSideIncludes,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-StaticContent,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-URLAuthorization,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-WebDAV,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-WebServer,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-WebServerManagementTools,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-WebSockets,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,IIS-WMICompatibility,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,MSMQ-Container,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,MSMQ-DCOMProxy,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,MSMQ-HTTP,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,MSMQ-Multicast,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,MSMQ-Server,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,MSMQ-Triggers,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,SMB1Protocol-Deprecation,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,TIFFIFilter,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,WAS-ConfigurationAPI,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,WAS-NetFxEnvironment,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,WAS-ProcessModel,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,WAS-WindowsActivationService,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,WCF-HTTP-Activation,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,WCF-HTTP-Activation45,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,WCF-MSMQ-Activation45,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,WCF-NonHTTP-Activation,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,WCF-Pipe-Activation45,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,WCF-TCP-Activation45,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+recurso do Windows,Windows-Identity-Foundation,,desativar,desativar,aplicar,Optional_Features,,,,,,Oneclick-V8.3.bat (publicado em Releases),4758
+sistema (PowerShell),{},,"Get-PnpDevice -FriendlyName !Device[⟨item·de·0,1,47⟩]! -ErrorAction Stop",disable-pnpdevice,aplicar,Device_Manager,,,,,,Oneclick-V8.3.bat (publicado em Releases),4967
+serviço,TrustedInstaller,,desativado,modo,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),5054
+arquivo,C:\Oneclick Tools\Edge Remover,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),5055
+arquivo,C:\Oneclick Tools\OOshutup10,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),5056
+arquivo,C:\Oneclick Tools\Power Plans,,/s /q,apagar,aplicar,,,,,,,Oneclick-V8.3.bat (publicado em Releases),5057

@@ -1,0 +1,692 @@
+﻿tipo,chave ou item,valor,dado,ação,sentido,nome no projeto,grupo ou função,padrão do projeto,Windows,original declarado,condição,arquivo,linha
+aviso da análise,"Unexpected token '"" | find /i ""' in expression or statement.",,erro de sintaxe,erro de sintaxe,aplicar,NoProgArgs,,,,,,ISO_Maker/UUPIntegrator.cmd,162
+aviso da análise,"The string is missing the terminator: "".",,erro de sintaxe,erro de sintaxe,aplicar,NoProgArgs,,,,,,ISO_Maker/UUPIntegrator.cmd,181
+execução de programa,cmd.exe =%' -verb runas,,cmd,cmd,aplicar,NoProgArgs,,,,,,ISO_Maker/UUPIntegrator.cmd,181
+aviso da análise,The string is missing the terminator: '.,,erro de sintaxe,erro de sintaxe,aplicar,Passed,,,,,,ISO_Maker/UUPIntegrator.cmd,202
+arquivo,%~dpn0_tmp.log,,/f /q,apagar,aplicar,skipQE,,,,,,ISO_Maker/UUPIntegrator.cmd,253
+arquivo,bin\temp\,,/s /q,apagar,aplicar,proceed,,,,,if exist bin\temp\,ISO_Maker/UUPIntegrator.cmd,358
+arquivo,temp\,,/s /q,apagar,aplicar,proceed,,,,,if exist temp\,ISO_Maker/UUPIntegrator.cmd,359
+arquivo,ISOFOLDER\,,/s /q,apagar,aplicar,ISO,,,,,if exist ISOFOLDER\,ISO_Maker/UUPIntegrator.cmd,686
+arquivo,ISOFOLDER\MediaMeta.xml,,/f /q,apagar,aplicar,ISO,,,,,if exist ISOFOLDER\MediaMeta.xml,ISO_Maker/UUPIntegrator.cmd,691
+arquivo,ISOFOLDER\sources\ei.cfg,,/f /q,apagar,aplicar,ISO,,,,,if %AIO% equ 1,ISO_Maker/UUPIntegrator.cmd,698
+arquivo,ISOFOLDER\sources\ei.cfg,,/f /q,apagar,aplicar,ISO,,,,,if %_count% gtr 1,ISO_Maker/UUPIntegrator.cmd,699
+arquivo,"%~d0\W10UIuup""",,/s /q,apagar,aplicar,BakISO,,,,,"if exist ""%~d0\W10UIuup\""",ISO_Maker/UUPIntegrator.cmd,742
+arquivo,ISOFOLDER %DVDISO%,,renomear ou mover,renomear ou mover,aplicar,BakISO,,,,,,ISO_Maker/UUPIntegrator.cmd,748
+arquivo,"ISOFOLDER\support""",,/s /q,apagar,aplicar,finISO,,,,,"if exist ""ISOFOLDER\support\""",ISO_Maker/UUPIntegrator.cmd,778
+arquivo,ISOFOLDER %DVDISO%,,renomear ou mover,renomear ou mover,aplicar,finISO,,,,,if 0 neq 0,ISO_Maker/UUPIntegrator.cmd,783
+arquivo,"%~d0\W10UIuup""",,/s /q,apagar,aplicar,BakWIM,,,,,"if exist ""%~d0\W10UIuup\""",ISO_Maker/UUPIntegrator.cmd,919
+arquivo,"%_file:~0,-4%.esd",,/f /q,apagar,aplicar,esdSWM,,,,,if %ERRORLEVEL% neq 0,ISO_Maker/UUPIntegrator.cmd,942
+arquivo,"%_file:~0,-4%.wim",,/f /q,apagar,aplicar,esdSWM,,,,,"if exist %_file:~0,-4%.esd",ISO_Maker/UUPIntegrator.cmd,944
+arquivo,"%_file:~0,-4%*.swm",,/f /q,apagar,aplicar,swmESD,,,,,if %ERRORLEVEL% neq 0,ISO_Maker/UUPIntegrator.cmd,953
+arquivo,"%_file:~0,-4%.wim",,/f /q,apagar,aplicar,swmESD,,,,,"if exist %_file:~0,-4%*.swm",ISO_Maker/UUPIntegrator.cmd,955
+arquivo,"%~d0\W10UIuup""",,/s /q,apagar,aplicar,InstallWim,,,,,"if exist ""%~d0\W10UIuup\""",ISO_Maker/UUPIntegrator.cmd,1006
+arquivo,%SystemRoot%\Logs\DISM\*,,/f /q,apagar,aplicar,InstallWim,,,,,,ISO_Maker/UUPIntegrator.cmd,1007
+arquivo,%SystemRoot%\temp\*.mum,,/f /q,apagar,aplicar,InstallWim,,,,,,ISO_Maker/UUPIntegrator.cmd,1010
+arquivo,temp\winre.wim boot.wim,,renomear ou mover,renomear ou mover,aplicar,WinreWim,,,,,if %relite% neq 0,ISO_Maker/UUPIntegrator.cmd,1048
+arquivo,"%_mount%""",,/s /q,apagar,aplicar,BootADK,,,,,"if exist ""%_mount%\""",ISO_Maker/UUPIntegrator.cmd,1062
+arquivo,"%_mount%""",,/s /q,apagar,aplicar,BootADK,,,,,if %ERRORLEVEL% neq 0,ISO_Maker/UUPIntegrator.cmd,1068
+arquivo,"%_mount%""",,/s /q,apagar,aplicar,BootADK,,,,,if %ERRORLEVEL% neq 0,ISO_Maker/UUPIntegrator.cmd,1094
+arquivo,"%_mount%""",,/s /q,apagar,aplicar,BootADK,,,,,,ISO_Maker/UUPIntegrator.cmd,1098
+arquivo,.\bin\temp\SOFTWARE,,/f /q,apagar,aplicar,BootPE,,,,,,ISO_Maker/UUPIntegrator.cmd,1105
+arquivo,.\bin\temp\SOFTWARE.new SOFTWARE,,renomear ou mover,renomear ou mover,aplicar,BootPE,,,,,,ISO_Maker/UUPIntegrator.cmd,1106
+arquivo,ISOFOLDER\sources\winpe.jpg,,/f /q,apagar,aplicar,BootPE,,,,,"if exist ""ISOFOLDER\sources\winpe.jpg""",ISO_Maker/UUPIntegrator.cmd,1110
+arquivo,bin\temp\,,/s /q,apagar,aplicar,BootPE,,,,,,ISO_Maker/UUPIntegrator.cmd,1118
+arquivo,ISOFOLDER\sources\winpe.jpg,,/f /q,apagar,aplicar,BootST,,,,,"if not defined _bkimg > if exist ""ISOFOLDER\sources\winpe.jpg""",ISO_Maker/UUPIntegrator.cmd,1129
+arquivo,bin\boot-wim.txt,,/f /q,apagar,aplicar,BootST,,,,,,ISO_Maker/UUPIntegrator.cmd,1163
+arquivo,ISOFOLDER\sources\xmllite.dll,,/f /q,apagar,aplicar,BootST,,,,,,ISO_Maker/UUPIntegrator.cmd,1164
+arquivo,ISOFOLDER\sources\winpe.jpg,,/f /q,apagar,aplicar,BootST,,,,,,ISO_Maker/UUPIntegrator.cmd,1165
+arquivo,bin\info*.txt,,/f /q,apagar,aplicar,PREPARE,,,,,,ISO_Maker/UUPIntegrator.cmd,1228
+arquivo,bin\temp\,,/s /q,apagar,aplicar,PREPARE,,,,,,ISO_Maker/UUPIntegrator.cmd,1297
+arquivo,.\bin\version.txt,,/f /q,apagar,aplicar,PREPARE,,,,,,ISO_Maker/UUPIntegrator.cmd,1302
+aviso da análise,"Unexpected token '""') do set ""' in expression or statement.",,erro de sintaxe,erro de sintaxe,aplicar,datemum,,,,,,ISO_Maker/UUPIntegrator.cmd,1445
+arquivo,temp\update.mum,,/f /q,apagar,aplicar,uups_ref,,,,,,ISO_Maker/UUPIntegrator.cmd,1457
+arquivo,"%_UUP:=%\%~1\$dpx$.tmp""",,/s /q,apagar,aplicar,uups_dir,,,,,,ISO_Maker/UUPIntegrator.cmd,1475
+arquivo,%~d0\_tmp%_ref%\,,/s /q,apagar,aplicar,uups_cab,,,,,,ISO_Maker/UUPIntegrator.cmd,1493
+arquivo,%~d0\_del\,,/s /q,apagar,aplicar,uups_cab,,,,,"if exist ""%~d0\_tmp%_ref%\""",ISO_Maker/UUPIntegrator.cmd,1497
+arquivo,%~d0\_tmp%_ref%\,,/s /q,apagar,aplicar,uups_cab,,,,,"if exist ""%~d0\_tmp%_ref%\""",ISO_Maker/UUPIntegrator.cmd,1498
+arquivo,bin\info*.txt,,/f /q,apagar,aplicar,uups_esd,,,,,,ISO_Maker/UUPIntegrator.cmd,1596
+aviso da análise,"The string is missing the terminator: "".",,erro de sintaxe,erro de sintaxe,aplicar,uups_dll,,,,,,ISO_Maker/UUPIntegrator.cmd,1612
+arquivo,%%# org%random%.cab,,renomear ou mover,renomear ou mover,aplicar,uups_msu,,,,,,ISO_Maker/UUPIntegrator.cmd,1641
+arquivo,zzz.ddf,,/f /q,apagar,aplicar,uups_msu,,,,,"if exist ""zzz.ddf""",ISO_Maker/UUPIntegrator.cmd,1644
+arquivo,"_tWIM""",,/s /q,apagar,aplicar,uups_msu,,,,,"if exist ""_tWIM\""",ISO_Maker/UUPIntegrator.cmd,1645
+arquivo,"_tSSU""",,/s /q,apagar,aplicar,uups_msu,,,,,"if exist ""_tSSU\""",ISO_Maker/UUPIntegrator.cmd,1646
+arquivo,"_tMSU""",,/s /q,apagar,aplicar,uups_msu,,,,,"if exist ""_tMSU\""",ISO_Maker/UUPIntegrator.cmd,1647
+arquivo,"_tMSU""",,/s /q,apagar,aplicar,doMSU,,,,,"if exist ""_tMSU\""",ISO_Maker/UUPIntegrator.cmd,1655
+arquivo,_tMSU\SSU*-express.xml.cab,,/f /q,apagar,aplicar,doMSU,,,,,"if exist ""_tMSU\SSU*-express.xml.cab""",ISO_Maker/UUPIntegrator.cmd,1665
+arquivo,_tMSU\*.xml,,/f /q,apagar,aplicar,doMSU,,,,,,ISO_Maker/UUPIntegrator.cmd,1687
+arquivo,_tMSU\update.mum,,/f /q,apagar,aplicar,doSSU,,,,,"if exist ""*Windows1*%%#*%arch%*.cab"" > if exist ""_tMSU\update.mum""",ISO_Maker/UUPIntegrator.cmd,1729
+arquivo,"_tWIM""",,/s /q,apagar,aplicar,msu_wim,,,,,"if exist ""_tWIM\""",ISO_Maker/UUPIntegrator.cmd,1789
+arquivo,"_tSSU""",,/s /q,apagar,aplicar,DDCAB,,,,,"if exist ""_tSSU\""",ISO_Maker/UUPIntegrator.cmd,1812
+arquivo,"_tSSU""",,/s /q,apagar,aplicar,ssuouter64,,,,,,ISO_Maker/UUPIntegrator.cmd,1839
+arquivo,"_tSSU""",,/s /q,apagar,aplicar,DDC86,,,,,"if exist ""_tSSU\""",ISO_Maker/UUPIntegrator.cmd,1845
+arquivo,"_tSSU""",,/s /q,apagar,aplicar,DDCdual,,,,,,ISO_Maker/UUPIntegrator.cmd,1869
+arquivo,"/y %_work:~0,-1%\temp\*.ESD %_work:~0,-1%\CanonicalUUP""",,renomear ou mover,renomear ou mover,aplicar,uups_backup,,,,,if %EXPRESS% equ 1,ISO_Maker/UUPIntegrator.cmd,1902
+arquivo,"/y %_work:~0,-1%\temp\*.ESD %_UUP:=%""",,renomear ou mover,renomear ou mover,aplicar,uups_backup,,,,,,ISO_Maker/UUPIntegrator.cmd,1908
+arquivo,"/y %_UUP:=%\%%# %_UUP:=%\Original""",,renomear ou mover,renomear ou mover,aplicar,uups_backup,,,,,,ISO_Maker/UUPIntegrator.cmd,1910
+arquivo,temp\update.mum,,/f /q,apagar,aplicar,uups_du,,,,,,ISO_Maker/UUPIntegrator.cmd,1917
+arquivo,.\bin\version.txt,,/f /q,apagar,aplicar,undu,,,,,,ISO_Maker/UUPIntegrator.cmd,1930
+arquivo,"ISOFOLDER\sources\$OEM$""",,/s /q,apagar,aplicar,uups_external,,,,,,ISO_Maker/UUPIntegrator.cmd,1959
+arquivo,ISOFOLDER\sources\$OEM$\$1\UUP\1*.cab,,/f /q,apagar,aplicar,uups_external,,,,,,ISO_Maker/UUPIntegrator.cmd,1963
+arquivo,ISOFOLDER\sources\$OEM$\$1\UUP\%%# 2!_tmp:~1!,,renomear ou mover,renomear ou mover,aplicar,uups_external,,,,,,ISO_Maker/UUPIntegrator.cmd,1969
+arquivo,.\bin\temp\SYSTEM,,/f /q,apagar,aplicar,uups_external,,,,,,ISO_Maker/UUPIntegrator.cmd,1980
+arquivo,.\bin\temp\SYSTEM.new SYSTEM,,renomear ou mover,renomear ou mover,aplicar,uups_external,,,,,,ISO_Maker/UUPIntegrator.cmd,1981
+arquivo,bin\install-wim.txt,,/f /q,apagar,aplicar,uups_external,,,,,,ISO_Maker/UUPIntegrator.cmd,1985
+arquivo,bin\temp\,,/s /q,apagar,aplicar,uups_external,,,,,,ISO_Maker/UUPIntegrator.cmd,1986
+arquivo,%~d0\W10UIuup\*.manifest %~d0\W10UIuup\*.mum %~d0\W10UIuup\*.xml,,/f /q,apagar,aplicar,external_cab,,,,,,ISO_Maker/UUPIntegrator.cmd,2005
+arquivo,"%~d0\W10UIuup\lcu""",,/s /q,apagar,aplicar,external_cab,,,,,"if exist ""%~d0\W10UIuup\toc.xml""",ISO_Maker/UUPIntegrator.cmd,2034
+arquivo,%~d0\W10UIuup\*.manifest %~d0\W10UIuup\*.mum %~d0\W10UIuup\*.xml,,/f /q,apagar,aplicar,external_msu,,,,,,ISO_Maker/UUPIntegrator.cmd,2068
+arquivo,%~d0\W10UIuup\lcu\RCU-*baseless*.*,,/f /q,apagar,aplicar,external_msu,,,,,"if exist ""%~d0\W10UIuup\lcu\RCU-*baseless*.*""",ISO_Maker/UUPIntegrator.cmd,2098
+arquivo,"%~d0\W10UIuup\lcu""",,/s /q,apagar,aplicar,external_msu,,,,,,ISO_Maker/UUPIntegrator.cmd,2105
+arquivo,%~d0\W10UIuup\*cablist.ini,,/f /q,apagar,aplicar,external_label,,,,,"if exist ""%~d0\W10UIuup\*cablist.ini""",ISO_Maker/UUPIntegrator.cmd,2127
+arquivo,%~d0\W10UIuup\Cab*.cab,,/f /q,apagar,aplicar,external_label,,,,,"if exist ""%~d0\W10UIuup\Cab*.cab""",ISO_Maker/UUPIntegrator.cmd,2137
+arquivo,"/y bin\sxs\* %~d0\W10UIuup""",,renomear ou mover,renomear ou mover,aplicar,external_label,,,,,"if exist ""bin\sxs\*.manifest""",ISO_Maker/UUPIntegrator.cmd,2145
+arquivo,bin\sxs\,,/s /q,apagar,aplicar,external_label,,,,,,ISO_Maker/UUPIntegrator.cmd,2146
+arquivo,%~d0\W10UIuup\%packn%\*cablist.ini,,/f /q,apagar,aplicar,external_psf,,,,,"if exist ""%~d0\W10UIuup\%packn%\*cablist.ini""",ISO_Maker/UUPIntegrator.cmd,2174
+arquivo,%~d0\W10UIuup\%packn%\*.cab,,/f /q,apagar,aplicar,external_psf,,,,,"if exist ""%~d0\W10UIuup\%packn%\*cablist.ini""",ISO_Maker/UUPIntegrator.cmd,2175
+arquivo,%packn%,,/s /q,apagar,aplicar,external_psf,,,,,if %errorlevel% neq 0,ISO_Maker/UUPIntegrator.cmd,2192
+arquivo,*.psf.cix.xml,,/f /q,apagar,aplicar,external_psf,,,,,,ISO_Maker/UUPIntegrator.cmd,2198
+arquivo,%packn%,,/s /q,apagar,aplicar,external_psf,,,,,if %errorlevel% neq 0,ISO_Maker/UUPIntegrator.cmd,2205
+arquivo,%packn%,,/s /q,apagar,aplicar,external_psf,,,,,,ISO_Maker/UUPIntegrator.cmd,2211
+arquivo,/y %~d0\W10UIuup\3psf.cab ISOFOLDER\sources\$OEM$\$1\UUP\3%packf%,,renomear ou mover,renomear ou mover,aplicar,external_psf,,,,,,ISO_Maker/UUPIntegrator.cmd,2214
+arquivo,"%_mount%""",,/s /q,apagar,aplicar,uups_update,,,,,"if exist ""%_mount%\""",ISO_Maker/UUPIntegrator.cmd,2242
+arquivo,%SystemRoot%\temp\UpdateAgent.dll,,/f /q,apagar,aplicar,dvdup,,,,,"if exist ""%SystemRoot%\temp\UpdateAgent.dll""",ISO_Maker/UUPIntegrator.cmd,2254
+arquivo,%SystemRoot%\temp\Facilitator.dll,,/f /q,apagar,aplicar,dvdup,,,,,"if exist ""%SystemRoot%\temp\Facilitator.dll""",ISO_Maker/UUPIntegrator.cmd,2255
+arquivo,%SystemRoot%\temp\ServicingCommon.dll,,/f /q,apagar,aplicar,dvdup,,,,,"if exist ""%SystemRoot%\temp\ServicingCommon.dll""",ISO_Maker/UUPIntegrator.cmd,2256
+arquivo,"%_mount%""",,/s /q,apagar,aplicar,nodvd,,,,,"if exist ""%_mount%\""",ISO_Maker/UUPIntegrator.cmd,2260
+arquivo,%SystemRoot%\Sysnative\ext-ms-win-security-slc-l1-1-0.dll,,/f /q,apagar,aplicar,nodvd,,,,,,ISO_Maker/UUPIntegrator.cmd,2262
+arquivo,%SystemRoot%\SysWOW64\ext-ms-win-security-slc-l1-1-0.dll,,/f /q,apagar,aplicar,nodvd,,,,,if /i not amd64==x86,ISO_Maker/UUPIntegrator.cmd,2263
+arquivo,.\bin\version.txt,,/f /q,apagar,aplicar,nodu,,,,,,ISO_Maker/UUPIntegrator.cmd,2300
+arquivo,"%~d0\W10UIuup\du""",,/s /q,apagar,aplicar,addDU,,,,,,ISO_Maker/UUPIntegrator.cmd,2323
+arquivo,"!dest!""",,/s /q,apagar,aplicar,cab2,,,,,"if exist ""!dest!\""",ISO_Maker/UUPIntegrator.cmd,2386
+arquivo,"!dest!""",,/s /q,apagar,aplicar,cab2,,,,,"if not exist ""!dest!\update.mum"" > if exist ""!dest!\*defender*.xml"" > if /i ""ISOFOLDER""==""temp\winre.wim""",ISO_Maker/UUPIntegrator.cmd,2397
+arquivo,"!dest!""",,/s /q,apagar,aplicar,cab2,,,,,"if not exist ""!dest!\update.mum"" > senão de if exist ""!dest!\*defender*.xml""",ISO_Maker/UUPIntegrator.cmd,2402
+arquivo,"%~d0\W10UIuup\lcu""",,/s /q,apagar,aplicar,cab2,,,,,"if exist ""!dest!\toc.xml""",ISO_Maker/UUPIntegrator.cmd,2430
+arquivo,"!dest!""",,/s /q,apagar,aplicar,cab2,,,,,"if exist ""!dest!\toc.xml""",ISO_Maker/UUPIntegrator.cmd,2431
+arquivo,"!dest!""",,/s /q,apagar,aplicar,cab2,,,,,,ISO_Maker/UUPIntegrator.cmd,2513
+arquivo,"!dest!""",,/s /q,apagar,aplicar,cab2,,,,,,ISO_Maker/UUPIntegrator.cmd,2519
+arquivo,!dest!\*cablist.ini,,/f /q,apagar,aplicar,cab2,,,,,"if exist ""!dest!\*cablist.ini""",ISO_Maker/UUPIntegrator.cmd,2524
+arquivo,!dest!\*.cab,,/f /q,apagar,aplicar,cab2,,,,,"if exist ""!dest!\*cablist.ini""",ISO_Maker/UUPIntegrator.cmd,2525
+arquivo,"%pkgn%""",,/s /q,apagar,aplicar,cab2,,,,,if defined psf_%pkgn% > if !errorlevel! neq 0,ISO_Maker/UUPIntegrator.cmd,2541
+arquivo,"!dest!""",,/s /q,apagar,aplicar,msu2,,,,,"if exist ""!dest!\""",ISO_Maker/UUPIntegrator.cmd,2554
+arquivo,"%~d0\W10UIuup\lcu""",,/s /q,apagar,aplicar,msu2,,,,,"if exist ""%~d0\W10UIuup\lcu\HotpatchCompDB*.cab""",ISO_Maker/UUPIntegrator.cmd,2568
+arquivo,%~d0\W10UIuup\lcu\RCU-*baseless*.*,,/f /q,apagar,aplicar,msu2,,,,,"if exist ""%~d0\W10UIuup\lcu\RCU-*baseless*.*""",ISO_Maker/UUPIntegrator.cmd,2585
+arquivo,"/y %~d0\W10UIuup\lcu\*.wim %~d0\W10UIuup""",,renomear ou mover,renomear ou mover,aplicar,msu2,,,,,,ISO_Maker/UUPIntegrator.cmd,2595
+arquivo,"%~d0\W10UIuup\lcu""",,/s /q,apagar,aplicar,msu2,,,,,,ISO_Maker/UUPIntegrator.cmd,2597
+arquivo,"!dest!""",,/s /q,apagar,aplicar,psfx2,,,,,"if exist ""!dest!\""",ISO_Maker/UUPIntegrator.cmd,2607
+arquivo,"!dest!""",,/s /q,apagar,aplicar,psfx2,,,,,,ISO_Maker/UUPIntegrator.cmd,2632
+arquivo,"/y update.mum !dest!""",,renomear ou mover,renomear ou mover,aplicar,psfx2,,,,,,ISO_Maker/UUPIntegrator.cmd,2634
+arquivo,"/y %_ss%_microsoft-updatetargeting-*os_*.manifest !dest!""",,renomear ou mover,renomear ou mover,aplicar,psfx2,,,,,,ISO_Maker/UUPIntegrator.cmd,2635
+arquivo,"!dest!""",,/s /q,apagar,aplicar,cab3,,,,,"if exist ""!dest!\""",ISO_Maker/UUPIntegrator.cmd,2651
+arquivo,"!dest!""",,/s /q,apagar,aplicar,cab3,,,,,,ISO_Maker/UUPIntegrator.cmd,2660
+arquivo,"/y %~d0\W10UIuup\lcu\%compkg% %_UUP:=%\%compkg:~0,-4%-%kbupd%.cab",,renomear ou mover,renomear ou mover,aplicar,inrenrcu,,,,,,ISO_Maker/UUPIntegrator.cmd,2771
+arquivo,/y %~d0\W10UIuup\lcu\%compkg% %_UUP:=%\Windows10.0--%arch%_inout.cab,,renomear ou mover,renomear ou mover,aplicar,inrenssu,,,,,,ISO_Maker/UUPIntegrator.cmd,2787
+arquivo,/y %~d0\W10UIuup\lcu\%compkg% %_UUP:=%\Windows10.0-⟨item·de·'echo·%compkg%'⟩-%arch%_inout.cab,,renomear ou mover,renomear ou mover,aplicar,inrenupd,,,,,,ISO_Maker/UUPIntegrator.cmd,2798
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion,CurrentMajorVersionNumber,10,definir,aplicar,updatewim,,,,,"if exist ""%_mount%\Windows\Servicing\Packages\*~arm64~~*.mum""",ISO_Maker/UUPIntegrator.cmd,2881
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion,CurrentMinorVersionNumber,0,definir,aplicar,updatewim,,,,,"if exist ""%_mount%\Windows\Servicing\Packages\*~arm64~~*.mum""",ISO_Maker/UUPIntegrator.cmd,2882
+registro,HKLM\%SOFTWARE%\Microsoft\Windows\CurrentVersion\SideBySide,AllowImproperDeploymentProcessorArchitecture,1,definir,aplicar,updatewim,,,,,if /i %arch%==arm64,ISO_Maker/UUPIntegrator.cmd,2890
+registro,HKLM\%SOFTWARE%\Microsoft\Windows\CurrentVersion\SideBySide,AllowImproperDeploymentProcessorArchitecture,1,definir,aplicar,updatewim,,,,,if 1 lss 9600,ISO_Maker/UUPIntegrator.cmd,2891
+permissão de arquivo,%_mount%\Windows\Servicing\Packages\%~1,,/save %~d0\W10UIuup\acl.txt,icacls,aplicar,svcpkg,,,,,,ISO_Maker/UUPIntegrator.cmd,3081
+permissão de arquivo,/f %_mount%\Windows\Servicing\Packages\%~1 /A,,takeown,takeown,aplicar,svcpkg,,,,,,ISO_Maker/UUPIntegrator.cmd,3082
+permissão de arquivo,%_mount%\Windows\Servicing\Packages\%~1,,/grant *S-1-5-32-544:F,icacls,aplicar,svcpkg,,,,,,ISO_Maker/UUPIntegrator.cmd,3083
+permissão de arquivo,%_mount%\Windows\Servicing\Packages\%~1,,/setowner *S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464,icacls,aplicar,svcpkg,,,,,,ISO_Maker/UUPIntegrator.cmd,3085
+permissão de arquivo,%_mount%\Windows\Servicing\Packages,,/restore %~d0\W10UIuup\acl.txt,icacls,aplicar,svcpkg,,,,,,ISO_Maker/UUPIntegrator.cmd,3086
+arquivo,%~d0\W10UIuup\acl.txt,,/f /q,apagar,aplicar,svcpkg,,,,,,ISO_Maker/UUPIntegrator.cmd,3087
+arquivo,"%_mount%""",,/s /q,apagar,aplicar,errmount,,,,,,ISO_Maker/UUPIntegrator.cmd,3106
+arquivo,%~d0\W10UIuup\W10UI*.*,,/f /q,apagar,aplicar,regBase,,,,,"if exist ""%~d0\W10UIuup\W10UI*.*""",ISO_Maker/UUPIntegrator.cmd,3113
+arquivo,%~d0\W10UIuup\W10UI*.*,,/f /q,apagar,aplicar,sbsconfig,,,,,"if exist ""%~d0\W10UIuup\W10UI*.*""",ISO_Maker/UUPIntegrator.cmd,3144
+arquivo,%_mount%\Windows\System32\downlevel\wdscore.dll,,/f /q,apagar,aplicar,wds_rem,,,,,"if exist ""%_mount%\Windows\System32\downlevel\wdscore.dll""",ISO_Maker/UUPIntegrator.cmd,3181
+arquivo,%_mount%\Windows\SysWOW64\downlevel\wdscore.dll,,/f /q,apagar,aplicar,wds_rem,,,,,"if exist ""%_mount%\Windows\SysWOW64\downlevel\wdscore.dll""",ISO_Maker/UUPIntegrator.cmd,3182
+arquivo,!lcudir!\*cablist.ini,,/f /q,apagar,aplicar,ReLCU,,,,,"if exist ""!lcudir!\*cablist.ini""",ISO_Maker/UUPIntegrator.cmd,3192
+arquivo,!lcudir!\*.cab,,/f /q,apagar,aplicar,ReLCU,,,,,"if exist ""!lcudir!\*cablist.ini""",ISO_Maker/UUPIntegrator.cmd,3193
+arquivo,%~d0\W10UIuup\stage.xml,,/f /q,apagar,aplicar,pXML,,,,,if %_build% neq 18362,ISO_Maker/UUPIntegrator.cmd,3450
+aviso da análise,"Unexpected token '""') do set ""' in expression or statement.",,erro de sintaxe,erro de sintaxe,aplicar,Latent,,,,,,ISO_Maker/UUPIntegrator.cmd,3487
+aviso da análise,"Unexpected token '""') do set ""' in expression or statement.",,erro de sintaxe,erro de sintaxe,aplicar,Latent,,,,,,ISO_Maker/UUPIntegrator.cmd,3490
+permissão de arquivo,%_mount%\Windows\WinSxS\Manifests,,/save %~d0\W10UIuup\acl.txt,icacls,aplicar,Latent,,,,,,ISO_Maker/UUPIntegrator.cmd,3492
+permissão de arquivo,/f %_mount%\Windows\WinSxS\Manifests /A,,takeown,takeown,aplicar,Latent,,,,,,ISO_Maker/UUPIntegrator.cmd,3493
+permissão de arquivo,%_mount%\Windows\WinSxS\Manifests,,/grant:r *S-1-5-32-544:(OI)(CI)(F),icacls,aplicar,Latent,,,,,,ISO_Maker/UUPIntegrator.cmd,3494
+permissão de arquivo,%_mount%\Windows\WinSxS\Manifests,,/setowner *S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464,icacls,aplicar,Latent,,,,,,ISO_Maker/UUPIntegrator.cmd,3496
+permissão de arquivo,%_mount%\Windows\WinSxS,,/restore %~d0\W10UIuup\acl.txt,icacls,aplicar,Latent,,,,,,ISO_Maker/UUPIntegrator.cmd,3497
+arquivo,%~d0\W10UIuup\acl.txt,,/f /q,apagar,aplicar,Latent,,,,,,ISO_Maker/UUPIntegrator.cmd,3498
+registro,HKLM\%COMPONENTS%\DerivedData\Components\!%1Com!,,⟨remover chave⟩,remover chave,aplicar,Latent,,,,,,ISO_Maker/UUPIntegrator.cmd,3501
+registro,HKLM\%COMPONENTS%\DerivedData\Components\!%1Com!,c!microsoft-w..-foundation_%_Pkt%_⟨item·de·'dir·/b·'%_mount%\Windows\WinSxS\Manifests\x86_microsoft-windows-foundation_*.manifest''⟩_%%~nJ,,definir,aplicar,Latent,,,,,,ISO_Maker/UUPIntegrator.cmd,3502
+registro,HKLM\%COMPONENTS%\DerivedData\Components\!%1Com!,identity,,definir,aplicar,Latent,,,,,,ISO_Maker/UUPIntegrator.cmd,3503
+registro,HKLM\%COMPONENTS%\DerivedData\Components\!%1Com!,S256H,,definir,aplicar,Latent,,,,,,ISO_Maker/UUPIntegrator.cmd,3504
+registro,HKLM\%COMPONENTS%\DerivedData\Components\!%1Com!,CF,64,definir,aplicar,Latent,,,,,,ISO_Maker/UUPIntegrator.cmd,3505
+registro,!%1Key!,(padrão),"%_OurVer:~0,5%",definir,aplicar,Latent,,,,,,ISO_Maker/UUPIntegrator.cmd,3506
+registro,"!%1Key!\%_OurVer:~0,5%",(padrão),%_OurVer%,definir,aplicar,Latent,,,,,,ISO_Maker/UUPIntegrator.cmd,3507
+registro,"!%1Key!\%_OurVer:~0,5%",%_OurVer%,01,definir,aplicar,Latent,,,,,,ISO_Maker/UUPIntegrator.cmd,3508
+permissão de arquivo,%_mount%\Windows\WinSxS\Manifests,,/save %~d0\W10UIuup\acl.txt,icacls,aplicar,Suppress,,,,,"if not exist ""%_mount%\Windows\WinSxS\Manifests\%_SxsCom%.manifest""",ISO_Maker/UUPIntegrator.cmd,3516
+permissão de arquivo,/f %_mount%\Windows\WinSxS\Manifests /A,,takeown,takeown,aplicar,Suppress,,,,,"if not exist ""%_mount%\Windows\WinSxS\Manifests\%_SxsCom%.manifest""",ISO_Maker/UUPIntegrator.cmd,3517
+permissão de arquivo,%_mount%\Windows\WinSxS\Manifests,,/grant:r *S-1-5-32-544:(OI)(CI)(F),icacls,aplicar,Suppress,,,,,"if not exist ""%_mount%\Windows\WinSxS\Manifests\%_SxsCom%.manifest""",ISO_Maker/UUPIntegrator.cmd,3518
+permissão de arquivo,%_mount%\Windows\WinSxS\Manifests,,/setowner *S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464,icacls,aplicar,Suppress,,,,,"if not exist ""%_mount%\Windows\WinSxS\Manifests\%_SxsCom%.manifest""",ISO_Maker/UUPIntegrator.cmd,3520
+permissão de arquivo,%_mount%\Windows\WinSxS,,/restore %~d0\W10UIuup\acl.txt,icacls,aplicar,Suppress,,,,,"if not exist ""%_mount%\Windows\WinSxS\Manifests\%_SxsCom%.manifest""",ISO_Maker/UUPIntegrator.cmd,3521
+arquivo,%~d0\W10UIuup\acl.txt,,/f /q,apagar,aplicar,Suppress,,,,,"if not exist ""%_mount%\Windows\WinSxS\Manifests\%_SxsCom%.manifest""",ISO_Maker/UUPIntegrator.cmd,3522
+aviso da análise,"Unexpected token '"" ') do set ""' in expression or statement.",,erro de sintaxe,erro de sintaxe,aplicar,Suppress,,,,,,ISO_Maker/UUPIntegrator.cmd,3529
+registro,HKLM\%COMPONENTS%\DerivedData\Components\%_SxsCom%,c!microsoft-w..-foundation_%_Pkt%_⟨item·de·'dir·/b·'%_mount%\Windows\WinSxS\Manifests\x86_microsoft-windows-foundation_*.manifest''⟩_%%~nJ,,definir,aplicar,Suppress,,,,,,ISO_Maker/UUPIntegrator.cmd,3530
+registro,HKLM\%COMPONENTS%\DerivedData\Components\%_SxsCom%,identity,%_sxshsh%,definir,aplicar,Suppress,,,,,,ISO_Maker/UUPIntegrator.cmd,3531
+registro,HKLM\%COMPONENTS%\DerivedData\Components\%_SxsCom%,S256H,%_sxssha:=%,definir,aplicar,Suppress,,,,,,ISO_Maker/UUPIntegrator.cmd,3532
+registro,HKLM\%COMPONENTS%\DerivedData\Components\%_SxsCom%,CF,256,definir,aplicar,Suppress,,,,,,ISO_Maker/UUPIntegrator.cmd,3533
+registro,HKLM\%SOFTWARE%\Microsoft\Windows\CurrentVersion\SideBySide\Winners\x86_%_CedCmp%_%_Pkt%_none_83204c2f0ca4ce9b\⟨item·de·'echo·%%#'⟩.%%H,%%#,01,definir,aplicar,SkipChk,,,,,,ISO_Maker/UUPIntegrator.cmd,3559
+registro,HKLM\%SOFTWARE%\Microsoft\Windows\CurrentVersion\SideBySide\Winners\x86_%_CedCmp%_%_Pkt%_none_83204c2f0ca4ce9b\⟨item·de·'echo·%%#'⟩.%%H,(padrão),%%#,definir,aplicar,SkipChk,,,,,"if """"==""""",ISO_Maker/UUPIntegrator.cmd,3562
+registro,HKLM\%SOFTWARE%\Microsoft\Windows\CurrentVersion\SideBySide\Winners\x86_%_CedCmp%_%_Pkt%_none_83204c2f0ca4ce9b,(padrão),⟨item·de·'echo·%%#'⟩.%%H,definir,aplicar,SkipChk,,,,,"if """"==""""",ISO_Maker/UUPIntegrator.cmd,3563
+registro,HKLM\%SOFTWARE%\Microsoft\Windows\CurrentVersion\SideBySide\Winners\x86_%_CedCmp%_%_Pkt%_none_83204c2f0ca4ce9b\⟨item·de·'echo·%%#'⟩.%%H,(padrão),%%#,definir,aplicar,SkipChk,,,,,if 1 equ 0,ISO_Maker/UUPIntegrator.cmd,3581
+registro,HKLM\%SOFTWARE%\Microsoft\Windows\CurrentVersion\SideBySide\Winners\x86_%_CedCmp%_%_Pkt%_none_83204c2f0ca4ce9b,(padrão),⟨item·de·'echo·%%#'⟩.%%H,definir,aplicar,SkipChk,,,,,if 1 equ 0,ISO_Maker/UUPIntegrator.cmd,3582
+arquivo,/y %_mount%\Windows\System32\Config\SOFTWARE2 %_mount%\Windows\System32\Config\SOFTWARE,,renomear ou mover,renomear ou mover,aplicar,EndChk,,,,,,ISO_Maker/UUPIntegrator.cmd,3593
+arquivo,/y %_mount%\Windows\System32\Config\COMPONENTS2 %_mount%\Windows\System32\Config\COMPONENTS,,renomear ou mover,renomear ou mover,aplicar,EndChk,,,,,"if exist ""%_mount%\Windows\System32\Config\COMPONENTS2""",ISO_Maker/UUPIntegrator.cmd,3594
+arquivo,"%_mount%""",,/s /q,apagar,aplicar,updt_mount,,,,,"if exist ""%_mount%\""",ISO_Maker/UUPIntegrator.cmd,3618
+arquivo,bin\info*.txt,,/f /q,apagar,aplicar,updt_mount,,,,,,ISO_Maker/UUPIntegrator.cmd,3650
+arquivo,bin\info*.txt,,/f /q,apagar,aplicar,updt_mount,,,,,,ISO_Maker/UUPIntegrator.cmd,3704
+permissão de arquivo,/f %_mount%\PerfLogs /r /d y,,takeown,takeown,aplicar,dowork,,,,,"if exist ""%_mount%\PerfLogs""",ISO_Maker/UUPIntegrator.cmd,3800
+permissão de arquivo,%_mount%\PerfLogs,,/grant administrators:F /t,icacls,aplicar,dowork,,,,,"if exist ""%_mount%\PerfLogs""",ISO_Maker/UUPIntegrator.cmd,3802
+arquivo,%_mount%\PerfLogs,,/s /q,apagar,aplicar,dowork,,,,,"if exist ""%_mount%\PerfLogs""",ISO_Maker/UUPIntegrator.cmd,3804
+permissão de arquivo,/f %_mount%\Program Files\Windows Defender /r /d y,,takeown,takeown,aplicar,dowork,,,,,"if exist ""%_mount%\Program Files\Windows Defender""",ISO_Maker/UUPIntegrator.cmd,3809
+permissão de arquivo,%_mount%\Program Files\Windows Defender,,/grant administrators:F /t,icacls,aplicar,dowork,,,,,"if exist ""%_mount%\Program Files\Windows Defender""",ISO_Maker/UUPIntegrator.cmd,3811
+arquivo,%_mount%\Program Files\Windows Defender,,/s /q,apagar,aplicar,dowork,,,,,"if exist ""%_mount%\Program Files\Windows Defender""",ISO_Maker/UUPIntegrator.cmd,3813
+permissão de arquivo,/f %_mount%\Program Files\Windows Defender Advanced Threat Protection /r /d y,,takeown,takeown,aplicar,dowork,,,,,"if exist ""%_mount%\Program Files\Windows Defender Advanced Threat Protection""",ISO_Maker/UUPIntegrator.cmd,3821
+permissão de arquivo,%_mount%\Program Files\Windows Defender Advanced Threat Protection,,/grant administrators:F /t,icacls,aplicar,dowork,,,,,"if exist ""%_mount%\Program Files\Windows Defender Advanced Threat Protection""",ISO_Maker/UUPIntegrator.cmd,3823
+arquivo,%_mount%\Program Files\Windows Defender Advanced Threat Protection,,/s /q,apagar,aplicar,dowork,,,,,"if exist ""%_mount%\Program Files\Windows Defender Advanced Threat Protection""",ISO_Maker/UUPIntegrator.cmd,3825
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE,BypassNRO,1,definir,aplicar,dowork,,,,,senão de if errorlevel 1,ISO_Maker/UUPIntegrator.cmd,3837
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,TargetReleaseVersion,1,definir,aplicar,dowork,,,,,senão de if errorlevel 1,ISO_Maker/UUPIntegrator.cmd,3840
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,TargetReleaseVersionInfo,25H1,definir,aplicar,dowork,,,,,senão de if errorlevel 1,ISO_Maker/UUPIntegrator.cmd,3841
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\OOBE,DisablePrivacyExperience,1,definir,aplicar,dowork,,,,,senão de if errorlevel 1,ISO_Maker/UUPIntegrator.cmd,3844
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE,ProtectYourPC,3,definir,aplicar,dowork,,,,,senão de if errorlevel 1,ISO_Maker/UUPIntegrator.cmd,3845
+registro,HKLM\SOFTWARE\Control Panel\UnsupportedHardwareNotificationCache,SV1,0,definir,aplicar,dowork,,,,,senão de if errorlevel 1,ISO_Maker/UUPIntegrator.cmd,3856
+registro,HKLM\SOFTWARE\Control Panel\UnsupportedHardwareNotificationCache,SV2,0,definir,aplicar,dowork,,,,,senão de if errorlevel 1,ISO_Maker/UUPIntegrator.cmd,3857
+registro,HKLM\SYSTEM\CurrentControlSet\Services\WinDefend,,⟨remover chave⟩,remover chave,aplicar,dowork,,,,,senão de if errorlevel 1,ISO_Maker/UUPIntegrator.cmd,3868
+registro,HKLM\SYSTEM\CurrentControlSet\Services\whesvc,,⟨remover chave⟩,remover chave,aplicar,dowork,,,,,senão de if errorlevel 1,ISO_Maker/UUPIntegrator.cmd,3869
+registro,HKLM\SYSTEM\CurrentControlSet\Services\SecurityHealthService,,⟨remover chave⟩,remover chave,aplicar,dowork,,,,,senão de if errorlevel 1,ISO_Maker/UUPIntegrator.cmd,3870
+registro,HKLM\SYSTEM\CurrentControlSet\Services\wscsvc,,⟨remover chave⟩,remover chave,aplicar,dowork,,,,,senão de if errorlevel 1,ISO_Maker/UUPIntegrator.cmd,3871
+registro,HKLM\SYSTEM\CurrentControlSet\Services\MDCoreSvc,,⟨remover chave⟩,remover chave,aplicar,dowork,,,,,senão de if errorlevel 1,ISO_Maker/UUPIntegrator.cmd,3872
+registro,HKLM\SYSTEM\CurrentControlSet\Services\webthreatdefsvc,,⟨remover chave⟩,remover chave,aplicar,dowork,,,,,senão de if errorlevel 1,ISO_Maker/UUPIntegrator.cmd,3873
+registro,HKLM\SYSTEM\CurrentControlSet\Services\webthreatdefusersvc,,⟨remover chave⟩,remover chave,aplicar,dowork,,,,,senão de if errorlevel 1,ISO_Maker/UUPIntegrator.cmd,3874
+registro,HKLM\SYSTEM\CurrentControlSet\Services\WdFilter,,⟨remover chave⟩,remover chave,aplicar,dowork,,,,,senão de if errorlevel 1,ISO_Maker/UUPIntegrator.cmd,3875
+registro,HKLM\SYSTEM\CurrentControlSet\Services\WdNisDrv,,⟨remover chave⟩,remover chave,aplicar,dowork,,,,,senão de if errorlevel 1,ISO_Maker/UUPIntegrator.cmd,3876
+registro,HKLM\SYSTEM\CurrentControlSet\Services\WdNisSvc,,⟨remover chave⟩,remover chave,aplicar,dowork,,,,,senão de if errorlevel 1,ISO_Maker/UUPIntegrator.cmd,3877
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Sense,,⟨remover chave⟩,remover chave,aplicar,dowork,,,,,senão de if errorlevel 1,ISO_Maker/UUPIntegrator.cmd,3878
+arquivo,/y ISOFOLDER\efi\microsoft\boot\fonts\⟨item·de·'dir·/b·'ISOFOLDER\efi\microsoft\boot\fonts\*_EX.ttf'·'⟩_%%j_%%k.ttf ISOFOLDER\efi\microsoft\boot\fonts\⟨item·de·'dir·/b·'ISOFOLDER\efi\microsoft\boot\fonts\*_EX.ttf'·'⟩_%%j.ttf,,renomear ou mover,renomear ou mover,aplicar,doupdt,,,,,,ISO_Maker/UUPIntegrator.cmd,3918
+arquivo,"/y bin\temp\sxs\* bin\temp\pmcppc""",,renomear ou mover,renomear ou mover,aplicar,pmcppcpro,,,,,"if exist ""bin\temp\sxs\*.manifest""",ISO_Maker/UUPIntegrator.cmd,4060
+arquivo,bin\temp\sxs\,,/s /q,apagar,aplicar,pmcppcpro,,,,,,ISO_Maker/UUPIntegrator.cmd,4061
+arquivo,bin\info*.txt,,/f /q,apagar,aplicar,dDelete,,,,,,ISO_Maker/UUPIntegrator.cmd,4089
+arquivo,bin\info*.txt,,/f /q,apagar,aplicar,doSort,,,,,,ISO_Maker/UUPIntegrator.cmd,4105
+arquivo,ISOFOLDER\sources\%WimFile%,,/f /q,apagar,aplicar,doSort,,,,,if exist ISOFOLDER\sources\temp.wim,ISO_Maker/UUPIntegrator.cmd,4107
+arquivo,ISOFOLDER\sources\temp.wim %WimFile%,,renomear ou mover,renomear ou mover,aplicar,doSort,,,,,if exist ISOFOLDER\sources\temp.wim,ISO_Maker/UUPIntegrator.cmd,4108
+permissão de arquivo,/f %_mount%\Windows\WinSxS\ManifestCache\*.bin /A,,takeown,takeown,aplicar,cleanmanual,,,,,"if exist ""%_mount%\Windows\WinSxS\ManifestCache\*.bin""",ISO_Maker/UUPIntegrator.cmd,4152
+permissão de arquivo,%_mount%\Windows\WinSxS\ManifestCache\*.bin,,/grant *S-1-5-32-544:F,icacls,aplicar,cleanmanual,,,,,"if exist ""%_mount%\Windows\WinSxS\ManifestCache\*.bin""",ISO_Maker/UUPIntegrator.cmd,4153
+arquivo,%_mount%\Windows\WinSxS\ManifestCache\*.bin,,/f /q,apagar,aplicar,cleanmanual,,,,,"if exist ""%_mount%\Windows\WinSxS\ManifestCache\*.bin""",ISO_Maker/UUPIntegrator.cmd,4154
+permissão de arquivo,/f %_mount%\Windows\WinSxS\Temp\PendingDeletes\* /A,,takeown,takeown,aplicar,cleanmanual,,,,,"if exist ""%_mount%\Windows\WinSxS\Temp\PendingDeletes\*""",ISO_Maker/UUPIntegrator.cmd,4157
+permissão de arquivo,%_mount%\Windows\WinSxS\Temp\PendingDeletes\*,,/grant *S-1-5-32-544:F,icacls,aplicar,cleanmanual,,,,,"if exist ""%_mount%\Windows\WinSxS\Temp\PendingDeletes\*""",ISO_Maker/UUPIntegrator.cmd,4158
+arquivo,%_mount%\Windows\WinSxS\Temp\PendingDeletes\*,,/f /q,apagar,aplicar,cleanmanual,,,,,"if exist ""%_mount%\Windows\WinSxS\Temp\PendingDeletes\*""",ISO_Maker/UUPIntegrator.cmd,4159
+permissão de arquivo,/f %_mount%\Windows\WinSxS\Temp\TransformerRollbackData\* /R /A,,takeown,takeown,aplicar,cleanmanual,,,,,"if exist ""%_mount%\Windows\WinSxS\Temp\TransformerRollbackData\*""",ISO_Maker/UUPIntegrator.cmd,4162
+permissão de arquivo,%_mount%\Windows\WinSxS\Temp\TransformerRollbackData\*,,/grant *S-1-5-32-544:F /T,icacls,aplicar,cleanmanual,,,,,"if exist ""%_mount%\Windows\WinSxS\Temp\TransformerRollbackData\*""",ISO_Maker/UUPIntegrator.cmd,4163
+arquivo,%_mount%\Windows\WinSxS\Temp\TransformerRollbackData\*,,/s /f /q,apagar,aplicar,cleanmanual,,,,,"if exist ""%_mount%\Windows\WinSxS\Temp\TransformerRollbackData\*""",ISO_Maker/UUPIntegrator.cmd,4164
+arquivo,%_mount%\Windows\inf\*.log,,/f /q,apagar,aplicar,cleanmanual,,,,,"if exist ""%_mount%\Windows\inf\*.log""",ISO_Maker/UUPIntegrator.cmd,4167
+arquivo,%_mount%\Windows\CbsTemp\*,,/s /f /q,apagar,aplicar,cleanmanual,,,,,,ISO_Maker/UUPIntegrator.cmd,4170
+arquivo,%_mount%\Windows\Temp\*,,/s /f /q,apagar,aplicar,cleanmanual,,,,,,ISO_Maker/UUPIntegrator.cmd,4172
+permissão de arquivo,/f %_mount%\Windows\WinSxS\Temp\InFlight\%%# /A,,takeown,takeown,aplicar,cleanmanual,,,,,,ISO_Maker/UUPIntegrator.cmd,4175
+permissão de arquivo,%_mount%\Windows\WinSxS\Temp\InFlight\%%#,,/grant:r *S-1-5-32-544:(OI)(CI)(F),icacls,aplicar,cleanmanual,,,,,,ISO_Maker/UUPIntegrator.cmd,4176
+arquivo,"%_mount%\Windows\WinSxS\Temp\InFlight\%%#""",,/s /q,apagar,aplicar,cleanmanual,,,,,,ISO_Maker/UUPIntegrator.cmd,4177
+permissão de arquivo,/f %_mount%\Windows\WinSxS\Temp\PendingRenames\* /A,,takeown,takeown,aplicar,cleanmanual,,,,,"if exist ""%_mount%\Windows\WinSxS\Temp\PendingRenames\*""",ISO_Maker/UUPIntegrator.cmd,4180
+permissão de arquivo,%_mount%\Windows\WinSxS\Temp\PendingRenames\*,,/grant *S-1-5-32-544:F,icacls,aplicar,cleanmanual,,,,,"if exist ""%_mount%\Windows\WinSxS\Temp\PendingRenames\*""",ISO_Maker/UUPIntegrator.cmd,4181
+arquivo,%_mount%\Windows\WinSxS\Temp\PendingRenames\*,,/f /q,apagar,aplicar,cleanmanual,,,,,"if exist ""%_mount%\Windows\WinSxS\Temp\PendingRenames\*""",ISO_Maker/UUPIntegrator.cmd,4182
+aviso da análise,"Unexpected token '""') do set /a ""' in expression or statement.",,erro de sintaxe,erro de sintaxe,aplicar,setuphostprep,,,,,,ISO_Maker/UUPIntegrator.cmd,4259
+aviso da análise,"Unexpected token '""') do set /a ""' in expression or statement.",,erro de sintaxe,erro de sintaxe,aplicar,setuphostprep,,,,,,ISO_Maker/UUPIntegrator.cmd,4260
+aviso da análise,"Unexpected token '""') do set /a ""' in expression or statement.",,erro de sintaxe,erro de sintaxe,aplicar,setuphostprep,,,,,,ISO_Maker/UUPIntegrator.cmd,4261
+aviso da análise,"Unexpected token '""') do set /a ""' in expression or statement.",,erro de sintaxe,erro de sintaxe,aplicar,setuphostprep,,,,,,ISO_Maker/UUPIntegrator.cmd,4262
+arquivo,%SystemRoot%\temp\UpdateAgent.dll %SystemRoot%\temp\setuphost.exe %SystemRoot%\temp\setupprep.exe %SystemRoot%\temp\Facilitator.dll,,/f /q,apagar,aplicar,prephostsetup,,,,,,ISO_Maker/UUPIntegrator.cmd,4287
+arquivo,"_tmpMD""",,/s /q,apagar,aplicar,appx_sort,,,,,"if exist ""_tmpMD\""",ISO_Maker/UUPIntegrator.cmd,4299
+arquivo,"_tmpMD""",,/s /q,apagar,aplicar,appx_sort,,,,,"if not exist ""_tmpMD\*TargetCompDB_App_*.xml""",ISO_Maker/UUPIntegrator.cmd,4312
+arquivo,/y _AppsEditions.txt Apps\,,renomear ou mover,renomear ou mover,aplicar,appx_sort,,,,,"if exist ""Apps\*_8wekyb3d8bbwe""",ISO_Maker/UUPIntegrator.cmd,4365
+arquivo,AppsList.xml CompDB_App.*,,/f /q,apagar,aplicar,appx_sort,,,,,,ISO_Maker/UUPIntegrator.cmd,4366
+arquivo,"_tmpMD""",,/s /q,apagar,aplicar,appx_sort,,,,,,ISO_Maker/UUPIntegrator.cmd,4367
+arquivo,_tmpMD\AppxManifest.xml,,/f /q,apagar,aplicar,lxp_sort,,,,,,ISO_Maker/UUPIntegrator.cmd,4372
+arquivo,"/y %~1 Apps\⟨item·de·'powershell·-nop·-c·'([xml](Get-Content·'_tmpMD\AppxManifest.xml')).Package.Identity.Name''⟩_8wekyb3d8bbwe""",,renomear ou mover,renomear ou mover,aplicar,lxp_sort,,,,,,ISO_Maker/UUPIntegrator.cmd,4381
+arquivo,_tmpMD\AppxManifest.xml,,/f /q,apagar,aplicar,lxp_sort,,,,,,ISO_Maker/UUPIntegrator.cmd,4382
+arquivo,AppsToAdd.txt,,/f /q,apagar,aplicar,appx_wim,,,,,,ISO_Maker/UUPIntegrator.cmd,4460
+arquivo,AppsToAdd.txt APAP.* Microsoft.Dism.dll,,/f /q,apagar,aplicar,appx_wim,,,,,,ISO_Maker/UUPIntegrator.cmd,4480
+arquivo,temp\,,/s /q,apagar,aplicar,V_Manu,,,,,if exist temp\,ISO_Maker/UUPIntegrator.cmd,4541
+aviso da análise,"Unexpected token '""') do set ""' in expression or statement.",,erro de sintaxe,erro de sintaxe,aplicar,postVars,,,,,,ISO_Maker/UUPIntegrator.cmd,4640
+arquivo,bin\dism*.reg,,/f /q,apagar,aplicar,DismHostOFF,,,,,,ISO_Maker/UUPIntegrator.cmd,4710
+arquivo,ISOFOLDER %DVDISO%,,renomear ou mover,renomear ou mover,aplicar,E_ISO,,,,,if 1 EQU 1,ISO_Maker/UUPIntegrator.cmd,4829
+arquivo,ISOFOLDER\,,/s /q,apagar,aplicar,QUIT,,,,,if 1 EQU 1 > if exist ISOFOLDER\,ISO_Maker/UUPIntegrator.cmd,4836
+arquivo,bin\temp\,,/s /q,apagar,aplicar,QUIT,,,,,if 1 EQU 1 > if exist bin\temp\,ISO_Maker/UUPIntegrator.cmd,4837
+arquivo,temp\,,/s /q,apagar,aplicar,QUIT,,,,,if 1 EQU 1 > if exist temp\,ISO_Maker/UUPIntegrator.cmd,4838
+arquivo,bin\info*.txt,,/f /q,apagar,aplicar,QUIT,,,,,if 1 EQU 1 > if exist bin\info*.txt,ISO_Maker/UUPIntegrator.cmd,4840
+arquivo,"%~d0\W10UIuup""",,/s /q,apagar,aplicar,QUIT,,,,,"if 1 EQU 1 > if exist ""%~d0\W10UIuup\""",ISO_Maker/UUPIntegrator.cmd,4847
+arquivo,%~d0\_del286\,,/s /q,apagar,aplicar,QUIT,,,,,"if 1 EQU 1 > if exist ""%~d0\W10UIuup\""",ISO_Maker/UUPIntegrator.cmd,4852
+arquivo,"%~d0\W10UIuup""",,/s /q,apagar,aplicar,QUIT,,,,,"if 1 EQU 1 > if exist ""%~d0\W10UIuup\""",ISO_Maker/UUPIntegrator.cmd,4853
+rede: download ou requisição,PS2EXE,,install-module,install-module,aplicar,,,,,,se -not (Get-Module -ListAvailable PS2EXE),script/Build.ps1,10
+arquivo,⟨Split-Path -Parent $MyInvocation.MyCommand.Path⟩\_Launcher.ps1,,apagar,apagar,aplicar,,,,,,,script/Build.ps1,94
+registro,"⟨$base.OpenSubKey($parts.SubKey, $true)⟩",⟨$Entry.ValueName⟩,⟨remover valor⟩,remover valor,desfazer,restore-defenderregistryvalueentry,,,,,senão (-not [string]::IsNullOrWhiteSpace([string]$Entry.BackupFile)) > se -not $Snapshot.Present > se $null -ne $key,script/DefenderBackupRestore.ps1,174
+registro,"⟨$base.OpenSubKey($parts.SubKey, $true)⟩",⟨$Entry.ValueName⟩,⟨remover valor⟩,remover valor,desfazer,invoke-defenderrestore,,,,,senão ($action.Type -eq 'Key') > senão (-not [string]::IsNullOrWhiteSpace([string]$Entry.BackupFile)) > se -not $Snapshot.Present > se $null -ne $key,script/DefenderBackupRestore.ps1,174
+registro,"⟨$base.OpenSubKey($parts.SubKey, $true)⟩",⟨$ValueName⟩,⟨remover valor⟩,remover valor,desfazer,set-defenderregistryvaluesnapshot,,,,,se -not $Snapshot.Present > se $null -ne $key,script/DefenderBackupRestore.ps1,174
+registro,⟨Open-DefenderRegistryBaseKey -PathParts $parts⟩,,⟨criar chave⟩,criar chave,desfazer,set-defenderregistryvaluesnapshot,,,,,senão ([string]::IsNullOrEmpty($parts.SubKey)),script/DefenderBackupRestore.ps1,178
+registro,⟨Open-DefenderRegistryBaseKey -PathParts $parts⟩,,⟨criar chave⟩,criar chave,desfazer,restore-defenderregistryvalueentry,,,,,senão (-not [string]::IsNullOrWhiteSpace([string]$Entry.BackupFile)) > senão ([string]::IsNullOrEmpty($parts.SubKey)),script/DefenderBackupRestore.ps1,178
+registro,⟨Open-DefenderRegistryBaseKey -PathParts $parts⟩,,⟨criar chave⟩,criar chave,desfazer,invoke-defenderrestore,,,,,senão ($action.Type -eq 'Key') > senão (-not [string]::IsNullOrWhiteSpace([string]$Entry.BackupFile)) > senão ([string]::IsNullOrEmpty($parts.SubKey)),script/DefenderBackupRestore.ps1,178
+registro,⟨$base.CreateSubKey($parts.SubKey)⟩,⟨$Entry.ValueName⟩,⟨$Entry.Data⟩,definir,desfazer,restore-defenderregistryvalueentry,,,,,senão (-not [string]::IsNullOrWhiteSpace([string]$Entry.BackupFile)),script/DefenderBackupRestore.ps1,189
+registro,⟨$base.CreateSubKey($parts.SubKey)⟩,⟨$Entry.ValueName⟩,⟨$Entry.Data⟩,definir,desfazer,invoke-defenderrestore,,,,,senão ($action.Type -eq 'Key') > senão (-not [string]::IsNullOrWhiteSpace([string]$Entry.BackupFile)),script/DefenderBackupRestore.ps1,189
+registro,⟨$base.CreateSubKey($parts.SubKey)⟩,⟨$ValueName⟩,⟨$Snapshot.Data⟩,definir,desfazer,set-defenderregistryvaluesnapshot,,,,,,script/DefenderBackupRestore.ps1,189
+execução de programa,"⟨Split-Path -Parent $PSCommandPath⟩\PowerRun.exe ""⟨Get-DefenderRegExe⟩"" import ""⟨$Path⟩""",,programa,programa,desfazer,import-defenderregistrychunk,,,,,se $UsePowerRun > se Test-Path -LiteralPath $powerRun -PathType Leaf,script/DefenderBackupRestore.ps1,217
+arquivo,%TEMP%\DefenderRegImport_⟨[guid]::NewGuid().ToString('N')⟩,,apagar,apagar,desfazer,import-defenderregistryfile,,,,,,script/DefenderBackupRestore.ps1,279
+arquivo,⟨$entry.TempFile⟩,,apagar,apagar,desfazer,invoke-defenderregistryfilewithbackup,,,,,se $captureFailed,script/DefenderBackupRestore.ps1,557
+arquivo,⟨$entry.TempFile⟩,,apagar,apagar,aplicar,remove-defender,,,,,se $captureFailed,script/DefenderBackupRestore.ps1,557
+arquivo,⟨$entry.TempFile⟩,,apagar,apagar,aplicar,remove-antivirus,,,,,se $captureFailed,script/DefenderBackupRestore.ps1,557
+arquivo,⟨$entry.TempFile⟩,,apagar,apagar,desfazer,invoke-defenderregistryfilewithbackup,,,,,se $captureFailed,script/DefenderBackupRestore.ps1,558
+arquivo,⟨$entry.TempFile⟩,,apagar,apagar,aplicar,remove-defender,,,,,se $captureFailed,script/DefenderBackupRestore.ps1,558
+arquivo,⟨$entry.TempFile⟩,,apagar,apagar,aplicar,remove-antivirus,,,,,se $captureFailed,script/DefenderBackupRestore.ps1,558
+arquivo,⟨$entry.BackupFilePath⟩,,apagar,apagar,desfazer,invoke-defenderregistryfilewithbackup,,,,,se falhar > se $entry.PSObject.Properties['BackupFilePath'],script/DefenderBackupRestore.ps1,607
+arquivo,⟨$entry.BackupFilePath⟩,,apagar,apagar,aplicar,remove-defender,,,,,se falhar > se $entry.PSObject.Properties['BackupFilePath'],script/DefenderBackupRestore.ps1,607
+arquivo,⟨$entry.BackupFilePath⟩,,apagar,apagar,aplicar,remove-antivirus,,,,,se falhar > se $entry.PSObject.Properties['BackupFilePath'],script/DefenderBackupRestore.ps1,607
+arquivo,⟨$entry.TempFile⟩,,apagar,apagar,desfazer,invoke-defenderregistryfilewithbackup,,,,,se falhar > senão ($entry.PSObject.Properties['BackupFilePath']),script/DefenderBackupRestore.ps1,608
+arquivo,⟨$entry.TempFile⟩,,apagar,apagar,aplicar,remove-defender,,,,,se falhar > senão ($entry.PSObject.Properties['BackupFilePath']),script/DefenderBackupRestore.ps1,608
+arquivo,⟨$entry.TempFile⟩,,apagar,apagar,aplicar,remove-antivirus,,,,,se falhar > senão ($entry.PSObject.Properties['BackupFilePath']),script/DefenderBackupRestore.ps1,608
+arquivo,⟨$entry.BackupFilePath⟩,,apagar,apagar,desfazer,invoke-defenderregistryfilewithbackup,,,,,se falhar > se $entry.PSObject.Properties['BackupFilePath'],script/DefenderBackupRestore.ps1,615
+arquivo,⟨$entry.BackupFilePath⟩,,apagar,apagar,aplicar,remove-defender,,,,,se falhar > se $entry.PSObject.Properties['BackupFilePath'],script/DefenderBackupRestore.ps1,615
+arquivo,⟨$entry.BackupFilePath⟩,,apagar,apagar,aplicar,remove-antivirus,,,,,se falhar > se $entry.PSObject.Properties['BackupFilePath'],script/DefenderBackupRestore.ps1,615
+arquivo,⟨$entry.TempFile⟩,,apagar,apagar,desfazer,invoke-defenderregistryfilewithbackup,,,,,se falhar > senão ($entry.PSObject.Properties['BackupFilePath']),script/DefenderBackupRestore.ps1,616
+arquivo,⟨$entry.TempFile⟩,,apagar,apagar,aplicar,remove-defender,,,,,se falhar > senão ($entry.PSObject.Properties['BackupFilePath']),script/DefenderBackupRestore.ps1,616
+arquivo,⟨$entry.TempFile⟩,,apagar,apagar,aplicar,remove-antivirus,,,,,se falhar > senão ($entry.PSObject.Properties['BackupFilePath']),script/DefenderBackupRestore.ps1,616
+arquivo,⟨$entry.BackupFilePath⟩.after.reg,,apagar,apagar,desfazer,invoke-defenderregistryfilewithbackup,,,,,senão (-not (Test-DefenderRegistryKeyExists -KeyPath $entry.KeyPath)),script/DefenderBackupRestore.ps1,649
+arquivo,⟨$entry.BackupFilePath⟩.after.reg,,apagar,apagar,aplicar,remove-defender,,,,,senão (-not (Test-DefenderRegistryKeyExists -KeyPath $entry.KeyPath)),script/DefenderBackupRestore.ps1,649
+arquivo,⟨$entry.BackupFilePath⟩.after.reg,,apagar,apagar,aplicar,remove-antivirus,,,,,senão (-not (Test-DefenderRegistryKeyExists -KeyPath $entry.KeyPath)),script/DefenderBackupRestore.ps1,649
+arquivo,⟨$entry.BackupFilePath⟩,,apagar,apagar,desfazer,invoke-defenderregistryfilewithbackup,,,,,senão ($changed),script/DefenderBackupRestore.ps1,658
+arquivo,⟨$entry.BackupFilePath⟩,,apagar,apagar,aplicar,remove-defender,,,,,senão ($changed),script/DefenderBackupRestore.ps1,658
+arquivo,⟨$entry.BackupFilePath⟩,,apagar,apagar,aplicar,remove-antivirus,,,,,senão ($changed),script/DefenderBackupRestore.ps1,658
+arquivo,⟨$entry.BackupFilePath⟩,,apagar,apagar,desfazer,invoke-defenderregistryfilewithbackup,,,,,senão ($changed),script/DefenderBackupRestore.ps1,673
+arquivo,⟨$entry.BackupFilePath⟩,,apagar,apagar,aplicar,remove-defender,,,,,senão ($changed),script/DefenderBackupRestore.ps1,673
+arquivo,⟨$entry.BackupFilePath⟩,,apagar,apagar,aplicar,remove-antivirus,,,,,senão ($changed),script/DefenderBackupRestore.ps1,673
+arquivo,⟨$Session.Root⟩\Files\Directory_⟨$Session.Manifest.NextSequence⟩_⟨Get-DefenderSafeName -Value $SourcePath⟩,,apagar,apagar,desfazer,backup-andremovedefenderdirectory,,,,,se $copyCode -ge 8,script/DefenderBackupRestore.ps1,710
+arquivo,⟨$Session.Root⟩\Files\Directory_⟨$Session.Manifest.NextSequence⟩_⟨Get-DefenderSafeName -Value $SourcePath⟩,,apagar,apagar,desfazer,backup-andremovedefenderdirectory,,,,,se falhar,script/DefenderBackupRestore.ps1,738
+arquivo,⟨$SourcePath⟩,,apagar,apagar,desfazer,backup-andremovedefenderdirectory,,,,,,script/DefenderBackupRestore.ps1,758
+arquivo,⟨$Session.Root⟩\Files\Directory_⟨$Session.Manifest.NextSequence⟩_⟨Get-DefenderSafeName -Value $SourcePath⟩,,apagar,apagar,desfazer,backup-andremovedefenderdirectory,,,,,,script/DefenderBackupRestore.ps1,786
+arquivo,⟨$Session.Root⟩\Files\File_⟨$Session.Manifest.NextSequence⟩_⟨Get-DefenderSafeName -Value $SourcePath⟩,,apagar,apagar,desfazer,backup-andremovedefenderfile,,,,,se ($copyCode -ge 8) -or (-not (Test-Path -LiteralPath $backupFile -PathType Leaf)),script/DefenderBackupRestore.ps1,813
+arquivo,⟨$Session.Root⟩\Files\File_⟨$Session.Manifest.NextSequence⟩_⟨Get-DefenderSafeName -Value $SourcePath⟩,,apagar,apagar,desfazer,backup-andremovedefenderfile,,,,,se $copyItem.Length -ne $source.Length,script/DefenderBackupRestore.ps1,821
+arquivo,⟨$SourcePath⟩,,apagar,apagar,desfazer,backup-andremovedefenderfile,,,,,,script/DefenderBackupRestore.ps1,839
+arquivo,⟨$Session.Root⟩\Files\File_⟨$Session.Manifest.NextSequence⟩_⟨Get-DefenderSafeName -Value $SourcePath⟩,,apagar,apagar,desfazer,backup-andremovedefenderfile,,,,,,script/DefenderBackupRestore.ps1,849
+arquivo,⟨$Session.Root⟩\Staging\restore_delete_⟨[guid]::NewGuid().ToString('N')⟩.reg.verify.reg,,apagar,apagar,desfazer,restore-defenderregistrykeyentry,,,,,,script/DefenderBackupRestore.ps1,945
+arquivo,⟨$Session.Root⟩\Staging\restore_delete_⟨[guid]::NewGuid().ToString('N')⟩.reg.verify.reg,,apagar,apagar,desfazer,invoke-defenderrestore,,,,,se $action.Type -eq 'Key',script/DefenderBackupRestore.ps1,945
+arquivo,⟨$Session.Root⟩\Staging\restore_delete_⟨[guid]::NewGuid().ToString('N')⟩.reg,,apagar,apagar,desfazer,restore-defenderregistrykeyentry,,,,,,script/DefenderBackupRestore.ps1,949
+arquivo,⟨$Session.Root⟩\Staging\restore_delete_⟨[guid]::NewGuid().ToString('N')⟩.reg,,apagar,apagar,desfazer,invoke-defenderrestore,,,,,se $action.Type -eq 'Key',script/DefenderBackupRestore.ps1,949
+execução de programa,"⟨Get-DefenderSystemExe -Name 'WindowsPowerShell\v1.0\powershell.exe'⟩ -NoProfile -ExecutionPolicy Bypass -File ""⟨Split-Path -Parent $PSCommandPath⟩\Restore-Defender.ps1""",,programa,programa,desfazer,invoke-defenderrestore,,,,,se -not (Test-DefenderAdministrator),script/DefenderBackupRestore.ps1,973
+registro,HKLM\SOFTWARE\Microsoft\WindowsMitigation,UserPreference,2,definir,aplicar,Disable Mitigation,,,,,,script/Remove_Defender/Disable Mitigation.reg,4
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel,MitigationAuditOptions,000000000000202200000000000000200000000000000000,definir,aplicar,Disable Mitigation,,,,,,script/Remove_Defender/Disable Mitigation.reg,9
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel,MitigationOptions,002222202220222220000000002000200000000000000000,definir,aplicar,Disable Mitigation,,,,,,script/Remove_Defender/Disable Mitigation.reg,10
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel,KernelSEHOPEnabled,0,definir,aplicar,Disable Mitigation,,,,,,script/Remove_Defender/Disable Mitigation.reg,11
+registro,HKLM\System\CurrentControlSet\Control\SCMConfig,EnableSvchostMitigationPolicy,0,definir,aplicar,Disable Mitigation,,,,,,script/Remove_Defender/Disable Mitigation.reg,16
+registro,HKLM\SOFTWARE\Microsoft\Windows Defender\Features,MpPlatformKillbitsFromEngine,0000000000000000,definir,aplicar,Disable Mitigation,,,,,,script/Remove_Defender/Disable Mitigation.reg,21
+registro,HKLM\SOFTWARE\Microsoft\Windows Defender\Features,TamperProtectionSource,0,definir,aplicar,Disable Mitigation,,,,,,script/Remove_Defender/Disable Mitigation.reg,22
+registro,HKLM\SOFTWARE\Microsoft\Windows Defender\Features,MpCapability,0000000000000000,definir,aplicar,Disable Mitigation,,,,,,script/Remove_Defender/Disable Mitigation.reg,23
+registro,HKLM\SOFTWARE\Microsoft\Windows Defender\Features,TamperProtection,0,definir,aplicar,Disable Mitigation,,,,,,script/Remove_Defender/Disable Mitigation.reg,24
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,RunAsPPL,0,definir,aplicar,Disable Mitigation,,,,,,script/Remove_Defender/Disable Mitigation.reg,28
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Lsa,LsaConfigFlags,0,definir,aplicar,Disable Mitigation,,,,,,script/Remove_Defender/Disable Mitigation.reg,31
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Lsa,RunAsPPL,0,definir,aplicar,Disable Mitigation,,,,,,script/Remove_Defender/Disable Mitigation.reg,32
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Lsa,RunAsPPLBoot,0,definir,aplicar,Disable Mitigation,,,,,,script/Remove_Defender/Disable Mitigation.reg,33
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Lsa,LmCompatibilityLevel,⟨remover valor⟩,remover valor,aplicar,Disable Mitigation,,,,,,script/Remove_Defender/Disable Mitigation.reg,34
+registro,HKLM\SYSTEM\CurrentControlSet\Control\CI\Config,VulnerableDriverBlocklistEnable,0,definir,aplicar,Disable Mitigation,,,,,,script/Remove_Defender/Disable Mitigation.reg,37
+registro,HKCU\SOFTWARE\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppContainer\Storage\microsoft.microsoftedge_8wekyb3d8bbwe\MicrosoftEdge\PhishingFilter,EnabledV9,0,definir,aplicar,Disable SmartScreen,,,,,,script/Remove_Defender/Disable SmartScreen.reg,6
+registro,HKCU\SOFTWARE\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppContainer\Storage\microsoft.microsoftedge_8wekyb3d8bbwe\MicrosoftEdge\PhishingFilter,PreventOverride,0,definir,aplicar,Disable SmartScreen,,,,,,script/Remove_Defender/Disable SmartScreen.reg,7
+registro,HKCU\Software\Microsoft\Edge,SmartScreenEnabled,0,definir,aplicar,Disable SmartScreen,,,,,,script/Remove_Defender/Disable SmartScreen.reg,10
+registro,HKCU\SOFTWARE\Microsoft\Edge\SmartScreenEnabled,(padrão),0,definir,aplicar,Disable SmartScreen,,,,,,script/Remove_Defender/Disable SmartScreen.reg,13
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer,SmartScreenEnabled,off,definir,aplicar,Disable SmartScreen,,,,,,script/Remove_Defender/Disable SmartScreen.reg,18
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,EnableSmartScreen,0,definir,aplicar,Disable SmartScreen,,,,,,script/Remove_Defender/Disable SmartScreen.reg,21
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,ShellSmartScreenLevel,⟨remover valor⟩,remover valor,aplicar,Disable SmartScreen,,,,,,script/Remove_Defender/Disable SmartScreen.reg,22
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Browser\AllowSmartScreen,value,0,definir,aplicar,Disable SmartScreen,,,,,,script/Remove_Defender/Disable SmartScreen.reg,25
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\SmartScreen\EnableSmartScreenInShell,value,0,definir,aplicar,Disable SmartScreen,,,,,,script/Remove_Defender/Disable SmartScreen.reg,28
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\SmartScreen\EnableAppInstallControl,value,0,definir,aplicar,Disable SmartScreen,,,,,,script/Remove_Defender/Disable SmartScreen.reg,31
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\SmartScreen\PreventOverrideForFilesInShell,value,0,definir,aplicar,Disable SmartScreen,,,,,,script/Remove_Defender/Disable SmartScreen.reg,34
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\AppHost,EnableWebContentEvaluation,0,definir,aplicar,Disable SmartScreen,,,,,,script/Remove_Defender/Disable SmartScreen.reg,39
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\AppHost,PreventOverride,0,definir,aplicar,Disable SmartScreen,,,,,,script/Remove_Defender/Disable SmartScreen.reg,40
+registro,HKLM\Software\Policies\Microsoft\Windows Defender\SmartScreen,ConfigureAppInstallControlEnabled,1,definir,aplicar,Disable SmartScreen,,,,,,script/Remove_Defender/Disable SmartScreen.reg,45
+registro,HKLM\Software\Policies\Microsoft\Windows Defender\SmartScreen,ConfigureAppInstallControl,Anywhere,definir,aplicar,Disable SmartScreen,,,,,,script/Remove_Defender/Disable SmartScreen.reg,46
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender,DisableRoutinelyTakingAction,1,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,6
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender,ServiceKeepAlive,0,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,7
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender,AllowFastServiceStartup,0,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,8
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender,DisableLocalAdminMerge,1,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,9
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,LocalSettingOverrideDisableOnAccessProtection,0,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,14
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,LocalSettingOverrideRealtimeScanDirection,0,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,15
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,LocalSettingOverrideDisableIOAVProtection,0,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,16
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,LocalSettingOverrideDisableBehaviorMonitoring,0,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,17
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,LocalSettingOverrideDisableIntrusionPreventionSystem,0,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,18
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,LocalSettingOverrideDisableRealtimeMonitoring,0,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,19
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableIOAVProtection,1,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,20
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableRealtimeMonitoring,1,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,21
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableBehaviorMonitoring,1,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,22
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableOnAccessProtection,1,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,23
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableScanOnRealtimeEnable,1,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,24
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,RealtimeScanDirection,2,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,25
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableInformationProtectionControl,1,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,26
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableIntrusionPreventionSystem,1,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,27
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableRawWriteNotification,1,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,28
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\AllowBehaviorMonitoring,value,0,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,31
+registro,HKLM\SOFTWARE\WOW6432Node\Policies\Microsoft\Windows Defender,DisableRoutinelyTakingAction,1,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,34
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet,DisableBlockAtFirstSeen,1,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,37
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet,LocalSettingOverrideSpynetReporting,0,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,38
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet,SpynetReporting,0,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,39
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet,SubmitSamplesConsent,2,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,40
+registro,HKLM\SOFTWARE\Policies\Microsoft\Microsoft Antimalware\SpyNet,SpyNetReporting,0,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,43
+registro,HKLM\SOFTWARE\Policies\Microsoft\Microsoft Antimalware\SpyNet,LocalSettingOverrideSpyNetReporting,0,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,44
+registro,HKLM\SOFTWARE\Microsoft\RemovalTools\MpGears,HeartbeatTrackingIndex,0,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,47
+registro,HKLM\SOFTWARE\Microsoft\RemovalTools\MpGears,SpyNetReportingLocation,0,definir,aplicar,DisableAntivirusProtection,,,,,,script/Remove_Defender/DisableAntivirusProtection.reg,48
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\WindowsDefenderSecurityCenter\DisableEnhancedNotifications,value,1,definir,aplicar,DisableDefenderandSecurityCenterNotifications,,,,,,script/Remove_Defender/DisableDefenderandSecurityCenterNotifications.reg,6
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\WindowsDefenderSecurityCenter\DisableNotifications,value,1,definir,aplicar,DisableDefenderandSecurityCenterNotifications,,,,,,script/Remove_Defender/DisableDefenderandSecurityCenterNotifications.reg,9
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\WindowsDefenderSecurityCenter\HideWindowsSecurityNotificationAreaControl,value,1,definir,aplicar,DisableDefenderandSecurityCenterNotifications,,,,,,script/Remove_Defender/DisableDefenderandSecurityCenterNotifications.reg,12
+registro,HKLM\SOFTWARE\Microsoft\Security Center,,⟨remover chave⟩,remover chave,aplicar,DisableDefenderandSecurityCenterNotifications,,,,,,script/Remove_Defender/DisableDefenderandSecurityCenterNotifications.reg,16
+registro,HKLM\SOFTWARE\Microsoft\Security Center,FirstRunDisabled,1,definir,aplicar,DisableDefenderandSecurityCenterNotifications,,,,,,script/Remove_Defender/DisableDefenderandSecurityCenterNotifications.reg,19
+registro,HKLM\SOFTWARE\Microsoft\Security Center,AntiVirusOverride,1,definir,aplicar,DisableDefenderandSecurityCenterNotifications,,,,,,script/Remove_Defender/DisableDefenderandSecurityCenterNotifications.reg,20
+registro,HKLM\SOFTWARE\Microsoft\Security Center,FirewallOverride,1,definir,aplicar,DisableDefenderandSecurityCenterNotifications,,,,,,script/Remove_Defender/DisableDefenderandSecurityCenterNotifications.reg,21
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Notifications,DisableEnhancedNotifications,1,definir,aplicar,DisableDefenderandSecurityCenterNotifications,,,,,,script/Remove_Defender/DisableDefenderandSecurityCenterNotifications.reg,24
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Notifications,DisableNotifications,1,definir,aplicar,DisableDefenderandSecurityCenterNotifications,,,,,,script/Remove_Defender/DisableDefenderandSecurityCenterNotifications.reg,25
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.SecurityAndMaintenance,Enabled,0,definir,aplicar,DisableDefenderandSecurityCenterNotifications,,,,,,script/Remove_Defender/DisableDefenderandSecurityCenterNotifications.reg,28
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\AllowIOAVProtection,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,6
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender,PUAProtection,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,9
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender,DisableRoutinelyTakingAction,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,10
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender,ServiceKeepAlive,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,11
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender,AllowFastServiceStartup,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,12
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender,DisableLocalAdminMerge,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,13
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender,DisableAntiSpyware,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,14
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender,RandomizeScheduleTaskTimes,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,15
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\AllowArchiveScanning,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,18
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\AllowBehaviorMonitoring,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,21
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\AllowCloudProtection,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,24
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\AllowEmailScanning,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,27
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\AllowFullScanOnMappedNetworkDrives,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,30
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\AllowFullScanRemovableDriveScanning,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,33
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\AllowIntrusionPreventionSystem,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,36
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\AllowOnAccessProtection,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,39
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\AllowRealtimeMonitoring,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,42
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\AllowScanningNetworkFiles,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,45
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\AllowScriptScanning,value,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,48
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\AllowUserUIAccess,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,51
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\AvgCPULoadFactor,value,50,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,54
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\CheckForSignaturesBeforeRunningScan,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,57
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\CloudBlockLevel,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,60
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\CloudExtendedTimeout,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,63
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\DaysToRetainCleanedMalware,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,66
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\DisableCatchupFullScan,value,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,69
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\DisableCatchupQuickScan,value,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,72
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\EnableControlledFolderAccess,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,75
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\EnableLowCPUPriority,value,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,78
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\EnableNetworkProtection,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,81
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\PUAProtection,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,84
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\RealTimeScanDirection,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,87
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\ScanParameter,value,2,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,90
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\ScheduleScanDay,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,93
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\ScheduleScanTime,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,96
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\SignatureUpdateInterval,value,24,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,99
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\Defender\SubmitSamplesConsent,value,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,102
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Exclusions,DisableAutoExclusions,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,105
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\MpEngine,MpEnablePus,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,108
+registro,HKLM\Software\Policies\Microsoft\Windows Defender\MpEngine,MpCloudBlockLevel,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,109
+registro,HKLM\Software\Policies\Microsoft\Windows Defender\MpEngine,MpBafsExtendedTimeout,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,110
+registro,HKLM\Software\Policies\Microsoft\Windows Defender\MpEngine,EnableFileHashComputation,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,111
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\NIS\Consumers\IPS,ThrottleDetectionEventsRate,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,114
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\NIS\Consumers\IPS,DisableSignatureRetirement,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,115
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\NIS\Consumers\IPS,DisableProtocolRecognition,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,116
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Policy Manager,DisableScanningNetworkFiles,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,119
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableRealtimeMonitoring,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,122
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableBehaviorMonitoring,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,123
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableOnAccessProtection,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,124
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableScanOnRealtimeEnable,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,125
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableIOAVProtection,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,126
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,LocalSettingOverrideDisableOnAccessProtection,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,127
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,LocalSettingOverrideRealtimeScanDirection,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,128
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,LocalSettingOverrideDisableIOAVProtection,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,129
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,LocalSettingOverrideDisableBehaviorMonitoring,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,130
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,LocalSettingOverrideDisableIntrusionPreventionSystem,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,131
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,LocalSettingOverrideDisableRealtimeMonitoring,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,132
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,RealtimeScanDirection,2,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,133
+registro,HKLM\Software\Policies\Microsoft\Windows Defender\Real-Time Protection,IOAVMaxSize,1298,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,134
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableInformationProtectionControl,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,135
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableIntrusionPreventionSystem,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,136
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableRawWriteNotification,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,137
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Scan,LowCpuPriority,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,140
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Scan,DisableRestorePoint,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,141
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Scan,DisableArchiveScanning,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,142
+registro,HKLM\Software\Policies\Microsoft\Windows Defender\Scan,DisableScanningNetworkFiles,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,143
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Scan,DisableCatchupFullScan,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,144
+registro,HKLM\Software\Policies\Microsoft\Windows Defender\Scan,DisableCatchupQuickScan,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,145
+registro,HKLM\Software\Policies\Microsoft\Windows Defender\Scan,DisableEmailScanning,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,146
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Scan,DisableHeuristics,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,147
+registro,HKLM\Software\Policies\Microsoft\Windows Defender\Scan,DisableReparsePointScanning,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,148
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates,SignatureDisableNotification,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,151
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates,RealtimeSignatureDelivery,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,152
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates,ForceUpdateFromMU,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,153
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates,DisableScheduledSignatureUpdateOnBattery,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,154
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates,UpdateOnStartUp,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,155
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates,SignatureUpdateCatchupInterval,2,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,156
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates,DisableUpdateOnStartupWithoutEngine,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,157
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates,ScheduleTime,5184,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,158
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates,DisableScanOnUpdate,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,159
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet,DisableBlockAtFirstSeen,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,162
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet,LocalSettingOverrideSpynetReporting,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,163
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet,SpynetReporting,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,164
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet,SubmitSamplesConsent,2,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,165
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\UX Configuration,SuppressRebootNotification,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,168
+registro,HKLM\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\Controlled Folder Access,EnableControlledFolderAccess,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,171
+registro,HKLM\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\Network Protection,EnableNetworkProtection,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,174
+registro,HKLM\SOFTWARE\WOW6432Node\Policies\Microsoft\Windows Defender,DisableRoutinelyTakingAction,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,177
+registro,HKLM\SOFTWARE\Policies\Microsoft\Microsoft Antimalware,ServiceKeepAlive,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,180
+registro,HKLM\SOFTWARE\Policies\Microsoft\Microsoft Antimalware,AllowFastServiceStartup,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,181
+registro,HKLM\SOFTWARE\Policies\Microsoft\Microsoft Antimalware,DisableRoutinelyTakingAction,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,182
+registro,HKLM\SOFTWARE\Policies\Microsoft\Microsoft Antimalware,DisableAntiSpyware,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,183
+registro,HKLM\SOFTWARE\Policies\Microsoft\Microsoft Antimalware,DisableAntiVirus,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,184
+registro,HKLM\SOFTWARE\Policies\Microsoft\Microsoft Antimalware\SpyNet,SpyNetReporting,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,187
+registro,HKLM\SOFTWARE\Policies\Microsoft\Microsoft Antimalware\SpyNet,LocalSettingOverrideSpyNetReporting,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,188
+registro,HKLM\Software\Policies\Microsoft\Windows Defender\Reporting,DisableEnhancedNotifications,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,191
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Reporting,DisableGenericRePorts,1,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,192
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Reporting,WppTracingLevel,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,193
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Reporting,WppTracingComponents,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,194
+registro,HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy,VerifiedAndReputablePolicyState,0,definir,aplicar,DisableDefenderPolicies,,,,,,script/Remove_Defender/DisableDefenderPolicies.reg,197
+registro,HKLM\Software\Classes\WOW6432Node\CLSID\{2781761E-28E0-4109-99FE-B9D127C57AFE},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,3
+registro,HKLM\Software\Classes\WOW6432Node\CLSID\{2781761E-28E2-4109-99FE-B9D127C57AFE},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,5
+registro,HKLM\Software\Classes\WOW6432Node\CLSID\{195B4D07-3DE2-4744-BBF2-D90121AE785B},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,7
+registro,HKLM\Software\Classes\WOW6432Node\CLSID\{361290c0-cb1b-49ae-9f3e-ba1cbe5dab35},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,9
+registro,HKLM\Software\Classes\WOW6432Node\CLSID\{45F2C32F-ED16-4C94-8493-D72EF93A051B},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,11
+registro,HKLM\Software\Classes\WOW6432Node\CLSID\{6CED0DAA-4CDE-49C9-BA3A-AE163DC3D7AF},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,13
+registro,HKLM\Software\Classes\WOW6432Node\CLSID\{8a696d12-576b-422e-9712-01b9dd84b446},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,15
+registro,HKLM\Software\Classes\WOW6432Node\CLSID\{8C9C0DB7-2CBA-40F1-AFE0-C55740DD91A0},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,17
+registro,HKLM\Software\Classes\WOW6432Node\CLSID\{A2D75874-6750-4931-94C1-C99D3BC9D0C7},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,19
+registro,HKLM\Software\Classes\WOW6432Node\CLSID\{A7C452EF-8E9F-42EB-9F2B-245613CA0DC9},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,21
+registro,HKLM\Software\Classes\WOW6432Node\CLSID\{DACA056E-216A-4FD1-84A6-C306A017ECEC},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,23
+registro,HKLM\Software\Classes\WOW6432Node\CLSID\{E3C9166D-1D39-4D4E-A45D-BC7BE9B00578},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,25
+registro,HKLM\Software\Classes\WOW6432Node\CLSID\{F6976CF5-68A8-436C-975A-40BE53616D59},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,27
+registro,HKLM\Software\Classes\CLSID\{2781761E-28E0-4109-99FE-B9D127C57AFE},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,29
+registro,HKLM\Software\Classes\CLSID\{2781761E-28E2-4109-99FE-B9D127C57AFE},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,31
+registro,HKLM\Software\Classes\CLSID\{195B4D07-3DE2-4744-BBF2-D90121AE785B},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,33
+registro,HKLM\Software\Classes\CLSID\{361290c0-cb1b-49ae-9f3e-ba1cbe5dab35},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,35
+registro,HKLM\Software\Classes\CLSID\{45F2C32F-ED16-4C94-8493-D72EF93A051B},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,37
+registro,HKLM\Software\Classes\CLSID\{6CED0DAA-4CDE-49C9-BA3A-AE163DC3D7AF},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,39
+registro,HKLM\Software\Classes\CLSID\{8a696d12-576b-422e-9712-01b9dd84b446},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,41
+registro,HKLM\Software\Classes\CLSID\{8C9C0DB7-2CBA-40F1-AFE0-C55740DD91A0},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,43
+registro,HKLM\Software\Classes\CLSID\{A2D75874-6750-4931-94C1-C99D3BC9D0C7},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,45
+registro,HKLM\Software\Classes\CLSID\{A7C452EF-8E9F-42EB-9F2B-245613CA0DC9},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,47
+registro,HKLM\Software\Classes\CLSID\{DACA056E-216A-4FD1-84A6-C306A017ECEC},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,49
+registro,HKLM\Software\Classes\CLSID\{E3C9166D-1D39-4D4E-A45D-BC7BE9B00578},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,51
+registro,HKLM\Software\Classes\CLSID\{F6976CF5-68A8-436C-975A-40BE53616D59},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,53
+registro,HKCR\WOW6432Node\CLSID\{2781761E-28E0-4109-99FE-B9D127C57AFE},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,55
+registro,HKCR\WOW6432Node\CLSID\{2781761E-28E2-4109-99FE-B9D127C57AFE},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,57
+registro,HKCR\WOW6432Node\CLSID\{195B4D07-3DE2-4744-BBF2-D90121AE785B},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,59
+registro,HKCR\WOW6432Node\CLSID\{361290c0-cb1b-49ae-9f3e-ba1cbe5dab35},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,61
+registro,HKCR\WOW6432Node\CLSID\{45F2C32F-ED16-4C94-8493-D72EF93A051B},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,63
+registro,HKCR\WOW6432Node\CLSID\{6CED0DAA-4CDE-49C9-BA3A-AE163DC3D7AF},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,65
+registro,HKCR\WOW6432Node\CLSID\{8a696d12-576b-422e-9712-01b9dd84b446},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,67
+registro,HKCR\WOW6432Node\CLSID\{8C9C0DB7-2CBA-40F1-AFE0-C55740DD91A0},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,69
+registro,HKCR\WOW6432Node\CLSID\{A2D75874-6750-4931-94C1-C99D3BC9D0C7},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,71
+registro,HKCR\WOW6432Node\CLSID\{A7C452EF-8E9F-42EB-9F2B-245613CA0DC9},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,73
+registro,HKCR\WOW6432Node\CLSID\{DACA056E-216A-4FD1-84A6-C306A017ECEC},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,75
+registro,HKCR\WOW6432Node\CLSID\{E3C9166D-1D39-4D4E-A45D-BC7BE9B00578},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,77
+registro,HKCR\WOW6432Node\CLSID\{F6976CF5-68A8-436C-975A-40BE53616D59},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,79
+registro,HKCR\CLSID\{2781761E-28E0-4109-99FE-B9D127C57AFE},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,81
+registro,HKCR\CLSID\{2781761E-28E2-4109-99FE-B9D127C57AFE},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,83
+registro,HKCR\CLSID\{195B4D07-3DE2-4744-BBF2-D90121AE785B},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,85
+registro,HKCR\CLSID\{361290c0-cb1b-49ae-9f3e-ba1cbe5dab35},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,87
+registro,HKCR\CLSID\{45F2C32F-ED16-4C94-8493-D72EF93A051B},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,89
+registro,HKCR\CLSID\{6CED0DAA-4CDE-49C9-BA3A-AE163DC3D7AF},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,91
+registro,HKCR\CLSID\{8a696d12-576b-422e-9712-01b9dd84b446},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,93
+registro,HKCR\CLSID\{8C9C0DB7-2CBA-40F1-AFE0-C55740DD91A0},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,95
+registro,HKCR\CLSID\{A2D75874-6750-4931-94C1-C99D3BC9D0C7},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,97
+registro,HKCR\CLSID\{A7C452EF-8E9F-42EB-9F2B-245613CA0DC9},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,99
+registro,HKCR\CLSID\{DACA056E-216A-4FD1-84A6-C306A017ECEC},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,101
+registro,HKCR\CLSID\{E3C9166D-1D39-4D4E-A45D-BC7BE9B00578},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,103
+registro,HKCR\CLSID\{F6976CF5-68A8-436C-975A-40BE53616D59},,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,105
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\DefenderAuditLogger,,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,109
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\DefenderApiLogger,,⟨remover chave⟩,remover chave,aplicar,RemovalofWindowsDefenderAntivirus,,,,,,script/Remove_Defender/RemovalofWindowsDefenderAntivirus.reg,111
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\TaskCache\Tasks\{0ACC9108-2000-46C0-8407-5FD9F89521E8},,⟨remover chave⟩,remover chave,aplicar,RemoveDefenderTasks,,,,,,script/Remove_Defender/RemoveDefenderTasks.reg,3
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\TaskCache\Tasks\{1D77BCC8-1D07-42D0-8C89-3A98674DFB6F},,⟨remover chave⟩,remover chave,aplicar,RemoveDefenderTasks,,,,,,script/Remove_Defender/RemoveDefenderTasks.reg,5
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\TaskCache\Tasks\{4A9233DB-A7D3-45D6-B476-8C7D8DF73EB5},,⟨remover chave⟩,remover chave,aplicar,RemoveDefenderTasks,,,,,,script/Remove_Defender/RemoveDefenderTasks.reg,7
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\TaskCache\Tasks\{B05F34EE-83F2-413D-BC1D-7D5BD6E98300},,⟨remover chave⟩,remover chave,aplicar,RemoveDefenderTasks,,,,,,script/Remove_Defender/RemoveDefenderTasks.reg,9
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Explorer\ShellServiceObjects\{900c0763-5cad-4a34-bc1f-40cd513679d5},,⟨remover chave⟩,remover chave,aplicar,RemoverofDefenderContextMenu,,,,,,script/Remove_Defender/RemoverofDefenderContextMenu.reg,3
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\ShellServiceObjects\{900c0763-5cad-4a34-bc1f-40cd513679d5},,⟨remover chave⟩,remover chave,aplicar,RemoverofDefenderContextMenu,,,,,,script/Remove_Defender/RemoverofDefenderContextMenu.reg,5
+registro,HKLM\SOFTWARE\Microsoft\Windows Defender,,⟨remover chave⟩,remover chave,aplicar,RemoverofDefenderContextMenu,,,,,,script/Remove_Defender/RemoverofDefenderContextMenu.reg,9
+registro,HKCR\Folder\shell\WindowsDefender,,⟨remover chave⟩,remover chave,aplicar,RemoverofDefenderContextMenu,,,,,,script/Remove_Defender/RemoverofDefenderContextMenu.reg,11
+registro,HKCR\DesktopBackground\Shell\WindowsSecurity,,⟨remover chave⟩,remover chave,aplicar,RemoverofDefenderContextMenu,,,,,,script/Remove_Defender/RemoverofDefenderContextMenu.reg,13
+registro,HKCR\Folder\shell\WindowsDefender\Command,,⟨remover chave⟩,remover chave,aplicar,RemoverofDefenderContextMenu,,,,,,script/Remove_Defender/RemoverofDefenderContextMenu.reg,15
+registro,HKLM\SYSTEM\CurrentControlSet\Services\MsSecCore,,⟨remover chave⟩,remover chave,aplicar,RemoveServices,,,,,,script/Remove_Defender/RemoveServices.reg,5
+registro,HKLM\SYSTEM\CurrentControlSet\Services\wscsvc,,⟨remover chave⟩,remover chave,aplicar,RemoveServices,,,,,,script/Remove_Defender/RemoveServices.reg,7
+registro,HKLM\SYSTEM\CurrentControlSet\Services\WdNisDrv,,⟨remover chave⟩,remover chave,aplicar,RemoveServices,,,,,,script/Remove_Defender/RemoveServices.reg,9
+registro,HKLM\SYSTEM\CurrentControlSet\Services\WdNisSvc,,⟨remover chave⟩,remover chave,aplicar,RemoveServices,,,,,,script/Remove_Defender/RemoveServices.reg,11
+registro,HKLM\SYSTEM\CurrentControlSet\Services\WdFilter,,⟨remover chave⟩,remover chave,aplicar,RemoveServices,,,,,,script/Remove_Defender/RemoveServices.reg,13
+registro,HKLM\SYSTEM\CurrentControlSet\Services\WdBoot,,⟨remover chave⟩,remover chave,aplicar,RemoveServices,,,,,,script/Remove_Defender/RemoveServices.reg,15
+registro,HKLM\SYSTEM\CurrentControlSet\Services\SgrmAgent,,⟨remover chave⟩,remover chave,aplicar,RemoveServices,,,,,,script/Remove_Defender/RemoveServices.reg,17
+registro,HKLM\SYSTEM\CurrentControlSet\Services\SgrmBroker,,⟨remover chave⟩,remover chave,aplicar,RemoveServices,,,,,,script/Remove_Defender/RemoveServices.reg,19
+registro,HKLM\SYSTEM\CurrentControlSet\Services\WinDefend,,⟨remover chave⟩,remover chave,aplicar,RemoveServices,,,,,,script/Remove_Defender/RemoveServices.reg,21
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\App and Browser protection,DisallowExploitProtectionOverride,1,definir,aplicar,RemoveServices,,,,,,script/Remove_Defender/RemoveServices.reg,24
+registro,HKLM\SYSTEM\CurrentControlSet\Services\MsSecFlt,,⟨remover chave⟩,remover chave,aplicar,RemoveServices,,,,,,script/Remove_Defender/RemoveServices.reg,26
+registro,HKLM\SYSTEM\CurrentControlSet\Services\MsSecWfp,,⟨remover chave⟩,remover chave,aplicar,RemoveServices,,,,,,script/Remove_Defender/RemoveServices.reg,28
+registro,HKLM\SYSTEM\CurrentControlSet\Services\whesvc,,⟨remover chave⟩,remover chave,aplicar,RemoveServices,,,,,,script/Remove_Defender/RemoveServices.reg,30
+registro,HKLM\SOFTWARE\Microsoft\WindowsRuntime\Server\WebThreatDefSvc,,⟨remover chave⟩,remover chave,aplicar,RemoveServices,,,,,,script/Remove_Defender/RemoveServices.reg,32
+registro,HKLM\SYSTEM\CurrentControlSet\Services\webthreatdefsvc,,⟨remover chave⟩,remover chave,aplicar,RemoveServices,,,,,,script/Remove_Defender/RemoveServices.reg,34
+registro,HKLM\SYSTEM\CurrentControlSet\Services\webthreatdefusersvc,,⟨remover chave⟩,remover chave,aplicar,RemoveServices,,,,,,script/Remove_Defender/RemoveServices.reg,36
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Svchost\WebThreatDefense,,⟨remover chave⟩,remover chave,aplicar,RemoveServices,,,,,,script/Remove_Defender/RemoveServices.reg,38
+registro,HKLM\SYSTEM\CurrentControlSet\Services\PlutonHsp2,,⟨remover chave⟩,remover chave,aplicar,RemoveServices,,,,,,script/Remove_Defender/RemoveServices.reg,40
+registro,HKLM\SYSTEM\CurrentControlSet\Services\PlutonHeci,,⟨remover chave⟩,remover chave,aplicar,RemoveServices,,,,,,script/Remove_Defender/RemoveServices.reg,42
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Hsp,,⟨remover chave⟩,remover chave,aplicar,RemoveServices,,,,,,script/Remove_Defender/RemoveServices.reg,44
+registro,HKLM\SYSTEM\CurrentControlSet\Services\WinDefend,,⟨remover chave⟩,remover chave,aplicar,RemoveShellAssociation,,,,,,script/Remove_Defender/RemoveShellAssociation.reg,3
+registro,HKCU\Software\Microsoft\Windows\Shell\Associations\UrlAssociations\windowsdefender,,⟨remover chave⟩,remover chave,aplicar,RemoveShellAssociation,,,,,,script/Remove_Defender/RemoveShellAssociation.reg,5
+registro,HKLM\SOFTWARE\Classes\AppUserModelId\Windows.Defender,,⟨remover chave⟩,remover chave,aplicar,RemoveShellAssociation,,,,,,script/Remove_Defender/RemoveShellAssociation.reg,7
+registro,HKLM\SOFTWARE\Classes\AppUserModelId\Microsoft.Windows.Defender,,⟨remover chave⟩,remover chave,aplicar,RemoveShellAssociation,,,,,,script/Remove_Defender/RemoveShellAssociation.reg,9
+registro,HKCR\AppX9kvz3rdv8t7twanaezbwfcdgrbg3bck0,,⟨remover chave⟩,remover chave,aplicar,RemoveShellAssociation,,,,,,script/Remove_Defender/RemoveShellAssociation.reg,11
+registro,HKCU\Software\Classes\ms-cxh,,⟨remover chave⟩,remover chave,aplicar,RemoveShellAssociation,,,,,,script/Remove_Defender/RemoveShellAssociation.reg,13
+registro,HKCR\Local Settings\MrtCache\C:%5CWindows%5CSystemApps%5CMicrosoft.Windows.AppRep.ChxApp_cw5n1h2txyewy%5Cresources.pri,,⟨remover chave⟩,remover chave,aplicar,RemoveShellAssociation,,,,,,script/Remove_Defender/RemoveShellAssociation.reg,15
+registro,HKCR\WindowsDefender,,⟨remover chave⟩,remover chave,aplicar,RemoveShellAssociation,,,,,,script/Remove_Defender/RemoveShellAssociation.reg,17
+registro,HKCU\Software\Classes\AppX9kvz3rdv8t7twanaezbwfcdgrbg3bck0,,⟨remover chave⟩,remover chave,aplicar,RemoveShellAssociation,,,,,,script/Remove_Defender/RemoveShellAssociation.reg,19
+registro,HKLM\SOFTWARE\Classes\WindowsDefender,,⟨remover chave⟩,remover chave,aplicar,RemoveShellAssociation,,,,,,script/Remove_Defender/RemoveShellAssociation.reg,21
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Ubpm,CriticalMaintenance_DefenderCleanup,⟨remover valor⟩,remover valor,aplicar,RemoveShellAssociation,,,,,,script/Remove_Defender/RemoveShellAssociation.reg,24
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Ubpm,CriticalMaintenance_DefenderVerification,⟨remover valor⟩,remover valor,aplicar,RemoveShellAssociation,,,,,,script/Remove_Defender/RemoveShellAssociation.reg,25
+registro,HKLM\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\RestrictedServices\Static\System,WindowsDefender-1,⟨remover valor⟩,remover valor,aplicar,RemoveShellAssociation,,,,,,script/Remove_Defender/RemoveShellAssociation.reg,28
+registro,HKLM\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\RestrictedServices\Static\System,WindowsDefender-2,⟨remover valor⟩,remover valor,aplicar,RemoveShellAssociation,,,,,,script/Remove_Defender/RemoveShellAssociation.reg,29
+registro,HKLM\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\RestrictedServices\Static\System,WindowsDefender-3,⟨remover valor⟩,remover valor,aplicar,RemoveShellAssociation,,,,,,script/Remove_Defender/RemoveShellAssociation.reg,30
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates,SignatureDisableNotification,1,definir,aplicar,RemoveSignatureUpdates,,,,,,script/Remove_Defender/RemoveSignatureUpdates.reg,6
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates,RealtimeSignatureDelivery,0,definir,aplicar,RemoveSignatureUpdates,,,,,,script/Remove_Defender/RemoveSignatureUpdates.reg,7
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates,ForceUpdateFromMU,0,definir,aplicar,RemoveSignatureUpdates,,,,,,script/Remove_Defender/RemoveSignatureUpdates.reg,8
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates,DisableScheduledSignatureUpdateOnBattery,1,definir,aplicar,RemoveSignatureUpdates,,,,,,script/Remove_Defender/RemoveSignatureUpdates.reg,9
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates,UpdateOnStartUp,0,definir,aplicar,RemoveSignatureUpdates,,,,,,script/Remove_Defender/RemoveSignatureUpdates.reg,10
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates,SignatureUpdateCatchupInterval,2,definir,aplicar,RemoveSignatureUpdates,,,,,,script/Remove_Defender/RemoveSignatureUpdates.reg,11
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates,DisableUpdateOnStartupWithoutEngine,1,definir,aplicar,RemoveSignatureUpdates,,,,,,script/Remove_Defender/RemoveSignatureUpdates.reg,12
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates,ScheduleTime,5184,definir,aplicar,RemoveSignatureUpdates,,,,,,script/Remove_Defender/RemoveSignatureUpdates.reg,13
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates,DisableScanOnUpdate,1,definir,aplicar,RemoveSignatureUpdates,,,,,,script/Remove_Defender/RemoveSignatureUpdates.reg,14
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,Windows Defender,⟨remover valor⟩,remover valor,aplicar,RemoveStartupEntries,,,,,,script/Remove_Defender/RemoveStartupEntries.reg,6
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,SecurityHealth,⟨remover valor⟩,remover valor,aplicar,RemoveStartupEntries,,,,,,script/Remove_Defender/RemoveStartupEntries.reg,7
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run,Windows Defender,⟨remover valor⟩,remover valor,aplicar,RemoveStartupEntries,,,,,,script/Remove_Defender/RemoveStartupEntries.reg,10
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run,SecurityHealth,⟨remover valor⟩,remover valor,aplicar,RemoveStartupEntries,,,,,,script/Remove_Defender/RemoveStartupEntries.reg,11
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,WindowsDefender,⟨remover valor⟩,remover valor,aplicar,RemoveStartupEntries,,,,,,script/Remove_Defender/RemoveStartupEntries.reg,14
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,SecurityHealth,⟨remover valor⟩,remover valor,aplicar,RemoveStartupEntries,,,,,,script/Remove_Defender/RemoveStartupEntries.reg,15
+registro,HKCR\CLSID\{E48B2549-D510-4A76-8A5F-FC126A6215F0},,⟨remover chave⟩,remover chave,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,3
+registro,HKCR\WOW6432Node\CLSID\{E48B2549-D510-4A76-8A5F-FC126A6215F0},,⟨remover chave⟩,remover chave,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,5
+registro,HKLM\SOFTWARE\Classes\CLSID\{E48B2549-D510-4A76-8A5F-FC126A6215F0},,⟨remover chave⟩,remover chave,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,7
+registro,HKLM\SOFTWARE\Classes\WOW6432Node\CLSID\{E48B2549-D510-4A76-8A5F-FC126A6215F0},,⟨remover chave⟩,remover chave,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,9
+registro,HKLM\SOFTWARE\Microsoft\WindowsRuntime\ActivatableClassId\Microsoft.OneCore.WebThreatDefense.Service.UserSessionServiceManager,,⟨remover chave⟩,remover chave,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,11
+registro,HKLM\SOFTWARE\Microsoft\WindowsRuntime\ActivatableClassId\Microsoft.OneCore.WebThreatDefense.ThreatExperienceManager.ThreatExperienceManager,,⟨remover chave⟩,remover chave,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,13
+registro,HKLM\SOFTWARE\Microsoft\WindowsRuntime\ActivatableClassId\Microsoft.OneCore.WebThreatDefense.ThreatResponseEngine.ThreatDecisionEngine,,⟨remover chave⟩,remover chave,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,15
+registro,HKLM\SOFTWARE\Microsoft\WindowsRuntime\ActivatableClassId\Microsoft.OneCore.WebThreatDefense.Configuration.WTDUserSettings,,⟨remover chave⟩,remover chave,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,17
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\WebThreatDefense\AuditMode,value,0,definir,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,20
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\WebThreatDefense\NotifyUnsafeOrReusedPassword,value,0,definir,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,23
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\WebThreatDefense\ServiceEnabled,value,0,definir,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,26
+registro,HKLM\SYSTEM\CurrentControlSet\Services\webthreatdefsvc,,⟨remover chave⟩,remover chave,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,28
+registro,HKLM\SYSTEM\CurrentControlSet\Services\webthreatdefusersvc,,⟨remover chave⟩,remover chave,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,30
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Svchost\WebThreatDefense,,⟨remover chave⟩,remover chave,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,32
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Svchost,WebThreatDefense,⟨remover valor⟩,remover valor,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,35
+registro,HKLM\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\RestrictedServices\Static\System,WebThreatDefSvc_Allow_In,⟨remover valor⟩,remover valor,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,38
+registro,HKLM\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\RestrictedServices\Static\System,WebThreatDefSvc_Allow_Out,⟨remover valor⟩,remover valor,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,39
+registro,HKLM\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\RestrictedServices\Static\System,WebThreatDefSvc_Block_In,⟨remover valor⟩,remover valor,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,40
+registro,HKLM\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\RestrictedServices\Static\System,WebThreatDefSvc_Block_Out,⟨remover valor⟩,remover valor,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,41
+registro,HKLM\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\RestrictedServices\Configurable\System,{2A5FE97D-01A4-4A9C-8241-BB3755B65EE0},⟨remover valor⟩,remover valor,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,44
+registro,HKLM\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\RestrictedServices\Configurable\System,72e33e44-dc4c-40c5-a688-a77b6e988c69,⟨remover valor⟩,remover valor,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,45
+registro,HKLM\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\RestrictedServices\Configurable\System,b23879b5-1ef3-45b7-8933-554a4303d2f3,⟨remover valor⟩,remover valor,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,46
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Svchost,WebThreatDefense,⟨remover valor⟩,remover valor,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,49
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\WebThreatDefense,,⟨remover chave⟩,remover chave,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,51
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\WebThreatDefense\AuditMode,value,0,definir,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,54
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\WebThreatDefense\NotifyUnsafeOrReusedPassword,value,0,definir,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,57
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\WebThreatDefense\ServiceEnabled,value,0,definir,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,60
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WTDS,,⟨remover chave⟩,remover chave,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,62
+registro,HKLM\Software\Policies\Microsoft\Windows\WTDS\Components,NotifyPasswordReuse,0,definir,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,65
+registro,HKLM\Software\Policies\Microsoft\Windows\WTDS\Components,NotifyMalicious,0,definir,aplicar,RemoveWindowsWebThreat,,,,,,script/Remove_Defender/RemoveWindowsWebThreat.reg,68
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer,SettingsPageVisibility,hide:windowsdefender;,definir,aplicar,WindowsSettingsPageVisibility,,,,,,script/Remove_Defender/WindowsSettingsPageVisibility.reg,4
+registro,HKLM\SOFTWARE\Microsoft\Windows Security Health,,⟨remover chave⟩,remover chave,aplicar,Remove_SecurityComp,,,,,,script/Remove_SecurityComp/Remove_SecurityComp.reg,5
+registro,HKCU\Software\Microsoft\Windows Security Health,,⟨remover chave⟩,remover chave,aplicar,Remove_SecurityComp,,,,,,script/Remove_SecurityComp/Remove_SecurityComp.reg,7
+registro,HKCU\Software\Microsoft\Windows Security Health\State,Disabled,1,definir,aplicar,Remove_SecurityComp,,,,,,script/Remove_SecurityComp/Remove_SecurityComp.reg,10
+registro,HKLM\SOFTWARE\Microsoft\Windows Security Health\Platform,Registered,0,definir,aplicar,Remove_SecurityComp,,,,,,script/Remove_SecurityComp/Remove_SecurityComp.reg,13
+registro,HKCR\CLSID\{BB64F8A7-BEE7-4E1A-AB8D-7D8273F7FDB6},,⟨remover chave⟩,remover chave,aplicar,Remove_SecurityComp,,,,,,script/Remove_SecurityComp/Remove_SecurityComp.reg,17
+registro,HKCR\WOW6432Node\CLSID\{BB64F8A7-BEE7-4E1A-AB8D-7D8273F7FDB6},,⟨remover chave⟩,remover chave,aplicar,Remove_SecurityComp,,,,,,script/Remove_SecurityComp/Remove_SecurityComp.reg,19
+registro,HKLM\SOFTWARE\Classes\CLSID\{BB64F8A7-BEE7-4E1A-AB8D-7D8273F7FDB6},,⟨remover chave⟩,remover chave,aplicar,Remove_SecurityComp,,,,,,script/Remove_SecurityComp/Remove_SecurityComp.reg,21
+registro,HKLM\SOFTWARE\Classes\WOW6432Node\CLSID\{BB64F8A7-BEE7-4E1A-AB8D-7D8273F7FDB6},,⟨remover chave⟩,remover chave,aplicar,Remove_SecurityComp,,,,,,script/Remove_SecurityComp/Remove_SecurityComp.reg,23
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\ControlPanel\NameSpace\{BB64F8A7-BEE7-4E1A-AB8D-7D8273F7FDB6},,⟨remover chave⟩,remover chave,aplicar,Remove_SecurityComp,,,,,,script/Remove_SecurityComp/Remove_SecurityComp.reg,25
+registro,HKLM\SOFTWARE\WOW6432Node\Classes\CLSID\{BB64F8A7-BEE7-4E1A-AB8D-7D8273F7FDB6},,⟨remover chave⟩,remover chave,aplicar,Remove_SecurityComp,,,,,,script/Remove_SecurityComp/Remove_SecurityComp.reg,27
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Explorer\ControlPanel\NameSpace\{BB64F8A7-BEE7-4E1A-AB8D-7D8273F7FDB6},,⟨remover chave⟩,remover chave,aplicar,Remove_SecurityComp,,,,,,script/Remove_SecurityComp/Remove_SecurityComp.reg,29
+registro,HKLM\SYSTEM\CurrentControlSet\Services\SecurityHealthService,,⟨remover chave⟩,remover chave,aplicar,Remove_SecurityComp,,,,,,script/Remove_SecurityComp/Remove_SecurityComp.reg,33
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\⟨($appxpackage |where {$_.Name -eq $appx.DisplayName}).PackageFamilyName⟩,,⟨criar chave⟩,criar chave,aplicar,,,,,,,script/RemoveSecHealthApp.ps1,8
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\S-1-5-18\⟨$appx.PackageName⟩,,⟨criar chave⟩,criar chave,aplicar,,,,,,,script/RemoveSecHealthApp.ps1,9
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\⟨(dir $store -ea 0 |where {$_ -like '*S-1-5-21*'}).PSChildName⟩\⟨$appx.PackageName⟩,,⟨criar chave⟩,criar chave,aplicar,,,,,,,script/RemoveSecHealthApp.ps1,9
+aplicativo,⟨$appx.PackageName⟩,,remover provisionado,remover provisionado,aplicar,,,,,,,script/RemoveSecHealthApp.ps1,11
+registro,"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\⟨cada item de $($appxpackage |where {$_.PackageFullName -like ""*$choice*""})⟩.PackageFamilyName",,⟨criar chave⟩,criar chave,aplicar,,,,,,,script/RemoveSecHealthApp.ps1,16
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\S-1-5-18\⟨$appx.PackageFullName⟩,,⟨criar chave⟩,criar chave,aplicar,,,,,,,script/RemoveSecHealthApp.ps1,17
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\⟨(dir $store -ea 0 |where {$_ -like '*S-1-5-21*'}).PSChildName⟩\⟨$appx.PackageFullName⟩,,⟨criar chave⟩,criar chave,aplicar,,,,,,,script/RemoveSecHealthApp.ps1,17
+aplicativo,⟨$appx.PackageFullName⟩,,todos os usuários,remover,aplicar,,,,,,,script/RemoveSecHealthApp.ps1,19
+execução de programa,"powershell.exe -NoProfile -ExecutionPolicy Bypass -File ""%PASTA_DO_SCRIPT%"" ⟨$args⟩",,powershell,powershell,aplicar,,,,,,se -not $isAdmin,script/Script_Run.ps1,10
+processo,smartscreen,,encerrar,encerrar,aplicar,,,,,,,script/Script_Run.ps1,17
+tarefa,DefenderRemoverVerify,,excluir,excluir,aplicar,Setup-Verification,,,,,,script/Script_Run.ps1,190
+tarefa,DefenderRemoverVerify,,excluir,excluir,aplicar,Setup-Verification,,,,,,script/Script_Run.ps1,193
+tarefa,DefenderRemoverVerify,,excluir,excluir,aplicar,Setup-Verification,,,,,,script/Script_Run.ps1,197
+tarefa,DefenderRemoverVerify,,criar,criar,aplicar,setup-verification,,,,,,script/Script_Run.ps1,268
+tarefa,DefenderRemoverVerify,,criar,criar,aplicar,setup-verification,,,,,se falhar,script/Script_Run.ps1,275
+execução de programa,"%PASTA_DO_SCRIPT%\PowerRun.exe ""powershell.exe"" -NoProfile -ExecutionPolicy Bypass -File ""%PASTA_DO_SCRIPT%\RemoveSecHealthApp.ps1""",,powerrun,powerrun,aplicar,remove-defender,,,,,se Test-Path -LiteralPath $powerRun -PathType Leaf,script/Script_Run.ps1,345
+execução de programa,"powershell.exe -NoProfile -ExecutionPolicy Bypass -File ""%PASTA_DO_SCRIPT%\RemoveSecHealthApp.ps1""",,powershell,powershell,aplicar,remove-defender,,,,,senão (Test-Path -LiteralPath $powerRun -PathType Leaf),script/Script_Run.ps1,347
+execução de programa,shutdown /r /f /t 10,,shutdown,shutdown,aplicar,remove-defender,,,,,,script/Script_Run.ps1,395
+execução de programa,shutdown /r /f /t 10,,shutdown,shutdown,aplicar,remove-antivirus,,,,,,script/Script_Run.ps1,413
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard,EnableVirtualizationBasedSecurity,⟨remover valor⟩,remover valor,aplicar,DriveFound,,,,,,script/VBS/Disable VBS.bat,54
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard,RequirePlatformSecurityFeatures,⟨remover valor⟩,remover valor,aplicar,DriveFound,,,,,,script/VBS/Disable VBS.bat,55
+registro,HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard,RequirePlatformSecurityFeatures,⟨remover valor⟩,remover valor,aplicar,DriveFound,,,,,,script/VBS/Disable VBS.bat,56
+registro,HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard,EnableVirtualizationBasedSecurity,0,definir,aplicar,DriveFound,,,,,,script/VBS/Disable VBS.bat,59
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Lsa,LsaCfgFlags,0,definir,aplicar,DriveFound,,,,,,script/VBS/Disable VBS.bat,61
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard,LsaCfgFlags,0,definir,aplicar,DriveFound,,,,,,script/VBS/Disable VBS.bat,63
+boot (bcdedit),vsmlaunchtype,,Off,definir,aplicar,DriveFound,,,,,,script/VBS/Disable VBS.bat,67
+programa do Windows,D: /s,,mountvol,mountvol,aplicar,DriveFound,,,,,,script/VBS/Disable VBS.bat,71
+boot (bcdedit),/f,,delete,delete,aplicar,DriveFound,,,,,,script/VBS/Disable VBS.bat,80
+boot (bcdedit),/d,,create,create,aplicar,DriveFound,,,,,,script/VBS/Disable VBS.bat,81
+boot (bcdedit),path,,\EFI\Microsoft\Boot\SecConfig.efi,definir,aplicar,DriveFound,,,,,,script/VBS/Disable VBS.bat,84
+boot (bcdedit),device,,partition=D:,definir,aplicar,DriveFound,,,,,,script/VBS/Disable VBS.bat,86
+boot (bcdedit),loadoptions,,"DISABLE-LSA-ISO,DISABLE-VBS",definir,aplicar,DriveFound,,,,,,script/VBS/Disable VBS.bat,88
+boot (bcdedit),bootsequence,,{0cb3b571-2f2e-4343-a879-d86a476d7215},definir,aplicar,DriveFound,,,,,,script/VBS/Disable VBS.bat,90
+programa do Windows,D: /d,,mountvol,mountvol,aplicar,DriveFound,,,,,,script/VBS/Disable VBS.bat,95
+programa do Windows,D: /d,,mountvol,mountvol,aplicar,Failed,,,,,if defined EFI_MOUNTED,script/VBS/Disable VBS.bat,109
+boot (bcdedit),bootsequence,,deletevalue,deletevalue,aplicar,Failed,,,,,if defined BOOT_SEQUENCE_SET,script/VBS/Disable VBS.bat,110
+boot (bcdedit),/f,,delete,delete,aplicar,Failed,,,,,if defined BOOT_ENTRY_CREATED,script/VBS/Disable VBS.bat,111
+registro,HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard,EnableVirtualizationBasedSecurity,1,definir,aplicar,DriveFound,,,,,,script/VBS/Enable VBS.bat,52
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard,EnableVirtualizationBasedSecurity,1,definir,aplicar,DriveFound,,,,,,script/VBS/Enable VBS.bat,54
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Lsa,LsaCfgFlags,1,definir,aplicar,DriveFound,,,,,,script/VBS/Enable VBS.bat,56
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard,LsaCfgFlags,1,definir,aplicar,DriveFound,,,,,,script/VBS/Enable VBS.bat,58
+programa do Windows,D: /s,,mountvol,mountvol,aplicar,DriveFound,,,,,,script/VBS/Enable VBS.bat,62
+boot (bcdedit),/f,,delete,delete,aplicar,DriveFound,,,,,,script/VBS/Enable VBS.bat,71
+boot (bcdedit),/d,,create,create,aplicar,DriveFound,,,,,,script/VBS/Enable VBS.bat,72
+boot (bcdedit),path,,\EFI\Microsoft\Boot\SecConfig.efi,definir,aplicar,DriveFound,,,,,,script/VBS/Enable VBS.bat,75
+boot (bcdedit),device,,partition=D:,definir,aplicar,DriveFound,,,,,,script/VBS/Enable VBS.bat,77
+boot (bcdedit),loadoptions,,"ENABLE-LSA-ISO,ENABLE-VBS",definir,aplicar,DriveFound,,,,,,script/VBS/Enable VBS.bat,79
+boot (bcdedit),vsmlaunchtype,,Auto,definir,aplicar,DriveFound,,,,,,script/VBS/Enable VBS.bat,81
+boot (bcdedit),bootsequence,,{0cb3b571-2f2e-4343-a879-d86a476d7215},definir,aplicar,DriveFound,,,,,,script/VBS/Enable VBS.bat,83
+programa do Windows,D: /d,,mountvol,mountvol,aplicar,DriveFound,,,,,,script/VBS/Enable VBS.bat,88
+programa do Windows,D: /d,,mountvol,mountvol,aplicar,Failed,,,,,if defined EFI_MOUNTED,script/VBS/Enable VBS.bat,103
+boot (bcdedit),bootsequence,,deletevalue,deletevalue,aplicar,Failed,,,,,if defined BOOT_SEQUENCE_SET,script/VBS/Enable VBS.bat,104
+boot (bcdedit),/f,,delete,delete,aplicar,Failed,,,,,if defined BOOT_ENTRY_CREATED,script/VBS/Enable VBS.bat,105
+execução de programa,"%SystemRoot%\System32\cmd.exe /d /c ""%PASTA_DO_SCRIPT%\⟨if ($Action -eq 'Enable') { 'Enable VBS.bat' } else { 'Disable VBS.bat' }⟩""",,cmd,cmd,aplicar,,,,,,,script/VBS/Run-VBSAction.ps1,23
+tarefa,DefenderRemoverVerify,,excluir,excluir,aplicar,,,,,,if 0 EQU 0 > if 0 EQU 0,script/verify.bat,101
+tarefa,DefenderRemoverVerify,,excluir,excluir,aplicar,,,,,,if 0 EQU 0 > senão de if 0 EQU 0,script/verify.bat,104
+tarefa,DefenderRemoverVerify,,excluir,excluir,aplicar,,,,,,senão de if 0 EQU 0,script/verify.bat,108

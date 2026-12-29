@@ -1,0 +1,986 @@
+﻿tipo,chave ou item,valor,dado,ação,sentido,nome no projeto,grupo ou função,padrão do projeto,Windows,original declarado,condição,arquivo,linha
+sistema (PowerShell),"{""executionpolicy"": ""Unrestricted""}",,set-executionpolicy,set-executionpolicy,aplicar,,,,,,,AncelsPerformanceBatch.bat,10
+registro,HKCU\Console,VirtualTerminalLevel,1,definir,aplicar,,,,,,,AncelsPerformanceBatch.bat,16
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore,SystemRestorePointCreationFrequency,0,definir,aplicar,RestorePoint,,,,,,AncelsPerformanceBatch.bat,36
+sistema (PowerShell),"{""description"": ""Ancels Performance Batch"", ""restorepointtype"": ""MODIFY_SETTINGS""}",,checkpoint-computer,checkpoint-computer,aplicar,RestorePoint,,,,,,AncelsPerformanceBatch.bat,37
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System,EnableLUA,0,definir,aplicar,Continue,,,,,,AncelsPerformanceBatch.bat,43
+arquivo,%temp%\getadmin.vbs,,apagar,apagar,aplicar,UACPrompt,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,64
+boot (bcdedit),useplatformclock,,No,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,138
+boot (bcdedit),useplatformtick,,No,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,139
+boot (bcdedit),disabledynamictick,,Yes,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,140
+boot (bcdedit),tscsyncpolicy,,Enhanced,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,141
+boot (bcdedit),firstmegabytepolicy,,UseAll,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,142
+boot (bcdedit),avoidlowmemory,,0x8000000,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,143
+boot (bcdedit),nolowmem,,Yes,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,144
+boot (bcdedit),allowedinmemorysettings,,0x0,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,145
+boot (bcdedit),isolatedcontext,,No,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,146
+boot (bcdedit),vsmlaunchtype,,Off,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,147
+boot (bcdedit),vm,,No,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,148
+boot (bcdedit),x2apicpolicy,,Enable,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,149
+boot (bcdedit),configaccesspolicy,,Default,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,150
+boot (bcdedit),msi,,Default,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,151
+boot (bcdedit),usephysicaldestination,,No,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,152
+boot (bcdedit),usefirmwarepcisettings,,No,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,153
+boot (bcdedit),disableelamdrivers,,Yes,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,154
+boot (bcdedit),pae,,ForceEnable,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,155
+boot (bcdedit),nx,,optout,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,156
+boot (bcdedit),highestmode,,Yes,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,157
+boot (bcdedit),forcefipscrypto,,No,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,158
+boot (bcdedit),noumex,,Yes,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,159
+boot (bcdedit),uselegacyapicmode,,No,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,160
+boot (bcdedit),ems,,No,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,161
+boot (bcdedit),extendedinput,,Yes,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,162
+boot (bcdedit),debug,,No,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,163
+boot (bcdedit),hypervisorlaunchtype,,Off,definir,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,164
+permissão de arquivo,/f C:\Windows\System32\mcupdate_GenuineIntel.dll /r /d y,,takeown,takeown,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,169
+permissão de arquivo,/f C:\Windows\System32\mcupdate_AuthenticAMD.dll /r /d y,,takeown,takeown,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,170
+arquivo,C:\Windows\System32\mcupdate_GenuineIntel.dll,,/s /f /q,apagar,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,171
+arquivo,C:\Windows\System32\mcupdate_AuthenticAMD.dll,,/s /f /q,apagar,aplicar,Windows10,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,172
+boot (bcdedit),useplatformclock,,No,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,180
+boot (bcdedit),useplatformtick,,No,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,181
+boot (bcdedit),disabledynamictick,,Yes,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,182
+sistema (PowerShell),"{""disable"": true, ""system"": true}",,set-processmitigation,set-processmitigation,aplicar,Windows11,,,,,,AncelsPerformanceBatch.bat,187
+aviso da análise,Unexpected token ')' in expression or statement.,,erro de sintaxe,erro de sintaxe,aplicar,Windows11,,,,,,AncelsPerformanceBatch.bat,187
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\*,,⟨remover chave⟩,remover chave,aplicar,Windows11,,,,,,AncelsPerformanceBatch.bat,189
+registro,HKLM\Software\Policies\Microsoft\FVE,DisableExternalDMAUnderLock,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,191
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard,EnableVirtualizationBasedSecurity,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,192
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard,HVCIMATRequired,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,193
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel,DisableExceptionChainValidation,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,194
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel,KernelSEHOPEnabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,195
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management,EnableCfg,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,196
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager,ProtectionMode,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,197
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management,FeatureSettings,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,198
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management,FeatureSettingsOverride,3,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,199
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management,FeatureSettingsOverrideMask,3,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,200
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel,MitigationOptions,222222222222222222222222222222222222222222222222,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,203
+armazenamento (fsutil),behavior set memoryusage 2,,executar,executar,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,208
+armazenamento (fsutil),behavior set mftzone 4,,executar,executar,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,209
+armazenamento (fsutil),behavior set disablelastaccess 1,,executar,executar,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,210
+armazenamento (fsutil),behavior set disabledeletenotify 0,,executar,executar,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,211
+armazenamento (fsutil),behavior set encryptpagingfile 0,,executar,executar,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,212
+memória (MMAgent),memorycompression,,desativar,desativar,aplicar,Windows11,,,,,,AncelsPerformanceBatch.bat,217
+memória (MMAgent),pagecombining,,desativar,desativar,aplicar,Windows11,,,,,,AncelsPerformanceBatch.bat,222
+registro,HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl,Win32PrioritySeparation,38,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,227
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management,LargeSystemCache,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,232
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power,HiberbootEnabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,237
+energia (powercfg),off,,h,h,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,242
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,HibernateEnabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,243
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,SleepReliabilityDetailedDiagnostics,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,244
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power,SleepStudyDisabled,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,249
+registro,HKLM\Software\Policies\Microsoft\Internet Explorer\Main,DEPOff,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,254
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\Maintenance,MaintenanceDisabled,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,259
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management,DisablePagingExecutive,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,264
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers,DpiMapIommuContiguous,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,269
+registro,HKLM\SOFTWARE\Microsoft\FTH,Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,274
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management,MoveImages,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,279
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager,CoalescingTimerInterval,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,284
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power,CoalescingTimerInterval,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,285
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management,CoalescingTimerInterval,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,286
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Kernel,CoalescingTimerInterval,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,287
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Executive,CoalescingTimerInterval,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,288
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power\ModernSleep,CoalescingTimerInterval,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,289
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,CoalescingTimerInterval,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,290
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,PlatformAoAcOverride,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,291
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,EnergyEstimationEnabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,292
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,EventProcessorEnabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,293
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,CsEnabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,294
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling,PowerThrottlingOff,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,295
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers,HwSchMode,2,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,300
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel,DistributeTimers,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,305
+registro,HKCU\Software\Microsoft\GameBar,AllowAutoGameMode,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,310
+registro,HKCU\Software\Microsoft\GameBar,AutoGameModeEnabled,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,311
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR,AppCaptureEnabled,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,316
+registro,HKLM\SOFTWARE\Microsoft\WindowsRuntime\ActivatableClassId\Windows.Gaming.GameBar.PresenceServer.Internal.PresenceWriter,ActivationType,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,317
+registro,HKCU\Control Panel\Desktop,MenuShowDelay,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,322
+serviço,GpuEnergyDrv,,desativado,modo,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,327
+serviço,GpuEnergyDr,,desativado,modo,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,328
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power\EnergyEstimation\TaggedEnergy,DisableTaggedEnergyLogging,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,333
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power\EnergyEstimation\TaggedEnergy,TelemetryMaxApplication,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,334
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power\EnergyEstimation\TaggedEnergy,TelemetryMaxTagPerApplication,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,335
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\System,AllowExperimentation,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,340
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\System\AllowExperimentation,value,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,341
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile,NoLazyMode,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,346
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile,AlwaysOn,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,347
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games,GPU Priority,8,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,348
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games,Priority,6,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,349
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games,Scheduling Category,High,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,350
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games,SFIO Priority,High,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,351
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games,Latency Sensitive,True,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,352
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Reliability,TimeStampInterval,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,357
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Reliability,IoPriority,3,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,358
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\csrss.exe\PerfOptions,CpuPriorityClass,4,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,363
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\csrss.exe\PerfOptions,IoPriority,3,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,364
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile,SystemResponsiveness,10,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,369
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,RemediationRequired,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,374
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SoftLandingEnabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,379
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,RotatingLockScreenOverlayEnabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,384
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CDP,CdpSessionUserAuthzPolicy,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,389
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CDP,NearShareChannelUserAuthzPolicy,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,390
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer,ShowFrequent,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,395
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer,ShowRecent,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,396
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer,TelemetrySalt,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,397
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer,NoRecentDocsHistory,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,398
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy,TailoredExperiencesWithDiagnosticDataEnabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,403
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Search,HistoryViewEnabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,408
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Search,DeviceHistoryEnabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,413
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,BingSearchEnabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,418
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\PushNotifications,ToastEnabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,423
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings,NOC_GLOBAL_SETTING_ALLOW_NOTIFICATION_SOUND,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,424
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings,NOC_GLOBAL_SETTING_ALLOW_CRITICAL_TOASTS_ABOVE_LOCK,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,425
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Notifications\Settings\QuietHours,Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,426
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\windows.immersivecontrolpanel_cw5n1h2txyewy!microsoft.windows.immersivecontrolpanel,Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,427
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.AutoPlay,Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,428
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.LowDisk,Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,429
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.Print.Notification,Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,430
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.SecurityAndMaintenance,Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,431
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.WiFiNetworkManager,Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,432
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\activity,Value,Deny,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,437
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appDiagnostics,Value,Deny,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,438
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appointments,Value,Deny,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,439
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\bluetoothSync,Value,Deny,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,440
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\broadFileSystemAccess,Value,Deny,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,441
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\cellularData,Value,Deny,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,442
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\cellularData\Microsoft.Win32WebViewHost_cw5n1h2txyewy,Value,Allow,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,443
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\chat,Value,Deny,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,444
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\contacts,Value,Deny,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,445
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\documentsLibrary,Value,Deny,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,446
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\email,Value,Deny,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,447
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\gazeInput,Value,Deny,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,448
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location,Value,Deny,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,449
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location\Microsoft.Win32WebViewHost_cw5n1h2txyewy,Value,Prompt,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,450
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone,Value,Allow,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,451
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone\Microsoft.Win32WebViewHost_cw5n1h2txyewy,Value,Prompt,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,452
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\phoneCall,Value,Deny,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,453
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\phoneCallHistory,Value,Deny,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,454
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\picturesLibrary,Value,Deny,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,455
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\radios,Value,Deny,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,456
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userAccountInformation,Value,Deny,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,457
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userAccountInformation\Microsoft.AccountsControl_cw5n1h2txyewy,Value,Prompt,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,458
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userDataTasks,Value,Deny,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,459
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userNotificationListener,Value,Deny,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,460
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\videosLibrary,Value,Deny,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,461
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\webcam,Value,Allow,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,462
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\webcam\Microsoft.Win32WebViewHost_cw5n1h2txyewy,Value,Allow,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,463
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,PreInstalledAppsEnabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,468
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SilentInstalledAppsEnabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,469
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,OemPreInstalledAppsEnabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,470
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,ContentDeliveryAllowed,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,471
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContentEnabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,472
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,PreInstalledAppsEverEnabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,473
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SystemPaneSuggestionsEnabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,478
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338388Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,479
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-314559Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,480
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-280815Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,481
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-314563Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,482
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338393Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,483
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-353694Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,484
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-353696Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,485
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-310093Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,486
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-202914Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,487
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338387Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,488
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338389Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,489
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-353698Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,490
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run,Discord,0300000066af9c7c5a46d901,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,495
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run,Synapse3,030000007dc437b0ea9fd901,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,496
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run,Spotify,0300000070e93d7b5a46d901,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,497
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run,EpicGamesLauncher,03000000f51c70a77a48d901,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,498
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run,RiotClient,03000000a0ea598a88b2d901,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,499
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run,Steam,03000000e7766b83316fd901,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,500
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Accessibility,Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,505
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\AppSync,Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,506
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\BrowserSettings,Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,507
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Credentials,Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,508
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\DesktopTheme,Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,509
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Language,Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,510
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\PackageState,Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,511
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Personalization,Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,512
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\StartLayout,Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,513
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Windows,Enabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,514
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting,Disabled,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,519
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting,DoReport,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,520
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting,LoggingDisabled,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,521
+registro,HKLM\SOFTWARE\Policies\Microsoft\PCHealth\ErrorReporting,DoReport,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,522
+registro,HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting,Disabled,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,523
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\I/O System,PassiveIntRealTimeWorkerPriority,18,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,528
+registro,HKLM\SYSTEM\CurrentControlSet\Control\KernelVelocity,DisableFGBoostDecay,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,529
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\dwm.exe\PerfOptions,CpuPriorityClass,4,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,531
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\dwm.exe\PerfOptions,IoPriority,3,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,532
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\lsass.exe\PerfOptions,CpuPriorityClass,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,533
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\lsass.exe\PerfOptions,IoPriority,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,534
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\lsass.exe\PerfOptions,PagePriority,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,535
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\ntoskrnl.exe\PerfOptions,CpuPriorityClass,4,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,536
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\ntoskrnl.exe\PerfOptions,IoPriority,3,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,537
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\SearchIndexer.exe\PerfOptions,CpuPriorityClass,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,538
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\SearchIndexer.exe\PerfOptions,IoPriority,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,539
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\svchost.exe\PerfOptions,CpuPriorityClass,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,540
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\TrustedInstaller.exe\PerfOptions,CpuPriorityClass,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,541
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\TrustedInstaller.exe\PerfOptions,IoPriority,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,542
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\wuauclt.exe\PerfOptions,CpuPriorityClass,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,543
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\wuauclt.exe\PerfOptions,IoPriority,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,544
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\audiodg.exe\PerfOptions,CpuPriorityClass,2,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,545
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\audiodg.exe\PerfOptions,CpuPriorityClass,2,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,546
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\dwm.exe\PerfOptions,CpuPriorityClass,4,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,547
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\dwm.exe\PerfOptions,IoPriority,3,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,548
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\lsass.exe\PerfOptions,CpuPriorityClass,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,549
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\lsass.exe\PerfOptions,IoPriority,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,550
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\lsass.exe\PerfOptions,PagePriority,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,551
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\ntoskrnl.exe\PerfOptions,CpuPriorityClass,4,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,552
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\ntoskrnl.exe\PerfOptions,IoPriority,3,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,553
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\SearchIndexer.exe\PerfOptions,CpuPriorityClass,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,554
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\SearchIndexer.exe\PerfOptions,IoPriority,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,555
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\svchost.exe\PerfOptions,CpuPriorityClass,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,556
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\TrustedInstaller.exe\PerfOptions,CpuPriorityClass,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,557
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\TrustedInstaller.exe\PerfOptions,IoPriority,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,558
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\wuauclt.exe\PerfOptions,CpuPriorityClass,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,559
+registro,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\wuauclt.exe\PerfOptions,IoPriority,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,560
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Reporting,DisableGenericRePorts,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,565
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet,LocalSettingOverrideSpynetReporting,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,566
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet,SpynetReporting,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,567
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet,SubmitSamplesConsent,2,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,568
+registro,HKLM\Software\Policies\Microsoft\Windows Defender\SmartScreen,ConfigureAppInstallControlEnabled,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,569
+registro,HKLM\Software\Policies\Microsoft\Windows Defender\Threats,Threats_ThreatSeverityDefaultAction,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,570
+registro,HKLM\Software\Policies\Microsoft\Windows Defender\Threats\ThreatSeverityDefaultAction,1,6,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,571
+registro,HKLM\Software\Policies\Microsoft\Windows Defender\Threats\ThreatSeverityDefaultAction,2,6,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,572
+registro,HKLM\Software\Policies\Microsoft\Windows Defender\Threats\ThreatSeverityDefaultAction,4,6,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,573
+registro,HKLM\Software\Policies\Microsoft\Windows Defender\Threats\ThreatSeverityDefaultAction,5,6,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,574
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\UX Configuration,Notification_Suppress,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,575
+serviço,Sense,,desativado,modo,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,576
+serviço,WdNisSvc,,desativado,modo,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,577
+serviço,WinDefend,,desativado,modo,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,578
+serviço,SecurityHealthService,,desativado,modo,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,579
+serviço,wscsvc,,desativado,modo,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,580
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender,DisableAntiSpyware,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,581
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender,DisableRoutinelyTakingAction,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,582
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender,ServiceKeepAlive,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,583
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableBehaviorMonitoring,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,584
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableIOAVProtection,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,585
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableOnAccessProtection,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,586
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection,DisableRealtimeMonitoring,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,587
+registro,HKLM\Software\Policies\Microsoft\Windows Defender\Reporting,DisableEnhancedNotifications,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,588
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Notifications,DisableNotifications,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,589
+registro,HKCU\Software\Policies\Microsoft\Windows\CurrentVersion\PushNotifications,NoToastApplicationNotification,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,590
+registro,HKCU\Software\Policies\Microsoft\Windows\CurrentVersion\PushNotifications,NoToastApplicationNotificationOnLockScreen,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,591
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\MsMpEng.exe\PerfOptions,CpuPriorityClass,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,592
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\MsMpEngCP.exe\PerfOptions,CpuPriorityClass,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,593
+registro,HKLM\SOFTWARE\Policies\Microsoft\MRT,DontReportInfectionInformation,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,594
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,EnableSmartScreen,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,595
+registro,HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\PhishingFilter,EnabledV9,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,596
+registro,HKCU\System\GameConfigStore,GameDVR_DSEBehavior,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,601
+registro,HKCU\System\GameConfigStore,GameDVR_FSEBehaviorMode,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,602
+registro,HKCU\System\GameConfigStore,GameDVR_EFSEFeatureFlags,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,603
+registro,HKCU\System\GameConfigStore,GameDVR_DXGIHonorFSEWindowsCompatible,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,604
+registro,HKCU\System\GameConfigStore,GameDVR_HonorUserFSEBehaviorMode,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,605
+registro,HKLM\SOFTWARE\Microsoft\Windows\Dwm,OverlayTestMode,⟨remover valor⟩,remover valor,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,610
+registro,HKCU\Software\Microsoft\DirectX\UserGpuPreferences,DirectXUserGlobalSettings,VRROptimizeEnable=0;SwapEffectUpgradeEnable=1;,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,615
+registro,HKLM\SYSTEM\CurrentControlSet\Services\DXGKrnl,MonitorLatencyTolerance,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,620
+registro,HKLM\SYSTEM\CurrentControlSet\Services\DXGKrnl,MonitorRefreshLatencyTolerance,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,621
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,ExitLatency,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,622
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,ExitLatencyCheckEnabled,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,623
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,Latency,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,624
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,LatencyToleranceDefault,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,625
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,LatencyToleranceFSVP,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,626
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,LatencyTolerancePerfOverride,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,627
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,LatencyToleranceScreenOffIR,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,628
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,LatencyToleranceVSyncEnabled,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,629
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power,RtlCapabilityCheckLatency,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,630
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,DefaultD3TransitionLatencyActivelyUsed,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,631
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,DefaultD3TransitionLatencyIdleLongTime,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,632
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,DefaultD3TransitionLatencyIdleMonitorOff,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,633
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,DefaultD3TransitionLatencyIdleNoContext,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,634
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,DefaultD3TransitionLatencyIdleShortTime,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,635
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,DefaultD3TransitionLatencyIdleVeryLongTime,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,636
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,DefaultLatencyToleranceIdle0,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,637
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,DefaultLatencyToleranceIdle0MonitorOff,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,638
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,DefaultLatencyToleranceIdle1,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,639
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,DefaultLatencyToleranceIdle1MonitorOff,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,640
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,DefaultLatencyToleranceMemory,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,641
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,DefaultLatencyToleranceNoContext,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,642
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,DefaultLatencyToleranceNoContextMonitorOff,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,643
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,DefaultLatencyToleranceOther,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,644
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,DefaultLatencyToleranceTimerPeriod,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,645
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,DefaultMemoryRefreshLatencyToleranceActivelyUsed,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,646
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,DefaultMemoryRefreshLatencyToleranceMonitorOff,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,647
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,DefaultMemoryRefreshLatencyToleranceNoContext,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,648
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,Latency,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,649
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,MaxIAverageGraphicsLatencyInOneBucket,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,650
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,MiracastPerfTrackGraphicsLatency,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,651
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,MonitorLatencyTolerance,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,652
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,MonitorRefreshLatencyTolerance,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,653
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,TransitionLatency,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,654
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\CPU\HardCap0,CapPercentage,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,659
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\CPU\HardCap0,SchedulingType,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,660
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\CPU\Paused,CapPercentage,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,661
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\CPU\Paused,SchedulingType,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,662
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\CPU\SoftCapFull,CapPercentage,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,663
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\CPU\SoftCapFull,SchedulingType,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,664
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\CPU\SoftCapLow,CapPercentage,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,665
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\CPU\SoftCapLow,SchedulingType,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,666
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Flags\BackgroundDefault,IsLowPriority,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,668
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Flags\Frozen,IsLowPriority,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,669
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Flags\FrozenDNCS,IsLowPriority,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,670
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Flags\FrozenDNK,IsLowPriority,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,671
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Flags\FrozenPPLE,IsLowPriority,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,672
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Flags\Paused,IsLowPriority,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,673
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Flags\PausedDNK,IsLowPriority,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,674
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Flags\Pausing,IsLowPriority,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,675
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Flags\PrelaunchForeground,IsLowPriority,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,676
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Flags\ThrottleGPUInterference,IsLowPriority,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,677
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\Critical,BasePriority,82,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,679
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\Critical,OverTargetPriority,50,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,680
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\CriticalNoUi,BasePriority,82,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,681
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\CriticalNoUi,OverTargetPriority,50,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,682
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\EmptyHostPPLE,BasePriority,82,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,683
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\EmptyHostPPLE,OverTargetPriority,50,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,684
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\High,BasePriority,82,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,685
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\High,OverTargetPriority,50,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,686
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\Low,BasePriority,82,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,687
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\Low,OverTargetPriority,50,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,688
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\Lowest,BasePriority,82,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,689
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\Lowest,OverTargetPriority,50,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,690
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\Medium,BasePriority,82,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,691
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\Medium,OverTargetPriority,50,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,692
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\MediumHigh,BasePriority,82,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,693
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\MediumHigh,OverTargetPriority,50,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,694
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\StartHost,BasePriority,82,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,695
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\StartHost,OverTargetPriority,50,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,696
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\VeryHigh,BasePriority,82,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,697
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\VeryHigh,OverTargetPriority,50,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,698
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\VeryLow,BasePriority,82,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,699
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Importance\VeryLow,OverTargetPriority,50,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,700
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\IO\NoCap,IOBandwidth,0,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,702
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Memory\NoCap,CommitLimit,4294967295,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,703
+registro,HKLM\SYSTEM\ResourcePolicyStore\ResourceSets\Policies\Memory\NoCap,CommitTarget,4294967295,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,704
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\⟨item·de·'echo·⟨item·de·'reg·query·'HKLM\SYSTEM\CurrentControlSet\Enum\⟨item·de·'wmic·path·Win32_VideoController·⟩,DisableDynamicPstate,1,definir,aplicar,Windows11,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,712
+rede: download ou requisição,https://github.com/Orbmu2k/nvidiaProfileInspector/releases/download/2.4.0.19/nvidiaProfileInspector.zip,,curl,curl,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,741
+rede: download ou requisição,https://github.com/ancel1x/Ancels-Performance-Batch/raw/main/bin/ancel_nv_profile.nip,,curl,curl,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,743
+programa de terceiros,C:\NvidiaProfileInspector\ancel_nv_profile.nip,,nvidiaprofileinspector,nvidiaprofileinspector,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,744
+registro,HKLM\SYSTEM\CurrentControlSet\Enum\⟨item·de·'wmic·path·win32_videocontroller·get·PNPDeviceID·|·findstr·/L·'VEN_''⟩\Device Parameters\Interrupt Management\MessageSignaledInterruptProperties,MSISupported,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,750
+registro,HKLM\SYSTEM\CurrentControlSet\Enum\⟨item·de·'wmic·path·win32_videocontroller·get·PNPDeviceID·|·findstr·/L·'VEN_''⟩\Device Parameters\Interrupt Management\Affinity Policy,DevicePriority,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,751
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,D3PCLatency,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,757
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,F1TransitionLatency,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,758
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,LOWLATENCY,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,759
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,Node3DLowLatency,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,760
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,PciLatencyTimerControl,20,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,761
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,RMDeepL1EntryLatencyUsec,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,762
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,RmGspcMaxFtuS,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,763
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,RmGspcMinFtuS,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,764
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,RmGspcPerioduS,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,765
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,RMLpwrEiIdleThresholdUs,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,766
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,RMLpwrGrIdleThresholdUs,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,767
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,RMLpwrGrRgIdleThresholdUs,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,768
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,RMLpwrMsIdleThresholdUs,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,769
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,VRDirectFlipDPCDelayUs,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,770
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,VRDirectFlipTimingMarginUs,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,771
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,VRDirectJITFlipMsHybridFlipDelayUs,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,772
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,vrrCursorMarginUs,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,773
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,vrrDeflickerMarginUs,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,774
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,vrrDeflickerMaxUs,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,775
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,PreferSystemMemoryContiguous,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,780
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,RMHdcpKeyGlobZero,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,785
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,TCCSupported,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,790
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,NvBackend,⟨remover valor⟩,remover valor,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,795
+registro,HKLM\SOFTWARE\NVIDIA Corporation\NvControlPanel2\Client,OptInOrOutPreference,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,796
+registro,HKLM\SOFTWARE\NVIDIA Corporation\Global\FTS,EnableRID66610,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,797
+registro,HKLM\SOFTWARE\NVIDIA Corporation\Global\FTS,EnableRID64640,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,798
+registro,HKLM\SOFTWARE\NVIDIA Corporation\Global\FTS,EnableRID44231,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,799
+tarefa,NvTmRep_CrashReport1_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8},,desativar,desativar,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,800
+tarefa,NvTmRep_CrashReport2_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8},,desativar,desativar,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,801
+tarefa,NvTmRep_CrashReport3_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8},,desativar,desativar,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,802
+tarefa,NvTmRep_CrashReport4_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8},,desativar,desativar,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,803
+tarefa,NvDriverUpdateCheckDaily_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8},,desativar,desativar,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,804
+tarefa,NVIDIA GeForce Experience SelfUpdate_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8},,desativar,desativar,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,805
+tarefa,NvTmMon_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8},,desativar,desativar,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,806
+registro,HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm\Global\NVTweak,DisplayPowerSaving,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,811
+registro,HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm,DisableWriteCombining,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,816
+registro,HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm,RmGpsPsEnablePerCpuCoreDpc,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,821
+registro,HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm\NVAPI,RmGpsPsEnablePerCpuCoreDpc,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,822
+registro,HKLM\SYSTEM\CurrentControlSet\Services\nvlddmkm\Global\NVTweak,RmGpsPsEnablePerCpuCoreDpc,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,823
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers,RmGpsPsEnablePerCpuCoreDpc,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,824
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Power,RmGpsPsEnablePerCpuCoreDpc,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,825
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,Acceleration.Level,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,830
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,DesktopStereoShortcuts,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,835
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,FeatureControl,4,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,836
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,NVDeviceSupportKFilter,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,841
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,RmCacheLoc,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,846
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,RmDisableInst2Sys,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,851
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,RmFbsrPagedDMA,1,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,856
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,RmProfilingAdminOnly,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,861
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,TrackResetEngine,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,866
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,ValidateBlitSubRects,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,871
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers,TdrLevel,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,876
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers,TdrDelay,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,877
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers,TdrDdiDelay,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,878
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers,TdrDebugMode,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,879
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers,TdrLimitCount,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,880
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers,TdrLimitTime,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,881
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers,TdrTestMode,0,definir,aplicar,NVIDIA,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,882
+registro,HKLM\SYSTEM\CurrentControlSet\Enum\⟨item·de·'wmic·path·win32_videocontroller·get·PNPDeviceID·|·findstr·/L·'VEN_''⟩\Device Parameters\Interrupt Management\MessageSignaledInterruptProperties,MSISupported,1,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,894
+registro,HKLM\SYSTEM\CurrentControlSet\Enum\⟨item·de·'wmic·path·win32_videocontroller·get·PNPDeviceID·|·findstr·/L·'VEN_''⟩\Device Parameters\Interrupt Management\Affinity Policy,DevicePriority,0,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,895
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,3D_Refresh_Rate_Override_DEF,0,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,901
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,AllowSnapshot,0,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,906
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,AAF_NA,0,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,911
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,AntiAlias_NA,0,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,912
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,ASTT_NA,0,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,913
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,AllowSubscription,0,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,918
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,AreaAniso_NA,0,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,923
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,AllowRSOverlay,false,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,928
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,Adaptive De-interlacing,1,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,933
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,AllowSkins,false,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,938
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,AutoColorDepthReduction_NA,0,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,943
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,DisableSAMUPowerGating,1,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,948
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,DisableUVDPowerGatingDynamic,1,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,949
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,DisableVCEPowerGating,1,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,950
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,DisablePowerGating,1,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,951
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,DisableDrmdmaPowerGating,1,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,952
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,EnableVceSwClockGating,0,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,957
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,EnableUvdClockGating,0,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,958
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,EnableAspmL0s,0,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,963
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,EnableAspmL1,0,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,964
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,EnableUlps,0,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,969
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,EnableUlps_NA,0,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,970
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,KMD_DeLagEnabled,1,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,975
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,KMD_FRTEnabled,0,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,980
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,DisableDMACopy,1,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,985
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,DisableBlockWrite,0,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,990
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,StutterMode,0,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,995
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,PP_SclkDeepSleepDisable,1,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,1000
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,PP_ThermalAutoThrottlingEnable,0,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,1005
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000\UMD,Main3D_DEF,1,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,1010
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000\UMD,Main3D,3100,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,1011
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000\UMD,FlipQueueSize,3100,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,1016
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000\UMD,ShaderCache,3200,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,1021
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000\UMD,TFQ,3200,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,1026
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000\DAL2_DATA__2_0\DisplayPath_4\EDID_D109_78E9\Option,ProtectionControl,0100000001000000,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,1031
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,PP_GPUPowerDownEnabled,0,definir,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,1036
+serviço,amdlog,,desativado,modo,aplicar,AMD,,,,,senão de if '%errorlevel%' NEQ '0',AncelsPerformanceBatch.bat,1041
+registro,HKLM\SOFTWARE\Intel\GMM,DedicatedSegmentSize,512,definir,aplicar,IGPU,,,,,,AncelsPerformanceBatch.bat,1060
+registro,HKCU\Control Panel\Accessibility\StickyKeys,Flags,506,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1109
+registro,HKCU\Control Panel\Accessibility\Keyboard Response,Flags,122,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1114
+registro,HKCU\Control Panel\Accessibility\ToggleKeys,Flags,58,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1119
+registro,HKLM\SYSTEM\CurrentControlSet\Enum\⟨item·de·'wmic·path·Win32_USBController·get·PNPDeviceID|·findstr·/l·'PCI\VEN_''⟩\Device Parameters\Interrupt Management\MessageSignaledInterruptProperties,MSISupported,1,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1125
+registro,HKLM\SYSTEM\CurrentControlSet\Enum\⟨item·de·'wmic·path·Win32_USBController·get·PNPDeviceID|·findstr·/l·'PCI\VEN_''⟩\Device Parameters\Interrupt Management\Affinity Policy,DevicePriority,0,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1126
+registro,HKLM\SYSTEM\CurrentControlSet\Enum\⟨item·de·'wmic·path·Win32_USBController·get·PNPDeviceID|·findstr·/l·'PCI\VEN_''⟩\Device Parameters,AllowIdleIrpInD3,0,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1131
+registro,HKLM\SYSTEM\CurrentControlSet\Enum\⟨item·de·'wmic·path·Win32_USBController·get·PNPDeviceID|·findstr·/l·'PCI\VEN_''⟩\Device Parameters,D3ColdSupported,0,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1132
+registro,HKLM\SYSTEM\CurrentControlSet\Enum\⟨item·de·'wmic·path·Win32_USBController·get·PNPDeviceID|·findstr·/l·'PCI\VEN_''⟩\Device Parameters,DeviceSelectiveSuspended,0,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1133
+registro,HKLM\SYSTEM\CurrentControlSet\Enum\⟨item·de·'wmic·path·Win32_USBController·get·PNPDeviceID|·findstr·/l·'PCI\VEN_''⟩\Device Parameters,EnableSelectiveSuspend,0,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1134
+registro,HKLM\SYSTEM\CurrentControlSet\Enum\⟨item·de·'wmic·path·Win32_USBController·get·PNPDeviceID|·findstr·/l·'PCI\VEN_''⟩\Device Parameters,EnhancedPowerManagementEnabled,0,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1135
+registro,HKLM\SYSTEM\CurrentControlSet\Enum\⟨item·de·'wmic·path·Win32_USBController·get·PNPDeviceID|·findstr·/l·'PCI\VEN_''⟩\Device Parameters,SelectiveSuspendEnabled,0,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1136
+registro,HKLM\SYSTEM\CurrentControlSet\Enum\⟨item·de·'wmic·path·Win32_USBController·get·PNPDeviceID|·findstr·/l·'PCI\VEN_''⟩\Device Parameters,SelectiveSuspendOn,0,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1137
+registro,HKLM\SYSTEM\CurrentControlSet\Services\usb,DisableSelectiveSuspend,1,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1143
+registro,HKCU\Control Panel\Mouse,MouseSpeed,0,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1148
+registro,HKCU\Control Panel\Mouse,MouseThreshold1,0,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1149
+registro,HKCU\Control Panel\Mouse,MouseThreshold2,0,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1150
+registro,HKCU\Control Panel\Mouse,MouseSensitivity,10,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1155
+registro,HKCU\Control Panel\Keyboard,KeyboardDelay,0,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1160
+registro,HKCU\Control Panel\Keyboard,KeyboardSpeed,31,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1165
+registro,HKLM\SYSTEM\CurrentControlSet\Services\mouclass\Parameters,MouseDataQueueSize,16,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1170
+registro,HKLM\SYSTEM\CurrentControlSet\Services\kbdclass\Parameters,KeyboardDataQueueSize,16,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1175
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Kernel,DebugPollInterval,1000,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1180
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\csrss.exe\PerfOptions,CpuPriorityClass,4,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1185
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\csrss.exe\PerfOptions,IoPriority,3,definir,aplicar,KBMOptimizations,,,,,,AncelsPerformanceBatch.bat,1186
+registro,HKCU\Control Panel\Mouse,SmoothMouseXCurve,00000000000000000000000000000000000000000000000000000000000000000000000000000000,definir,aplicar,DisableMouseSmoothing,,,,,,AncelsPerformanceBatch.bat,1210
+registro,HKCU\Control Panel\Mouse,SmoothMouseYCurve,00000000000000000000000000000000000000000000000000000000000000000000000000000000,definir,aplicar,DisableMouseSmoothing,,,,,,AncelsPerformanceBatch.bat,1211
+tarefa,Microsoft\Windows\Customer Experience Improvement Program\Consolidator,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1259
+tarefa,Microsoft\Windows\Customer Experience Improvement Program\Consolidator,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1260
+tarefa,Microsoft\Windows\Customer Experience Improvement Program\BthSQM,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1261
+tarefa,Microsoft\Windows\Customer Experience Improvement Program\BthSQM,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1262
+tarefa,Microsoft\Windows\Customer Experience Improvement Program\KernelCeipTask,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1263
+tarefa,Microsoft\Windows\Customer Experience Improvement Program\KernelCeipTask,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1264
+tarefa,Microsoft\Windows\Customer Experience Improvement Program\UsbCeip,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1265
+tarefa,Microsoft\Windows\Customer Experience Improvement Program\UsbCeip,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1266
+tarefa,Microsoft\Windows\Customer Experience Improvement Program\Uploader,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1267
+tarefa,Microsoft\Windows\Customer Experience Improvement Program\Uploader,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1268
+tarefa,Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1269
+tarefa,Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1270
+tarefa,Microsoft\Windows\Application Experience\ProgramDataUpdater,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1271
+tarefa,Microsoft\Windows\Application Experience\ProgramDataUpdater,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1272
+tarefa,Microsoft\Windows\Application Experience\StartupAppTask,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1273
+tarefa,Microsoft\Windows\Application Experience\StartupAppTask,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1274
+tarefa,Microsoft\Windows\DiskDiagnostic\Microsoft-Windows-DiskDiagnosticDataCollector,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1275
+tarefa,Microsoft\Windows\DiskDiagnostic\Microsoft-Windows-DiskDiagnosticDataCollector,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1276
+tarefa,Microsoft\Windows\DiskDiagnostic\Microsoft-Windows-DiskDiagnosticResolver,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1277
+tarefa,Microsoft\Windows\DiskDiagnostic\Microsoft-Windows-DiskDiagnosticResolver,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1278
+tarefa,Microsoft\Windows\Power Efficiency Diagnostics\AnalyzeSystem,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1279
+tarefa,Microsoft\Windows\Power Efficiency Diagnostics\AnalyzeSystem,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1280
+tarefa,Microsoft\Windows\Shell\FamilySafetyMonitor,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1281
+tarefa,Microsoft\Windows\Shell\FamilySafetyMonitor,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1282
+tarefa,Microsoft\Windows\Shell\FamilySafetyRefresh,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1283
+tarefa,Microsoft\Windows\Shell\FamilySafetyRefresh,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1284
+tarefa,Microsoft\Windows\Shell\FamilySafetyUpload,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1285
+tarefa,Microsoft\Windows\Shell\FamilySafetyUpload,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1286
+tarefa,Microsoft\Windows\Autochk\Proxy,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1287
+tarefa,Microsoft\Windows\Autochk\Proxy,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1288
+tarefa,Microsoft\Windows\Maintenance\WinSAT,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1289
+tarefa,Microsoft\Windows\Maintenance\WinSAT,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1290
+tarefa,Microsoft\Windows\Application Experience\AitAgent,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1291
+tarefa,Microsoft\Windows\Application Experience\AitAgent,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1292
+tarefa,Microsoft\Windows\Windows Error Reporting\QueueReporting,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1293
+tarefa,Microsoft\Windows\Windows Error Reporting\QueueReporting,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1294
+tarefa,Microsoft\Windows\CloudExperienceHost\CreateObjectTask,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1295
+tarefa,Microsoft\Windows\CloudExperienceHost\CreateObjectTask,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1296
+tarefa,Microsoft\Windows\DiskFootprint\Diagnostics,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1297
+tarefa,Microsoft\Windows\DiskFootprint\Diagnostics,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1298
+tarefa,Microsoft\Windows\FileHistory\File History (maintenance mode),,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1299
+tarefa,Microsoft\Windows\FileHistory\File History (maintenance mode),,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1300
+tarefa,Microsoft\Windows\PI\Sqm-Tasks,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1301
+tarefa,Microsoft\Windows\PI\Sqm-Tasks,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1302
+tarefa,Microsoft\Windows\NetTrace\GatherNetworkInfo,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1303
+tarefa,Microsoft\Windows\NetTrace\GatherNetworkInfo,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1304
+tarefa,Microsoft\Windows\AppID\SmartScreenSpecific,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1305
+tarefa,Microsoft\Windows\AppID\SmartScreenSpecific,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1306
+tarefa,Microsoft\Office\OfficeTelemetryAgentFallBack2016,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1307
+tarefa,Microsoft\Office\OfficeTelemetryAgentFallBack2016,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1308
+tarefa,Microsoft\Office\OfficeTelemetryAgentLogOn2016,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1309
+tarefa,Microsoft\Office\OfficeTelemetryAgentLogOn2016,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1310
+tarefa,Microsoft\Office\OfficeTelemetryAgentLogOn,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1311
+tarefa,Microsoft\Office\OfficeTelemetryAgentLogOn,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1312
+tarefa,Microsoftd\Office\OfficeTelemetryAgentFallBack,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1313
+tarefa,Microsoftd\Office\OfficeTelemetryAgentFallBack,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1314
+tarefa,Microsoft\Office\Office 15 Subscription Heartbeat,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1315
+tarefa,Microsoft\Office\Office 15 Subscription Heartbeat,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1316
+tarefa,Microsoft\Windows\Time Synchronization\ForceSynchronizeTime,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1317
+tarefa,Microsoft\Windows\Time Synchronization\ForceSynchronizeTime,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1318
+tarefa,Microsoft\Windows\Time Synchronization\SynchronizeTime,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1319
+tarefa,Microsoft\Windows\Time Synchronization\SynchronizeTime,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1320
+tarefa,Microsoft\Windows\WindowsUpdate\Automatic App Update,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1321
+tarefa,Microsoft\Windows\WindowsUpdate\Automatic App Update,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1322
+tarefa,Microsoft\Windows\Device Information\Device,,encerrar,encerrar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1323
+tarefa,Microsoft\Windows\Device Information\Device,,desativar,desativar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1324
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Device Metadata,PreventDeviceMetadataFromNetwork,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1329
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection,AllowTelemetry,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1330
+registro,HKCU\Software\Microsoft\InputPersonalization,RestrictImplicitInkCollection,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1331
+registro,HKCU\Software\Microsoft\InputPersonalization,RestrictImplicitTextCollection,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1332
+registro,HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Sensor\Permissions\{BFA794E4-F964-4FDB-90F6-51056BFE4B44},SensorPermissionState,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1333
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Sensor\Overrides\{BFA794E4-F964-4FDB-90F6-51056BFE4B44},SensorPermissionState,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1334
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\WUDF,LogEnable,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1335
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\WUDF,LogLevel,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1336
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,AllowTelemetry,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1337
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,DoNotShowFeedbackNotifications,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1338
+registro,HKLM\Software\Policies\Microsoft\Windows\DataCollection,AllowCommercialDataPipeline,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1339
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,AllowDeviceNameInTelemetry,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1340
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,LimitEnhancedDiagnosticDataWindowsAnalytics,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1341
+registro,HKLM\Software\Policies\Microsoft\Windows\DataCollection,MicrosoftEdgeDataOptIn,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1342
+registro,HKCU\Software\Microsoft\Siuf\Rules,NumberOfSIUFInPeriod,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1343
+registro,HKCU\Software\Microsoft\Siuf\Rules,PeriodInNanoSeconds,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1344
+registro,HKCU\SOFTWARE\Policies\Microsoft\Assistance\Client\1.0,NoExplicitFeedback,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1345
+registro,HKLM\SOFTWARE\Policies\Microsoft\Assistance\Client\1.0,NoActiveHelp,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1346
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat,DisableInventory,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1347
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat,AITEnable,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1348
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat,DisableUAR,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1349
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\TabletPC,PreventHandwritingDataSharing,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1350
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\TabletPC,DoSvc,3,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1351
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors,DisableLocation,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1352
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors,DisableLocationScripting,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1353
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors,DisableSensors,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1354
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors,DisableWindowsLocationProvider,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1355
+registro,HKLM\SOFTWARE\Policies\Microsoft\DeviceHealthAttestationService,DisableSendGenericDriverNotFoundToWER,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1356
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceInstall\Settings,DisableSendGenericDriverNotFoundToWER,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1357
+registro,HKLM\SYSTEM\DriverDatabase\Policies\Settings,DisableSendGenericDriverNotFoundToWER,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1358
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,PublishUserActivities,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1359
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,EnableActivityFeed,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1360
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,UploadUserActivities,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1361
+registro,HKLM\SOFTWARE\Policies\Microsoft\SQMClient\Windows,CEIPEnable,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1362
+registro,HKLM\SOFTWARE\Microsoft\SQMClient\Reliability,CEIPEnable,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1363
+registro,HKLM\SOFTWARE\Microsoft\SQMClient\Reliability,SqmLoggerRunning,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1364
+registro,HKLM\SOFTWARE\Microsoft\SQMClient\Windows,CEIPEnable,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1365
+registro,HKLM\SOFTWARE\Microsoft\SQMClient\Windows,DisableOptinExperience,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1366
+registro,HKLM\SOFTWARE\Microsoft\SQMClient\Windows,SqmLoggerRunning,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1367
+registro,HKLM\SOFTWARE\Microsoft\SQMClient\IE,SqmLoggerRunning,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1368
+registro,HKLM\Software\Policies\Microsoft\Windows\HandwritingErrorReports,PreventHandwritingErrorReports,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1369
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\FileHistory,Disabled,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1370
+registro,HKCU\SOFTWARE\Microsoft\MediaPlayer\Preferences,UsageTracking,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1371
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer,NoUseStoreOpenWith,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1372
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableSoftLanding,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1373
+registro,HKLM\SOFTWARE\Policies\Microsoft\Peernet,Disabled,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1374
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config,DODownloadMode,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1375
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\WiFi\AllowWiFiHotSpotReporting,value,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1376
+registro,HKCU\Software\Microsoft\InputPersonalization\TrainedDataStore,HarvestContacts,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1377
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AdvertisingInfo,Enabled,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1378
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AdvertisingInfo,DisabledByGroupPolicy,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1379
+registro,HKLM\SOFTWARE\Policies\Microsoft\MRT,DontOfferThroughWUAU,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1380
+registro,HKLM\SOFTWARE\Policies\Microsoft\Biometrics,Enabled,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1381
+serviço,dmwappushservice,,desativado,modo,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1382
+registro,HKLM\SYSTEM\DriverDatabase\Policies\Settings,DisableSendGenericDriverNotFoundToWER,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1383
+registro,HKCU\Control Panel\International\User Profile,HttpAcceptLanguageOptOut,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1384
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\AppModel,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1389
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\Cellcore,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1390
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\Circular Kernel Context Logger,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1391
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\CloudExperienceHostOobe,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1392
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\DataMarket,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1393
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\DefenderApiLogger,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1394
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\DefenderAuditLogger,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1395
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\DiagLog,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1396
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\HolographicDevice,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1397
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\iclsClient,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1398
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\iclsProxy,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1399
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\LwtNetLog,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1400
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\Mellanox-Kernel,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1401
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\Microsoft-Windows-AssignedAccess-Trace,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1402
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\Microsoft-Windows-Setup,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1403
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\NBSMBLOGGER,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1404
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\PEAuthLog,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1405
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\RdrLog,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1406
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\ReadyBoot,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1407
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\SetupPlatform,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1408
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\SetupPlatformTel,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1409
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\SocketHeciServer,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1410
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\SpoolerLogger,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1411
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\SQMLogger,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1412
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\TCPIPLOGGER,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1413
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\TileStore,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1414
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\Tpm,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1415
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\TPMProvisioningService,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1416
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\UBPM,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1417
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\WdiContextLog,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1418
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\WFP-IPsec Trace,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1419
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\WiFiDriverIHVSession,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1420
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\WiFiDriverIHVSessionRepro,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1421
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\WiFiSession,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1422
+registro,HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\WinPhoneCritical,Start,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1423
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\WUDF,LogEnable,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1424
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\WUDF,LogLevel,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1425
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableThirdPartySuggestions,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1426
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableWindowsConsumerFeatures,1,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1427
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Lsa\Credssp,DebugLogLevel,0,definir,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1428
+serviço,DiagTrack,,parar,parar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1433
+serviço,DiagTrack,,desativado,modo,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1434
+serviço,dmwappushservice,,parar,parar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1435
+serviço,dmwappushservice,,desativado,modo,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1436
+serviço,diagnosticshub.standardcollector.service,,parar,parar,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1437
+serviço,diagnosticshub.standardcollector.service,,desativado,modo,aplicar,DisableTelemetry,,,,,,AncelsPerformanceBatch.bat,1438
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore,SystemRestorePointCreationFrequency,0,definir,aplicar,RP2,,,,,,AncelsPerformanceBatch.bat,1506
+sistema (PowerShell),"{""description"": ""Ancels Performance Batch"", ""restorepointtype"": ""MODIFY_SETTINGS""}",,checkpoint-computer,checkpoint-computer,aplicar,RP2,,,,,,AncelsPerformanceBatch.bat,1507
+programa do Windows,/release,,ipconfig,ipconfig,aplicar,NetworkTweaks,,,,,,AncelsPerformanceBatch.bat,1514
+programa do Windows,/renew,,ipconfig,ipconfig,aplicar,NetworkTweaks,,,,,,AncelsPerformanceBatch.bat,1515
+programa do Windows,/flushdns,,ipconfig,ipconfig,aplicar,NetworkTweaks,,,,,,AncelsPerformanceBatch.bat,1516
+rede (netsh),int ip reset,,executar,executar,aplicar,NetworkTweaks,,,,,,AncelsPerformanceBatch.bat,1517
+rede (netsh),int ipv4 reset,,executar,executar,aplicar,NetworkTweaks,,,,,,AncelsPerformanceBatch.bat,1518
+rede (netsh),int ipv6 reset,,executar,executar,aplicar,NetworkTweaks,,,,,,AncelsPerformanceBatch.bat,1519
+rede (netsh),int tcp reset,,executar,executar,aplicar,NetworkTweaks,,,,,,AncelsPerformanceBatch.bat,1520
+rede (netsh),winsock reset,,executar,executar,aplicar,NetworkTweaks,,,,,,AncelsPerformanceBatch.bat,1521
+rede (netsh),advfirewall reset,,executar,executar,aplicar,NetworkTweaks,,,,,,AncelsPerformanceBatch.bat,1522
+rede (netsh),branchcache reset,,executar,executar,aplicar,NetworkTweaks,,,,,,AncelsPerformanceBatch.bat,1523
+rede (netsh),http flush logbuffer,,executar,executar,aplicar,NetworkTweaks,,,,,,AncelsPerformanceBatch.bat,1524
+rede (netsh),int tcp set supplemental Internet congestionprovider=ctcp,,executar,executar,aplicar,Windows10Network,,,,,,AncelsPerformanceBatch.bat,1546
+rede (netsh),int tcp set supplemental Template=Compat CongestionProvider=bbr2,,executar,executar,aplicar,Windows11Network,,,,,,AncelsPerformanceBatch.bat,1554
+rede (netsh),int tcp set supplemental template=internet congestionprovider=bbr2,,executar,executar,aplicar,Windows11Network,,,,,,AncelsPerformanceBatch.bat,1555
+rede (netsh),int tcp set supplemental template=datacenter congestionprovider=bbr2,,executar,executar,aplicar,Windows11Network,,,,,,AncelsPerformanceBatch.bat,1556
+rede (netsh),int tcp set supplemental Template=InternetCustom CongestionProvider=bbr2,,executar,executar,aplicar,Windows11Network,,,,,,AncelsPerformanceBatch.bat,1557
+rede (netsh),int tcp set supplemental Template=DatacenterCustom CongestionProvider=bbr2,,executar,executar,aplicar,Windows11Network,,,,,,AncelsPerformanceBatch.bat,1558
+registro,HKLM\SYSTEM\SYSTEM\CurrentControlSet\Enum\⟨item·de·'wmic·path·win32_NetworkAdapter·get·PNPDeviceID·|·find·'PCI\VEN_''⟩\Device Parameters\Interrupt Management\MessageSignaledInterruptProperties,MSISupported,1,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1567
+registro,HKLM\SYSTEM\SYSTEM\CurrentControlSet\Enum\⟨item·de·'wmic·path·win32_NetworkAdapter·get·PNPDeviceID·|·find·'PCI\VEN_''⟩\Device Parameters\Interrupt Management\Affinity Policy,DevicePriority,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1568
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile,NetworkThrottlingIndex,4294967295,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1574
+rede (netsh),int tcp set global autotuninglevel=disabled,,executar,executar,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1579
+rede (netsh),int tcp set global ecncapability=disabled,,executar,executar,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1584
+rede (netsh),int tcp set global dca=enabled,,executar,executar,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1589
+rede (netsh),int tcp set global netdma=enabled,,executar,executar,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1594
+rede (netsh),int tcp set global rsc=disabled,,executar,executar,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1599
+rede (netsh),int tcp set global rss=enabled,,executar,executar,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1604
+registro,HKLM\SYSTEM\CurrentControlSet\Services\NDIS\Parameters,RssBaseCpu,1,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1605
+rede (netsh),int tcp set global timestamps=disabled,,executar,executar,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1610
+rede (netsh),int tcp set global initialRto=2000,,executar,executar,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1615
+rede (netsh),interface ipv4 set subinterface “Ethernet” mtu=1500 store=persistent,,executar,executar,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1620
+rede (netsh),int tcp set global nonsackrttresiliency=disabled,,executar,executar,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1625
+rede (netsh),int tcp set global MaxSynRetransmissions=2,,executar,executar,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1630
+rede (netsh),int tcp set security mpp=disabled,,executar,executar,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1635
+rede (netsh),int tcp set security profiles=disabled,,executar,executar,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1640
+rede (netsh),int tcp set heuristics disabled,,executar,executar,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1645
+rede (netsh),int ip set global neighborcachelimit=4096,,executar,executar,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1650
+rede (netsh),int tcp set supplemental Internet congestionprovider=ctcp,,executar,executar,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1655
+rede (netsh),int ip set global taskoffload=disabled,,executar,executar,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1660
+rede (netsh),int ipv6 set state disabled,,executar,executar,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1665
+rede (netsh),int isatap set state disabled,,executar,executar,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1670
+rede (netsh),int teredo set state disabled,,executar,executar,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1675
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters,DefaultTTL,64,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1680
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters,Tcp1323Opts,1,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1685
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters,TcpMaxDupAcks,2,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1690
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters,SackOpts,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1695
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters,MaxUserPort,65534,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1700
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters,TcpTimedWaitDelay,30,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1705
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\ServiceProvider,LocalPriority,4,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1710
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\ServiceProvider,HostsPriority,5,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1711
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\ServiceProvider,DnsPriority,6,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1712
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\ServiceProvider,NetbtPriority,7,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1713
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Winsock,MinSockAddrLength,16,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1718
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Winsock,MaxSockAddrLength,16,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1719
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces,TcpAckFrequency,1,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1724
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces,TCPNoDelay,1,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1725
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces,TcpDelAckTicks,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1726
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config,DODownloadMode,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1731
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config,DownloadMode,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1732
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Settings,DownloadMode,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1733
+registro,HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters,autodisconnect,4294967295,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1738
+registro,HKLM\SYSTEM\CurrentControlSet\services\LanmanServer\Parameters,Size,3,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1743
+registro,HKLM\SYSTEM\CurrentControlSet\services\LanmanServer\Parameters,EnableOplocks,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1748
+registro,HKLM\SYSTEM\CurrentControlSet\services\LanmanServer\Parameters,IRPStackSize,20,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1753
+registro,HKLM\SYSTEM\CurrentControlSet\services\LanmanServer\Parameters,SharingViolationDelay,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1758
+registro,HKLM\SYSTEM\CurrentControlSet\services\LanmanServer\Parameters,SharingViolationRetries,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1759
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,AutoPowerSaveModeEnabled,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1767
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,AutoDisableGigabit,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1768
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,AdvancedEEE,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1769
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,DisableDelayedPowerUp,2,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1770
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,*EEE,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1771
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,EEE,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1772
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,EnablePME,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1773
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,EEELinkAdvertisement,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1774
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,EnableGreenEthernet,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1775
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,EnableSavePowerNow,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1776
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,EnablePowerManagement,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1777
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,EnableDynamicPowerGating,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1778
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,EnableConnectedPowerGating,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1779
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,EnableWakeOnLan,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1780
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,GigaLite,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1781
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,NicAutoPowerSaver,2,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1782
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,PowerDownPll,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1783
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,PowerSavingMode,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1784
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,ReduceSpeedOnPowerDown,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1785
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,SmartPowerDownEnable,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1786
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,S5NicKeepOverrideMacAddrV2,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1787
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,S5WakeOnLan,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1788
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,ULPMode,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1789
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,WakeOnDisconnect,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1790
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,*WakeOnMagicPacket,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1791
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,*WakeOnPattern,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1792
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,WakeOnLink,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1793
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,WolShutdownLinkSpeed,2,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1794
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,JumboPacket,1514,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1799
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,ReceiveBuffers,1024,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1804
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,TransmitBuffers,4096,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1805
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,IPChecksumOffloadIPv4,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1810
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,LsoV1IPv4,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1811
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,LsoV2IPv4,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1812
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,LsoV2IPv6,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1813
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,PMARPOffload,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1814
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,PMNSOffload,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1815
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,TCPChecksumOffloadIPv4,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1816
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,TCPChecksumOffloadIPv6,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1817
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,UDPChecksumOffloadIPv6,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1818
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,UDPChecksumOffloadIPv4,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1819
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,RSS,1,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1824
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,*NumRssQueues,2,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1825
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,RSSProfile,3,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1826
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,*FlowControl,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1831
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,FlowControlCap,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1832
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,TxIntDelay,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1837
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,TxAbsIntDelay,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1838
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,RxIntDelay,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1839
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,RxAbsIntDelay,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1840
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,FatChannelIntolerant,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1845
+registro,⟨item·de·'Reg·query·'HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'·/v·'⟩,*InterruptModeration,0,definir,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1850
+rede (PowerShell),weakhostreceive=Enabled; weakhostsend=Enabled,,Get-NetAdapter -IncludeHidden,set-netipinterface,aplicar,NetworkContinued,,,,,,AncelsPerformanceBatch.bat,1856
+aplicativo,*3DBuilder*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1947
+aplicativo,*bing*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1948
+aplicativo,*bingfinance*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1949
+aplicativo,*bingsports*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1950
+aplicativo,*BingWeather*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1951
+aplicativo,*CommsPhone*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1952
+aplicativo,*Drawboard,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1953
+aplicativo,*Facebook*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1954
+aplicativo,*Getstarted*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1955
+aplicativo,*Microsoft.Messaging*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1956
+aplicativo,*MicrosoftOfficeHub*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1957
+aplicativo,*Office.OneNote*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1958
+aplicativo,*OneNote*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1959
+aplicativo,*People*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1960
+aplicativo,*SkypeApp*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1961
+aplicativo,*solit*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1962
+aplicativo,*Sway*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1963
+aplicativo,*Twitter*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1964
+aplicativo,*WindowsAlarms*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1965
+aplicativo,*WindowsPhone*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1966
+aplicativo,*WindowsMaps*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1967
+aplicativo,*WindowsFeedbackHub*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1968
+aplicativo,*WindowsSoundRecorder*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1969
+aplicativo,*windowscommunicationsapps*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1970
+aplicativo,*zune*,,todos os usuários,remover,aplicar,PowerShellPackages,,,,,,AncelsPerformanceBatch.bat,1971
+serviço,TapiSrv,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,1979
+serviço,FontCache3.0.0.0,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,1980
+serviço,WpcMonSvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,1981
+serviço,SEMgrSvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,1982
+serviço,PNRPsvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,1983
+serviço,LanmanWorkstation,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,1984
+serviço,WEPHOSTSVC,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,1985
+serviço,p2psvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,1986
+serviço,p2pimsvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,1987
+serviço,PhoneSvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,1988
+serviço,wuauserv,,manual,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,1989
+serviço,Wecsvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,1990
+serviço,SensorDataService,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,1991
+serviço,SensrSvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,1992
+serviço,perceptionsimulation,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,1993
+serviço,StiSvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,1994
+serviço,OneSyncSvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,1995
+serviço,WMPNetworkSvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,1996
+serviço,autotimesvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,1997
+serviço,edgeupdatem,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,1998
+serviço,MicrosoftEdgeElevationService,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,1999
+serviço,ALG,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2000
+serviço,QWAVE,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2001
+serviço,IpxlatCfgSvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2002
+serviço,icssvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2003
+serviço,DusmSvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2004
+serviço,MapsBroker,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2005
+serviço,edgeupdate,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2006
+serviço,SensorService,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2007
+serviço,shpamsvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2008
+serviço,svsvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2009
+serviço,SysMain,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2010
+serviço,MSiSCSI,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2011
+serviço,Netlogon,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2012
+serviço,CscService,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2013
+serviço,ssh-agent,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2014
+serviço,AppReadiness,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2015
+serviço,tzautoupdate,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2016
+serviço,NfsClnt,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2017
+serviço,wisvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2018
+serviço,defragsvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2019
+serviço,SharedRealitySvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2020
+serviço,RetailDemo,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2021
+serviço,lltdsvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2022
+serviço,TrkWks,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2023
+serviço,CryptSvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2024
+serviço,DiagTrack,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2025
+serviço,diagsvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2026
+serviço,DPS,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2027
+serviço,WdiServiceHost,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2028
+serviço,WdiSystemHost,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2029
+serviço,dmwappushsvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2030
+serviço,TroubleshootingSvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2031
+serviço,DsSvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2032
+serviço,FrameServer,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2033
+serviço,FontCache,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2034
+serviço,InstallService,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2035
+serviço,OSRSS,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2036
+serviço,sedsvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2037
+serviço,SENS,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2038
+serviço,TabletInputService,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2039
+serviço,Themes,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2040
+serviço,ConsentUxUserSvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2041
+serviço,DevicePickerUserSvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2042
+serviço,UnistoreSvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2043
+serviço,DevicesFlowUserSvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2044
+serviço,MessagingService,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2045
+serviço,CDPUserSvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2046
+serviço,PimIndexMaintenanceSvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2047
+serviço,BcastDVRUserService,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2048
+serviço,UserDataSvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2049
+serviço,DeviceAssociationBrokerSvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2050
+serviço,cbdhsvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2051
+serviço,CaptureService,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2052
+serviço,lfsvc,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2053
+registro,HKLM\SYSTEM\CurrentControlSet\Services\lfsvc\Service\Configuration,Status,0,definir,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2054
+serviço,diagnosticshub.standardcollector.service,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2055
+serviço,SecurityHealthService,,desativado,modo,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2056
+registro,HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\Main,AllowPrelaunch,0,definir,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2057
+registro,HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\TabPreloader,AllowTabPreloading,0,definir,aplicar,UnnecessaryServicesDisable,,,,,,AncelsPerformanceBatch.bat,2058
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowCortana,0,definir,aplicar,DisableCortana,,,,,,AncelsPerformanceBatch.bat,2067
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowCloudSearch,0,definir,aplicar,DisableCortana,,,,,,AncelsPerformanceBatch.bat,2068
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowCortanaAboveLock,0,definir,aplicar,DisableCortana,,,,,,AncelsPerformanceBatch.bat,2069
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowSearchToUseLocation,0,definir,aplicar,DisableCortana,,,,,,AncelsPerformanceBatch.bat,2070
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,ConnectedSearchUseWeb,0,definir,aplicar,DisableCortana,,,,,,AncelsPerformanceBatch.bat,2071
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,ConnectedSearchUseWebOverMeteredConnections,0,definir,aplicar,DisableCortana,,,,,,AncelsPerformanceBatch.bat,2072
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,DisableWebSearch,0,definir,aplicar,DisableCortana,,,,,,AncelsPerformanceBatch.bat,2073
+aplicativo,*Microsoft.549981C3F5F10*,,todos os usuários,remover,aplicar,DisableCortana,,,,,,AncelsPerformanceBatch.bat,2074
+arquivo,C:\OneDriveTemp,,/q /s,apagar,aplicar,DisableOneDrive,,,,,,AncelsPerformanceBatch.bat,2083
+arquivo,%USERPROFILE%\OneDrive,,/q /s,apagar,aplicar,DisableOneDrive,,,,,,AncelsPerformanceBatch.bat,2084
+arquivo,%LOCALAPPDATA%\Microsoft\OneDrive,,/q /s,apagar,aplicar,DisableOneDrive,,,,,,AncelsPerformanceBatch.bat,2085
+arquivo,%ProgramData%\Microsoft OneDrive,,/q /s,apagar,aplicar,DisableOneDrive,,,,,,AncelsPerformanceBatch.bat,2086
+registro,HKCR\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6}\ShellFolder,Attributes,0,definir,aplicar,DisableOneDrive,,,,,,AncelsPerformanceBatch.bat,2087
+registro,HKCR\WOW6432Node\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6}\ShellFolder,Attributes,0,definir,aplicar,DisableOneDrive,,,,,,AncelsPerformanceBatch.bat,2088
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\OneDrive,DisableFileSync,1,definir,aplicar,DisableOneDrive,,,,,,AncelsPerformanceBatch.bat,2089
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\OneDrive,DisableFileSyncNGSC,1,definir,aplicar,DisableOneDrive,,,,,,AncelsPerformanceBatch.bat,2090
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\OneDrive,DisableMeteredNetworkFileSync,0,definir,aplicar,DisableOneDrive,,,,,,AncelsPerformanceBatch.bat,2091
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\OneDrive,DisableLibrariesDefaultSaveToOneDrive,0,definir,aplicar,DisableOneDrive,,,,,,AncelsPerformanceBatch.bat,2092
+arquivo,c:\windows\temp.,,/s /f /q,apagar,aplicar,PCCleaner,,,,,,AncelsPerformanceBatch.bat,2100
+arquivo,C:\Windows\Prefetch,,/s /f /q,apagar,aplicar,PCCleaner,,,,,,AncelsPerformanceBatch.bat,2101
+arquivo,%temp%.,,/s /f /q,apagar,aplicar,PCCleaner,,,,,,AncelsPerformanceBatch.bat,2102
+arquivo,%systemdrive%\*.tmp,,/s /f /q,apagar,aplicar,PCCleaner,,,,,,AncelsPerformanceBatch.bat,2103
+arquivo,%systemdrive%\*._mp,,/s /f /q,apagar,aplicar,PCCleaner,,,,,,AncelsPerformanceBatch.bat,2104
+arquivo,%systemdrive%\*.log,,/s /f /q,apagar,aplicar,PCCleaner,,,,,,AncelsPerformanceBatch.bat,2105
+arquivo,%systemdrive%\*.gid,,/s /f /q,apagar,aplicar,PCCleaner,,,,,,AncelsPerformanceBatch.bat,2106
+arquivo,%systemdrive%\*.chk,,/s /f /q,apagar,aplicar,PCCleaner,,,,,,AncelsPerformanceBatch.bat,2107
+arquivo,%systemdrive%\*.old,,/s /f /q,apagar,aplicar,PCCleaner,,,,,,AncelsPerformanceBatch.bat,2108
+arquivo,%systemdrive%\recycled\*.*,,/s /f /q,apagar,aplicar,PCCleaner,,,,,,AncelsPerformanceBatch.bat,2109
+arquivo,%systemdrive%\$Recycle.Bin\*.*,,/s /f /q,apagar,aplicar,PCCleaner,,,,,,AncelsPerformanceBatch.bat,2110
+arquivo,%windir%\*.bak,,/s /f /q,apagar,aplicar,PCCleaner,,,,,,AncelsPerformanceBatch.bat,2111
+arquivo,%windir%\prefetch\*.*,,/s /f /q,apagar,aplicar,PCCleaner,,,,,,AncelsPerformanceBatch.bat,2112
+arquivo,%LocalAppData%\Microsoft\Windows\Explorer\thumbcache_*.db,,/s /f /q,apagar,aplicar,PCCleaner,,,,,,AncelsPerformanceBatch.bat,2113
+arquivo,%LOCALAPPDATA%\Microsoft\Windows\Explorer\*.db,,/s /f /q,apagar,aplicar,PCCleaner,,,,,,AncelsPerformanceBatch.bat,2114
+arquivo,%SystemRoot%\Logs\CBS\CBS.log,,/f /q,apagar,aplicar,PCCleaner,,,,,,AncelsPerformanceBatch.bat,2115
+arquivo,%SystemRoot%\Logs\DISM\DISM.log,,/f /q,apagar,aplicar,PCCleaner,,,,,,AncelsPerformanceBatch.bat,2116
+serviço,acpipagr,,desativado,modo,aplicar,DisableDriversContinue,,,,,,AncelsPerformanceBatch.bat,2193
+serviço,AcpiPmi,,desativado,modo,aplicar,DisableDriversContinue,,,,,,AncelsPerformanceBatch.bat,2194
+serviço,Beep,,desativado,modo,aplicar,DisableDriversContinue,,,,,,AncelsPerformanceBatch.bat,2195
+serviço,CAD,,desativado,modo,aplicar,DisableDriversContinue,,,,,,AncelsPerformanceBatch.bat,2196
+serviço,GpuEnergyDrv,,desativado,modo,aplicar,DisableDriversContinue,,,,,,AncelsPerformanceBatch.bat,2197
+serviço,CLFS,,desativado,modo,aplicar,DisableDriversContinue,,,,,,AncelsPerformanceBatch.bat,2198
+serviço,CSC,,desativado,modo,aplicar,DisableDriversContinue,,,,,,AncelsPerformanceBatch.bat,2199
+serviço,luafv,,desativado,modo,aplicar,DisableDriversContinue,,,,,,AncelsPerformanceBatch.bat,2200
+serviço,RasAcd,,desativado,modo,aplicar,DisableDriversContinue,,,,,,AncelsPerformanceBatch.bat,2201
+serviço,Rasl2tp,,desativado,modo,aplicar,DisableDriversContinue,,,,,,AncelsPerformanceBatch.bat,2202
+serviço,RasPppoe,,desativado,modo,aplicar,DisableDriversContinue,,,,,,AncelsPerformanceBatch.bat,2203
+serviço,RasSstp,,desativado,modo,aplicar,DisableDriversContinue,,,,,,AncelsPerformanceBatch.bat,2204
+serviço,Tcpip6,,desativado,modo,aplicar,DisableDriversContinue,,,,,,AncelsPerformanceBatch.bat,2205
+serviço,tcpipreg,,desativado,modo,aplicar,DisableDriversContinue,,,,,,AncelsPerformanceBatch.bat,2206
+serviço,dam,,desativado,modo,aplicar,DisableDriversContinue,,,,,,AncelsPerformanceBatch.bat,2207
+serviço,wanarpv6,,desativado,modo,aplicar,DisableDriversContinue,,,,,,AncelsPerformanceBatch.bat,2208
+serviço,PEAUTH,,desativado,modo,aplicar,DisableDriversContinue,,,,,,AncelsPerformanceBatch.bat,2209
+serviço,QWAVEdrv,,desativado,modo,aplicar,DisableDriversContinue,,,,,,AncelsPerformanceBatch.bat,2210
+serviço,cdrom,,desativado,modo,aplicar,DisableDriversContinue,,,,,,AncelsPerformanceBatch.bat,2211
+serviço,fileinfo,,desativado,modo,aplicar,DisableDriversContinue,,,,,,AncelsPerformanceBatch.bat,2212
+serviço,FileCrypt,,automático,modo,aplicar,EnableFileCrypt,,,,,,AncelsPerformanceBatch.bat,2233
+serviço,FileCrypt,,desativado,modo,aplicar,DisableFileCrypt,,,,,,AncelsPerformanceBatch.bat,2240
+rede: download ou requisição,https://github.com/ancel1x/Ancels-Performance-Batch/raw/main/bin/Ancels_Power_Plan.pow,,curl,curl,aplicar,AncelsOriginalPowerPlan,,,,,,AncelsPerformanceBatch.bat,2266
+energia (powercfg),C:\Ancels Power Plan.pow 11111111-1111-1111-1111-111111111111,,import,import,aplicar,AncelsOriginalPowerPlan,,,,,,AncelsPerformanceBatch.bat,2267
+energia (powercfg),11111111-1111-1111-1111-111111111111,,setactive,setactive,aplicar,AncelsOriginalPowerPlan,,,,,,AncelsPerformanceBatch.bat,2268
+energia (powercfg),381b4222-f694-41f0-9685-ff5bb260df2e,,delete,delete,aplicar,AncelsOriginalPowerPlan,,,,,,AncelsPerformanceBatch.bat,2273
+energia (powercfg),a1841308-3541-4fab-bc81-f71556f20b4a,,delete,delete,aplicar,AncelsOriginalPowerPlan,,,,,,AncelsPerformanceBatch.bat,2276
+energia (powercfg),8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c,,delete,delete,aplicar,AncelsOriginalPowerPlan,,,,,,AncelsPerformanceBatch.bat,2279
+energia (powercfg),e9a42b02-d5df-448d-aa00-03f14749eb61,,delete,delete,aplicar,AncelsOriginalPowerPlan,,,,,,AncelsPerformanceBatch.bat,2282
+energia (powercfg),9897998c-92de-4669-853f-b7cd3ecb2790,,delete,delete,aplicar,AncelsOriginalPowerPlan,,,,,,AncelsPerformanceBatch.bat,2285
+rede: download ou requisição,https://github.com/ancel1x/Ancels-Performance-Batch/raw/main/bin/Ancels_Experimental_Power_Plan.pow,,curl,curl,aplicar,AncelsExperimentalPowerPlan,,,,,,AncelsPerformanceBatch.bat,2294
+energia (powercfg),C:\Ancels Experimental Power Plan.pow 22222222-2222-2222-2222-222222222222,,import,import,aplicar,AncelsExperimentalPowerPlan,,,,,,AncelsPerformanceBatch.bat,2295
+energia (powercfg),22222222-2222-2222-2222-222222222222,,setactive,setactive,aplicar,AncelsExperimentalPowerPlan,,,,,,AncelsPerformanceBatch.bat,2296
+energia (powercfg),381b4222-f694-41f0-9685-ff5bb260df2e,,delete,delete,aplicar,AncelsExperimentalPowerPlan,,,,,,AncelsPerformanceBatch.bat,2301
+energia (powercfg),a1841308-3541-4fab-bc81-f71556f20b4a,,delete,delete,aplicar,AncelsExperimentalPowerPlan,,,,,,AncelsPerformanceBatch.bat,2304
+energia (powercfg),8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c,,delete,delete,aplicar,AncelsExperimentalPowerPlan,,,,,,AncelsPerformanceBatch.bat,2307
+energia (powercfg),e9a42b02-d5df-448d-aa00-03f14749eb61,,delete,delete,aplicar,AncelsExperimentalPowerPlan,,,,,,AncelsPerformanceBatch.bat,2310
+energia (powercfg),9897998c-92de-4669-853f-b7cd3ecb2790,,delete,delete,aplicar,AncelsExperimentalPowerPlan,,,,,,AncelsPerformanceBatch.bat,2313
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,PerfLevelSrc,2222,definir,aplicar,EnableKBoost,,,,,,AncelsPerformanceBatch.bat,2337
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,PowerMizerEnable,0,definir,aplicar,EnableKBoost,,,,,,AncelsPerformanceBatch.bat,2338
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,PowerMizerLevel,0,definir,aplicar,EnableKBoost,,,,,,AncelsPerformanceBatch.bat,2339
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,PowerMizerLevelAC,0,definir,aplicar,EnableKBoost,,,,,,AncelsPerformanceBatch.bat,2340
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,PerfLevelSrc,⟨remover valor⟩,remover valor,aplicar,DisableKBoost,,,,,,AncelsPerformanceBatch.bat,2347
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,PowerMizerEnable,⟨remover valor⟩,remover valor,aplicar,DisableKBoost,,,,,,AncelsPerformanceBatch.bat,2348
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,PowerMizerLevel,⟨remover valor⟩,remover valor,aplicar,DisableKBoost,,,,,,AncelsPerformanceBatch.bat,2349
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,PowerMizerLevelAC,⟨remover valor⟩,remover valor,aplicar,DisableKBoost,,,,,,AncelsPerformanceBatch.bat,2350
+rede: download ou requisição,https://github.com/ancel1x/Ancels-Performance-Batch/raw/main/bin/DevManView.exe,,curl,curl,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2377
+programa de terceiros,/disable High Precision Event Timer,,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2381
+programa de terceiros,/disable Microsoft GS Wavetable Synth,,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2382
+programa de terceiros,/disable Microsoft RRAS Root Enumerator,,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2383
+programa de terceiros,/disable Intel Management Engine,,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2384
+programa de terceiros,/disable Intel Management Engine Interface,,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2385
+programa de terceiros,/disable Intel SMBus,,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2386
+programa de terceiros,/disable SM Bus Controller,,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2387
+programa de terceiros,/disable Amdlog,,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2388
+programa de terceiros,/disable AMD PSP,,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2389
+programa de terceiros,/disable System Speaker,,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2390
+programa de terceiros,/disable Composite Bus Enumerator,,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2391
+programa de terceiros,/disable Microsoft Virtual Drive Enumerator,,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2392
+programa de terceiros,/disable Microsoft Hyper-V Virtualization Infrastructure Driver,,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2393
+programa de terceiros,/disable NDIS Virtual Network Adapter Enumerator,,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2394
+programa de terceiros,/disable Remote Desktop Device Redirector Bus,,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2395
+programa de terceiros,/disable UMBus Root Bus Enumerator,,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2396
+programa de terceiros,/disable WAN Miniport (IP),,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2397
+programa de terceiros,/disable WAN Miniport (IKEv2),,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2398
+programa de terceiros,/disable WAN Miniport (IPv6),,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2399
+programa de terceiros,/disable WAN Miniport (L2TP),,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2400
+programa de terceiros,/disable WAN Miniport (PPPOE),,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2401
+programa de terceiros,/disable WAN Miniport (PPTP),,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2402
+programa de terceiros,/disable WAN Miniport (SSTP),,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2403
+programa de terceiros,/disable WAN Miniport (Network Monitor),,devmanview,devmanview,aplicar,DisableDevicesContinue,,,,,,AncelsPerformanceBatch.bat,2404
+programa de terceiros,/disable High Definition Audio Controller,,devmanview,devmanview,aplicar,DisableMonitorSound,,,,,,AncelsPerformanceBatch.bat,2426
+programa de terceiros,/disable Root Print Queue,,devmanview,devmanview,aplicar,DisablePrinterDevice,,,,,,AncelsPerformanceBatch.bat,2449
+rede: download ou requisição,https://dl5.oo-software.com/files/ooshutup10/OOSU10.exe,,invoke-webrequest,invoke-webrequest,aplicar,OOSUW10,,,,,,AncelsPerformanceBatch.bat,2482
+rede: download ou requisição,https://dl5.oo-software.com/files/ooshutup10/OOSU10.exe,,%temp%\OOSU10.exe,invoke-webrequest,aplicar,OOSUW10,,,,,,AncelsPerformanceBatch.bat,2482
+rede: download ou requisição,https://github.com/ancel1x/Ancels-Performance-Batch/raw/main/bin/ANCELOOSUIMPORT.cfg,,curl,curl,aplicar,OOSUW10,,,,,,AncelsPerformanceBatch.bat,2483

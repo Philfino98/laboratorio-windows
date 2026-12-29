@@ -1,0 +1,863 @@
+﻿tipo,chave ou item,valor,dado,ação,sentido,nome no projeto,grupo ou função,padrão do projeto,Windows,original declarado,condição,arquivo,linha
+rede: download ou requisição,https://api.github.com/repos/Parcoil/Sparkle/releases/latest,,invoke-restmethod,invoke-restmethod,aplicar,,,,,,,get.ps1,17
+serviço,BITS,,iniciar,iniciar,aplicar,,,,,,"se $bitsService.Status -ne ""Running""",get.ps1,62
+rede: download ou requisição,⟨$asset.browser_download_url⟩,,⟨if ($PSScriptRoot) { $PSScriptRoot } else { Get-Location }⟩\⟨$asset.name⟩,start-bitstransfer,aplicar,,,,,,,get.ps1,68
+rede: download ou requisição,⟨$asset.browser_download_url⟩,,⟨if ($PSScriptRoot) { $PSScriptRoot } else { Get-Location }⟩\⟨$asset.name⟩,invoke-webrequest,aplicar,,,,,,se falhar,get.ps1,75
+arquivo,⟨if ($PSScriptRoot) { $PSScriptRoot } else { Get-Location }⟩\⟨$asset.name⟩,,apagar,apagar,aplicar,,,,,,,get.ps1,89
+registro,HKCU\Control Panel\International,sShortTime,HH:mm,definir,aplicar,,,,,,,tweaks/24-hour-clock/apply.ps1,1
+registro,HKCU\Control Panel\International,sTimeFormat,HH:mm:ss,definir,aplicar,,,,,,,tweaks/24-hour-clock/apply.ps1,2
+processo,explorer,,encerrar,encerrar,aplicar,,,,,,,tweaks/24-hour-clock/apply.ps1,3
+registro,HKCU\Control Panel\International,sShortTime,h:mm tt,definir,desfazer,,,,,,,tweaks/24-hour-clock/unapply.ps1,1
+registro,HKCU\Control Panel\International,sTimeFormat,h:mm:ss tt,definir,desfazer,,,,,,,tweaks/24-hour-clock/unapply.ps1,2
+processo,explorer,,encerrar,encerrar,desfazer,,,,,,,tweaks/24-hour-clock/unapply.ps1,3
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,TaskbarAl,0,definir,aplicar,,,,,,,tweaks/align-taskbar-left/apply.ps1,1
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,TaskbarAl,1,definir,desfazer,,,,,,,tweaks/align-taskbar-left/unapply.ps1,1
+aplicativo,⟨$_.PackageFullName⟩,,remover,remover,aplicar,(corpo do script),,,,,"se $ScriptChoice -eq ""custom"" > se $AppsToRemove.Count -gt 0 > se $pkg",tweaks/debloat-windows/apply.ps1,657
+aplicativo,⟨$_.PackageFullName⟩,,remover,remover,aplicar,remove-selectedapps,,,,,se $pkg,tweaks/debloat-windows/apply.ps1,657
+aplicativo,⟨$_.PackageName⟩,,remover provisionado,remover provisionado,aplicar,(corpo do script),,,,,"se $ScriptChoice -eq ""custom"" > se $AppsToRemove.Count -gt 0 > se $prov",tweaks/debloat-windows/apply.ps1,669
+aplicativo,⟨$_.PackageName⟩,,remover provisionado,remover provisionado,aplicar,remove-selectedapps,,,,,se $prov,tweaks/debloat-windows/apply.ps1,669
+rede: download ou requisição,https://debloat.raphi.re/,,invoke-restmethod,invoke-restmethod,aplicar,,,,,,"se $ScriptChoice -eq ""raphire""",tweaks/debloat-windows/apply.ps1,691
+rede: download ou requisição,https://debloat.raphi.re/,,invoke-restmethod,invoke-restmethod,aplicar,,,,,,"se $ScriptChoice -eq """" -or $null -eq $ScriptChoice > se $choice -eq ""raphire""",tweaks/debloat-windows/apply.ps1,732
+rede: download ou requisição,https://debloat.raphi.re/,,invoke-restmethod,invoke-restmethod,aplicar,,,,,,"se $ScriptChoice -eq """" -or $null -eq $ScriptChoice > se falhar",tweaks/debloat-windows/apply.ps1,755
+rede: download ou requisição,https://debloat.raphi.re/,,invoke-restmethod,invoke-restmethod,aplicar,,,,,,"senão ($ScriptChoice -eq ""raphire"" ; $ScriptChoice -eq ""custom"" ; $ScriptChoice -eq """" -or $null -eq $ScriptChoice)",tweaks/debloat-windows/apply.ps1,760
+registro,HKLM\SYSTEM\CurrentControlSet\Control\CrashControl,DisplayParameters,1,definir,aplicar,,,,,,,tweaks/detailed-bsod/apply.ps1,1
+registro,HKLM\SYSTEM\CurrentControlSet\Control\CrashControl,DisableEmoticon,1,definir,aplicar,,,,,,,tweaks/detailed-bsod/apply.ps1,2
+registro,HKLM\SYSTEM\CurrentControlSet\Control\CrashControl,DisplayParameters,0,definir,desfazer,,,,,,,tweaks/detailed-bsod/unapply.ps1,1
+registro,HKLM\SYSTEM\CurrentControlSet\Control\CrashControl,DisableEmoticon,0,definir,desfazer,,,,,,,tweaks/detailed-bsod/unapply.ps1,2
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications,,⟨criar chave⟩,criar chave,aplicar,,,,,,se -Not (Test-Path $path),tweaks/disable-background-ms-store-apps/apply.ps1,7
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications,GlobalUserDisabled,1,definir,aplicar,,,,,,,tweaks/disable-background-ms-store-apps/apply.ps1,11
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications,,⟨criar chave⟩,criar chave,desfazer,,,,,,se -Not (Test-Path $path),tweaks/disable-background-ms-store-apps/unapply.ps1,7
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications,GlobalUserDisabled,0,definir,desfazer,,,,,,,tweaks/disable-background-ms-store-apps/unapply.ps1,11
+sistema (PowerShell),"{""mountpoint"": ""C:""}",,disable-bitlocker,disable-bitlocker,aplicar,,,,,,,tweaks/disable-bitlocker/apply.ps1,1
+registro,HKLM\Software\Policies\Microsoft\Windows\CloudContent,,⟨criar chave⟩,criar chave,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/disable-consumer-features/apply.ps1,8
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableWindowsConsumerFeatures,1,definir,aplicar,,,,,,,tweaks/disable-consumer-features/apply.ps1,11
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableWindowsConsumerFeatures,⟨remover valor⟩,remover valor,desfazer,,,,,,se Test-Path $regPath > se Get-ItemProperty -Path $regPath -Name $regName -ErrorAction SilentlyContinue,tweaks/disable-consumer-features/unapply.ps1,8
+aplicativo,⟨Get-AppxPackage -AllUsers | Where-Object {$_.Name -Like '*Microsoft.Copilot*'}⟩,,todos os usuários,remover,aplicar,,,,,,,tweaks/disable-copilot/apply.ps1,1
+rede: download ou requisição,winget install 9NHT9RB2F4HD --source msstore --accept-source-agreements --accept-package-agreements,,winget,winget,desfazer,,,,,,,tweaks/disable-copilot/unapply.ps1,1
+registro,HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity,,⟨criar chave⟩,criar chave,aplicar,,,,,,,tweaks/disable-core-isolation/apply.ps1,1
+registro,HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity,Enabled,0,definir,aplicar,,,,,,,tweaks/disable-core-isolation/apply.ps1,3
+registro,HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity,,⟨criar chave⟩,criar chave,desfazer,,,,,,,tweaks/disable-core-isolation/unapply.ps1,1
+registro,HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity,Enabled,1,definir,desfazer,,,,,,,tweaks/disable-core-isolation/unapply.ps1,3
+Defender,disablerealtimemonitoring,,1,definir,aplicar,,,,,,,tweaks/disable-defender-rtp/apply.ps1,1
+Defender,disablerealtimemonitoring,,0,definir,desfazer,,,,,,,tweaks/disable-defender-rtp/unapply.ps1,1
+boot (bcdedit),disabledynamictick,,yes,definir,aplicar,,,,,,,tweaks/disable-dynamic-ticking/apply.ps1,2
+boot (bcdedit),disabledynamictick,,no,definir,desfazer,,,,,,,tweaks/disable-dynamic-ticking/unapply.ps1,2
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power,HiberbootEnabled,0,definir,aplicar,,,,,,,tweaks/disable-fast-startup/apply.ps1,1
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power,HiberbootEnabled,1,definir,desfazer,,,,,,,tweaks/disable-fast-startup/unapply.ps1,1
+aplicativo,Microsoft.XboxGamingOverlay,,remover,remover,aplicar,,,,,,,tweaks/disable-gamebar/apply.ps1,3
+rede: download ou requisição,winget install 9NZKPSTSNW4P --source msstore --accept-source-agreements --accept-package-agreements,,winget,winget,desfazer,,,,,,,tweaks/disable-gamebar/unapply.ps1,1
+energia (powercfg),off,,hibernate,hibernate,aplicar,,,,,,,tweaks/disable-hibernation/apply.ps1,1
+energia (powercfg),on,,hibernate,hibernate,desfazer,,,,,,,tweaks/disable-hibernation/unapply.ps1,1
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,,⟨criar chave⟩,criar chave,aplicar,,,,,,se -not (Test-Path $path),tweaks/disable-location-tracking/apply.ps1,2
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,AllowTelemetry,0,definir,aplicar,,,,,,,tweaks/disable-location-tracking/apply.ps1,3
+serviço,DiagTrack,,parar,parar,aplicar,,,,,,,tweaks/disable-location-tracking/apply.ps1,5
+serviço,DiagTrack,,desativado,modo,aplicar,,,,,,,tweaks/disable-location-tracking/apply.ps1,6
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location,,⟨criar chave⟩,criar chave,aplicar,,,,,,se -not (Test-Path $path),tweaks/disable-location-tracking/apply.ps1,9
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location,Value,Deny,definir,aplicar,,,,,,,tweaks/disable-location-tracking/apply.ps1,10
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Sensor\Overrides\{BFA794E4-F964-4FDB-90F6-51056BFE4B44},,⟨criar chave⟩,criar chave,aplicar,,,,,,se -not (Test-Path $path),tweaks/disable-location-tracking/apply.ps1,13
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Sensor\Overrides\{BFA794E4-F964-4FDB-90F6-51056BFE4B44},SensorPermissionState,0,definir,aplicar,,,,,,,tweaks/disable-location-tracking/apply.ps1,14
+serviço,lfsvc,,parar,parar,aplicar,,,,,,,tweaks/disable-location-tracking/apply.ps1,16
+serviço,lfsvc,,desativado,modo,aplicar,,,,,,,tweaks/disable-location-tracking/apply.ps1,17
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,AllowTelemetry,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-location-tracking/unapply.ps1,1
+serviço,DiagTrack,,automático,modo,desfazer,,,,,,,tweaks/disable-location-tracking/unapply.ps1,3
+serviço,DiagTrack,,iniciar,iniciar,desfazer,,,,,,,tweaks/disable-location-tracking/unapply.ps1,4
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location,,⟨criar chave⟩,criar chave,desfazer,,,,,,se -not (Test-Path $path),tweaks/disable-location-tracking/unapply.ps1,7
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location,Value,Allow,definir,desfazer,,,,,,,tweaks/disable-location-tracking/unapply.ps1,8
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Sensor\Overrides\{BFA794E4-F964-4FDB-90F6-51056BFE4B44},SensorPermissionState,1,definir,desfazer,,,,,,se Test-Path $path,tweaks/disable-location-tracking/unapply.ps1,12
+serviço,lfsvc,,manual,modo,desfazer,,,,,,,tweaks/disable-location-tracking/unapply.ps1,15
+serviço,lfsvc,,iniciar,iniciar,desfazer,,,,,,,tweaks/disable-location-tracking/unapply.ps1,16
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,RotatingLockScreenOverlayEnabled,0,definir,aplicar,,,,,,,tweaks/disable-lockscreen-tips/apply.ps1,2
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338387Enabled,0,definir,aplicar,,,,,,,tweaks/disable-lockscreen-tips/apply.ps1,3
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,RotatingLockScreenOverlayEnabled,1,definir,desfazer,,,,,,,tweaks/disable-lockscreen-tips/unapply.ps1,2
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338387Enabled,1,definir,desfazer,,,,,,,tweaks/disable-lockscreen-tips/unapply.ps1,3
+registro,HKCU\Control Panel\Mouse,MouseSpeed,0,definir,aplicar,,,,,,,tweaks/disable-mouse-acceleration/apply.ps1,1
+registro,HKCU\Control Panel\Mouse,MouseThreshold1,0,definir,aplicar,,,,,,,tweaks/disable-mouse-acceleration/apply.ps1,2
+registro,HKCU\Control Panel\Mouse,MouseThreshold2,0,definir,aplicar,,,,,,,tweaks/disable-mouse-acceleration/apply.ps1,3
+registro,HKCU\Control Panel\Mouse,MouseSpeed,1,definir,desfazer,,,,,,,tweaks/disable-mouse-acceleration/unapply.ps1,1
+registro,HKCU\Control Panel\Mouse,MouseThreshold1,6,definir,desfazer,,,,,,,tweaks/disable-mouse-acceleration/unapply.ps1,2
+registro,HKCU\Control Panel\Mouse,MouseThreshold2,10,definir,desfazer,,,,,,,tweaks/disable-mouse-acceleration/unapply.ps1,3
+registro,HKLM\Software\Policies\Microsoft\Windows NT\Terminal Services\Client,,⟨criar chave⟩,criar chave,aplicar,,,,,,se -not (Test-Path $path),tweaks/disable-rdp-warnings/apply.ps1,3
+registro,HKLM\Software\Policies\Microsoft\Windows NT\Terminal Services\Client,RedirectionWarningDialogVersion,1,definir,aplicar,,,,,,,tweaks/disable-rdp-warnings/apply.ps1,5
+registro,HKLM\Software\Policies\Microsoft\Windows NT\Terminal Services\Client,RedirectionWarningDialogVersion,⟨remover valor⟩,remover valor,desfazer,,,,,,"se Test-Path $path > se Get-ItemProperty -Path $path -Name ""RedirectionWarningDialogVersion"" -ErrorAction SilentlyContinue",tweaks/disable-rdp-warnings/unapply.ps1,4
+recurso do Windows,Recall,,desativar,desativar,aplicar,,,,,,,tweaks/disable-recall/apply.ps1,1
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI,,⟨criar chave⟩,criar chave,aplicar,,,,,,,tweaks/disable-recall/apply.ps1,1
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI,AllowRecallEnablement,0,definir,aplicar,,,,,,,tweaks/disable-recall/apply.ps1,2
+execução de programa,"powershell.exe -NoProfile -ExecutionPolicy Bypass -Command ""Write-Host 'Disabling Windows Recall...' -ForegroundColor Cyan; Write-Host 'This may take a while depending on your internet connection. Please wait...' -ForegroundColor Yellow; try { DISM /Online /Disable-Feature /FeatureName:Recall /NoRestart; Write-Host 'Windows Recall has been disabled successfully.' -ForegroundColor Green } catch { W",,powershell,powershell,aplicar,,,,,,,tweaks/disable-recall/apply.ps1,4
+recurso do Windows,Recall,,ativar,ativar,desfazer,,,,,,,tweaks/disable-recall/unapply.ps1,1
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI,,⟨remover chave⟩,remover chave,desfazer,,,,,,,tweaks/disable-recall/unapply.ps1,1
+execução de programa,"powershell.exe -NoProfile -ExecutionPolicy Bypass -Command ""Write-Host 'Re-enabling Windows Recall...' -ForegroundColor Cyan; Write-Host 'This may take a while depending on your internet connection. Please wait...' -ForegroundColor Yellow; try { DISM /Online /Enable-Feature /FeatureName:Recall /NoRestart; Write-Host 'Windows Recall has been re-enabled successfully.' -ForegroundColor Green } catch ",,powershell,powershell,desfazer,,,,,,,tweaks/disable-recall/unapply.ps1,3
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,,⟨criar chave⟩,criar chave,aplicar,,,,,,se -not (Test-Path $path),tweaks/disable-taskbar-seach/apply.ps1,4
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,SearchboxTaskbarMode,0,definir,aplicar,,,,,,,tweaks/disable-taskbar-seach/apply.ps1,7
+processo,explorer,,encerrar,encerrar,aplicar,,,,,,,tweaks/disable-taskbar-seach/apply.ps1,9
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,,⟨criar chave⟩,criar chave,desfazer,,,,,,se -not (Test-Path $path),tweaks/disable-taskbar-seach/unapply.ps1,4
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,SearchboxTaskbarMode,2,definir,desfazer,,,,,,,tweaks/disable-taskbar-seach/unapply.ps1,7
+processo,explorer,,encerrar,encerrar,desfazer,,,,,,,tweaks/disable-taskbar-seach/unapply.ps1,9
+registro,HKCU\Software\Microsoft\Siuf\Rules,,⟨criar chave⟩,criar chave,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,36
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,,⟨criar chave⟩,criar chave,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,36
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting,,⟨criar chave⟩,criar chave,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,36
+registro,HKCU\SOFTWARE\Microsoft\InputPersonalization\TrainedDataStore,,⟨criar chave⟩,criar chave,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,36
+registro,HKCU\Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy,,⟨criar chave⟩,criar chave,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,36
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo,,⟨criar chave⟩,criar chave,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,36
+registro,HKCU\Software\Microsoft\Input\TIPC,,⟨criar chave⟩,criar chave,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,36
+registro,HKCU\Software\Microsoft\InputPersonalization,,⟨criar chave⟩,criar chave,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,36
+registro,HKCU\Software\Microsoft\Personalization\Settings,,⟨criar chave⟩,criar chave,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,36
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,,⟨criar chave⟩,criar chave,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,36
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy,,⟨criar chave⟩,criar chave,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,36
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection,,⟨criar chave⟩,criar chave,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,36
+registro,HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting,,⟨criar chave⟩,criar chave,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,36
+registro,HKLM\Software\Microsoft\Windows\Windows Error Reporting\Consent,,⟨criar chave⟩,criar chave,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,36
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,,⟨criar chave⟩,criar chave,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,36
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy,TailoredExperiencesWithDiagnosticDataEnabled,0,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SilentInstalledAppsEnabled,0,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection,AllowTelemetry,0,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKCU\Software\Microsoft\InputPersonalization\TrainedDataStore,HarvestContacts,0,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKCU\Software\Microsoft\Siuf\Rules,NumberOfSIUFInPeriod,0,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo,Enabled,0,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,PublishUserActivities,0,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKCU\Software\Microsoft\InputPersonalization,RestrictImplicitInkCollection,1,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKCU\Software\Microsoft\InputPersonalization,RestrictImplicitTextCollection,1,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKCU\Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy,HasAccepted,0,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,OemPreInstalledAppsEnabled,0,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,PreInstalledAppsEnabled,0,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SystemPaneSuggestionsEnabled,0,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting,Disabled,1,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKCU\Software\Microsoft\Input\TIPC,Enabled,0,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKCU\Software\Microsoft\Personalization\Settings,AcceptedPrivacyPolicy,0,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,ContentDeliveryAllowed,0,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,PreInstalledAppsEverEnabled,0,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,Start_TrackProgs,0,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,FeatureManagementEnabled,0,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContentEnabled,0,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting,Disabled,1,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting,DontSendAdditionalData,1,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKLM\Software\Microsoft\Windows\Windows Error Reporting\Consent,DefaultConsent,0,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKLM\Software\Microsoft\Windows\Windows Error Reporting\Consent,DefaultOverrideBehavior,1,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+registro,HKLM\Software\Microsoft\Windows\Windows Error Reporting,LoggingDisabled,1,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,37
+Defender,submitsamplesconsent,,2,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,41
+serviço,DiagTrack,,desativado,modo,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,44
+serviço,wermgr,,desativado,modo,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,47
+registro,HKLM\SYSTEM\CurrentControlSet\Control,SvcHostSplitThresholdInKB,[int]⟨(Get-CimInstance Win32_PhysicalMemory | Measure-Object Capacity -Sum).Sum / 1KB⟩,definir,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,51
+registro,HKCU\Software\Microsoft\Siuf\Rules,PeriodInNanoSeconds,⟨remover valor⟩,remover valor,aplicar,,,,,,,tweaks/disable-telemetry/apply.ps1,54
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy,TailoredExperiencesWithDiagnosticDataEnabled,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SilentInstalledAppsEnabled,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection,AllowTelemetry,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKCU\Software\Microsoft\InputPersonalization\TrainedDataStore,HarvestContacts,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKCU\Software\Microsoft\Siuf\Rules,NumberOfSIUFInPeriod,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo,Enabled,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,PublishUserActivities,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKCU\Software\Microsoft\InputPersonalization,RestrictImplicitInkCollection,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKCU\Software\Microsoft\InputPersonalization,RestrictImplicitTextCollection,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKCU\Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy,HasAccepted,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,OemPreInstalledAppsEnabled,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,PreInstalledAppsEnabled,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SystemPaneSuggestionsEnabled,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting,Disabled,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKCU\Software\Microsoft\Input\TIPC,Enabled,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKCU\Software\Microsoft\Personalization\Settings,AcceptedPrivacyPolicy,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,ContentDeliveryAllowed,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,PreInstalledAppsEverEnabled,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,Start_TrackProgs,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,FeatureManagementEnabled,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContentEnabled,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting,Disabled,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting,DontSendAdditionalData,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKLM\Software\Microsoft\Windows\Windows Error Reporting\Consent,DefaultConsent,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKLM\Software\Microsoft\Windows\Windows Error Reporting\Consent,DefaultOverrideBehavior,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+registro,HKLM\Software\Microsoft\Windows\Windows Error Reporting,LoggingDisabled,⟨remover valor⟩,remover valor,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,36
+Defender,submitsamplesconsent,,1,definir,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,40
+serviço,DiagTrack,,automático,modo,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,43
+serviço,wermgr,,automático,modo,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,46
+registro,HKLM\SYSTEM\CurrentControlSet\Control,SvcHostSplitThresholdInKB,399360,definir,desfazer,,,,,,,tweaks/disable-telemetry/unapply.ps1,49
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\WiFi\AllowWiFiHotSpotReporting,value,0,definir,aplicar,,,,,,,tweaks/disable-wifi-sense/apply.ps1,1
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\WiFi\AllowAutoConnectToWiFiSenseHotspots,value,0,definir,aplicar,,,,,,,tweaks/disable-wifi-sense/apply.ps1,2
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\WiFi\AllowWiFiHotSpotReporting,value,1,definir,desfazer,,,,,,,tweaks/disable-wifi-sense/unapply.ps1,1
+registro,HKLM\SOFTWARE\Microsoft\PolicyManager\default\WiFi\AllowAutoConnectToWiFiSenseHotspots,value,1,definir,desfazer,,,,,,,tweaks/disable-wifi-sense/unapply.ps1,2
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize,AppsUseLightTheme,0,definir,aplicar,,,,,,,tweaks/enable-dark-mode/apply.ps1,2
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize,SystemUsesLightTheme,0,definir,aplicar,,,,,,,tweaks/enable-dark-mode/apply.ps1,3
+processo,explorer,,encerrar,encerrar,aplicar,,,,,,,tweaks/enable-dark-mode/apply.ps1,4
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize,AppsUseLightTheme,1,definir,desfazer,,,,,,,tweaks/enable-dark-mode/unapply.ps1,2
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize,SystemUsesLightTheme,1,definir,desfazer,,,,,,,tweaks/enable-dark-mode/unapply.ps1,3
+processo,explorer,,encerrar,encerrar,desfazer,,,,,,,tweaks/enable-dark-mode/unapply.ps1,4
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings,,⟨criar chave⟩,criar chave,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/enable-end-task-right-click/apply.ps1,5
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings,TaskbarEndTask,1,definir,aplicar,,,,,,,tweaks/enable-end-task-right-click/apply.ps1,8
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings,,⟨criar chave⟩,criar chave,desfazer,,,,,,se -not (Test-Path $regPath),tweaks/enable-end-task-right-click/unapply.ps1,5
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings,TaskbarEndTask,0,definir,desfazer,,,,,,,tweaks/enable-end-task-right-click/unapply.ps1,8
+registro,HKCU\Software\Microsoft\GameBar,AllowAutoGameMode,1,definir,aplicar,,,,,,,tweaks/enable-game-mode/apply.ps1,1
+registro,HKCU\Software\Microsoft\GameBar,AutoGameModeEnabled,1,definir,aplicar,,,,,,,tweaks/enable-game-mode/apply.ps1,2
+registro,HKCU\Software\Microsoft\GameBar,AllowAutoGameMode,0,definir,desfazer,,,,,,,tweaks/enable-game-mode/unapply.ps1,1
+registro,HKCU\Software\Microsoft\GameBar,AutoGameModeEnabled,0,definir,desfazer,,,,,,,tweaks/enable-game-mode/unapply.ps1,2
+registro,HKLM\System\CurrentControlSet\Control\GraphicsDrivers,,⟨criar chave⟩,criar chave,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/enable-hags/apply.ps1,6
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers,HwSchMode,2,definir,aplicar,,,,,,,tweaks/enable-hags/apply.ps1,9
+registro,HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers,HwSchMode,1,definir,desfazer,,,,,,se Test-Path $regPath,tweaks/enable-hags/unapply.ps1,6
+registro,HKCU\SOFTWARE\Microsoft\DirectX\UserGpuPreferences,,⟨criar chave⟩,criar chave,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/enable-optimization-for-windowed-games/apply.ps1,7
+registro,HKCU\Software\Microsoft\DirectX\UserGpuPreferences,DirectXUserGlobalSettings,SwapEffectUpgradeEnable=1;,definir,aplicar,,,,,,,tweaks/enable-optimization-for-windowed-games/apply.ps1,10
+registro,HKCU\Software\Microsoft\DirectX\UserGpuPreferences,DirectXUserGlobalSettings,⟨remover valor⟩,remover valor,desfazer,,,,,,"se Test-Path ""$regPath\$keyName""",tweaks/enable-optimization-for-windowed-games/unapply.ps1,5
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,ShowTaskViewButton,0,definir,aplicar,,,,,,,tweaks/hide-taskview-and-widgets/apply.ps1,2
+aplicativo,*WebExperience*,,remover,remover,aplicar,,,,,,,tweaks/hide-taskview-and-widgets/apply.ps1,5
+processo,explorer,,encerrar,encerrar,aplicar,,,,,,,tweaks/hide-taskview-and-widgets/apply.ps1,8
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,ShowTaskViewButton,1,definir,desfazer,,,,,,,tweaks/hide-taskview-and-widgets/unapply.ps1,1
+rede: download ou requisição,winget install 9MSSGKG348SP --accept-source-agreements --accept-package-agreements --silent,,winget,winget,desfazer,,,,,,,tweaks/hide-taskview-and-widgets/unapply.ps1,4
+processo,explorer,,encerrar,encerrar,desfazer,,,,,,,tweaks/hide-taskview-and-widgets/unapply.ps1,6
+registro,HKCU\Control Panel\Desktop,MenuShowDelay,0,definir,aplicar,,,,,,,tweaks/menu-show-delay-zero/apply.ps1,1
+registro,HKCU\Control Panel\Desktop,MenuShowDelay,400,definir,desfazer,,,,,,,tweaks/menu-show-delay-zero/unapply.ps1,1
+rede (netsh),int tcp set heuristics disabled,,executar,executar,aplicar,,,,,,,tweaks/optimize-network-settings/apply.ps1,3
+rede (netsh),int tcp set supplemental Template=Internet CongestionProvider=ctcp,,executar,executar,aplicar,,,,,,,tweaks/optimize-network-settings/apply.ps1,4
+rede (netsh),int tcp set global rss=enabled,,executar,executar,aplicar,,,,,,,tweaks/optimize-network-settings/apply.ps1,5
+rede (netsh),int tcp set global ecncapability=enabled,,executar,executar,aplicar,,,,,,,tweaks/optimize-network-settings/apply.ps1,6
+rede (netsh),int tcp set global timestamps=disabled,,executar,executar,aplicar,,,,,,,tweaks/optimize-network-settings/apply.ps1,7
+rede (netsh),int tcp set global fastopen=enabled,,executar,executar,aplicar,,,,,,,tweaks/optimize-network-settings/apply.ps1,8
+rede (netsh),int tcp set global fastopenfallback=enabled,,executar,executar,aplicar,,,,,,,tweaks/optimize-network-settings/apply.ps1,9
+rede (netsh),int tcp set supplemental template=custom icw=10,,executar,executar,aplicar,,,,,,,tweaks/optimize-network-settings/apply.ps1,10
+rede (netsh),int tcp set heuristics enabled,,executar,executar,desfazer,,,,,,,tweaks/optimize-network-settings/unapply.ps1,3
+rede (netsh),int tcp set supplemental template=internet congestionprovider=default,,executar,executar,desfazer,,,,,,,tweaks/optimize-network-settings/unapply.ps1,4
+rede (netsh),int tcp set global rss=default,,executar,executar,desfazer,,,,,,,tweaks/optimize-network-settings/unapply.ps1,5
+rede (netsh),int tcp set global ecncapability=default,,executar,executar,desfazer,,,,,,,tweaks/optimize-network-settings/unapply.ps1,6
+rede (netsh),int tcp set global timestamps=default,,executar,executar,desfazer,,,,,,,tweaks/optimize-network-settings/unapply.ps1,7
+rede (netsh),int tcp set global fastopen=default,,executar,executar,desfazer,,,,,,,tweaks/optimize-network-settings/unapply.ps1,8
+rede (netsh),int tcp set global fastopenfallback=default,,executar,executar,desfazer,,,,,,,tweaks/optimize-network-settings/unapply.ps1,9
+rede (netsh),int tcp set supplemental template=custom icw=4,,executar,executar,desfazer,,,,,,,tweaks/optimize-network-settings/unapply.ps1,10
+rede: download ou requisição,winget install Microsoft.Edge --source winget,,winget,winget,desfazer,,,,,,,tweaks/remove-edge/unapply.ps1,2
+aplicativo,Microsoft.GamingApp,,todos os usuários,remover,aplicar,,,,,,,tweaks/remove-gaming-apps/apply.ps1,4
+aplicativo,Microsoft.XboxGameOverlay,,todos os usuários,remover,aplicar,,,,,,,tweaks/remove-gaming-apps/apply.ps1,4
+aplicativo,Microsoft.XboxGamingOverlay,,todos os usuários,remover,aplicar,,,,,,,tweaks/remove-gaming-apps/apply.ps1,4
+aplicativo,⟨Get-AppxProvisionedPackage -Online | Where-Object DisplayName -EQ $app⟩,,remover provisionado,remover provisionado,aplicar,,,,,,,tweaks/remove-gaming-apps/apply.ps1,5
+aplicativo,*BingNews*,,remover,remover,aplicar,,,,,,,tweaks/remove-ms-bing-integration/apply.ps1,2
+aplicativo,*BingWeather*,,remover,remover,aplicar,,,,,,,tweaks/remove-ms-bing-integration/apply.ps1,3
+aplicativo,*bingfinance*,,remover,remover,aplicar,,,,,,,tweaks/remove-ms-bing-integration/apply.ps1,4
+aplicativo,*BingMaps*,,remover,remover,aplicar,,,,,,,tweaks/remove-ms-bing-integration/apply.ps1,5
+aplicativo,*bingsports*,,remover,remover,aplicar,,,,,,,tweaks/remove-ms-bing-integration/apply.ps1,6
+aplicativo,*BingTravel*,,remover,remover,aplicar,,,,,,,tweaks/remove-ms-bing-integration/apply.ps1,7
+aplicativo,*BingFoodAndDrink*,,remover,remover,aplicar,,,,,,,tweaks/remove-ms-bing-integration/apply.ps1,8
+aplicativo,*BingHealthAndFitness*,,remover,remover,aplicar,,,,,,,tweaks/remove-ms-bing-integration/apply.ps1,9
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,,⟨criar chave⟩,criar chave,aplicar,,,,,,se !(Test-Path $searchPath),tweaks/remove-ms-bing-integration/apply.ps1,13
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,BingSearchEnabled,0,definir,aplicar,,,,,,,tweaks/remove-ms-bing-integration/apply.ps1,15
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,CortanaConsent,0,definir,aplicar,,,,,,,tweaks/remove-ms-bing-integration/apply.ps1,16
+registro,HKCU\Software\Policies\Microsoft\Windows\Explorer,,⟨criar chave⟩,criar chave,aplicar,,,,,,se !(Test-Path $explorerPath),tweaks/remove-ms-bing-integration/apply.ps1,20
+registro,HKCU\Software\Policies\Microsoft\Windows\Explorer,DisableSearchBoxSuggestions,1,definir,aplicar,,,,,,,tweaks/remove-ms-bing-integration/apply.ps1,22
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,BingSearchEnabled,1,definir,desfazer,,,,,,se Test-Path $searchPath,tweaks/remove-ms-bing-integration/unapply.ps1,3
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,CortanaConsent,⟨remover valor⟩,remover valor,desfazer,,,,,,se Test-Path $searchPath,tweaks/remove-ms-bing-integration/unapply.ps1,4
+registro,HKCU\Software\Policies\Microsoft\Windows\Explorer,DisableSearchBoxSuggestions,⟨remover valor⟩,remover valor,desfazer,,,,,,se Test-Path $explorerPath,tweaks/remove-ms-bing-integration/unapply.ps1,9
+rede: download ou requisição,winget install 9WZDNCRFHVFW --accept-source-agreements --accept-package-agreements --silent,,winget,winget,desfazer,,,,,,,tweaks/remove-ms-bing-integration/unapply.ps1,13
+rede: download ou requisição,winget install 9WZDNCRFJ3Q2 --accept-source-agreements --accept-package-agreements --silent,,winget,winget,desfazer,,,,,,,tweaks/remove-ms-bing-integration/unapply.ps1,14
+arquivo,%LOCALAPPDATA%\Microsoft\OneDrive,,apagar,apagar,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,18
+arquivo,%LOCALAPPDATA%\OneDrive,,apagar,apagar,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,19
+arquivo,%ProgramData%\Microsoft OneDrive,,apagar,apagar,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,20
+arquivo,C:\OneDriveTemp,,apagar,apagar,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,21
+registro,HKCU\Software\Microsoft\OneDrive,,⟨remover chave⟩,remover chave,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,22
+arquivo,%OneDrive%,,apagar,apagar,aplicar,,,,,,"se -not (Test-Path $regPath) > se (Get-ChildItem ""$OneDrivePath"" -Recurse | Measure-Object).Count -eq 0",tweaks/remove-onedrive/apply.ps1,25
+registro,HKCR\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6},System.IsPinnedToNameSpaceTree,0,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,29
+registro,HKCR\WOW6432Node\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6},System.IsPinnedToNameSpaceTree,0,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,30
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,OneDriveSetup,⟨remover valor⟩,remover valor,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,34
+arquivo,%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\OneDrive.lnk,,apagar,apagar,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,38
+tarefa,OneDrive*,,excluir,excluir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,41
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,AppData,%USERPROFILE%\AppData\Roaming,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,45
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,Cache,%USERPROFILE%\AppData\Local\Microsoft\Windows\INetCache,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,46
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,Cookies,%USERPROFILE%\AppData\Local\Microsoft\Windows\INetCookies,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,47
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,Favorites,%USERPROFILE%\Favorites,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,48
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,History,%USERPROFILE%\AppData\Local\Microsoft\Windows\History,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,49
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,Local AppData,%USERPROFILE%\AppData\Local,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,50
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,My Music,%USERPROFILE%\Music,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,51
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,My Video,%USERPROFILE%\Videos,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,52
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,NetHood,%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Network Shortcuts,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,53
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,PrintHood,%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Printer Shortcuts,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,54
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,Programs,%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,55
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,Recent,%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Recent,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,56
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,SendTo,%USERPROFILE%\AppData\Roaming\Microsoft\Windows\SendTo,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,57
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,Start Menu,%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Start Menu,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,58
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,Startup,%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,59
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,Templates,%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Templates,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,60
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,{374DE290-123F-4565-9164-39C4925E467B},%USERPROFILE%\Downloads,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,61
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,Desktop,%USERPROFILE%\Desktop,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,62
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,My Pictures,%USERPROFILE%\Pictures,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,63
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,Personal,%USERPROFILE%\Documents,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,64
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,{F42EE2D3-909F-4907-8871-4C22FC0BF756},%USERPROFILE%\Documents,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,65
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders,{0DDD015D-B06C-45D5-8C4C-F59713854639},%USERPROFILE%\Pictures,definir,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,66
+processo,/f /im explorer.exe,,encerrar,encerrar,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,68
+execução de programa,explorer.exe,,explorer,explorer,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/remove-onedrive/apply.ps1,69
+rede: download ou requisição,winget install -e --accept-source-agreements --accept-package-agreements --silent Microsoft.OneDrive,,winget,winget,desfazer,,,,,,,tweaks/remove-onedrive/unapply.ps1,2
+registro,HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32,(padrão),,definir,desfazer,,,,,,,tweaks/revert-context-menu/apply.ps1,1
+registro,HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32,,⟨criar chave⟩,criar chave,desfazer,,,,,,,tweaks/revert-context-menu/apply.ps1,1
+processo,explorer,,encerrar,encerrar,desfazer,,,,,,,tweaks/revert-context-menu/apply.ps1,2
+registro,HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2},,⟨remover chave⟩,remover chave,desfazer,,,,,,,tweaks/revert-context-menu/unapply.ps1,1
+processo,explorer,,encerrar,encerrar,desfazer,,,,,,,tweaks/revert-context-menu/unapply.ps1,2
+rede: download ou requisição,winget install --id Microsoft.PowerShell --silent,,winget,winget,desfazer,,,,,,"senão (Test-Path -Path ""$env:ProgramFiles\PowerShell\7"")",tweaks/set-powershell7-default/apply.ps1,5
+serviço,DiagTrack,,desativado,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WerSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,MapsBroker,,automático (atraso),automático (atraso),aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,SysMain,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,wisvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,diagnosticshub.standardcollector.service,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,diagsvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,dmwappushservice,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,wuauserv,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,lfsvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,PcaSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,RetailDemo,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WSearch,,automático (atraso),automático (atraso),aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,BITS,,automático (atraso),automático (atraso),aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,DPS,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WbioSrvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WdiServiceHost,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WMPNetworkSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,XblAuthManager,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,XblGameSave,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,XboxNetApiSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,DoSvc,,automático (atraso),automático (atraso),aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,LanmanWorkstation,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,PhoneSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,Spooler,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,UsoSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,w32time,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,BthAvctpSvc,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,bthserv,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,edgeupdate,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,RemoteRegistry,,desativado,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,SCardSvr,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,SEMgrSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,Sense,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,SharedAccess,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,VSS,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WaaSMedicSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WdiSystemHost,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WdNisSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,Wecsvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,wercplsupport,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WinDefend,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WpcMonSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,XboxGipSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,AppReadiness,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,BTAGService,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,CDPSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,CryptSvc,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,defragsvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,edgeupdatem,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,Fax,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,FontCache,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,GraphicsPerfSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,icssvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,lmhosts,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,NlaSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,ScDeviceEnum,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,SensrSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,ssh-agent,,desativado,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,StiSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,TabletInputService,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,TrkWks,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,TrustedInstaller,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WalletService,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,AppIDSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,autotimesvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,CscService,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,DsSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,DusmSvc,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,EventLog,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,fdPHost,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,FDResPub,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,FrameServer,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,InstallService,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,LanmanServer,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,MicrosoftEdgeElevationService,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,mpssvc,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,mpssvc,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,Netlogon,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,Netman,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,netprofm,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,QWAVE,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,RasMan,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,RmSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,SCPolicySvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,SecurityHealthService,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,SensorDataService,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,SensorService,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,SharedRealitySvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,shpamsvc,,desativado,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,SmsRouter,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,SSDPSRV,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,StorSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,TapiSrv,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,TermService,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,webthreatdefsvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,wlidsvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WpnService,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,wscsvc,,automático (atraso),automático (atraso),aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,ALG,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,AssignedAccessManagerSvc,,desativado,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,BDESVC,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,BFE,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,DevQueryBroker,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,Dhcp,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,DisplayEnhancementService,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,Dnscache,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,EFS,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,fhsvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,HvHost,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,IKEEXT,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,InventorySvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,iphlpsvc,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,IpxlatCfgSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,LicenseManager,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,lltdsvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,MixedRealityOpenXRSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,MSiSCSI,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,NcbService,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,nsi,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,p2pimsvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,p2psvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,perceptionsimulation,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,PNRPsvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,PolicyAgent,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,PrintNotify,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,RasAuto,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,RemoteAccess,,desativado,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,SDRSVC,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,SENS,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,SessionEnv,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,SgrmBroker,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,ShellHWDetection,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,SstpSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,svsvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,swprv,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,TroubleshootingSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,tzautoupdate,,desativado,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,UmRdpService,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,Wcmsvc,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WebClient,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WEPHOSTSVC,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WFDSConMgrSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WinHttpAutoProxySvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,Winmgmt,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WinRM,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WlanSvc,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,AJRouter,,desativado,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,AppMgmt,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,AppXSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,AxInstSV,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,camsvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,CertPropSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,ClipSVC,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,cloudidsvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,COMSysApp,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,DeviceAssociationService,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,DeviceInstall,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,DispBrokerDesktopSvc,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,DmEnrollmentSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,dot3svc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,DsmSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,EapHost,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,embeddedmode,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,EntAppSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,EventSystem,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,FrameServerMonitor,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,hidserv,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,KtmRm,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,LxpSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,McpManagementService,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,MSDTC,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,msiserver,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,NaturalAuthentication,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,NcaSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,NcdAutoSetup,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,NetSetupSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,PeerDistSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,PerfHost,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,pla,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,PNRPAutoReg,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,PushToInstall,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,RpcLocator,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,SamSs,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,smphost,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,SNMPTRAP,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,SNMPTRAP,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,StateRepository,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,Themes,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,TieringEngineService,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,TimeBrokerSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,TokenBroker,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,UevAgentService,,desativado,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,upnphost,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,VacSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,VaultSvc,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,vmicguestinterface,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,vmicheartbeat,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,vmickvpexchange,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,vmicrdv,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,vmicshutdown,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,vmictimesync,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,vmicvmsession,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,vmicvss,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WarpJITSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,wbengine,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,wcncsvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WiaRpc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,wlpasvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WManSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,wmiApSrv,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,workfolderssvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WPDBusEnum,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,Appinfo,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,AppVClient,,desativado,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,AudioEndpointBuilder,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,Audiosrv,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,Audiosrv,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,BrokerInfrastructure,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,CoreMessagingRegistrar,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,DcomLaunch,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,dcsvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,DialogBlockingService,,desativado,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,gpsvc,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,HomeGroupListener,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,HomeGroupProvider,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,KeyIso,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,MsKeyboardFilter,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,NetTcpPortSharing,,desativado,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,NgcCtnrSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,NgcSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,PlugPlay,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,Power,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,ProfSvc,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,RpcEptMapper,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,RpcSs,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,Schedule,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,seclogon,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,spectrum,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,SystemEventsBroker,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,TextInputManagementService,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,uhssvc,,desativado,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,UserManager,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,vds,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,Browser,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,CDPUserSvc_*,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,DcpSvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,LSM,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,sppsvc,,automático (atraso),automático (atraso),aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,BcastDVRUserService_*,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,BluetoothUserService_*,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,BthHFSrv,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,CaptureService_*,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,cbdhsvc_*,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,ConsentUxUserSvc_*,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,CredentialEnrollmentManagerUserSvc_*,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,DeviceAssociationBrokerSvc_*,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,DevicePickerUserSvc_*,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,DevicesFlowUserSvc_*,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,IEEtwCollectorService,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,MessagingService_*,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,NPSMSvc_*,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,OneSyncSvc_*,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,P9RdrService_*,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,PenService_*,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,PimIndexMaintenanceSvc_*,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,PrintWorkflowUserSvc_*,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,tiledatamodelsvc,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,TimeBroker,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,UdkUserSvc_*,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,UI0Detect,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,UnistoreSvc_*,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,UserDataSvc_*,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,VGAuthService,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,vm3dservice,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,VMTools,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,vmvss,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WcsPlugInService,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,webthreatdefusersvc_*,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WpnUserService_*,,automático,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,WSService,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,wudfsvc,,manual,modo,aplicar,,,,,,,tweaks/set-services-to-manual/apply.ps1,288
+serviço,DiagTrack,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WerSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,MapsBroker,,automático (atraso),automático (atraso),desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,SysMain,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,wisvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,diagnosticshub.standardcollector.service,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,diagsvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,dmwappushservice,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,wuauserv,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,lfsvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,PcaSvc,,automático (atraso),automático (atraso),desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,RetailDemo,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WSearch,,automático (atraso),automático (atraso),desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,BITS,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,DPS,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WbioSrvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WdiServiceHost,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WMPNetworkSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,XblAuthManager,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,XblGameSave,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,XboxNetApiSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,DoSvc,,automático (atraso),automático (atraso),desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,LanmanWorkstation,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,PhoneSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,Spooler,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,UsoSvc,,automático (atraso),automático (atraso),desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,w32time,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,BthAvctpSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,bthserv,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,edgeupdate,,automático (atraso),automático (atraso),desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,RemoteRegistry,,desativado,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,SCardSvr,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,SEMgrSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,Sense,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,SharedAccess,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,VSS,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WaaSMedicSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WdiSystemHost,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WdNisSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,Wecsvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,wercplsupport,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WinDefend,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WpcMonSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,XboxGipSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,AppReadiness,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,BTAGService,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,CDPSvc,,automático (atraso),automático (atraso),desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,CryptSvc,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,defragsvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,edgeupdatem,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,Fax,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,FontCache,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,GraphicsPerfSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,icssvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,lmhosts,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,NlaSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,ScDeviceEnum,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,SensrSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,ssh-agent,,desativado,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,StiSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,TabletInputService,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,TrkWks,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,TrustedInstaller,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WalletService,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,AppIDSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,autotimesvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,CscService,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,DsSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,DusmSvc,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,EventLog,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,fdPHost,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,FDResPub,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,FrameServer,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,InstallService,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,LanmanServer,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,MicrosoftEdgeElevationService,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,mpssvc,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,mpssvc,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,Netlogon,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,Netman,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,netprofm,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,QWAVE,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,RasMan,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,RmSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,SCPolicySvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,SecurityHealthService,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,SensorDataService,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,SensorService,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,SharedRealitySvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,shpamsvc,,desativado,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,SmsRouter,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,SSDPSRV,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,StorSvc,,automático (atraso),automático (atraso),desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,TapiSrv,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,TermService,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,webthreatdefsvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,wlidsvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WpnService,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,wscsvc,,automático (atraso),automático (atraso),desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,ALG,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,AssignedAccessManagerSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,BDESVC,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,BFE,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,DevQueryBroker,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,Dhcp,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,DisplayEnhancementService,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,Dnscache,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,EFS,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,fhsvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,HvHost,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,IKEEXT,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,InventorySvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,iphlpsvc,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,IpxlatCfgSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,LicenseManager,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,lltdsvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,MixedRealityOpenXRSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,MSiSCSI,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,NcbService,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,nsi,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,p2pimsvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,p2psvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,perceptionsimulation,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,PNRPsvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,PolicyAgent,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,PrintNotify,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,RasAuto,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,RemoteAccess,,desativado,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,SDRSVC,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,SENS,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,SessionEnv,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,SgrmBroker,,desativado,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,ShellHWDetection,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,SstpSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,svsvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,swprv,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,TroubleshootingSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,tzautoupdate,,desativado,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,UmRdpService,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,Wcmsvc,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WebClient,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WEPHOSTSVC,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WFDSConMgrSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WinHttpAutoProxySvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,Winmgmt,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WinRM,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WlanSvc,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,AJRouter,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,AppMgmt,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,AppXSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,AxInstSV,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,camsvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,CertPropSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,ClipSVC,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,cloudidsvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,COMSysApp,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,DeviceAssociationService,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,DeviceInstall,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,DispBrokerDesktopSvc,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,DmEnrollmentSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,dot3svc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,DsmSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,EapHost,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,embeddedmode,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,EntAppSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,EventSystem,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,FrameServerMonitor,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,hidserv,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,KtmRm,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,LxpSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,McpManagementService,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,MSDTC,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,msiserver,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,NaturalAuthentication,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,NcaSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,NcdAutoSetup,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,NetSetupSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,PeerDistSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,PerfHost,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,pla,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,PNRPAutoReg,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,PushToInstall,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,RpcLocator,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,SamSs,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,smphost,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,SNMPTRAP,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,SNMPTRAP,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,StateRepository,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,Themes,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,TieringEngineService,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,TimeBrokerSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,TokenBroker,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,UevAgentService,,desativado,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,upnphost,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,VacSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,VaultSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,vmicguestinterface,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,vmicheartbeat,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,vmickvpexchange,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,vmicrdv,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,vmicshutdown,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,vmictimesync,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,vmicvmsession,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,vmicvss,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WarpJITSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,wbengine,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,wcncsvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WiaRpc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,wlpasvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WManSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,wmiApSrv,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,workfolderssvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WPDBusEnum,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,Appinfo,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,AppVClient,,desativado,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,AudioEndpointBuilder,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,Audiosrv,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,Audiosrv,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,BrokerInfrastructure,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,CoreMessagingRegistrar,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,DcomLaunch,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,dcsvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,DialogBlockingService,,desativado,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,gpsvc,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,HomeGroupListener,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,HomeGroupProvider,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,KeyIso,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,MsKeyboardFilter,,desativado,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,NetTcpPortSharing,,desativado,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,NgcCtnrSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,NgcSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,PlugPlay,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,Power,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,ProfSvc,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,RpcEptMapper,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,RpcSs,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,Schedule,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,seclogon,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,spectrum,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,SystemEventsBroker,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,TextInputManagementService,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,uhssvc,,desativado,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,UserManager,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,vds,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,Browser,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,CDPUserSvc_*,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,DcpSvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,LSM,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,sppsvc,,automático (atraso),automático (atraso),desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,BcastDVRUserService_*,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,BluetoothUserService_*,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,BthHFSrv,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,CaptureService_*,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,cbdhsvc_*,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,ConsentUxUserSvc_*,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,CredentialEnrollmentManagerUserSvc_*,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,DeviceAssociationBrokerSvc_*,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,DevicePickerUserSvc_*,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,DevicesFlowUserSvc_*,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,IEEtwCollectorService,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,MessagingService_*,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,NPSMSvc_*,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,OneSyncSvc_*,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,P9RdrService_*,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,PenService_*,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,PimIndexMaintenanceSvc_*,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,PrintWorkflowUserSvc_*,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,tiledatamodelsvc,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,TimeBroker,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,UdkUserSvc_*,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,UI0Detect,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,UnistoreSvc_*,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,UserDataSvc_*,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,VGAuthService,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,vm3dservice,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,VMTools,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,vmvss,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WcsPlugInService,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,webthreatdefusersvc_*,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WpnUserService_*,,automático,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,WSService,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+serviço,wudfsvc,,manual,modo,desfazer,,,,,,,tweaks/set-services-to-manual/unapply.ps1,288
+registro,HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation,RealTimeIsUniversal,1,definir,aplicar,,,,,,,tweaks/set-time-utc/apply.ps1,1
+registro,HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation,RealTimeIsUniversal,0,definir,desfazer,,,,,,,tweaks/set-time-utc/unapply.ps1,1
+registro,HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl,Win32PrioritySeparation,36,definir,aplicar,,,,,,,tweaks/set-win32-priority-separation/apply.ps1,1
+registro,HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl,Win32PrioritySeparation,2,definir,desfazer,,,,,,,tweaks/set-win32-priority-separation/unapply.ps1,1
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,ShowSecondsInSystemClock,1,definir,aplicar,,,,,,,tweaks/show-seconds-in-system-clock/apply.ps1,1
+processo,explorer,,encerrar,encerrar,aplicar,,,,,,,tweaks/show-seconds-in-system-clock/apply.ps1,4
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,ShowSecondsInSystemClock,0,definir,desfazer,,,,,,,tweaks/show-seconds-in-system-clock/unapply.ps1,1
+processo,explorer,,encerrar,encerrar,desfazer,,,,,,,tweaks/show-seconds-in-system-clock/unapply.ps1,4
+energia (powercfg),e9a42b02-d5df-448d-aa00-03f14749eb61,,duplicatescheme,duplicatescheme,aplicar,,,,,,se -not $ultimateGuid,tweaks/ultimate-performance-plan/apply.ps1,42
+energia (powercfg),"⟨[regex]::Match(($created -join [Environment]::NewLine), $guidPattern).Value⟩",,setactive,setactive,aplicar,,,,,,,tweaks/ultimate-performance-plan/apply.ps1,51
+energia (powercfg),381b4222-f694-41f0-9685-ff5bb260df2e,,setactive,setactive,desfazer,,,,,,se $balancedExists,tweaks/ultimate-performance-plan/unapply.ps1,7
+energia (powercfg),381b4222-f694-41f0-9685-ff5bb260df2e,,duplicatescheme,duplicatescheme,desfazer,,,,,,senão ($balancedExists),tweaks/ultimate-performance-plan/unapply.ps1,11
+energia (powercfg),381b4222-f694-41f0-9685-ff5bb260df2e,,setactive,setactive,desfazer,,,,,,senão ($balancedExists),tweaks/ultimate-performance-plan/unapply.ps1,12
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager,,⟨criar chave⟩,criar chave,aplicar,,,,,,se -not (Test-Path $regPath),tweaks/wpbt/apply.ps1,8
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager,DisableWpbtExecution,1,definir,aplicar,,,,,,,tweaks/wpbt/apply.ps1,11
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager,DisableWpbtExecution,⟨remover valor⟩,remover valor,desfazer,,,,,,se Test-Path $regPath > se Get-ItemProperty -Path $regPath -Name $regName -ErrorAction SilentlyContinue,tweaks/wpbt/unapply.ps1,8

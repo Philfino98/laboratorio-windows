@@ -1,0 +1,247 @@
+﻿tipo,chave ou item,valor,dado,ação,sentido,nome no projeto,grupo ou função,padrão do projeto,Windows,original declarado,condição,arquivo,linha
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DriverSearching,DriverUpdateWizardWuSearchEnabled,0,definir,aplicar,disableautomaticupdates,,,,,,CONTENT/DOCS/POSTINSTALL/disableautomaticupdates.reg,5
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DriverSearching,SearchOrderConfig,0,definir,aplicar,disableautomaticupdates,,,,,,CONTENT/DOCS/POSTINSTALL/disableautomaticupdates.reg,8
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,ExcludeWUDriversInQualityUpdate,1,definir,aplicar,disableautomaticupdates,,,,,,CONTENT/DOCS/POSTINSTALL/disableautomaticupdates.reg,11
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Device Metadata,PreventDeviceMetadataFromNetwork,1,definir,aplicar,disableautomaticupdates,,,,,,CONTENT/DOCS/POSTINSTALL/disableautomaticupdates.reg,14
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,ExcludeWUDriversInQualityUpdate,1,definir,aplicar,disableautomaticupdates,,,,,,CONTENT/DOCS/POSTINSTALL/disableautomaticupdates.reg,18
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,DoNotConnectToWindowsUpdateInternetLocations,0,definir,aplicar,disableautomaticupdates,,,,,,CONTENT/DOCS/POSTINSTALL/disableautomaticupdates.reg,19
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,DisableWindowsUpdateAccess,1,definir,aplicar,disableautomaticupdates,,,,,,CONTENT/DOCS/POSTINSTALL/disableautomaticupdates.reg,20
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,WUServer, ,definir,aplicar,disableautomaticupdates,,,,,,CONTENT/DOCS/POSTINSTALL/disableautomaticupdates.reg,21
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,WUStatusServer, ,definir,aplicar,disableautomaticupdates,,,,,,CONTENT/DOCS/POSTINSTALL/disableautomaticupdates.reg,22
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,UpdateServiceUrlAlternate, ,definir,aplicar,disableautomaticupdates,,,,,,CONTENT/DOCS/POSTINSTALL/disableautomaticupdates.reg,23
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,UseWUServer,1,definir,aplicar,disableautomaticupdates,,,,,,CONTENT/DOCS/POSTINSTALL/disableautomaticupdates.reg,26
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsStore\WindowsUpdate,AutoDownload,2,definir,aplicar,disableautomaticupdates,,,,,,CONTENT/DOCS/POSTINSTALL/disableautomaticupdates.reg,29
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowCortana,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,7
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowSearchToUseLocation,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,8
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,DisableWebSearch,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,9
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,ConnectedSearchUseWeb,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,10
+registro,HKLM\SYSTEM\CurrentControlSet\Services\W32Time\Parameters,Type,NoSync,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,14
+registro,HKLM\Software\Policies\Microsoft\W32time\TimeProviders\NtpClient,Enabled,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,17
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Device Metadata,PreventDeviceMetadataFromNetwork,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,21
+registro,HKLM\SOFTWARE\Policies\Microsoft\FindMyDevice,AllowFindMyDevice,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,25
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,EnableFontProviders,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,29
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\PreviewBuilds,AllowBuildPreview,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,33
+registro,HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer,AllowServicePoweredQSA,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,37
+registro,HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\Geolocation,PolicyDisableGeolocation,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,40
+registro,HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\PhishingFilter,EnabledV9,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,43
+registro,HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\Suggested Sites,Enabled,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,46
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\Explorer\AutoComplete,AutoSuggest,no,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,49
+serviço,LicenseManager,,desativado,modo,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,53
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\PushNotifications,NoCloudApplicationNotification,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,57
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Mail,ManualLaunchAllowed,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,61
+serviço,wlidsvc,,desativado,modo,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,65
+registro,HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\ServiceUI,ShowOneBox,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,69
+registro,HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\BooksLibrary,AllowConfigurationUpdateForBooksLibrary,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,72
+registro,HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\Main,FormSuggest,No,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,75
+registro,HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\Main,DoNotTrack,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,76
+registro,HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\Main,FormSuggest Passwords,No,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,77
+registro,HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\SearchScopes,ShowSearchSuggestionsGlobal,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,80
+registro,HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\PhishingFilter,EnabledV9,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,83
+registro,HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\ServiceUI,AllowWebContentOnNewTabPage,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,86
+registro,HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\Internet Settings,ProvisionedHomePages,<about:blank>,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,89
+registro,HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\Main,PreventFirstRunPage,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,92
+registro,HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\BrowserEmulation,MSCompatibilityMode,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,95
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\NetworkConnectivityStatusIndicator,NoActiveProbe,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,99
+registro,HKLM\Software\Policies\Microsoft\Windows\Maps,AllowUntriggeredNetworkTrafficOnSettingsPage,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,103
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\OneDrive,DisableFileSyncNGSC,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,107
+registro,HKLM\SOFTWARE\Microsoft\OneDrive,PreventNetworkTrafficPreUserSignIn,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,110
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,DoNotShowFeedbackNotifications,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,114
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,AllowTelemetry,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,115
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableWindowsConsumerFeatures,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,118
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent,DisableTailoredExperiencesWithDiagnosticData,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,119
+registro,HKCU\Software\Policies\Microsoft\Windows\CloudContent,DisableTailoredExperiencesWithDiagnosticData,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,122
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy,LetAppsGetDiagnosticInfo,2,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,126
+registro,HKCU\Software\Microsoft\InputPersonalization,RestrictImplicitInkCollection,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,130
+registro,HKCU\Software\Microsoft\InputPersonalization,RestrictImplicitTextCollection,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,131
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,EnableActivityFeed,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,135
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,PublishUserActivities,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,136
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,UploadUserActivities,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,137
+registro,HKLM\Software\Policies\Microsoft\Windows NT\CurrentVersion\Software Protection Platform,NoGenTicket,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,141
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisableSettingSync,2,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,145
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync,DisableSettingSyncUserOverride,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,146
+registro,HKLM\Software\Policies\Microsoft\Windows\TCPIP\v6Transition,Teredo_State,Disabled,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,150
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet,SpynetReporting,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,154
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet,SubmitSamplesConsent,2,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,155
+registro,HKLM\SOFTWARE\Policies\Microsoft\MRT,DontReportInfectionInformation,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,158
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,EnableSmartScreen,0,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,162
+registro,HKCU\Software\Policies\Microsoft\Windows\CloudContent,DisableWindowsSpotlightFeatures,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,166
+registro,HKCU\Software\Policies\Microsoft\Windows\CloudContent,DisableCloudOptimizedContent,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,167
+registro,HKLM\SOFTWARE\Policies\Microsoft\WindowsStore,AutoDownload,2,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,171
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,ExcludeWUDriversInQualityUpdate,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,175
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,DoNotConnectToWindowsUpdateInternetLocations,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,176
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,DisableWindowsUpdateAccess,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,177
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,WUServer, ,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,178
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,WUStatusServer, ,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,179
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,UpdateServiceUrlAlternate, ,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,180
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection,DisableOneSettingsDownloads,1,definir,aplicar,manage-connections-to-microsoft-services,,,,,,CONTENT/DOCS/POSTINSTALL/manage-connections-to-microsoft-services.reg,184
+armazenamento (fsutil),behavior set disabledeletenotify 0,,executar,executar,aplicar,documentação,,texto do guia,,,,CONTENT/DOCS/POSTINSTALL/README.md,92
+armazenamento (fsutil),behavior set disablelastaccess 1,,executar,executar,aplicar,documentação,,texto do guia,,,,CONTENT/DOCS/POSTINSTALL/README.md,107
+armazenamento (fsutil),behavior set disable8dot3 1,,executar,executar,aplicar,documentação,,texto do guia,,,,CONTENT/DOCS/POSTINSTALL/README.md,108
+energia (powercfg),e9a42b02-d5df-448d-aa00-03f14749eb61,,duplicatescheme,duplicatescheme,aplicar,documentação,,texto do guia,,,,CONTENT/DOCS/POSTINSTALL/README.md,115
+energia (powercfg),scheme_current sub_processor CPMINCORES 100,,setacvalueindex,setacvalueindex,aplicar,documentação,,texto do guia,,,,CONTENT/DOCS/POSTINSTALL/README.md,124
+energia (powercfg),scheme_current sub_processor CPMINCORES1 100,,setacvalueindex,setacvalueindex,aplicar,documentação,,texto do guia,,,,CONTENT/DOCS/POSTINSTALL/README.md,125
+energia (powercfg),scheme_current,,setactive,setactive,aplicar,documentação,,texto do guia,,,,CONTENT/DOCS/POSTINSTALL/README.md,126
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,ExcludeWUDriversInQualityUpdate,1,definir,aplicar,documentação,,texto do guia,,,,CONTENT/DOCS/POSTINSTALL/README.md,137
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,DoNotConnectToWindowsUpdateInternetLocations,1,definir,aplicar,documentação,,texto do guia,,,,CONTENT/DOCS/POSTINSTALL/README.md,138
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,DisableWindowsUpdateAccess,1,definir,aplicar,documentação,,texto do guia,,,,CONTENT/DOCS/POSTINSTALL/README.md,139
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,WUServer, ,definir,aplicar,documentação,,texto do guia,,,,CONTENT/DOCS/POSTINSTALL/README.md,140
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,WUStatusServer, ,definir,aplicar,documentação,,texto do guia,,,,CONTENT/DOCS/POSTINSTALL/README.md,141
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,UpdateServiceUrlAlternate, ,definir,aplicar,documentação,,texto do guia,,,,CONTENT/DOCS/POSTINSTALL/README.md,142
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,UseWUServer,1,definir,aplicar,documentação,,texto do guia,,,,CONTENT/DOCS/POSTINSTALL/README.md,145
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsStore\WindowsUpdate,AutoDownload,2,definir,aplicar,documentação,,texto do guia,,,,CONTENT/DOCS/POSTINSTALL/README.md,148
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\DriverSearching,DriverUpdateWizardWuSearchEnabled,0,definir,aplicar,documentação,,texto do guia,,,,CONTENT/DOCS/POSTINSTALL/README.md,159
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DriverSearching,SearchOrderConfig,0,definir,aplicar,documentação,,texto do guia,,,,CONTENT/DOCS/POSTINSTALL/README.md,162
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,ExcludeWUDriversInQualityUpdate,1,definir,aplicar,documentação,,texto do guia,,,,CONTENT/DOCS/POSTINSTALL/README.md,165
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Device Metadata,PreventDeviceMetadataFromNetwork,1,definir,aplicar,documentação,,texto do guia,,,,CONTENT/DOCS/POSTINSTALL/README.md,168
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Device Installer,DisableCoInstallers,1,definir,aplicar,documentação,,texto do guia,,,,CONTENT/DOCS/POSTINSTALL/README.md,179
+aviso da análise,System.IO.DirectoryNotFoundException: Unable to find DSC schema store at /etc/opt/omi/conf/dsc/configuration. Please ensure PS DSC for Linux is installed. ⏎    at Microsoft.PowerShell.DesiredStateConfig,,erro de sintaxe,erro de sintaxe,aplicar,,,,,,,CONTENT/DOCS/PSDSC/GamingMinimal.ps1,16
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer,EnableAutoTray,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,4
+registro,HKLM\SOFTWARE\Policies\Microsoft\Dsh,AllowNewsAndInterests,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,7
+registro,HKCU\SOFTWARE\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects,VisualFXSetting,2,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,10
+registro,HKCU\Control Panel\Mouse,MouseSensitivity,10,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,13
+registro,HKCU\Control Panel\Mouse,MouseSpeed,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,14
+registro,HKCU\Control Panel\Mouse,MouseThreshold1,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,15
+registro,HKCU\Control Panel\Mouse,MouseThreshold2,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,16
+registro,HKCU\Control Panel\Desktop,MouseWheelRouting,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,19
+registro,HKCU\Control Panel\Cursors,ContactVisualization,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,22
+registro,HKCU\Control Panel\Cursors,GestureVisualization,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,23
+registro,HKCU\Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy,HasAccepted,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,26
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Search,CortanaEnabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,29
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,BingSearchEnabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,30
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Search,CortanaConsent,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,31
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Search,BackgroundAppGlobalToggle,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,32
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo,Enabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,35
+registro,HKCU\Control Panel\International\User Profile,HttpAcceptLanguageOptOut,1,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,38
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,Start_TrackProgs,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,41
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-338393Enabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,44
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-353694Enabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,45
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager,SubscribedContent-353696Enabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,46
+registro,HKCU\Software\Microsoft\Personalization\Settings,AcceptedPrivacyPolicy,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,49
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Language,SettingsVersion,3,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,52
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Language,Enabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,53
+registro,HKCU\Software\Microsoft\InputPersonalization,RestrictImplicitInkCollection,1,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,56
+registro,HKCU\Software\Microsoft\InputPersonalization,RestrictImplicitTextCollection,1,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,57
+registro,HKCU\Software\Microsoft\InputPersonalization\TrainedDataStore,HarvestContacts,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,60
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Diagnostics\DiagTrack,ShowedToastAtLevel,1,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,63
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy,TailoredExperiencesWithDiagnosticDataEnabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,66
+registro,HKCU\Software\Microsoft\Siuf\Rules,NumberOfSIUFInPeriod,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,69
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\radios,Value,Deny,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,72
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\webcam,Value,Deny,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,75
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\bluetoothSync,Value,Deny,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,78
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications,GlobalUserDisabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,81
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced,HideFileExt,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,84
+registro,HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AccessibilityTemp,narrator,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,87
+registro,HKCU\SOFTWARE\Microsoft\Narrator\NoRoam,RunningState,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,90
+registro,HKCU\SOFTWARE\Microsoft\TabletTip\1.7,EnableAutocorrection,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,93
+registro,HKCU\SOFTWARE\Microsoft\TabletTip\1.7,EnableSpellchecking,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,94
+registro,HKCU\SOFTWARE\Microsoft\TabletTip\1.7,EnableTextPrediction,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,95
+registro,HKCU\SOFTWARE\Microsoft\TabletTip\1.7,EnablePredictionSpaceInsertion,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,96
+registro,HKCU\Software\Microsoft\TabletTip\1.7,EnableDoubleTapSpace,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,97
+registro,HKCU\SOFTWARE\Microsoft\TabletTip\1.7,EnableInkingWithTouch,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,98
+registro,HKCU\Software\Microsoft\Input\Settings,InsightsEnabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,101
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\PenWorkspace,PenWorkspaceAppSuggestionsEnabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,104
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers,DisableAutoplay,1,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,107
+registro,HKCU\System\GameConfigStore,GameDVR_Enabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,110
+registro,HKCU\Software\Microsoft\GameBar,UseNexusForGameBarEnabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,113
+registro,HKCU\Software\Microsoft\GameBar,AutoGameModeEnabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,114
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR,AudioCaptureEnabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,117
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR,HistoricalCaptureEnabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,118
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR,CursorCaptureEnabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,119
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\AppBroadcast\GlobalSettings,AudioCaptureEnabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,122
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\AppBroadcast\GlobalSettings,MicrophoneCaptureEnabledByDefault,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,123
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\AppBroadcast\GlobalSettings,CursorCaptureEnabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,124
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\AppBroadcast\GlobalSettings,CameraCaptureEnabledByDefault,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,125
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize,EnableTransparency,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,128
+registro,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\People,PeopleBand,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,131
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CDP,RomeSdkChannelUserAuthzPolicy,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,134
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\CDP,CdpSessionUserAuthzPolicy,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,135
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\PushNotifications,LockScreenToastEnabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,138
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\PushNotifications,ToastEnabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,139
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings,NOC_GLOBAL_SETTING_ALLOW_CRITICAL_TOASTS_ABOVE_LOCK,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,142
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ImmersiveShell,SignInMode,1,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,145
+registro,HKCU\Software\Microsoft\Windows\CurrentVersion\ImmersiveShell,ConvertibleSlateModePromptPreference,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,146
+registro,HKCU\Control Panel\Desktop,WindowArrangementActive,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,149
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient,EnableMulticast,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,152
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Personalization,NoLockScreen,1,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,155
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling,PowerThrottlingOff,1,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,158
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Device Metadata,PreventDeviceMetadataFromNetwork,1,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,161
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,NoAutoUpdate,1,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,164
+registro,HKLM\SOFTWARE\Policies\Microsoft\WindowsStore,AutoDownload,2,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,167
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowCortana,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,170
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,DisableWebSearch,1,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,171
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowCloudSearch,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,172
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection,AllowTelemetry,1,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,175
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection,MaxTelemetryAllowed,1,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,176
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\Diagnostics\DiagTrack,DiagTrackAuthorization,775,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,179
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\Diagnostics\DiagTrack,DiagTrackStatus,2,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,180
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\Diagnostics\DiagTrack,UploadPermissionReceived,1,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,181
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\Diagnostics\DiagTrack\TraceManager,MiniTraceSlotContentPermitted,1,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,184
+registro,HKLM\Software\Microsoft\Windows\CurrentVersion\Diagnostics\DiagTrack\TraceManager,MiniTraceSlotEnabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,185
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,PublishUserActivities,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,188
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\System,UploadUserActivities,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,189
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userNotificationListener,Value,Deny,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,192
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userAccountInformation,Value,Deny,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,195
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\contacts,Value,Deny,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,198
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\phoneCall,Value,Deny,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,201
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appointments,Value,Deny,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,204
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\phoneCallHistory,Value,Deny,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,207
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\email,Value,Deny,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,210
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userDataTasks,Value,Deny,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,213
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\chat,Value,Deny,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,216
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\radios,Value,Deny,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,219
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appDiagnostics,Value,Deny,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,222
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\documentsLibrary,Value,Deny,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,225
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\picturesLibrary,Value,Deny,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,228
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\videosLibrary,Value,Deny,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,231
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\broadFileSystemAccess,Value,Deny,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,234
+registro,HKU\S-1-5-20\Software\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Settings,DownloadMode,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,237
+registro,HKU\S-1-5-20\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Settings,DownloadModeProvider,8,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,238
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters,DisabledComponents,32,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,241
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Remote Assistance,fAllowToGetHelp,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,244
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowCortana,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,247
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,DisableWebSearch,1,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,248
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search,AllowCloudSearch,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,249
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power,HiberbootEnabled,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,252
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\FlyoutMenuSettings,ShowSleepOption,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,255
+registro,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\FlyoutMenuSettings,ShowHibernateOption,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,256
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power\User\PowerSchemes,ActivePowerScheme,8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,259
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Power\User\PowerSchemes\8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c\2a737441-1930-4402-8d77-b2bebba308a3\48e6b7a6-50f5-4782-a5d4-53bb8f07e226,ACSettingIndex,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,262
+registro,HKLM\SOFTWARE\Microsoft\Windows Defender\Spynet,SubmitSamplesConsent,1,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,265
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR,AllowGameDVR,0,definir,aplicar,GamingMinimalNoSvcs,,,,,,CONTENT/DOCS/PSDSC/GamingMinimalNoSvcs.reg,268
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0009,*NumRssQueues,4,definir,aplicar,documentação,,texto do guia,,,,CONTENT/RESEARCH/NETWORK/README.md,150
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0009,*RSS,1,definir,aplicar,documentação,,texto do guia,,,,CONTENT/RESEARCH/NETWORK/README.md,151
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0009,*RSSProfile,4,definir,aplicar,documentação,,texto do guia,,,,CONTENT/RESEARCH/NETWORK/README.md,152
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0009,*RssBaseProcNumber,0,definir,aplicar,documentação,,texto do guia,,,,CONTENT/RESEARCH/NETWORK/README.md,153
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0009,*MaxRssProcessors,4,definir,aplicar,documentação,,texto do guia,,,,CONTENT/RESEARCH/NETWORK/README.md,154
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0009,*NumaNodeId,0,definir,aplicar,documentação,,texto do guia,,,,CONTENT/RESEARCH/NETWORK/README.md,155
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0009,*RssBaseProcGroup,0,definir,aplicar,documentação,,texto do guia,,,,CONTENT/RESEARCH/NETWORK/README.md,156
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0009,*RssMaxProcNumber,4,definir,aplicar,documentação,,texto do guia,,,,CONTENT/RESEARCH/NETWORK/README.md,157
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0009,*RssMaxProcGroup,0,definir,aplicar,documentação,,texto do guia,,,,CONTENT/RESEARCH/NETWORK/README.md,158
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0002,RMHdcpKeyglobZero,1,definir,aplicar,documentação,,texto do guia,,,,CONTENT/RESEARCH/WINDRIVERS/README.md,67
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000,DisableDynamicPstate,1,definir,aplicar,documentação,,texto do guia,,,,CONTENT/RESEARCH/WINDRIVERS/README.md,87
+energia (powercfg),SUB_PROCESSOR 619b7505-003b-4e82-b7a6-4dd29c300971 -ATTRIB_HIDE,,attributes,attributes,aplicar,documentação,,texto do guia,,,,CONTENT/RESEARCH/WINSERVICES/README.md,172
+energia (powercfg),SUB_PROCESSOR 619b7505-003b-4e82-b7a6-4dd29c300972 -ATTRIB_HIDE,,attributes,attributes,aplicar,documentação,,texto do guia,,,,CONTENT/RESEARCH/WINSERVICES/README.md,173
+serviço,⟨cada item de $ServiceList⟩,,parar,parar,aplicar,gm-stopservicesinlist,,,,,se $ServiceList.Count -gt 1,CONTENT/SCRIPTS/GameMode.ps1,178
+serviço,⟨cada item de $ServiceList⟩,,parar,parar,aplicar,gm-gamemode-on,,,,,se $ServiceList.Count -gt 1,CONTENT/SCRIPTS/GameMode.ps1,178
+serviço,⟨cada item de $ServiceList⟩,,iniciar,iniciar,aplicar,gm-startservicesinlist,,,,,se $ServiceList.Count -gt 1,CONTENT/SCRIPTS/GameMode.ps1,189
+serviço,⟨cada item de $ServiceList⟩,,iniciar,iniciar,aplicar,gm-gamemode-off,,,,,se $ServiceList.Count -gt 1,CONTENT/SCRIPTS/GameMode.ps1,189
+Defender,disablerealtimemonitoring,,1,definir,aplicar,gm-disablerealtimewindefender,,,,,,CONTENT/SCRIPTS/GameMode.ps1,228
+Defender,disablerealtimemonitoring,,0,definir,aplicar,gm-enablerealtimewindefender,,,,,,CONTENT/SCRIPTS/GameMode.ps1,234
+energia (powercfg),scheme_current sub_processor 5d76a2ca-e8c0-402f-a133-2158492d58ad 0,,setacvalueindex,setacvalueindex,aplicar,gm-enableidle,,,,,,CONTENT/SCRIPTS/GameMode.ps1,240
+energia (powercfg),scheme_current,,setactive,setactive,aplicar,gm-enableidle,,,,,,CONTENT/SCRIPTS/GameMode.ps1,241
+energia (powercfg),scheme_current sub_processor 5d76a2ca-e8c0-402f-a133-2158492d58ad 1,,setacvalueindex,setacvalueindex,aplicar,gm-disableidle,,,,,,CONTENT/SCRIPTS/GameMode.ps1,246
+energia (powercfg),scheme_current,,setactive,setactive,aplicar,gm-disableidle,,,,,,CONTENT/SCRIPTS/GameMode.ps1,247
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon,AutoRestartShell,0,definir,aplicar,gm-killexplorer,,,,,,CONTENT/SCRIPTS/GameMode.ps1,281
+processo,explorer,,encerrar,encerrar,aplicar,gm-killexplorer,,,,,,CONTENT/SCRIPTS/GameMode.ps1,282
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon,AutoRestartShell,1,definir,aplicar,gm-reviveexplorer,,,,,,CONTENT/SCRIPTS/GameMode.ps1,286
+registro,HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl,Win32PrioritySeparation,⟨$decvalue⟩,definir,aplicar,gm-setwin32priorityseparation,,,,,,CONTENT/SCRIPTS/GameMode.ps1,317
+registro,HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl,Win32PrioritySeparation,2,definir,aplicar,gm-restorewin32priorityseparationprogramdefault,,,,,,CONTENT/SCRIPTS/GameMode.ps1,322
+energia (powercfg),⟨$matches[1]⟩,,setactive,setactive,aplicar,,,,,,se $plan -match '(\w+-\w+-\w+-\w+-\w+)\s+\((.*?)\)',CONTENT/SCRIPTS/PowerPlantoCSV.ps1,21
+energia (powercfg),,,qh,qh,aplicar,,,,,,se $plan -match '(\w+-\w+-\w+-\w+-\w+)\s+\((.*?)\)',CONTENT/SCRIPTS/PowerPlantoCSV.ps1,22
+programa do Windows,/remove-device /class Mouse /subtree,,pnputil,pnputil,aplicar,,,,,,,CONTENT/SCRIPTS/refreshusb.bat,1
+programa do Windows,/remove-device /class Keyboard /subtree,,pnputil,pnputil,aplicar,,,,,,,CONTENT/SCRIPTS/refreshusb.bat,2
+programa do Windows,/remove-device /class HIDClass /subtree,,pnputil,pnputil,aplicar,,,,,,,CONTENT/SCRIPTS/refreshusb.bat,3
+programa do Windows,/remove-device /class USBDevice /subtree,,pnputil,pnputil,aplicar,,,,,,,CONTENT/SCRIPTS/refreshusb.bat,4
+programa do Windows,/remove-device /class USB /subtree,,pnputil,pnputil,aplicar,,,,,,,CONTENT/SCRIPTS/refreshusb.bat,5
+programa do Windows,/scan-devices,,pnputil,pnputil,aplicar,,,,,,,CONTENT/SCRIPTS/refreshusb.bat,7
+serviço,⟨cada item de $livenotrunning⟩,,disable,disable,aplicar,disable-nonsafebootservices,,,,,"se $answer -ne ""n""",CONTENT/SCRIPTS/SafeMode.ps1,172
