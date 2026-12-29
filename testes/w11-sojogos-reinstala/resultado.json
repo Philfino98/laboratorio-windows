@@ -1,0 +1,239 @@
+{
+ "plano": {
+  "nome": "w11-sojogos-reinstala",
+  "win": "11",
+  "bracos": [
+   {
+    "nome": "reinstala",
+    "passos": [
+     {
+      "script": "sojogos.ps1",
+      "args": "-Acao aplicar",
+      "limite": 3600
+     },
+     {
+      "acao": "reiniciar"
+     },
+     {
+      "script": "sojogos.ps1",
+      "args": "-Acao desfazer-tudo",
+      "limite": 5400
+     }
+    ]
+   }
+  ],
+  "rodadas": 0,
+  "saude": [
+   "saude",
+   "loja"
+  ],
+  "ocioso_s": 300,
+  "assentar_s": 60
+ },
+ "inicio": "2026-12-29T14:55:06Z",
+ "host": {
+  "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "nucleos": "4",
+  "kernel": "7.0.0-1024-azure",
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)"
+ },
+ "bracos": {
+  "reinstala": {
+   "passo1_terminou": true,
+   "passo3_terminou": true,
+   "falhas": [
+    "FALHA         [NÃO CONSEGUI] Microsoft.MicrosoftSolitaireCollection: winget código -1978335212. Confira a internet ou instale pela Microsoft Store.",
+    "FALHA         [NÃO CONSEGUI] MSTeams: a Loja terminou, mas o aplicativo não apareceu. Confira a internet ou instale pela Microsoft Store.",
+    "FALHA   Não consegui: 2"
+   ],
+   "aplicar_s": 606,
+   "mudou": 55,
+   "desligar_s": 3.7069449424743652,
+   "ok": true
+  }
+ },
+ "medidas": [],
+ "saude": {
+  "reinstala": {
+   "internet": "Microsoft Connect Test | https 200",
+   "internet_s": 0.3,
+   "dns": 1,
+   "dns_s": 1,
+   "servicos_chave": {
+    "WinDefend": "Automatic/Running",
+    "MDCoreSvc": "Automatic/Running",
+    "WdNisSvc": "Manual/Running",
+    "mpssvc": "Automatic/Running",
+    "BFE": "Automatic/Running",
+    "wscsvc": "Automatic/Stopped",
+    "SecurityHealthService": "Manual/Running",
+    "wuauserv": "Manual/Stopped",
+    "UsoSvc": "Automatic/Stopped",
+    "WaaSMedicSvc": "Manual/Stopped",
+    "BITS": "Automatic/Running",
+    "DoSvc": "Automatic/Stopped",
+    "CryptSvc": "Automatic/Running",
+    "TrustedInstaller": "Manual/Stopped",
+    "AppXSvc": "Automatic/Running",
+    "ClipSVC": "Manual/Stopped",
+    "InstallService": "Manual/Stopped",
+    "LicenseManager": "Manual/Stopped",
+    "Audiosrv": "Automatic/Running",
+    "AudioEndpointBuilder": "Automatic/Running",
+    "Dhcp": "Automatic/Running",
+    "Dnscache": "Automatic/Running",
+    "NlaSvc": "Manual/Stopped",
+    "netprofm": "Manual/Running",
+    "WlanSvc": "Manual/Stopped",
+    "bthserv": "Manual/Stopped",
+    "Spooler": "Automatic/Running",
+    "EventLog": "Automatic/Running",
+    "Schedule": "Automatic/Running",
+    "Themes": "Automatic/Running",
+    "WSearch": "Automatic/Running",
+    "SysMain": "Automatic/Running",
+    "DiagTrack": "Automatic/Running",
+    "DPS": "Automatic/Running",
+    "WdiServiceHost": "Manual/Stopped",
+    "TokenBroker": "Manual/Running",
+    "wlidsvc": "Manual/Running",
+    "XblAuthManager": "Manual/Stopped",
+    "GamingServices": "ausente",
+    "SharedAccess": "Manual/Stopped",
+    "LanmanWorkstation": "Automatic/Running",
+    "VSS": "Manual/Stopped",
+    "W32Time": "Manual/Stopped"
+   },
+   "servicos_chave_s": 0.5,
+   "automaticos_parados": [
+    "DoSvc (1077)",
+    "edgeupdate (1077)",
+    "InventorySvc (1077)",
+    "MapsBroker (1077)",
+    "sppsvc (0)",
+    "StorSvc (1077)",
+    "UsoSvc (1077)",
+    "whesvc (1077)",
+    "wscsvc (1077)"
+   ],
+   "automaticos_parados_s": 0.3,
+   "defender": {
+    "servico": true,
+    "tempo_real": true,
+    "tamper": true,
+    "assinatura": "1.469.20.0",
+    "comportamento": true,
+    "rede": true
+   },
+   "defender_s": 1.2,
+   "defender_atualiza": "codigo 0",
+   "defender_atualiza_s": 29.3,
+   "defender_bloqueia_teste": "bloqueou",
+   "defender_bloqueia_teste_s": 12.1,
+   "firewall": "Domain=True Private=True Public=True",
+   "firewall_s": 3,
+   "windows_update": "resultado 2, 1 disponiveis: Update for Windows Security platform - KB5007651 (Version 10.0.29700.1004) - Current Channel (Broad)",
+   "windows_update_s": 5.5,
+   "windows_update_politicas": "",
+   "windows_update_politicas_s": 0,
+   "loja": "presente 22611.1401.10.0",
+   "loja_s": 0.5,
+   "winget": "presente",
+   "winget_s": 0,
+   "instalar_msi": "instalar 0, arquivo True, remover 0",
+   "instalar_msi_s": 3.1,
+   "audio": "Running | Speakers (High Definition Audio Device)=OK ; Line In (High Definition Audio Device)=OK",
+   "audio_s": 0.6,
+   "dispositivos_com_erro": ":  (Error)",
+   "dispositivos_com_erro_s": 0.1,
+   "ponto_restauracao": 1,
+   "ponto_restauracao_s": 0.3,
+   "eventos": {},
+   "eventos_s": 0.2,
+   "eventos_total": 0,
+   "eventos_total_s": 0,
+   "dism": "No component store corruption detected. The operation completed successfully.",
+   "dism_s": 209.9,
+   "sfc": "Windows Resource Protection did not find any integrity violations.",
+   "sfc_s": 153.9,
+   "programas": {
+    "bloco_de_notas": 1826,
+    "paint": 3843,
+    "gerenciador_tarefas": 1547,
+    "mapa_de_caracteres": 1228,
+    "prompt": "sem janela em 40 s",
+    "edge": 6176,
+    "configuracoes": 2107,
+    "loja": 2923,
+    "seguranca": "sem janela em 40 s",
+    "calculadora": 817,
+    "pesquisa": "SearchHost",
+    "menu_iniciar": "StartMenuExperienceHost"
+   }
+  }
+ },
+ "erros": [
+  [
+   "reinstala passo 3",
+   "RuntimeError: 3 falhas, a primeira: FALHA         [NÃO CONSEGUI] Microsoft.MicrosoftSolitaireCollection: winget código -1978335212. Confira a internet ou instale pela Microsoft Store."
+  ]
+ ],
+ "manutencao_terminou": "False",
+ "loja": {
+  "reinstala": [
+   [
+    {
+     "abertura_s": 1.9,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 245
+    },
+    {
+     "abertura_s": "sem janela em 90 s",
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 239
+    },
+    {
+     "abertura_s": 1,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 251
+    },
+    {
+     "abertura_s": 0.9,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 252
+    }
+   ],
+   [
+    {
+     "abertura_s": "sem janela em 90 s",
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 235
+    },
+    {
+     "abertura_s": 0.9,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 248
+    },
+    {
+     "abertura_s": 0.8,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 245
+    },
+    {
+     "abertura_s": 0.8,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 247
+    }
+   ]
+  ]
+ },
+ "fim": "2026-12-29T15:36:40Z"
+}
