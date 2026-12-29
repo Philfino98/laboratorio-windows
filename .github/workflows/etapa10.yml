@@ -1,0 +1,36 @@
+name: etapa10
+on:
+  push:
+    branches: [laboratorio]
+    paths: ['.github/workflows/etapa10.yml', 'vm/etapa10.py', 'testes/etapa10.ps1']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: etapa10
+  cancel-in-progress: true
+jobs:
+  ferramentas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo chmod 666 /dev/kvm
+          sudo apt-get update -qq && sudo apt-get install -y -qq qemu-system-x86 qemu-utils ovmf xorriso zip >/dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          name: base-win11
+          path: ${{ runner.temp }}/base
+          run-id: 52414292173
+          github-token: ${{ github.token }}
+      - run: cd "$RUNNER_TEMP/base" && cat base.parte.* > base.qcow2 && rm base.parte.*
+      - run: mkdir -p "$RUNNER_TEMP/trab" && python3 vm/etapa10.py "$RUNNER_TEMP/base" "$RUNNER_TEMP/trab" "$RUNNER_TEMP/saida"
+      - if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/saida" && cd "$RUNNER_TEMP/saida" && ls -la
+          git clone -q --depth 1 --branch resultados "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/res"
+          cd "$RUNNER_TEMP/res" && git config user.name laboratorio && git config user.email laboratorio@users.noreply.github.com
+          mkdir -p etapa10 && cp -r "$RUNNER_TEMP/saida/." etapa10/ && git add etapa10 && git commit -qm "Etapa 10: ferramentas em VM" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((i*3)); done

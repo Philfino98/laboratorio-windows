@@ -1,0 +1,29 @@
+PERFIL = ENV.fetch("PERFIL", "equilibrado")
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "laboratorio-windows11"
+  config.vm.box_check_update = false
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+
+  config.vm.provider "hyperv" do |h|
+    h.memory = 4096
+    h.maxmemory = nil
+    h.cpus = 4
+    h.linked_clone = true
+    h.enable_automatic_checkpoints = false
+    h.enable_checkpoints = true
+    h.auto_start_action = "Nothing"
+    h.auto_stop_action = "ShutDown"
+  end
+
+  config.vm.define "controle" do |m|
+    m.vm.provider("hyperv") { |h| h.vmname = "lab-controle" }
+  end
+
+  config.vm.define "tratado" do |m|
+    m.vm.provider("hyperv") { |h| h.vmname = "lab-tratado" }
+    m.vm.provision "file", source: "../../tratamentos", destination: "C:/lab/tratamentos"
+    m.vm.provision "shell", name: "perfil", privileged: true, reboot: true,
+      inline: "& C:\\lab\\tratamentos\\perfil.ps1 -Perfil #{PERFIL[0].upcase}"
+  end
+end
