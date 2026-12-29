@@ -1,4 +1,4 @@
-param([string]$Saida, [string]$Titulo = 'Só Jogos')
+param([string]$Saida, [string[]]$Titulo = @('Só Jogos', '1 - Aplicar', '2 - Desfazer'))
 $ErrorActionPreference = 'SilentlyContinue'
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 $raiz = [Windows.Automation.AutomationElement]::RootElement
@@ -10,7 +10,7 @@ function Anotar($e, $origem) {
     [void]$lista.Add([ordered]@{ origem = $origem; nome = $e.Current.Name; tipo = ($e.Current.ControlType.ProgrammaticName -replace 'ControlType\.', ''); x = [int]$r.X; y = [int]$r.Y; w = [int]$r.Width; h = [int]$r.Height; ativo = $e.Current.IsEnabled; fora = $e.Current.IsOffscreen; texto = $texto })
 }
 foreach ($j in $raiz.FindAll('Children', [Windows.Automation.Condition]::TrueCondition)) {
-    if ($j.Current.Name -ne $Titulo -and $j.Current.ClassName -ne '#32770') { continue }
+    if ($Titulo -notcontains $j.Current.Name -and $j.Current.ClassName -ne '#32770') { continue }
     Anotar $j 'janela'
     foreach ($e in $j.FindAll('Descendants', [Windows.Automation.Condition]::TrueCondition)) { Anotar $e $j.Current.Name }
 }
