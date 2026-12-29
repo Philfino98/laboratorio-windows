@@ -1,0 +1,23 @@
+{
+ "nome": "w10-optimizer",
+ "win": "10",
+ "ferramentas": [
+  "optimizer"
+ ],
+ "rodadas": 5,
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "optimizer",
+   "passos": [
+    {
+     "script": "optimizer.ps1",
+     "args": "-Win 10",
+     "limite": 2400
+    }
+   ]
+  }
+ ]
+}

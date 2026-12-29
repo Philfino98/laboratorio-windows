@@ -66,10 +66,11 @@ class VM:
              '-drive', 'if=none,id=d0,file=%s,format=qcow2,cache=unsafe,aio=threads,discard=unmap,detect-zeroes=unmap' % self.disco,
              '-device', 'nvme,drive=d0,serial=LAB0001,bootindex=1',
              '-device', 'ich9-ahci,id=ahci', '-device', 'e1000e,netdev=n0,mac=52:54:00:12:34:56',
-             '-netdev', 'user,id=n0' + (',restrict=on' if self.rede == 'restrita' else ''),
+             '-netdev', 'tap,id=n0,ifname=tap0,script=no,downscript=no' if self.rede == 'tap' else 'user,id=n0' + (',restrict=on' if self.rede == 'restrita' else ''),
              '-device', 'virtio-serial-pci', '-chardev', 'socket,path=%s/qga.sock,server=on,wait=off,id=qga0' % self.pasta,
              '-device', 'virtserialport,chardev=qga0,name=org.qemu.guest_agent.0',
              '-qmp', 'unix:%s/qmp.sock,server=on,wait=off' % self.pasta,
+             '-audiodev', 'none,id=a0', '-device', 'intel-hda', '-device', 'hda-duplex,audiodev=a0',
              '-device', 'qemu-xhci', '-device', 'usb-tablet', '-device', 'VGA,vgamem_mb=32', '-display', 'none',
              '-monitor', 'none', '-serial', 'none']
         for i, iso in enumerate(self.isos):

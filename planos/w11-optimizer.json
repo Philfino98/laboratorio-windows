@@ -1,0 +1,22 @@
+{
+ "nome": "w11-optimizer",
+ "win": "11",
+ "ferramentas": [
+  "optimizer"
+ ],
+ "rodadas": 6,
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "optimizer",
+   "passos": [
+    {
+     "script": "optimizer.ps1",
+     "limite": 2400
+    }
+   ]
+  }
+ ]
+}

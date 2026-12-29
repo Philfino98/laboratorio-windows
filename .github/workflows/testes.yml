@@ -1,0 +1,63 @@
+name: testes
+on:
+  push:
+    branches: [laboratorio]
+    paths: ['planos/lote.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  plano:
+    runs-on: ubuntu-latest
+    outputs:
+      lista: ${{ steps.l.outputs.lista }}
+      run: ${{ steps.l.outputs.run }}
+      prefixo: ${{ steps.l.outputs.prefixo }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: |
+          echo "lista=$(jq -c .planos planos/lote.json)" >> "$GITHUB_OUTPUT"
+          echo "run=$(jq -r .run_base planos/lote.json)" >> "$GITHUB_OUTPUT"
+          echo "prefixo=$(jq -r .prefixo planos/lote.json)" >> "$GITHUB_OUTPUT"
+  vm:
+    needs: plano
+    strategy:
+      fail-fast: false
+      max-parallel: 19
+      matrix:
+        plano: ${{ fromJSON(needs.plano.outputs.lista) }}
+    name: ${{ matrix.plano }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          echo "win=$(jq -r .win planos/${{ matrix.plano }}.json)" >> "$GITHUB_OUTPUT"
+          echo "ferr=$(jq -r '.ferramentas // [] | join(" ")' planos/${{ matrix.plano }}.json)" >> "$GITHUB_OUTPUT"
+      - run: |
+          sudo chmod 666 /dev/kvm
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo apt-get update -qq && sudo apt-get install -y -qq qemu-system-x86 qemu-utils ovmf xorriso mono-mcs libmono-system-windows-forms4.0-cil libmono-system-drawing4.0-cil p7zip-full zip unzip jq dnsmasq-base python3-yaml >/dev/null
+          sudo ip tuntap add dev tap0 mode tap user "$USER" && sudo ip addr add 10.99.0.1/24 dev tap0 && sudo ip link set tap0 up
+          sudo dnsmasq --conf-file=/dev/null --interface=tap0 --bind-interfaces --port=0 --dhcp-range=10.99.0.50,10.99.0.99,12h --dhcp-option=3 --dhcp-option=6 --dhcp-leasefile=/tmp/leases
+          nohup python3 vm/servidor_rede.py 10.99.0.1 > /tmp/rede.log 2>&1 &
+          df -h / | tail -1
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.plano.outputs.prefixo }}-win${{ steps.p.outputs.win }}
+          path: ${{ runner.temp }}/base
+          run-id: ${{ needs.plano.outputs.run }}
+          github-token: ${{ github.token }}
+      - run: cd "$RUNNER_TEMP/base" && cat base.parte.* > base.qcow2 && rm base.parte.* && ls -la
+      - run: mkdir -p "$RUNNER_TEMP/trab" && bash vm/ferramentas.sh "$RUNNER_TEMP/trab/ferramentas" ${{ steps.p.outputs.ferr }}
+      - run: python3 vm/testar.py planos/${{ matrix.plano }}.json "$RUNNER_TEMP/base" "$RUNNER_TEMP/trab" "$RUNNER_TEMP/saida"
+      - if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/saida" && cd "$RUNNER_TEMP/saida" && ls -la && gzip -9 -f estado_*.json *.log 2>/dev/null || true
+          git clone -q --depth 1 --branch resultados "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/res"
+          cd "$RUNNER_TEMP/res" && git config user.name laboratorio && git config user.email laboratorio@users.noreply.github.com
+          mkdir -p testes/${{ matrix.plano }} && cp -r "$RUNNER_TEMP/saida/." testes/${{ matrix.plano }}/ && git add testes && git commit -qm "Teste ${{ matrix.plano }}" || true
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 15 + 3)); done

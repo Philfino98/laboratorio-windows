@@ -1,0 +1,22 @@
+{
+ "nome": "w10-win11debloat",
+ "win": "10",
+ "ferramentas": [
+  "win11debloat"
+ ],
+ "rodadas": 5,
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "win11debloat",
+   "passos": [
+    {
+     "script": "win11debloat.ps1",
+     "limite": 2400
+    }
+   ]
+  }
+ ]
+}

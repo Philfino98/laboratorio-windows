@@ -1,0 +1,22 @@
+{
+ "nome": "w11-winutil",
+ "win": "11",
+ "ferramentas": [
+  "winutil"
+ ],
+ "rodadas": 6,
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "winutil",
+   "passos": [
+    {
+     "script": "winutil.ps1",
+     "limite": 5400
+    }
+   ]
+  }
+ ]
+}

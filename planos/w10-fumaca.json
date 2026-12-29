@@ -1,0 +1,26 @@
+{
+ "nome": "w10-fumaca",
+ "win": "10",
+ "ferramentas": [
+  "win11debloat"
+ ],
+ "rodadas": 1,
+ "espera_s": 150,
+ "janela_s": 30,
+ "assentar_s": 30,
+ "espera_controle_s": 20,
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "win11debloat",
+   "passos": [
+    {
+     "script": "win11debloat.ps1",
+     "limite": 1800
+    }
+   ]
+  }
+ ]
+}

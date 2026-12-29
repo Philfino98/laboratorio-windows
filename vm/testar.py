@@ -1,0 +1,335 @@
+import json
+import os
+import re
+import shutil
+import statistics
+import subprocess
+import sys
+import time
+import traceback
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lab import VM, copiar, derivar
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+plano = json.load(open(sys.argv[1]))
+BASE, TRAB, SAIDA = sys.argv[2], sys.argv[3], sys.argv[4]
+RODADAS = int(plano.get('rodadas', 6))
+ESPERA = int(plano.get('espera_s', 300))
+JANELA = int(plano.get('janela_s', 90))
+IP = '10.99.0.1'
+os.makedirs(TRAB, exist_ok=True)
+os.makedirs(SAIDA, exist_ok=True)
+t0 = time.time()
+LIMITE = t0 + float(plano.get('limite_h', 5.4)) * 3600
+R = {'plano': plano, 'inicio': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'host': {}, 'bracos': {}, 'medidas': [], 'saude': {}, 'erros': []}
+
+
+def diz(t):
+    print('[%6.0fs] %s' % (time.time() - t0, t), flush=True)
+
+
+def salvar():
+    json.dump(R, open(SAIDA + '/resultado.json', 'w'), indent=1, ensure_ascii=False)
+
+
+def erro(onde, e):
+    diz('ERRO %s: %s' % (onde, e))
+    R['erros'].append([onde, '%s: %s' % (type(e).__name__, str(e)[:600])])
+    salvar()
+
+
+def sh(c):
+    return subprocess.run(c, shell=True, capture_output=True, text=True).stdout.strip()
+
+
+R['host'] = {'cpu': sh("lscpu | sed -n 's/^Model name: *//p'"), 'nucleos': sh('nproc'), 'kernel': sh('uname -r'), 'qemu': sh('qemu-system-x86_64 --version | head -1')}
+bracos = plano['bracos']
+FERR = TRAB + '/ferramentas.iso'
+
+
+class Braco:
+    def __init__(self, b):
+        self.n = b['nome']
+        self.b = b
+        self.disco = '%s/%s.qcow2' % (TRAB, self.n)
+        self.vars = '%s/%s.fd' % (TRAB, self.n)
+        self.pasta = '%s/%s' % (TRAB, self.n)
+
+    def vm(self, rede):
+        return VM(self.disco, self.vars, self.pasta, [FERR], rede=rede)
+
+
+def bloco(vm):
+    try:
+        s = vm.mon('query-blockstats')['return']
+        for x in s:
+            if x.get('device') == 'd0' or 'd0' in str(x.get('qdev', '')) or x.get('node-name', '').startswith('#block'):
+                st = x['stats']
+                if st['rd_bytes'] > 1e6:
+                    return {k: st[k] for k in ('rd_bytes', 'wr_bytes', 'rd_operations', 'wr_operations')}
+    except Exception:
+        pass
+    return {}
+
+
+def cpu_vm(vm):
+    try:
+        f = open('/proc/%d/stat' % vm.p.pid).read().rsplit(')', 1)[1].split()
+        return (int(f[11]) + int(f[12])) / os.sysconf('SC_CLK_TCK')
+    except Exception:
+        return None
+
+
+def json_do_guest(vm, arq):
+    try:
+        return json.loads(vm.ler(arq).decode('utf-8-sig', 'replace'))
+    except Exception as e:
+        return {'erro': str(e)[:300]}
+
+
+def explorer(vm, limite=240):
+    fim = time.time() + limite
+    while time.time() < fim:
+        c, o, e = vm.ps("$p=Get-Process explorer -ErrorAction SilentlyContinue|Sort-Object StartTime|Select-Object -First 1; if($p){$b=(Get-CimInstance Win32_OperatingSystem).LastBootUpTime; '{0:F2}' -f ($p.StartTime-$b).TotalSeconds}", 60)
+        if o.strip():
+            return float(o.strip().replace(',', '.'))
+        time.sleep(3)
+    return None
+
+
+def como_usuario(vm, comando, marca, limite, elevado=False):
+    nivel = 'highest' if elevado else 'limited'
+    cod = ("Remove-Item '%s' -Force -ErrorAction SilentlyContinue; schtasks /delete /tn LAB_T /f 2>$null | Out-Null; "
+           "schtasks /create /tn LAB_T /tr '%s' /sc once /st 00:00 /sd 01/01/2030 /ru lab /it /rl %s /f; schtasks /run /tn LAB_T" % (marca, comando, nivel))
+    c, o, e = vm.ps(cod, 90)
+    if 'SUCCESS' not in o:
+        diz('tarefa: %s %s' % (o.strip()[:300], e.strip()[:300]))
+    fim = time.time() + limite
+    while time.time() < fim:
+        time.sleep(3)
+        c, o, e = vm.ps("Test-Path '%s'" % marca, 60)
+        if 'True' in o:
+            time.sleep(1)
+            return True
+    return False
+
+
+def copiar_ferramentas(vm):
+    c, o, e = vm.ps("$d=(Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=5'|Where-Object VolumeName -like 'FERR*'|Select-Object -First 1).DeviceID; New-Item -ItemType Directory -Force C:\\lab|Out-Null; Remove-Item C:\\trat -Recurse -Force -ErrorAction SilentlyContinue; "
+                    "Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::ExtractToDirectory(\"$d\\f.zip\",'C:\\trat'); (Get-ChildItem C:\\trat -Recurse -File).Count", 900)
+    diz('ferramentas copiadas: %s %s' % (o.strip(), e.strip()[:300]))
+
+
+def medir(vm, br, rodada):
+    m = {'braco': br.n, 'rodada': rodada}
+    m['agente_s'] = vm.agente(420)
+    try:
+        m['explorer_s'] = explorer(vm)
+    except Exception as e:
+        erro('explorer', e)
+    while time.time() - vm.ini < ESPERA:
+        time.sleep(1)
+    m['cpu_host_ate_medir_s'] = cpu_vm(vm)
+    m['disco_ate_medir'] = bloco(vm)
+    c0, h0 = cpu_vm(vm), time.time()
+    vm.rodar('C:\\trat\\bin\\medidor.exe', [str(JANELA), 'C:\\lab\\repouso.json'], JANELA + 120)
+    m['cpu_host_repouso_pct'] = 100 * (cpu_vm(vm) - c0) / (time.time() - h0) / 4
+    m['repouso'] = json_do_guest(vm, 'C:\\lab\\repouso.json')
+    if plano.get('carga', 'tdmpqr'):
+        ok = como_usuario(vm, 'C:\\trat\\bin\\carga.exe C:\\lab\\carga.json %s %s' % (IP, plano.get('carga', 'tdmpqr')), 'C:\\lab\\carga.json', 420)
+        m['carga'] = json_do_guest(vm, 'C:\\lab\\carga.json') if ok else {'erro': 'nao terminou'}
+        if rodada == 1:
+            vm.foto('carga_%d' % rodada)
+    if plano.get('pesado', True):
+        for nome, args in (('mt1', ['b', '1', '-mmt1', '-md22']), ('mt4', ['b', '1', '-mmt4', '-md22'])):
+            try:
+                c, o, e = vm.rodar('C:\\trat\\bin\\7za.exe', args, 300)
+                x = re.findall(r'(?m)^Tot:\s+\d+\s+\d+\s+(\d+)', o)
+                y = re.findall(r'(?m)^Avr:\s+\d+\s+\d+\s+\d+\s+(\d+)\s*\|\s+\d+\s+\d+\s+\d+\s+(\d+)', o)
+                m['7zip_' + nome] = {'total_mips': int(x[0]) if x else None, 'comp': int(y[0][0]) if y else None, 'desc': int(y[0][1]) if y else None}
+            except Exception as e:
+                erro('7zip', e)
+        for nome, args in (('4k_leitura_q1', '-b4K -r -o1 -t1 -w0'), ('4k_escrita_q1', '-b4K -r -o1 -t1 -w100'), ('4k_leitura_q32', '-b4K -r -o32 -t1 -w0'), ('seq_leitura', '-b1M -si -o8 -t1 -w0'), ('seq_escrita', '-b1M -si -o8 -t1 -w100')):
+            try:
+                c, o, e = vm.rodar('C:\\trat\\bin\\diskspd.exe', args.split() + ['-c1G', '-d8', '-W2', '-Sh', '-L', '-D', 'C:\\lab\\disco.dat'], 200)
+                x = re.search(r'(?m)^total:\s+\d+ \|\s+\d+ \|\s+([\d.]+) \|\s+([\d.]+) \|\s+([\d.]+)', o)
+                p = re.search(r'(?m)^\s*99th \|\s+([\d.N/A]+) \|\s+([\d.N/A]+)', o)
+                m['disco_' + nome] = {'mibs': float(x.group(1)), 'iops': float(x.group(2)), 'lat_ms': float(x.group(3)), 'p99_ms': p.group(0).split('|')[-1].strip() if p else None} if x else {'erro': (o + e)[-300:]}
+            except Exception as e:
+                erro('diskspd', e)
+        vm.ps("Remove-Item C:\\lab\\disco.dat -Force -ErrorAction SilentlyContinue", 60)
+    c, o, e = vm.ps("""
+$o=[ordered]@{}
+$o.boot=@(Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Diagnostics-Performance/Operational';Id=100} -MaxEvents 1 -ErrorAction SilentlyContinue|ForEach-Object{$x=[xml]$_.ToXml();$h=[ordered]@{quando=$_.TimeCreated.ToString('s')};$x.Event.EventData.Data|Where-Object{$_.Name -match 'BootTime|MainPath|PostBoot|UserProfile|ExplorerInit|NumStartupApps'}|ForEach-Object{$h[$_.Name]=$_.'#text'};$h})
+$o.ligou=(Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToString('s')
+$s=@(Get-Service);$o.servicos_ativos=@($s|Where-Object Status -eq Running).Count;$o.servicos_total=$s.Count
+$o.servicos_ativos_nomes=@($s|Where-Object Status -eq Running|ForEach-Object Name)
+$o.disco_livre_gb=[math]::Round((Get-PSDrive C).Free/1GB,3);$o.disco_usado_gb=[math]::Round((Get-PSDrive C).Used/1GB,3)
+$o|ConvertTo-Json -Depth 5 -Compress""", 180)
+    try:
+        m['estado'] = json.loads(o.strip().split('\n')[-1])
+    except ValueError:
+        m['estado'] = {'erro': (o + e)[-400:]}
+    m['desligar_s'], m['desligar_forcado'] = vm.desligar(300)
+    R['medidas'].append(m)
+    salvar()
+    r = m.get('repouso', {})
+    q = m.get('carga', {})
+    diz('%s r%d: explorer %.1fs, RAM %.0f MB, commit %.0f, proc %.0f, threads %.0f, cpu %.2f%%, quadros %s/%s, desligar %.1fs%s' % (
+        br.n, rodada, m.get('explorer_s') or -1, r.get('ram_uso_mb') or -1, r.get('commit_mb') or -1, r.get('processos') or -1, r.get('threads') or -1, r.get('cpu_pct') or -1,
+        q.get('livre_fps_medio'), q.get('carga_fps_medio'), m['desligar_s'], ' forcado' if m['desligar_forcado'] else ''))
+
+
+def estado(vm, br, nome):
+    try:
+        c, o, e = vm.rodar('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'C:\\trat\\bin\\estado.ps1', 'C:\\lab\\estado.json'], 1200)
+        open('%s/estado_%s_%s.json' % (SAIDA, br.n, nome), 'wb').write(vm.ler('C:\\lab\\estado.json'))
+    except Exception as e:
+        erro('estado ' + br.n, e)
+
+
+def aplicar(br):
+    vm = br.vm('on')
+    vm.ligar()
+    d = R['bracos'].setdefault(br.n, {})
+    try:
+        vm.agente(420)
+        explorer(vm)
+        ini = time.time()
+        for i, p in enumerate(br.b.get('passos', [])):
+            diz('%s: passo %d %s' % (br.n, i + 1, p.get('script') or p.get('acao')))
+            if p.get('acao') == 'reiniciar':
+                vm.desligar(600)
+                vm = br.vm('on')
+                vm.ligar()
+                vm.agente(900)
+                explorer(vm, 600)
+                time.sleep(p.get('depois', 60))
+                continue
+            if p.get('acao') == 'esperar':
+                time.sleep(p['s'])
+                continue
+            a = '-File C:\\trat\\tratamentos\\%s%s' % (p['script'], (' ' + p['args']) if p.get('args') else '')
+            envelope = ("Start-Transcript C:\\lab\\trat%d.log | Out-Null\n$ErrorActionPreference='Continue'\n$t=Get-Date\ntry { & 'C:\\trat\\tratamentos\\%s' %s } catch { \"FALHA: $_\"; $_.ScriptStackTrace }\n"
+                        "\"codigo $LASTEXITCODE em $([int]((Get-Date)-$t).TotalSeconds)s\"\nStop-Transcript | Out-Null\n'fim' | Set-Content C:\\lab\\trat%d.fim\n") % (i, p['script'], p.get('args', ''), i)
+            vm.gravar('C:\\lab\\envelope.ps1', '\ufeff' + envelope)
+            if p.get('como') == 'sistema':
+                vm.rodar('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'C:\\lab\\envelope.ps1'], p.get('limite', 1800))
+                ok = True
+            else:
+                ok = como_usuario(vm, 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\lab\\envelope.ps1', 'C:\\lab\\trat%d.fim' % i, p.get('limite', 1800), True)
+            vm.foto('trat%d' % i)
+            shutil.copy('%s/trat%d.png' % (br.pasta, i), '%s/%s_passo%d.png' % (SAIDA, br.n, i + 1))
+            d['passo%d_terminou' % (i + 1)] = ok
+            try:
+                b = vm.ler('C:\\lab\\trat%d.log' % i)
+                open('%s/%s_passo%d.log' % (SAIDA, br.n, i + 1), 'wb').write(b[-2000000:])
+                diz('  terminou=%s, fim do log: %s' % (ok, b[-350:].decode('utf-8', 'replace').replace('\r', '').replace('\n', ' / ')))
+            except Exception as e:
+                erro('log %s' % br.n, e)
+        d['aplicar_s'] = round(time.time() - ini)
+        if not br.b.get('passos'):
+            time.sleep(plano.get('espera_controle_s', 300))
+        vm.desligar(900)
+        vm = br.vm('on')
+        vm.ligar()
+        vm.agente(900)
+        explorer(vm, 600)
+        time.sleep(plano.get('assentar_s', 240))
+        estado(vm, br, 'depois')
+        vm.foto('depois')
+        shutil.copy(br.pasta + '/depois.png', '%s/%s_depois.png' % (SAIDA, br.n))
+        d['desligar_s'] = vm.desligar(600)[0]
+        d['ok'] = True
+    except Exception as e:
+        erro('aplicar ' + br.n, e)
+        traceback.print_exc()
+        try:
+            vm.foto('falha')
+            shutil.copy(br.pasta + '/falha.png', '%s/%s_falha.png' % (SAIDA, br.n))
+        except Exception:
+            pass
+        vm.matar()
+        d['ok'] = False
+    salvar()
+
+
+def saude(br):
+    vm = br.vm('on')
+    vm.ligar()
+    try:
+        vm.agente(420)
+        explorer(vm)
+        time.sleep(90)
+        c, o, e = vm.rodar('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'C:\\trat\\bin\\saude.ps1', 'C:\\lab\\saude.json'], 2400)
+        R['saude'][br.n] = json_do_guest(vm, 'C:\\lab\\saude.json')
+        ok = como_usuario(vm, 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\trat\\bin\\abrir.ps1 C:\\lab\\abrir.json', 'C:\\lab\\abrir.json', 420)
+        R['saude'][br.n]['programas'] = json_do_guest(vm, 'C:\\lab\\abrir.json') if ok else {'erro': 'nao terminou'}
+        vm.foto('saude')
+        shutil.copy(br.pasta + '/saude.png', '%s/%s_saude.png' % (SAIDA, br.n))
+        estado(vm, br, 'fim')
+        vm.desligar(600)
+    except Exception as e:
+        erro('saude ' + br.n, e)
+        vm.matar()
+    salvar()
+
+
+comum = Braco({'nome': 'comum'})
+derivar(BASE + '/base.qcow2', comum.disco)
+copiar(BASE + '/vars.fd', comum.vars)
+vm = comum.vm('on')
+vm.ligar()
+vm.agente(600)
+diz('comum: agente respondeu')
+explorer(vm)
+copiar_ferramentas(vm)
+for p in plano.get('preparo', []):
+    diz('preparo: ' + p['script'])
+    c, o, e = vm.rodar('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'C:\\trat\\tratamentos\\' + p['script']] + p.get('args', '').split(), p.get('limite', 3600))
+    diz('  %s | %s' % (o.strip()[-1200:], e.strip()[-300:]))
+    if p.get('reiniciar'):
+        vm.desligar(1800)
+        vm = comum.vm('on')
+        vm.ligar()
+        vm.agente(1800)
+        explorer(vm, 600)
+        time.sleep(60)
+vm.ps("Start-Process rundll32.exe 'advapi32.dll,ProcessIdleTasks' -Wait", 900)
+time.sleep(plano.get('assentar_s', 240))
+estado(vm, comum, 'original')
+diz('comum: desligou em %.1fs' % vm.desligar(600)[0])
+lista = []
+for b in bracos:
+    br = Braco(b)
+    derivar(comum.disco, br.disco)
+    copiar(comum.vars, br.vars)
+    lista.append(br)
+for br in lista:
+    aplicar(br)
+vivos = [b for b in lista if R['bracos'].get(b.n, {}).get('ok')]
+for r in range(1, RODADAS + 1):
+    ordem = vivos[(r - 1) % len(vivos):] + vivos[:(r - 1) % len(vivos)]
+    for br in ordem:
+        if time.time() > LIMITE - 1500:
+            diz('tempo acabando, parando as medidas')
+            break
+        vm = br.vm('tap')
+        try:
+            vm.ligar()
+            medir(vm, br, r)
+        except Exception as e:
+            erro('medir %s r%d' % (br.n, r), e)
+            traceback.print_exc()
+            vm.matar()
+if plano.get('saude', True):
+    for br in vivos:
+        if time.time() < LIMITE - 600:
+            saude(br)
+R['fim'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+salvar()
+for br in vivos:
+    v = [m['repouso'].get('ram_uso_mb') for m in R['medidas'] if m['braco'] == br.n and m.get('repouso', {}).get('ram_uso_mb')]
+    if len(v) > 1:
+        diz('%s RAM media %.0f MB (dp %.0f, n %d)' % (br.n, statistics.mean(v), statistics.stdev(v), len(v)))
