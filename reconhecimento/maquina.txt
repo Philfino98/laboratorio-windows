@@ -1,0 +1,18 @@
+## cpu
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+Thread(s) per core:                      2
+Virtualization:                          AMD-V
+Hypervisor vendor:                       Microsoft
+Virtualization type:                     full
+## memoria
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1285       13380          42        1657       14697
+Swap:           3071           0        3071
+## disco
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   59G   86G  41% /
+/dev/root       145G   59G   86G  41% /
+## kvm
+crw-rw---- 1 root kvm 10, 232 Dec 28 23:55 /dev/kvm
+uid=1001(runner) gid=1001(runner) groups=1001(runner),4(adm),100(users),112(docker),999(systemd-journal)
