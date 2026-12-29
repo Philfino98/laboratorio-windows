@@ -1,0 +1,139 @@
+{
+ "plano": {
+  "nome": "w11-ajustes-sistema",
+  "win": "11",
+  "bracos": [
+   {
+    "nome": "controle"
+   },
+   {
+    "nome": "svchost",
+    "passos": [
+     {
+      "script": "micro.ps1",
+      "args": "-Qual svchost",
+      "limite": 1500
+     }
+    ]
+   },
+   {
+    "nome": "visuais",
+    "passos": [
+     {
+      "script": "micro.ps1",
+      "args": "-Qual visuais",
+      "limite": 1500
+     }
+    ]
+   },
+   {
+    "nome": "widgets",
+    "passos": [
+     {
+      "script": "micro.ps1",
+      "args": "-Qual widgets",
+      "limite": 1500
+     }
+    ]
+   },
+   {
+    "nome": "paginacao",
+    "passos": [
+     {
+      "script": "micro.ps1",
+      "args": "-Qual paginacao",
+      "limite": 1500
+     }
+    ]
+   }
+  ],
+  "carga": "mp",
+  "rodadas": 5,
+  "espera_s": 300,
+  "janela_s": 60,
+  "pesado": false,
+  "saude": false,
+  "assentar_s": 120,
+  "ocioso_s": 900
+ },
+ "inicio": "2026-12-29T05:07:55Z",
+ "host": {
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "nucleos": "4",
+  "kernel": "7.0.0-1024-azure",
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)"
+ },
+ "bracos": {
+  "controle": {
+   "aplicar_s": 0,
+   "mudou": 1,
+   "desligar_s": 6.806983470916748,
+   "ok": true
+  },
+  "svchost": {
+   "passo1_terminou": true,
+   "falhas": [
+    "FALHA: The term '﻿param' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again."
+   ],
+   "ok": false
+  },
+  "visuais": {
+   "passo1_terminou": true,
+   "falhas": [
+    "FALHA: The term '﻿param' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again."
+   ],
+   "ok": false
+  },
+  "widgets": {
+   "passo1_terminou": true,
+   "falhas": [
+    "FALHA: The term '﻿param' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again."
+   ],
+   "ok": false
+  },
+  "paginacao": {
+   "passo1_terminou": true,
+   "falhas": [
+    "FALHA: The term '﻿param' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again."
+   ],
+   "ok": false
+  }
+ },
+ "medidas": [],
+ "saude": {},
+ "erros": [
+  [
+   "svchost passo 1",
+   "RuntimeError: 1 falhas, a primeira: FALHA: The term '﻿param' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again."
+  ],
+  [
+   "aplicar svchost",
+   "RuntimeError: o ajuste não foi aplicado"
+  ],
+  [
+   "visuais passo 1",
+   "RuntimeError: 1 falhas, a primeira: FALHA: The term '﻿param' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again."
+  ],
+  [
+   "aplicar visuais",
+   "RuntimeError: o ajuste não foi aplicado"
+  ],
+  [
+   "widgets passo 1",
+   "RuntimeError: 1 falhas, a primeira: FALHA: The term '﻿param' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again."
+  ],
+  [
+   "aplicar widgets",
+   "RuntimeError: o ajuste não foi aplicado"
+  ],
+  [
+   "paginacao passo 1",
+   "RuntimeError: 1 falhas, a primeira: FALHA: The term '﻿param' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again."
+  ],
+  [
+   "aplicar paginacao",
+   "RuntimeError: o ajuste não foi aplicado"
+  ]
+ ],
+ "manutencao_terminou": "True"
+}
