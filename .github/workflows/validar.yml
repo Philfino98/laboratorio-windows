@@ -42,7 +42,9 @@ jobs:
           echo "deb [arch=amd64 signed-by=/usr/share/keyrings/hashicorp.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list >/dev/null
           sudo apt-get update -qq && sudo apt-get install -y -qq packer vagrant >/dev/null
           packer version; vagrant --version
-      - run: |
+      - env:
+          PACKER_GITHUB_API_TOKEN: ${{ github.token }}
+        run: |
           cd local/packer && packer init . && echo teste > /tmp/falsa.iso
           packer validate -var iso=/tmp/falsa.iso -var iso_sha256=$(sha256sum /tmp/falsa.iso | cut -d' ' -f1) -only='qemu.windows11' .
           packer validate -syntax-only .
@@ -54,6 +56,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - shell: pwsh
+        env:
+          PACKER_GITHUB_API_TOKEN: ${{ github.token }}
         run: |
           if (-not (Get-Command packer -ErrorAction SilentlyContinue)) { choco install packer -y --no-progress | Out-Null }
           packer version

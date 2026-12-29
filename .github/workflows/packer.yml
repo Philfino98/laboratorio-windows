@@ -25,7 +25,9 @@ jobs:
       - run: |
           u=$(python3 -c "import re;print(re.search(r\"'11': '([^']+)'\", open('vm/criar_base.py').read()).group(1))")
           curl -sSfL --retry 5 -o "$RUNNER_TEMP/win11.iso" "$u" && ls -la "$RUNNER_TEMP/win11.iso"
-      - run: |
+      - env:
+          PACKER_GITHUB_API_TOKEN: ${{ github.token }}
+        run: |
           python3 - <<'PY'
           p='local/packer/resposta/autounattend.xml'
           t=open(p,encoding='utf-8',newline='').read()
