@@ -73,8 +73,8 @@ Passo 'phoronix_configurar' {
 Passo 'phoronix_rede' { Rodar 'C:\PHP\php.exe' '-r "foreach ([''https://openbenchmarking.org/PTS'', ''http://openbenchmarking.org/PTS'', ''https://www.7-zip.org/''] as $u) { $c = @file_get_contents($u); echo $u, '' '', $c === false ? ''FALHA '' . json_encode(error_get_last()) : strlen($c), PHP_EOL; }"' 120 }
 Passo 'phoronix_pacotes' {
     @(
-        Baixar 'https://www.7-zip.org/a/7z2500-extra.7z' "$casa\download-cache\7z2500-extra.7z"
-        Baixar 'http://www.numberworld.org/y-cruncher/y-cruncher%20v0.8.5.9543.zip' "$casa\download-cache\y-cruncher-v0.8.5.9543.zip"
+        Baixar 'https://github.com/ip7z/7zip/releases/download/25.00/7z2500-extra.7z' "$casa\download-cache\7z2500-extra.7z"
+        Baixar 'https://github.com/Mysticial/y-cruncher/releases/download/v0.8.5.9543/y-cruncher.v0.8.5.9543.zip' "$casa\download-cache\y-cruncher-v0.8.5.9543.zip"
     )
 }
 foreach ($teste in 'pts/compress-7zip-1.12.0', 'pts/y-cruncher-1.5.0') {
