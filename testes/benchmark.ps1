@@ -18,7 +18,13 @@ function Baixar($u, $d) {
     $a = Get-AuthenticodeSignature $d
     [ordered]@{ url = $u; bytes = (Get-Item $d).Length; sha256 = (Get-FileHash $d -Algorithm SHA256).Hash; assinatura = "$($a.Status)"; assinante = "$($a.SignerCertificate.Subject)" }
 }
-function Texto($f, $n = 0) { if (-not (Test-Path $f)) { return @() }; $l = [IO.File]::ReadAllLines($f); if ($n -and $l.Count -gt $n) { $l = $l[($l.Count - $n)..($l.Count - 1)] }; $l }
+function Texto($f, $n = 0) {
+    if (-not (Test-Path $f)) { return @() }
+    $c = [IO.File]::Open($f, 'Open', 'Read', 'ReadWrite'); $sr = New-Object IO.StreamReader($c)
+    $l = @($sr.ReadToEnd().TrimEnd() -split "`r?`n"); $sr.Close()
+    if ($n -and $l.Count -gt $n) { $l = $l[($l.Count - $n)..($l.Count - 1)] }
+    $l | Where-Object { $_ -ne '' }
+}
 function Rodar($exe, $arg, $limite) {
     $p = Start-Process $exe $arg -PassThru -RedirectStandardOutput "$L\sai.txt" -RedirectStandardError "$L\err.txt" -WindowStyle Hidden
     $null = $p.Handle

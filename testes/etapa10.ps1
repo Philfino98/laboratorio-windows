@@ -30,7 +30,13 @@ Passo 'instalar' {
     Expand-Archive "$L\lhm.zip" "$L\lhm" -Force
     [ordered]@{ vc = $a; dotnet = $b; capframex = @(Get-ChildItem "$L\cfx" -Recurse -Filter CapFrameX.exe | ForEach-Object FullName); lhm = @(Get-ChildItem "$L\lhm" -Recurse -Filter LibreHardwareMonitorLib.dll | ForEach-Object FullName) }
 }
-function Texto($f, $n = 0) { if (-not (Test-Path $f)) { return @() }; $l = [IO.File]::ReadAllLines($f); if ($n -and $l.Count -gt $n) { $l = $l[($l.Count - $n)..($l.Count - 1)] }; $l }
+function Texto($f, $n = 0) {
+    if (-not (Test-Path $f)) { return @() }
+    $c = [IO.File]::Open($f, 'Open', 'Read', 'ReadWrite'); $sr = New-Object IO.StreamReader($c)
+    $l = @($sr.ReadToEnd().TrimEnd() -split "`r?`n"); $sr.Close()
+    if ($n -and $l.Count -gt $n) { $l = $l[($l.Count - $n)..($l.Count - 1)] }
+    $l | Where-Object { $_ -ne '' }
+}
 Passo 'animacao' {
     $s = (& "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:exe "/out:$L\animacao.exe" C:\trat\testes\quadros_d3d11.cs 2>&1 | Out-String)
     $p = Start-Process "$L\animacao.exe" '1' -PassThru -RedirectStandardOutput "$L\animacao.txt"
