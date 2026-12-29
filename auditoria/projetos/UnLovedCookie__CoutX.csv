@@ -150,7 +150,7 @@ rede (netsh),interface ipv4 set interface ⟨item·de·'netsh·interface·ip·sh
 registro,HKLM\Software\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Settings,DownloadMode,0,definir,aplicar,,,,,,,CoutX.bat,297
 rede (netsh),int tcp set global ecncapability=enabled,,executar,executar,aplicar,,,,,,,CoutX.bat,301
 rede (netsh),int tcp set supplemental ⟨item·de·'netsh·int·tcp·show·supplemental·,,executar,executar,aplicar,,,,,,,CoutX.bat,302
-registro,HKLM\Software\Microsoft\MSMQ\Parameters,TCPNoDelay,1,definir,aplicar,,,,,,,CoutX.bat,306
+registro,HKLM\SOFTWARE\Microsoft\MSMQ\Parameters,TCPNoDelay,1,definir,aplicar,,,,,,,CoutX.bat,306
 registro,HKLM\System\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\⟨item·de·'reg·query·'HKLM\SOFTWARE\Microsoft\Windows·NT\CurrentVersion\NetworkCards'·/f·'ServiceName'·/s·|fi⟩,TCPNoDelay,1,definir,aplicar,,,,,,,CoutX.bat,308
 registro,HKLM\System\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\⟨item·de·'reg·query·'HKLM\SOFTWARE\Microsoft\Windows·NT\CurrentVersion\NetworkCards'·/f·'ServiceName'·/s·|fi⟩,TcpAckFrequency,1,definir,aplicar,,,,,,,CoutX.bat,309
 registro,HKLM\System\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\⟨item·de·'reg·query·'HKLM\SOFTWARE\Microsoft\Windows·NT\CurrentVersion\NetworkCards'·/f·'ServiceName'·/s·|fi⟩,TcpDelAckTicks,0,definir,aplicar,,,,,,,CoutX.bat,310

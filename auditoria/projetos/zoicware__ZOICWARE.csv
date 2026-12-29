@@ -4763,12 +4763,146 @@ registro,HKLM\SOFTWARE\Policies\BraveSoftware\Brave,MediaRecommendationsEnabled,
 registro,HKLM\SOFTWARE\Policies\BraveSoftware\Brave,ShoppingListEnabled,0,definir,aplicar,install-browsers,,,,,se $result -eq [System.Windows.Forms.DialogResult]::OK > se $braveRadio.Checked,src/zFunctions.psm1,12261
 registro,HKLM\SOFTWARE\Policies\BraveSoftware\Brave,PromotionsEnabled,0,definir,aplicar,install-browsers,,,,,se $result -eq [System.Windows.Forms.DialogResult]::OK > se $braveRadio.Checked,src/zFunctions.psm1,12262
 registro,HKLM\SOFTWARE\Policies\BraveSoftware\Brave,DefaultBrowserSettingEnabled,0,definir,aplicar,install-browsers,,,,,se $result -eq [System.Windows.Forms.DialogResult]::OK > se $braveRadio.Checked,src/zFunctions.psm1,12263
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\QoS,Do not use NLA,1,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12294
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters,DisableUserTOSSetting,0,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12295
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Psched,NonBestEffortLimit,80,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12296
+rede (PowerShell),'Bufferbloat',,remove-netqospolicy,remove-netqospolicy,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12298
+rede (PowerShell),'Bufferbloat' -Precedence 254 -DSCPAction 46 -NetworkProfile Public -Default -MinBandwidthWeightAction 25,,new-netqospolicy,new-netqospolicy,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12299
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\⟨GUID da placa⟩,TcpAckFrequency,2,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12305
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\⟨GUID da placa⟩,TcpNoDelay,1,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12306
+registro,HKLM\SOFTWARE\Microsoft\MSMQ\Parameters,TCPNoDelay,1,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12308
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile,NetworkThrottlingIndex,4294967295,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12309
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile,SystemResponsiveness,10,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12310
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Psched,NonBestEffortLimit,80,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12311
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management,LargeSystemCache,0,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12312
+registro,HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters,Size,3,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12313
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters,DefaultTTL,64,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12314
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters,MaxUserPort,65534,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12315
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters,TcpTimedWaitDelay,30,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12316
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\QoS,Do not use NLA,1,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12318
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\ServiceProvider,DnsPriority,6,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12319
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\ServiceProvider,HostsPriority,5,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12320
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\ServiceProvider,LocalPriority,4,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12321
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\ServiceProvider,NetbtPriority,7,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12322
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters,DisableTaskOffload,⟨remover valor⟩,remover valor,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12323
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters,MaximumReassemblyHeaders,65535,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12324
+registro,HKLM\SYSTEM\CurrentControlSet\Services\AFD\Parameters,FastSendDatagramThreshold,1500,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12325
+registro,HKLM\SYSTEM\CurrentControlSet\Services\AFD\Parameters,DefaultReceiveWindow,8388608,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12326
+registro,HKLM\SYSTEM\CurrentControlSet\Services\AFD\Parameters,DefaultSendWindow,8388608,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12327
 rede (PowerShell),interfacealias=⟨cada item de ⟨$NIC.Keys⟩⟩,,disable-netadapter,disable-netadapter,aplicar,(corpo do script),,,,,caso $msginput = 'OK' > se $Enable,src/zFunctions.psm1,12333
 rede (PowerShell),interfacealias=⟨cada item de ⟨$NIC.Keys⟩⟩,,disable-netadapter,disable-netadapter,desfazer,(corpo do script),,,,,se $result -eq [System.Windows.Forms.DialogResult]::OK > se $checkbox7.Checked > se $Enable,src/zFunctions.psm1,12333
 rede (PowerShell),interfacealias=⟨cada item de ⟨$NIC.Keys⟩⟩,,disable-netadapter,disable-netadapter,aplicar,fixuploadbufferbloat,,,,,se $Enable,src/zFunctions.psm1,12333
+rede (PowerShell),propriedade da placa: NetworkAddress,,$mac,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12345
+rede (PowerShell),propriedade da placa: *ReceiveBuffers,,$rx,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12351
+rede (PowerShell),propriedade da placa: *TransmitBuffers,,$tx,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12352
+rede (PowerShell),propriedade da placa: *InterruptModeration,,0,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12355
+rede (PowerShell),propriedade da placa: ITR,,0,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12356
+rede (PowerShell),propriedade da placa: *RSS,,1,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12358
+rede (PowerShell),propriedade da placa: *NumRssQueues,,2,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12359
+rede (PowerShell),propriedade da placa: *PriorityVLANTag,,1,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12361
+rede (PowerShell),propriedade da placa: *FlowControl,,0,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12363
+rede (PowerShell),propriedade da placa: *JumboPacket,,1514,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12364
+rede (PowerShell),propriedade da placa: *HeaderDataSplit,,0,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12365
+rede (PowerShell),propriedade da placa: TcpSegmentation,,0,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12366
+rede (PowerShell),propriedade da placa: RxOptimizeThreshold,,0,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12367
+rede (PowerShell),propriedade da placa: WaitAutoNegComplete,,1,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12368
+rede (PowerShell),propriedade da placa: PowerSavingMode,,0,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12369
+rede (PowerShell),propriedade da placa: *SelectiveSuspend,,0,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12370
+rede (PowerShell),propriedade da placa: EnableGreenEthernet,,0,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12371
+rede (PowerShell),propriedade da placa: AdvancedEEE,,0,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12372
+rede (PowerShell),propriedade da placa: EEE,,0,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12373
+rede (PowerShell),propriedade da placa: *EEE,,0,definir,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12374
+rede (PowerShell),"-Name ""⟨placa⟩"" -NumberOfReceiveQueues 2 -MaxProcessorNumber 4 -Profile 'NUMAStatic' -Enabled $true",,set-netadapterrss,set-netadapterrss,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12382
+rede (PowerShell),"-Name ""⟨placa⟩""",,enable-netadapterqos,enable-netadapterqos,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12383
+rede (PowerShell),"-Name ""⟨placa⟩""",,enable-netadapterchecksumoffload,enable-netadapterchecksumoffload,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12384
+rede (PowerShell),"-Name ""⟨placa⟩""",,disable-netadapterrsc,disable-netadapterrsc,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12385
+rede (PowerShell),"-Name ""⟨placa⟩""",,disable-netadapteruso,disable-netadapteruso,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12386
+rede (PowerShell),"-Name ""⟨placa⟩""",,disable-netadapterlso,disable-netadapterlso,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12387
+rede (PowerShell),"-Name ""⟨placa⟩""",,disable-netadapteripsecoffload,disable-netadapteripsecoffload,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12388
+rede (PowerShell),"-Name ""⟨placa⟩""",,disable-netadapterencapsulatedpackettaskoffload,disable-netadapterencapsulatedpackettaskoffload,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12389
+rede (PowerShell),-TaskOffload Enabled,,set-netoffloadglobalsetting,set-netoffloadglobalsetting,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12392
+rede (PowerShell),-Chimney Disabled,,set-netoffloadglobalsetting,set-netoffloadglobalsetting,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12393
+rede (PowerShell),-PacketCoalescingFilter Disabled,,set-netoffloadglobalsetting,set-netoffloadglobalsetting,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12394
+rede (PowerShell),-ReceiveSegmentCoalescing Disabled,,set-netoffloadglobalsetting,set-netoffloadglobalsetting,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12395
+rede (PowerShell),-ReceiveSideScaling Enabled,,set-netoffloadglobalsetting,set-netoffloadglobalsetting,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12396
+rede (PowerShell),-NetworkDirect Enabled,,set-netoffloadglobalsetting,set-netoffloadglobalsetting,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12397
+rede (PowerShell),-NetworkDirectAcrossIPSubnets Allowed,,set-netoffloadglobalsetting,set-netoffloadglobalsetting,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12398
 rede (PowerShell),interfacealias=⟨cada item de ⟨$NIC.Keys⟩⟩,,enable-netadapter,enable-netadapter,aplicar,(corpo do script),,,,,caso $msginput = 'OK' > se $Enable,src/zFunctions.psm1,12403
 rede (PowerShell),interfacealias=⟨cada item de ⟨$NIC.Keys⟩⟩,,enable-netadapter,enable-netadapter,desfazer,(corpo do script),,,,,se $result -eq [System.Windows.Forms.DialogResult]::OK > se $checkbox7.Checked > se $Enable,src/zFunctions.psm1,12403
 rede (PowerShell),interfacealias=⟨cada item de ⟨$NIC.Keys⟩⟩,,enable-netadapter,enable-netadapter,aplicar,fixuploadbufferbloat,,,,,se $Enable,src/zFunctions.psm1,12403
+rede (netsh),winsock set autotuning on,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12406
+rede (netsh),int udp set global uro=disabled,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12407
+rede (netsh),int tcp set heuristics wsh=disabled forcews=enabled,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12408
+rede (netsh),int tcp set supplemental internet minrto=300,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12409
+rede (netsh),int tcp set supplemental internet icw=10,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12410
+rede (netsh),int tcp set supplemental Internet congestionprovider=NewReno,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12411
+rede (netsh),int tcp set supplemental internet enablecwndrestart=disabled,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12412
+rede (netsh),int tcp set supplemental internet delayedacktimeout=40,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12413
+rede (netsh),int tcp set supplemental internet delayedackfrequency=2,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12414
+rede (netsh),int tcp set supplemental internet rack=enabled,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12415
+rede (netsh),int tcp set supplemental internet taillossprobe=enabled,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12416
+rede (netsh),int tcp set security mpp=disabled,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12417
+rede (netsh),int tcp set security profiles=disabled,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12418
+rede (netsh),int tcp set global rss=enabled,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12420
+rede (netsh),int tcp set global autotuninglevel=normal,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12421
+rede (netsh),int tcp set global ecncapability=enabled,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12422
+rede (netsh),int tcp set global timestamps=enabled,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12423
+rede (netsh),int tcp set global initialrto=1000,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12424
+rede (netsh),int tcp set global rsc=disabled,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12425
+rede (netsh),int tcp set global nonsackrttresiliency=disabled,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12426
+rede (netsh),int tcp set global maxsynretransmissions=4,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12427
+rede (netsh),int tcp set global fastopen=enabled,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12428
+rede (netsh),int tcp set global fastopenfallback=enabled,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12429
+rede (netsh),int tcp set global hystart=enabled,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12430
+rede (netsh),int tcp set global prr=enabled,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12431
+rede (netsh),int tcp set global pacingprofile=off,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12432
+rede (netsh),int ip set global loopbacklargemtu=enable,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12434
+rede (netsh),int ip set global loopbackworkercount=4,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12435
+rede (netsh),int ip set global loopbackexecutionmode=inline,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12436
+rede (netsh),int ip set global reassemblylimit=267748640,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12437
+rede (netsh),int ip set global reassemblyoutoforderlimit=48,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12438
+rede (netsh),int ip set global sourceroutingbehavior=drop,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12439
+rede (netsh),int ip set dynamicport tcp start=32769 num=32766,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12440
+rede (netsh),int ip set dynamicport udp start=32769 num=32766,,executar,executar,aplicar,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12441
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\⟨GUID da placa⟩,TcpAckFrequency,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12457
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\⟨GUID da placa⟩,TcpDelAckTicks,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12458
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\⟨GUID da placa⟩,TcpNoDelay,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12459
+registro,HKLM\SOFTWARE\Microsoft\MSMQ\Parameters,TCPNoDelay,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12461
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile,NetworkThrottlingIndex,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12462
+registro,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile,SystemResponsiveness,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12463
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\Psched,NonBestEffortLimit,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12464
+registro,HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management,LargeSystemCache,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12465
+registro,HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters,Size,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12466
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters,DefaultTTL,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12467
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters,MaxUserPort,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12468
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters,TcpTimedWaitDelay,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12469
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\QoS,Do not use NLA,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12470
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\ServiceProvider,DnsPriority,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12471
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\ServiceProvider,HostsPriority,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12472
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\ServiceProvider,LocalPriority,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12473
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\ServiceProvider,NetbtPriority,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12474
+registro,HKLM\SYSTEM\CurrentControlSet\Services\AFD\Parameters,FastSendDatagramThreshold,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12479
+registro,HKLM\SYSTEM\CurrentControlSet\Services\AFD\Parameters,DefaultSendWindow,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12480
+registro,HKLM\SYSTEM\CurrentControlSet\Services\AFD\Parameters,DefaultReceiveWindow,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12481
+registro,HKLM\SYSTEM\CurrentControlSet\services\LanmanServer\Parameters,IRPStackSize,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12482
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters,DisableTaskOffload,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12483
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters,MaximumReassemblyHeaders,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12484
+rede (netsh),int ip set dynamicport tcp start=49152 num=16384,,executar,executar,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12502
+rede (netsh),int ip set dynamicport udp start=49152 num=16384,,executar,executar,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12503
+rede (netsh),int ip set global reassemblyoutoforderlimit=32,,executar,executar,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12504
+rede (netsh),int ip set global reassemblylimit=267748640,,executar,executar,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12505
+rede (netsh),int ip set global loopbackexecutionmode=adaptive,,executar,executar,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12506
+rede (netsh),int ip set global sourceroutingbehavior=dontforward,,executar,executar,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12507
+rede (netsh),int ip reset,,executar,executar,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12508
+rede (netsh),int ipv6 reset,,executar,executar,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12509
+rede (netsh),int ipv4 reset,,executar,executar,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12510
+rede (netsh),int tcp reset,,executar,executar,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12511
+rede (netsh),int udp reset,,executar,executar,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12512
+rede (netsh),winsock reset,,executar,executar,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12513
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\QoS,Do not use NLA,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12518
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters,DefaultTOSValue,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12519
+registro,HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters,DisableUserTOSSetting,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12520
+registro,HKLM\SOFTWARE\Policies\Microsoft\Windows\QoS,Tcp Autotuning Level,⟨remover valor⟩,remover valor,desfazer,FixUploadBufferBloat,,,,,,src/zFunctions.psm1,12521
 registro,"⟨$type.GetProperty('DoubleBuffered', [System.Reflection.BindingFlags]::Instance -bor [Syste…⟩",⟨New-Object System.Windows.Forms.Form⟩,1,definir,aplicar,display-settings,,,,,,src/zFunctions.psm1,12601
 arquivo,%USERPROFILE%\zLocation.tmp,,apagar,apagar,aplicar,display-settings,,,,,se $result -eq [System.Windows.Forms.DialogResult]::OK > se $checkbox2.Checked,src/zFunctions.psm1,12729
 processo,⟨$PID⟩,,encerrar,encerrar,aplicar,display-settings,,,,,se $result -eq [System.Windows.Forms.DialogResult]::OK > se $checkbox4.Checked -and !$Global:asSystem,src/zFunctions.psm1,12767

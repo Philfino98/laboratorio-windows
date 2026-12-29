@@ -2,8 +2,8 @@
 
 Lista completa do que cada projeto altera no Windows, extraída do código-fonte em 28/12/2026.
 
-- `alteracoes-unicas.csv`: 15.744 mudanças diferentes, cada uma contada uma vez, com os projetos que a aplicam e o valor usado por cada um.
-- `projetos/*.csv`: 42.503 ocorrências, com arquivo e linha.
+- `alteracoes-unicas.csv`: 15.809 mudanças diferentes, cada uma contada uma vez, com os projetos que a aplicam e o valor usado por cada um.
+- `projetos/*.csv`: 42.637 ocorrências, com arquivo e linha.
 - `ferramentas/`: os extratores usados. Eles leem os arquivos como texto e não executam nada dos projetos.
 
 Para abrir uma linha no GitHub: `https://github.com/PROJETO/blob/COMMIT/ARQUIVO#LLINHA`.
@@ -14,7 +14,7 @@ Para abrir uma linha no GitHub: `https://github.com/PROJETO/blob/COMMIT/ARQUIVO#
 | [TairikuOokami/Windows](projetos/TairikuOokami__Windows.csv) | [`0d8be1396d`](https://github.com/TairikuOokami/Windows/tree/0d8be1396da4aa77c66017f42cfe32374c022d24) | 2.000 | 1.752 |
 | [undergroundwires/privacy.sexy](projetos/undergroundwires__privacy.sexy.csv) | [`7b956f3d8c`](https://github.com/undergroundwires/privacy.sexy/tree/7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb) | 1.964 | 1.656 |
 | [FR33THYFR33THY/Ultimate](projetos/FR33THYFR33THY__Ultimate.csv) | [`a0a33a5707`](https://github.com/FR33THYFR33THY/Ultimate/tree/a0a33a57078434201f582b0db5107dcbb502292a) | 3.518 | 1.631 |
-| [zoicware/ZOICWARE](projetos/zoicware__ZOICWARE.csv) | [`2363922c51`](https://github.com/zoicware/ZOICWARE/tree/2363922c51eeff9ce415e51ae4b8161174654082) | 4.880 | 1.514 |
+| [zoicware/ZOICWARE](projetos/zoicware__ZOICWARE.csv) | [`2363922c51`](https://github.com/zoicware/ZOICWARE/tree/2363922c51eeff9ce415e51ae4b8161174654082) | 5.014 | 1.601 |
 | [Atlas-OS/Atlas](projetos/Atlas-OS__Atlas.csv) | [`b0b090c5eb`](https://github.com/Atlas-OS/Atlas/tree/b0b090c5ebb2b8c123bada1ebabd5adc829b03d1) | 2.754 | 1.178 |
 | [QuakedK/Oneclick](projetos/QuakedK__Oneclick.csv) | [`a5f65f2b7f`](https://github.com/QuakedK/Oneclick/tree/a5f65f2b7f610f37874991cd41f034cfea925650) | 1.265 | 1.055 |
 | [ancel1x/Ancels-Performance-Batch](projetos/ancel1x__Ancels-Performance-Batch.csv) | [`eb90980a9d`](https://github.com/ancel1x/Ancels-Performance-Batch/tree/eb90980a9dc7f889dcecb69db99ad9bcb896e949) | 985 | 919 |
