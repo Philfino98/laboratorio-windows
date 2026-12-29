@@ -7,7 +7,7 @@
   "ps": [
    "$apps = @('Clipchamp.Clipchamp', 'Microsoft.BingNews', 'Microsoft.BingWeather', 'Microsoft.BingSearch', 'Microsoft.GetHelp', 'Microsoft.MicrosoftOfficeHub', 'Microsoft.MicrosoftSolitaireCollection', 'Microsoft.PowerAutomateDesktop', 'Microsoft.Todos', 'Microsoft.WindowsFeedbackHub', 'Microsoft.OutlookForWindows', 'MSTeams', 'MicrosoftCorporationII.MicrosoftFamily', 'Microsoft.Windows.DevHome', 'Microsoft.WindowsMaps', 'Microsoft.People', 'Microsoft.Microsoft3DViewer', 'Microsoft.MixedReality.Portal', 'Microsoft.SkypeApp', 'Microsoft.Office.OneNote', 'Microsoft.ZuneVideo')",
    "foreach ($a in $apps) {",
-   "    Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null",
+   "    try { Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null } catch { Write-Warning \"O modelo de $a não saiu. Rode de novo.\" }",
    "    Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers",
    "    Get-AppxPackage $a | Remove-AppxPackage",
    "}"
@@ -100,7 +100,7 @@
   "ps": [
    "Get-Process *Widget* -ErrorAction SilentlyContinue | Stop-Process -Force",
    "foreach ($a in 'MicrosoftWindows.Client.WebExperience', 'Microsoft.WidgetsPlatformRuntime') {",
-   "    Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null",
+   "    try { Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null } catch { Write-Warning \"O modelo de $a não saiu. Rode de novo.\" }",
    "    Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers",
    "}"
   ],
@@ -158,7 +158,7 @@
   "ps": [
    "$apps = @('Microsoft.Copilot')",
    "foreach ($a in $apps) {",
-   "    Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null",
+   "    try { Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null } catch { Write-Warning \"O modelo de $a não saiu. Rode de novo.\" }",
    "    Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers",
    "    Get-AppxPackage $a | Remove-AppxPackage",
    "}"
@@ -949,7 +949,7 @@
   "ps": [
    "$apps = @('Microsoft.XboxGamingOverlay')",
    "foreach ($a in $apps) {",
-   "    Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null",
+   "    try { Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null } catch { Write-Warning \"O modelo de $a não saiu. Rode de novo.\" }",
    "    Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers",
    "    Get-AppxPackage $a | Remove-AppxPackage",
    "}"

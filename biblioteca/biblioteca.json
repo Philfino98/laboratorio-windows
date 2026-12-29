@@ -43,7 +43,7 @@
   "ps": [
    "$apps = @('Clipchamp.Clipchamp', 'Microsoft.BingNews', 'Microsoft.BingWeather', 'Microsoft.BingSearch', 'Microsoft.GetHelp', 'Microsoft.MicrosoftOfficeHub', 'Microsoft.MicrosoftSolitaireCollection', 'Microsoft.PowerAutomateDesktop', 'Microsoft.Todos', 'Microsoft.WindowsFeedbackHub', 'Microsoft.OutlookForWindows', 'MSTeams', 'MicrosoftCorporationII.MicrosoftFamily', 'Microsoft.Windows.DevHome', 'Microsoft.WindowsMaps', 'Microsoft.People', 'Microsoft.Microsoft3DViewer', 'Microsoft.MixedReality.Portal', 'Microsoft.SkypeApp', 'Microsoft.Office.OneNote', 'Microsoft.ZuneVideo')",
    "foreach ($a in $apps) {",
-   "    Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null",
+   "    try { Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null } catch { Write-Warning \"O modelo de $a não saiu. Rode de novo.\" }",
    "    Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers",
    "    Get-AppxPackage $a | Remove-AppxPackage",
    "}"
@@ -501,7 +501,7 @@
   "ps": [
    "Get-Process *Widget* -ErrorAction SilentlyContinue | Stop-Process -Force",
    "foreach ($a in 'MicrosoftWindows.Client.WebExperience', 'Microsoft.WidgetsPlatformRuntime') {",
-   "    Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null",
+   "    try { Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null } catch { Write-Warning \"O modelo de $a não saiu. Rode de novo.\" }",
    "    Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers",
    "}"
   ],
@@ -696,7 +696,7 @@
   "ps": [
    "$apps = @('Microsoft.Copilot')",
    "foreach ($a in $apps) {",
-   "    Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null",
+   "    try { Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null } catch { Write-Warning \"O modelo de $a não saiu. Rode de novo.\" }",
    "    Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers",
    "    Get-AppxPackage $a | Remove-AppxPackage",
    "}"
@@ -1482,7 +1482,7 @@
  {
   "obj": "Impedir o Windows de carregar na memória livre os programas que você mais usa.",
   "como": "Desativa o serviço SysMain. Ele também comanda a compressão de memória, que para de funcionar junto.",
-  "ganho": "Nenhum: a memória em uso aumentou e, com a memória cheia, os quadros despencaram.",
+  "ganho": "Um só, e não compensa: com a memória cheia, voltar aos programas de fundo levou 1,6 s em vez de 8,2 s. Em troca, os quadros caíram 90%, e com a memória livre o Windows ocupou mais RAM, não menos.",
   "medido": [
    "sysmain"
   ],
@@ -3297,7 +3297,7 @@
  {
   "obj": "Economizar o processador gasto em comprimir.",
   "como": "Disable-MMAgent -MemoryCompression.",
-  "ganho": "Nenhum com 8 GB: o mesmo conteúdo ocupa mais memória.",
+  "ganho": "Um só, e não compensa: um programa de 4,5 GB carregou 43% mais rápido no teste, em 1,8 s em vez de 3,2 s. Depois de carregado, os quadros caíram 85%.",
   "medido": [
    "compressao"
   ],
@@ -3459,6 +3459,7 @@
    ]
   ],
   "risco": "Nenhum.",
+  "prob": "Se você já usa um tamanho fixo grande, como 16 a 32 GB, e ele resolveu jogos que fechavam por falta de memória, deixe como está.",
   "id": "RAM-04",
   "nome": "Manter o arquivo de paginação automático",
   "cat": "RAM",
@@ -5009,7 +5010,7 @@
  {
   "obj": "Tirar o limite de pacotes por milissegundo que vale enquanto toca áudio ou vídeo.",
   "como": "O limite protege o áudio de engasgos quando a rede está cheia. O valor FFFFFFFF desliga essa proteção.",
-  "ganho": "Downloads mais rápidos enquanto toca som. Só interessa se a sua internet passa de 100 Mbit/s. Não reduz ping nem muda quadros. O valor não aparece na documentação atual da Microsoft.",
+  "ganho": "Com som tocando, o pico do download dobrou. A média não subiu de forma comprovada, porque a velocidade oscila entre dois patamares. Só interessa se a sua internet passa de 100 Mbit/s. Não reduz ping nem muda quadros. O valor não aparece na documentação atual da Microsoft.",
   "medido": [
    "limiterede"
   ],
@@ -6112,7 +6113,7 @@
   "ps": [
    "$apps = @('Microsoft.XboxGamingOverlay')",
    "foreach ($a in $apps) {",
-   "    Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null",
+   "    try { Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null } catch { Write-Warning \"O modelo de $a não saiu. Rode de novo.\" }",
    "    Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers",
    "    Get-AppxPackage $a | Remove-AppxPackage",
    "}"

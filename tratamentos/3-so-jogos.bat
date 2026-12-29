@@ -214,6 +214,7 @@ $appsLiberados = @('MicrosoftWindows.Client.WebExperience', 'Microsoft.WidgetsPl
 $arquivoGuardado = Join-Path $pasta 'estado-original.xml'
 $arquivoEscolhas = Join-Path $pasta 'mantidos.xml'
 $arquivoLiberadosAntigo = 'C:\backup-reg\servicos-liberados.xml'
+$arquivoServicosAntigo = 'C:\backup-reg\servicos-estado-original.xml'
 $chaveRun = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 $chaveEnergia = 'HKLM:\SYSTEM\CurrentControlSet\Control\Power'
 $chaveOverlay = 'HKLM:\SYSTEM\CurrentControlSet\Control\Power\User\PowerSchemes'
@@ -228,7 +229,7 @@ $sddlTrava = 'D:P(A;CI;KR;;;SY)(A;CI;0x60019;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC)(A
 $sddlTemporario = 'D:P(A;CI;KA;;;BA)(A;CI;KA;;;SY)(A;CI;KR;;;BU)(A;CI;KR;;;AC)'
 $sddlHerdar = 'D:AI'
 $privilegios = @{ Tentado = $false; Ok = $false; Detalhe = '' }
-$memoria = @{ Guardado = $null; Escolhas = $null; Tarefas = $null; Instalados = $null; Provisionados = $null }
+$memoria = @{ Guardado = $null; Escolhas = $null; Tarefas = $null; Instalados = $null; Provisionados = $null; Antigo = $null }
 $loja = @{ Aberta = $false; Situacao = '' }
 function CarregarXml([string]$arquivo) {
     if (-not (Test-Path -LiteralPath $arquivo)) { return @{} }
@@ -816,9 +817,24 @@ function GuardarServico([string]$nome, $info) {
     if ($null -ne $info -and -not $travado) { $sddl = [string]$info.Sddl }
     $parte[$nome] = [pscustomobject]@{ Nome = $nome; Modo = (ModoAtual $nome); Sddl = $sddl; Travado = $travado }
 }
+function ServicoAntigo([string]$nome) {
+    if ($null -eq $memoria.Antigo) {
+        $memoria.Antigo = @{}
+        try {
+            if (Test-Path -LiteralPath $arquivoServicosAntigo) {
+                $lido = Import-Clixml -LiteralPath $arquivoServicosAntigo -ErrorAction Stop
+                if ($lido -is [hashtable]) { $memoria.Antigo = $lido }
+            }
+        } catch { }
+    }
+    if ($memoria.Antigo.ContainsKey($nome)) { return $memoria.Antigo[$nome] }
+    return $null
+}
 function SddlDeVolta([string]$nome) {
     $parte = Guardado 'servicos'
     if ($parte.ContainsKey($nome) -and [string]$parte[$nome].Sddl) { return [string]$parte[$nome].Sddl }
+    $antigo = ServicoAntigo $nome
+    if ($null -ne $antigo -and [string]$antigo.Sddl) { return [string]$antigo.Sddl }
     return $sddlHerdar
 }
 function BloquearServico([string]$nome) {
@@ -1694,6 +1710,13 @@ function VoltarItem($item, [bool]$exato) {
     } catch { return (Resposta 'falha' $_.Exception.Message) }
     return (Resposta 'falha' 'tipo desconhecido')
 }
+function DiasSemAtualizar {
+    try {
+        $ultima = Get-HotFix -ErrorAction Stop | Where-Object { $null -ne $_.InstalledOn } | Sort-Object InstalledOn | Select-Object -Last 1
+        if ($null -eq $ultima) { return -1 }
+        return [int][Math]::Max(0, [Math]::Floor(((Get-Date) - [datetime]$ultima.InstalledOn).TotalDays))
+    } catch { return -1 }
+}
 function EstaMantido($item) {
     return (Escolhas).ContainsKey([string]$item.Uid)
 }
@@ -1704,7 +1727,9 @@ function MarcarMantido($item, [bool]$manter) {
 }
 function AvisarEstado($item) {
     $estado = EstadoDe $item
-    Enviar @{ T = 'item'; Uid = $item.Uid; Estado = $estado; Mantido = [bool](EstaMantido $item) }
+    $dias = -1
+    if ($item.Tipo -eq 'update') { $dias = DiasSemAtualizar }
+    Enviar @{ T = 'item'; Uid = $item.Uid; Estado = $estado; Mantido = [bool](EstaMantido $item); Dias = $dias }
     return $estado
 }
 function ParaFazer([string]$estado) {
@@ -1800,8 +1825,14 @@ function Conferir($lista, $resultados) {
     $n = 0
     foreach ($item in $lista) {
         if ([string]$resultados[$item.Uid] -in @('naoexiste', 'pulou')) { continue }
-        if (-not (ParaFazer (EstadoDe $item))) {
+        $agora = EstadoDe $item
+        if ($agora -in @('desligado', 'ausente')) {
             if ([string]$resultados[$item.Uid] -eq 'falha') { $resultados[$item.Uid] = 'ok'; $motivos.Remove($item.Uid) }
+            continue
+        }
+        if (-not (ParaFazer $agora)) {
+            $resultados[$item.Uid] = 'falha'
+            if (-not $motivos[$item.Uid]) { $motivos[$item.Uid] = 'não consegui ler como ficou' }
             continue
         }
         $n++
@@ -2178,7 +2209,7 @@ function UnicoAberto {
     $gui.Trava = New-Object System.Threading.Mutex($true, 'Global\SoJogos', [ref]$novo)
     return $novo
 }
-$painel = @{ Aba = ''; Listas = @{}; BotoesAba = @{}; Linhas = @{}; Estados = @{}; Mantidos = @{}; Acao = ''; Montando = $false; Primeira = $true; Marcar = @() }
+$painel = @{ Dias = -1; Aba = ''; Listas = @{}; BotoesAba = @{}; Linhas = @{}; Estados = @{}; Mantidos = @{}; Acao = ''; Montando = $false; Primeira = $true; Marcar = @() }
 function RotuloDoEstado($item, [string]$estado, [bool]$mantido) {
     $sim = 'DESATIVADO'
     $nao = 'ATIVO'
@@ -2287,8 +2318,14 @@ function PintarLinha([string]$uid) {
 function PintarAtualizacoes {
     $e = [string]$painel.Estados['seguranca:update']
     if ($e -eq 'desligado' -or $e -eq 'solto') {
-        $gui.TextoUpdate.Text = 'Windows Update: TRAVADO. Nada baixa nem reinicia sozinho. A Loja, o Xbox e o Minecraft só atualizam com ele ligado.'
+        $quando = ''
+        if ($painel.Dias -ge 0) { $quando = ' Última atualização: ' + $(if ($painel.Dias -eq 0) { 'hoje' } else { 'há ' + $painel.Dias + (Flexao $painel.Dias ' dia' ' dias') }) + '.' }
+        $gui.TextoUpdate.Text = 'Windows Update: TRAVADO. Nada baixa nem reinicia sozinho.' + $quando
         $gui.TextoUpdate.ForeColor = [System.Drawing.Color]::Gold
+        if ($painel.Dias -ge 45) {
+            $gui.TextoUpdate.Text = 'Windows Update: TRAVADO.' + $quando + ' Já há correções de segurança novas: ligue, atualize e trave de novo.'
+            $gui.TextoUpdate.ForeColor = [System.Drawing.Color]::Tomato
+        }
         $gui.BtUpdate.Text = 'LIGAR ATUALIZAÇÕES'
         $gui.BtUpdate.BackColor = CorDaJanela 'verde'
     } elseif ($e -eq 'ligado' -or $e -eq 'parcial') {
@@ -2351,7 +2388,7 @@ function AtenderFila {
         $n++
         switch ([string]$mensagem.T) {
             'log' { EscreverCaixa ([string]$mensagem.Texto) ([string]$mensagem.Cor) }
-            'item' { $painel.Estados[[string]$mensagem.Uid] = [string]$mensagem.Estado; $painel.Mantidos[[string]$mensagem.Uid] = [bool]$mensagem.Mantido; PintarLinha ([string]$mensagem.Uid) }
+            'item' { $painel.Estados[[string]$mensagem.Uid] = [string]$mensagem.Estado; $painel.Mantidos[[string]$mensagem.Uid] = [bool]$mensagem.Mantido; if ([string]$mensagem.Uid -eq 'seguranca:update') { $painel.Dias = [int]$mensagem.Dias }; PintarLinha ([string]$mensagem.Uid) }
             'avanco' { $gui.Feitos = [Math]::Min($gui.Total, $gui.Feitos + 1); try { $gui.Barra.Value = $gui.Feitos } catch { } }
             'agora' {
                 $gui.Situacao.Text = [string]$mensagem.Texto
