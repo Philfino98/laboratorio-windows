@@ -47,6 +47,7 @@ for p, rows in sorted(porp.items()):
 md = ['# Auditoria do código', '',
       'Lista completa do que cada projeto altera no Windows, extraída do código-fonte em 28/12/2026.', '',
       '- `alteracoes-unicas.csv`: %s mudanças diferentes, cada uma contada uma vez, com os projetos que a aplicam e o valor usado por cada um.' % format(len(C), ',').replace(',', '.'),
+      '- As colunas "padrão no Windows 11" e "padrão no Windows 10" trazem o valor lido em uma instalação limpa, dentro da máquina virtual, para %s dessas mudanças. "não existe" significa que o Windows usa o comportamento padrão sem gravar o valor.' % format(len(orig), ',').replace(',', '.'),
       '- `projetos/*.csv`: %s ocorrências, com arquivo e linha.' % format(sum(t[2] for t in tab), ',').replace(',', '.'),
       '- `ferramentas/`: os extratores usados. Eles leem os arquivos como texto e não executam nada dos projetos.', '',
       'Para abrir uma linha no GitHub: `https://github.com/PROJETO/blob/COMMIT/ARQUIVO#LLINHA`.', '',
