@@ -59,7 +59,7 @@ foreach ($nome in $d.servicos) {
 $sv | Export-Clixml 'C:\backup-reg\servicos-estado-original.xml' -Depth 6
 "servicos desligados $($sv.Count)"
 $v = Ler 'HKLM:\SYSTEM\CurrentControlSet\Control\Power' 'HibernateEnabled'
-$disco['hibernacao'] = [pscustomobject]@{ EstavaLigada = ($v.Existia -and [int]$v.Valor -ne 0) }
+$disco['hibernacao'] = [pscustomobject]@{ EstavaLigada = (-not $v.Existia -or [int]$v.Valor -ne 0) }
 & powercfg.exe /hibernate off
 $disco | Export-Clixml 'C:\backup-desempenho\desempenho-estado.xml' -Depth 6
 $apps = @{}

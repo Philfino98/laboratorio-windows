@@ -693,11 +693,20 @@ def saude(br, quais=None):
 
 
 def preparar():
-    derivar(BASE + '/base.qcow2', comum.disco)
-    copiar(BASE + '/vars.fd', comum.vars)
-    vm = comum.vm('on')
-    vm.ligar()
-    vm.agente(600)
+    for vez in range(4):
+        if os.path.exists(comum.disco): os.remove(comum.disco)
+        derivar(BASE + '/base.qcow2', comum.disco)
+        copiar(BASE + '/vars.fd', comum.vars)
+        vm = comum.vm('on')
+        vm.ligar()
+        try:
+            vm.agente(420)
+            break
+        except TimeoutError:
+            R.setdefault('parou_ao_ligar', []).append('comum')
+            diz('comum: parou antes de entrar no Windows; ligando de novo')
+            vm.matar()
+            if vez == 3: raise
     diz('comum: agente respondeu')
     explorer(vm)
     copiar_ferramentas(vm)

@@ -3548,6 +3548,7 @@ function MostrarAba([string]$id) {
     $painel.BotoesAba[$id].BackColor = CorDaJanela 'azul'
     $a = AbaPorId $id
     $gui.Descricao.Text = 'Passo ' + (NumeroDaAba $id) + ' do 1-aplicar.bat. ' + $a.Descricao + [Environment]::NewLine + 'Marque o que quer de volta e clique em DESFAZER MARCADOS. Clique em uma linha para ver o que ela faz.'
+    if ($painel.Listas[$id].Items.Count -eq 0) { $gui.Descricao.Text = 'Passo ' + (NumeroDaAba $id) + ' do 1-aplicar.bat. A lista está vazia porque nenhum programa abre sozinho neste PC.' }
     AtualizarBotoes
     AjustarColunas $painel.Listas[$id]
 }
