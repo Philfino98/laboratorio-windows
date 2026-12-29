@@ -7,9 +7,9 @@ Testa mudanças do Windows em máquinas virtuais descartáveis, compara com um W
 | Pasta | O que tem |
 | --- | --- |
 | `auditoria/` | O que cada um dos 35 projetos altera, com arquivo e linha, e os extratores usados |
-| `biblioteca/` | As 101 modificações classificadas, com comando, verificação e volta (`biblioteca.json`) |
+| `biblioteca/` | As 103 modificações classificadas, com comando, verificação e volta (`biblioteca.json`) |
 | `planos/` | Um arquivo por experimento: quais braços, quantas rodadas, quanto esperar |
-| `tratamentos/` | O que é aplicado em cada braço: projetos inteiros, perfis e ajustes isolados |
+| `tratamentos/` | O que é aplicado em cada braço: projetos inteiros, perfis, ajustes isolados e os dois arquivos finais, `1-aplicar.bat` e `2-desfazer.bat` |
 | `testes/` | Programas de medida que rodam dentro da máquina virtual |
 | `vm/` | Cria, liga, mede e descarta as máquinas virtuais |
 | `local/` | Ferramentas para usar no seu PC, só quando você decidir |

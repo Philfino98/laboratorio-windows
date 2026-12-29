@@ -20,8 +20,10 @@ METRICAS = collections.OrderedDict([
     ('disco_gb', ('Disco usado', 'GB', -1, lambda m: (m.get('estado') or {}).get('disco_usado_gb'))),
     ('livre_fps', ('Quadros sintéticos, PC livre', 'fps', 1, lambda m: c(m, 'livre_fps_medio'))),
     ('livre_1pc', ('1% pior, PC livre', 'fps', 1, lambda m: c(m, 'livre_fps_1pc'))),
+    ('livre_01pc', ('0,1% pior, PC livre', 'fps', 1, lambda m: c(m, 'livre_fps_01pc'))),
     ('carga_fps', ('Quadros sintéticos, CPU ocupada', 'fps', 1, lambda m: c(m, 'carga_fps_medio'))),
     ('carga_1pc', ('1% pior, CPU ocupada', 'fps', 1, lambda m: c(m, 'carga_fps_1pc'))),
+    ('carga_01pc', ('0,1% pior, CPU ocupada', 'fps', 1, lambda m: c(m, 'carga_fps_01pc'))),
     ('carga_mmcss_fps', ('Quadros com MMCSS, CPU ocupada', 'fps', 1, lambda m: c(m, 'carga_mmcss_fps_medio'))),
     ('carga_mmcss_1pc', ('1% pior com MMCSS, CPU ocupada', 'fps', 1, lambda m: c(m, 'carga_mmcss_fps_1pc'))),
     ('sleep1', ('Sleep(1) com temporizador em 1 ms', 'ms', -1, lambda m: c(m, 'sleep1_1ms_ms_media'))),
@@ -29,7 +31,10 @@ METRICAS = collections.OrderedDict([
     ('processo_ms', ('Abrir um processo', 'ms', -1, lambda m: c(m, 'abrir_processo_ms_p50'))),
     ('arquivos_ms', ('Criar 2.000 arquivos', 'ms', -1, lambda m: c(m, 'criar_2000_arquivos_ms'))),
     ('mem_ns', ('Latência da memória', 'ns', -1, lambda m: c(m, 'memoria_latencia_ns'))),
+    ('mem_gbs', ('Cópia de memória', 'GB/s', 1, lambda m: c(m, 'memoria_copia_gbs'))),
     ('udp_rtt', ('Ida e volta UDP', 'µs', -1, lambda m: c(m, 'udp_rtt_us_p50'))),
+    ('jitter', ('Variação da rede (jitter)', 'µs', -1, lambda m: c(m, 'udp_jitter_us'))),
+    ('perda', ('Pacotes UDP perdidos', '', -1, lambda m: c(m, 'udp_perdidos'))),
     ('tcp_rtt', ('Ida e volta TCP', 'µs', -1, lambda m: c(m, 'tcp_rtt_us_p50'))),
     ('nagle_ms', ('Duas escritas TCP (Nagle)', 'ms', -1, lambda m: c(m, 'tcp_duas_escritas_nagle_ms_p50'))),
     ('ack_ms', ('Confirmação TCP atrasada', 'ms', -1, lambda m: c(m, 'tcp_ack_atrasado_ms_p50'))),
@@ -41,6 +46,15 @@ METRICAS = collections.OrderedDict([
     ('d4kr', ('Disco 4K leitura', 'MiB/s', 1, lambda m: (m.get('disco_4k_leitura_q1') or {}).get('mibs'))),
     ('d4kw', ('Disco 4K escrita', 'MiB/s', 1, lambda m: (m.get('disco_4k_escrita_q1') or {}).get('mibs'))),
     ('dseqr', ('Disco sequencial, leitura', 'MiB/s', 1, lambda m: (m.get('disco_seq_leitura') or {}).get('mibs'))),
+    ('pr_carregar', ('Carregar 4,5 GB com a memória cheia', 's', -1, lambda m: (m.get('pressao') or {}).get('carregar_s'))),
+    ('pr_fps', ('Quadros com a memória cheia', 'fps', 1, lambda m: (m.get('pressao') or {}).get('fps_medio'))),
+    ('pr_1pc', ('1% pior com a memória cheia', 'fps', 1, lambda m: (m.get('pressao') or {}).get('fps_1pc'))),
+    ('pr_01pc', ('0,1% pior com a memória cheia', 'fps', 1, lambda m: (m.get('pressao') or {}).get('fps_01pc'))),
+    ('pr_lentos', ('Quadros acima de 33 ms', '', -1, lambda m: (m.get('pressao') or {}).get('quadros_acima_33ms'))),
+    ('pr_volta', ('Voltar aos programas de fundo', 'ms', -1, lambda m: (m.get('pressao') or {}).get('voltar_ao_fundo_ms'))),
+    ('pr_livre', ('Memória livre antes do jogo', 'MB', 1, lambda m: (m.get('pressao') or {}).get('livre_com_fundo_mb'))),
+    ('pr_lidas', ('Páginas lidas do disco no jogo', '', -1, lambda m: (m.get('pressao') or {}).get('jogo_paginas_lidas'))),
+    ('dseqw', ('Disco sequencial, escrita', 'MiB/s', 1, lambda m: (m.get('disco_seq_escrita') or {}).get('mibs'))),
 ])
 
 
@@ -85,27 +99,45 @@ def comparar(t, a, b, k):
     return dict(n=n, base=base, base_dp=X.std(ddof=1), trat=Y.mean(), trat_dp=Y.std(ddof=1), dif=m, dp_dif=s, ic=[m - tc * ep, m + tc * ep], p=float(p), pct=100 * m / base if base else None, ic_pct=[100 * (m - tc * ep) / base, 100 * (m + tc * ep) / base] if base else None)
 
 
+AA = {('w11-controle', 'controle-b'), ('w10-controle', 'controle-b'), ('w11-desempenho', 'desempenho'), ('w10-desempenho', 'desempenho')}
+AA |= {('w11-micro-cpu', b) for b in ('prio2A', 'prio26', 'mmcss10', 'mmcss0')} | {('w11-micro-rede', b) for b in ('nagle', 'limiterede')} | {('w11-micro-memoria', b) for b in ('svchost', 'visuais')}
+AA |= {('w11-micro-fundo', 'widgets'), ('w11-micro-relogio', 'timerglobal'), ('w11-micro-relogio', 'prio18'), ('w11-micro-apps', 'paginacao')}
+REFUTADAS = {('w10-perfil-desempenho', 'desempenho', 'tcp_down_mmcss'): 'não se repetiu em 12 inicializações (teste w10-perfil-rede)', ('w11-ajustes-cpu2', 'prio2A', 'carga_01pc'): 'não se repetiu em 12 inicializações (teste w11-prioridade)', ('w11-ajustes-rede2', 'nagle', 'udp_rtt'): 'não se repetiu em 10 inicializações (teste w11-rede-som)'}
+FORA = {('w11-extremo', 'extremo'), ('w11-perfil-desempenho2', 'desempenho')}
+
+
+def minha_selecao(plano): return '-dois' in plano or '-sojogos' in plano
+
+
+def familia(plano): return plano[:3] + ('micro' if 'micro' in plano or 'ajustes' in plano else 'projeto')
+
+
 if __name__ == '__main__':
     T = carregar(); saida = []
     for n, z in T.items():
         if z['res']['plano'].get('rodadas', 0) < 3: continue
         for b in z['bracos'][1:]:
+            if (n, b) in FORA and (n != 'w11-extremo' or max(z['t'].get((b, 'ram_mb'), {0: 0})) < 5): continue
             for k in METRICAS:
                 r = comparar(z['t'], z['bracos'][0], b, k)
                 if r: saida.append(dict(plano=n, braco=b, metrica=k, nome=METRICAS[k][0], un=METRICAS[k][1], sentido=METRICAS[k][2], **r))
-    real = [x for x in saida if x['braco'] != 'controle-b']
-    o = sorted(range(len(real)), key=lambda i: real[i]['p']); m = len(o); q = [1.0] * m; ult = 1.0
-    for pos in range(m, 0, -1):
-        i = o[pos - 1]; ult = min(ult, real[i]['p'] * m / pos); q[i] = ult
-    for x, v in zip(real, q): x['q'] = v
+    for minha in (False, True):
+        real = [x for x in saida if (x['plano'], x['braco']) not in AA and minha_selecao(x['plano']) == minha]
+        o = sorted(range(len(real)), key=lambda i: real[i]['p']); m = len(o); q = [1.0] * m; ult = 1.0
+        for pos in range(m, 0, -1):
+            i = o[pos - 1]; ult = min(ult, real[i]['p'] * m / pos); q[i] = ult
+        for x, v in zip(real, q): x['q'] = v
     aa = collections.defaultdict(list)
     for x in saida:
-        if x['braco'] == 'controle-b' and x['pct'] is not None: aa[(x['plano'][:3], x['metrica'])].append(abs(x['pct']))
+        if (x['plano'], x['braco']) in AA and x['pct'] is not None: aa[(familia(x['plano']), x['metrica'])].append(abs(x['pct']))
     for x in saida:
-        x['ruido_aa_pct'] = max(aa.get((x['plano'][:3], x['metrica']), [0]) or [0])
+        x['aa'] = (x['plano'], x['braco']) in AA
+        x['ruido_aa_pct'] = max(aa.get((familia(x['plano']), x['metrica'])) or aa.get((x['plano'][:3] + 'projeto', x['metrica'])) or [0])
         sig = x.get('q', x['p']) < 0.05
         forte = x['pct'] is not None and abs(x['pct']) > max(1.0, x['ruido_aa_pct'])
         x['conclusao'] = 'sem diferença comprovada' if not (sig and forte) else ('melhor' if x['dif'] * x['sentido'] > 0 else 'pior')
+        ref = REFUTADAS.get((x['plano'], x['braco'], x['metrica']))
+        if ref: x['conclusao'] = 'sem diferença comprovada: ' + ref
     json.dump(saida, open('/home/claude/auditoria/dados/medidas.json', 'w'), ensure_ascii=False, indent=1)
     filtro = sys.argv[1:] 
     for x in saida:

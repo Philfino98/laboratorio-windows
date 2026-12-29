@@ -45,9 +45,10 @@ class Canal:
 
 
 class VM:
-    def __init__(self, disco, vars_, pasta, isos=(), rede='on', memoria=8192, cpus=4):
+    def __init__(self, disco, vars_, pasta, isos=(), rede='on', memoria=8192, cpus=4, cpu=None):
         self.disco, self.vars, self.pasta = disco, vars_, pasta
         self.isos, self.rede, self.memoria, self.cpus = list(isos), rede, memoria, cpus
+        self.cpu = cpu or 'host,migratable=off'
         self.p = None
         self.ini = None
         self.n = 0
@@ -58,7 +59,7 @@ class VM:
             if os.path.exists(self.pasta + '/' + x):
                 os.remove(self.pasta + '/' + x)
         c = ['qemu-system-x86_64', '-name', 'lab', '-machine', 'q35,accel=kvm,smm=off', '-cpu',
-             'host,migratable=off,hv_relaxed,hv_vapic,hv_spinlocks=0x1fff,hv_vpindex,hv_runtime,hv_synic,hv_stimer,hv_frequencies,hv_time,hv_reset',
+             self.cpu + ',hv_relaxed,hv_vapic,hv_spinlocks=0x1fff,hv_vpindex,hv_runtime,hv_synic,hv_stimer,hv_frequencies,hv_time,hv_reset',
              '-smp', '%d,sockets=1,cores=%d,threads=1' % (self.cpus, self.cpus), '-m', str(self.memoria),
              '-rtc', 'base=utc,driftfix=slew', '-global', 'kvm-pit.lost_tick_policy=delay',
              '-drive', 'if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd',

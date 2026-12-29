@@ -59,7 +59,7 @@ class Braco:
         self.pasta = '%s/%s' % (TRAB, self.n)
 
     def vm(self, rede):
-        return VM(self.disco, self.vars, self.pasta, [FERR], rede=rede)
+        return VM(self.disco, self.vars, self.pasta, [FERR], rede=rede, cpu=R.get('cpu_da_vm'))
 
 
 def bloco(vm):
@@ -238,6 +238,14 @@ def atualizar(vm, br, d):
     return vm
 
 
+def trocar_cpu():
+    # O Windows 10 trava na partida em parte dos servidores AMD mais novos (EPYC 9V45).
+    # So troca em plano que nao mede desempenho, porque o modelo muda os numeros.
+    if RODADAS == 0 and 'AMD' in str(R['host'].get('cpu')) and not R.get('cpu_da_vm'):
+        R['cpu_da_vm'] = 'EPYC-Milan'
+        diz('processador da maquina virtual: EPYC-Milan daqui em diante')
+
+
 def ligar(br, limite=420):
     for vez in range(3):
         vm = br.vm('on')
@@ -249,6 +257,7 @@ def ligar(br, limite=420):
             R.setdefault('parou_ao_ligar', []).append(br.n)
             diz('%s: parou antes de entrar no Windows; ligando de novo' % br.n)
             vm.matar()
+            trocar_cpu()
     raise TimeoutError('a máquina não passou da inicialização em 3 tentativas')
 
 
@@ -706,6 +715,7 @@ def preparar():
             R.setdefault('parou_ao_ligar', []).append('comum')
             diz('comum: parou antes de entrar no Windows; ligando de novo')
             vm.matar()
+            trocar_cpu()
             if vez == 3: raise
     diz('comum: agente respondeu')
     explorer(vm)
