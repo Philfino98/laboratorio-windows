@@ -7,9 +7,10 @@ mkdir -p "$O/bin" "$O/tratamentos"
 mcs -langversion:5 -target:winexe -platform:x64 -optimize+ -r:System.Windows.Forms.dll -r:System.Drawing.dll -out:"$O/bin/carga.exe" "$R/testes/carga.cs"
 mcs -langversion:5 -target:exe -platform:x64 -optimize+ -out:"$O/bin/medidor.exe" "$R/testes/medidor.cs"
 mcs -langversion:5 -unsafe -target:winexe -platform:x64 -optimize+ -out:"$O/bin/pressao.exe" "$R/testes/pressao.cs"
-for f in estado saude abrir atualizar; do printf '\xef\xbb\xbf' > "$O/bin/$f.ps1"; cat "$R/testes/$f.ps1" >> "$O/bin/$f.ps1"; done
+com_marca() { printf '\xef\xbb\xbf' > "$2"; sed '1s/^\xef\xbb\xbf//' "$1" >> "$2"; }
+for f in estado saude abrir atualizar; do com_marca "$R/testes/$f.ps1" "$O/bin/$f.ps1"; done
 cp "$R/testes/chaves.json" "$O/bin/"
-for f in "$R"/tratamentos/*; do b="$(basename "$f")"; case "$b" in *.ps1) printf '\xef\xbb\xbf' > "$O/tratamentos/$b"; cat "$f" >> "$O/tratamentos/$b" ;; *) cp -r "$f" "$O/tratamentos/" ;; esac; done
+for f in "$R"/tratamentos/*; do b="$(basename "$f")"; case "$b" in *.ps1) com_marca "$f" "$O/tratamentos/$b" ;; *) cp -r "$f" "$O/tratamentos/" ;; esac; done
 curl -sSfL --retry 4 -o /tmp/extra.7z https://github.com/ip7z/7zip/releases/download/25.01/7z2501-extra.7z
 7z e -y -o"$O/bin" /tmp/extra.7z x64/7za.exe >/dev/null
 curl -sSfL --retry 4 -o "$O/bin/7z.msi" https://github.com/ip7z/7zip/releases/download/25.01/7z2501-x64.msi
