@@ -2,7 +2,7 @@ name: validar
 on:
   push:
     branches: [laboratorio, main]
-    paths: ['.github/workflows/validar.yml', 'local/**', 'biblioteca/**']
+    paths: ['.github/workflows/validar.yml', 'local/**', 'biblioteca/**', 'testes/*.ps1', 'tratamentos/**']
   workflow_dispatch:
 permissions:
   contents: write
@@ -26,7 +26,7 @@ jobs:
           if (-not (Get-Module Pester -ListAvailable | Where-Object Version -ge '5.6')) { Install-Module Pester -MinimumVersion 5.6 -Force -SkipPublisherCheck -Scope CurrentUser }
           Import-Module Pester -MinimumVersion 5.6
           $c = New-PesterConfiguration
-          $c.Run.Path = 'local/otimizacoes'
+          $c.Run.Path = 'local/otimizacoes', 'testes/Scripts.Tests.ps1'
           $c.Run.PassThru = $true
           $c.Output.Verbosity = 'Detailed'
           $r = Invoke-Pester -Configuration $c

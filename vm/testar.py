@@ -9,6 +9,7 @@ import time
 import traceback
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import estados
 from lab import VM, copiar, derivar
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -22,6 +23,7 @@ os.makedirs(TRAB, exist_ok=True)
 os.makedirs(SAIDA, exist_ok=True)
 t0 = time.time()
 LIMITE = t0 + float(plano.get('limite_h', 5.4)) * 3600
+NATURAIS = set()
 R = {'plano': plano, 'inicio': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'host': {}, 'bracos': {}, 'medidas': [], 'saude': {}, 'erros': []}
 
 
@@ -256,8 +258,14 @@ def aplicar(br):
                 b = vm.ler('C:\\lab\\trat%d.log' % i)
                 open('%s/%s_passo%d.log' % (SAIDA, br.n, i + 1), 'wb').write(b[-2000000:])
                 diz('  terminou=%s, fim do log: %s' % (ok, b[-350:].decode('utf-8', 'replace').replace('\r', '').replace('\n', ' / ')))
+                falhas = [l for l in b.decode('utf-8', 'replace').splitlines() if l.startswith('FALHA')]
             except Exception as e:
                 erro('log %s' % br.n, e)
+                falhas = []
+            if falhas:
+                d['falhas'] = d.get('falhas', []) + falhas[:40]
+                erro('%s passo %d' % (br.n, i + 1), RuntimeError('%d falhas, a primeira: %s' % (len(falhas), falhas[0][:300])))
+                if p['script'] == 'micro.ps1': raise RuntimeError('o ajuste não foi aplicado')
         d['aplicar_s'] = round(time.time() - ini)
         if not br.b.get('passos'):
             time.sleep(plano.get('espera_controle_s', 300))
@@ -268,6 +276,14 @@ def aplicar(br):
         explorer(vm, 600)
         time.sleep(plano.get('assentar_s', 240))
         estado(vm, br, 'depois')
+        antes, agora = estados.ler(SAIDA + '/estado_comum_original.json'), estados.ler('%s/estado_%s_depois.json' % (SAIDA, br.n))
+        if antes and agora:
+            x = estados.mudancas(antes, agora)
+            if br is not lista[0]: x = {k: v for k, v in x.items() if (k, v[1]) not in NATURAIS}
+            else: NATURAIS.update((k, v[1]) for k, v in x.items())
+            d['mudou'] = len(x)
+            diz('%s: %d mudanças em relação ao original' % (br.n, len(x)))
+            if not x and any(p.get('script') for p in br.b.get('passos', [])): raise RuntimeError('o tratamento não mudou nada')
         vm.foto('depois')
         shutil.copy(br.pasta + '/depois.png', '%s/%s_depois.png' % (SAIDA, br.n))
         d['desligar_s'] = vm.desligar(600)[0]

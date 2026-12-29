@@ -1,0 +1,57 @@
+{
+ "nome": "w11-ajustes-sistema",
+ "win": "11",
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "svchost",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual svchost",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "visuais",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual visuais",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "widgets",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual widgets",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "paginacao",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual paginacao",
+     "limite": 1500
+    }
+   ]
+  }
+ ],
+ "carga": "mp",
+ "rodadas": 5,
+ "espera_s": 300,
+ "janela_s": 60,
+ "pesado": false,
+ "saude": false,
+ "assentar_s": 120,
+ "ocioso_s": 900
+}

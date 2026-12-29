@@ -1,0 +1,67 @@
+{
+ "nome": "w11-ajustes-cpu",
+ "win": "11",
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "prio2A",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual prio2A",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "prio26",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual prio26",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "prio18",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual prio18",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "mmcss10",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual mmcss10",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "mmcss0",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual mmcss0",
+     "limite": 1500
+    }
+   ]
+  }
+ ],
+ "carga": "tdq",
+ "rodadas": 6,
+ "espera_s": 180,
+ "janela_s": 20,
+ "pesado": false,
+ "saude": false,
+ "assentar_s": 90,
+ "ocioso_s": 900
+}
