@@ -489,44 +489,44 @@
  },
  {
   "obj": "Eliminar o painel de notícias e clima e os processos do Edge WebView2 que ele mantém abertos.",
-  "como": "Aplica a política oficial da máquina. A chave da conta (TaskbarDa) é protegida pelo Windows 11 e dá \"Acesso negado\"; por isso muitos scripts falham nela.",
+  "como": "Remove o pacote que mostra o painel. A política pelo registro, que muitos scripts ainda usam, falhou no meu teste: o Windows 11 26H2 respondeu \"Acesso negado\", porque um driver de proteção (UCPD) barra o reg.exe e o PowerShell nessa chave.",
+  "ps": [
+   "Get-Process *Widget* -ErrorAction SilentlyContinue | Stop-Process -Force",
+   "foreach ($a in 'MicrosoftWindows.Client.WebExperience', 'Microsoft.WidgetsPlatformRuntime') { Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers; Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null }"
+  ],
+  "ps_undo": [
+   "winget install --id 9MSSGKG348SP --source msstore --exact --accept-source-agreements --accept-package-agreements"
+  ],
+  "ps_ver": [
+   "Get-AppxPackage -AllUsers MicrosoftWindows.Client.WebExperience"
+  ],
+  "ver_ok": "Nada: o pacote não existe mais.",
+  "w10": [
+   "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Feeds\" /v \"EnableFeeds\" /t REG_DWORD /d 0 /f"
+  ],
+  "w10_undo": [
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Feeds\" /v \"EnableFeeds\" /f"
+  ],
+  "orig_txt": [
+   "Pacote MicrosoftWindows.Client.WebExperience: instalado no Windows 11; não existe no 10."
+  ],
   "ganho": "Menos processos e memória parados.",
   "medido": [
    "widgets"
   ],
   "risco": "Muito baixo.",
-  "compat": "Windows 11. No Windows 10 o equivalente é a política EnableFeeds, em Windows Feeds.",
-  "prob": "O ícone só some depois de reiniciar o Explorer ou o computador.",
+  "compat": "Windows 11. No Windows 10, o painel de notícias sai com a política EnableFeeds.",
+  "prob": "Uma atualização de versão do Windows pode trazer o painel de volta: rode o passo de novo. Para só esconder o ícone, use Configurações > Personalização > Barra de tarefas.",
   "id": "DEB-03",
   "nome": "Desligar os Widgets",
   "cat": "Debloat",
   "cls": "A",
   "perf": "EDX",
   "nivel": "medido",
-  "aplicar": [
-   "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh\" /v \"AllowNewsAndInterests\" /t REG_DWORD /d 0 /f"
-  ],
-  "desfazer": [
-   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh\" /v \"AllowNewsAndInterests\" /f"
-  ],
-  "verificar": [
-   "reg query \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh\" /v \"AllowNewsAndInterests\""
-  ],
-  "original": [
-   {
-    "item": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh\\AllowNewsAndInterests",
-    "w11": [
-     "ausente",
-     ""
-    ],
-    "w10": [
-     "ausente",
-     ""
-    ],
-    "rec": "0",
-    "tipo": "DWORD"
-   }
-  ],
+  "aplicar": [],
+  "desfazer": [],
+  "verificar": [],
+  "original": [],
   "projetos": [
    "winutil",
    "Win11Debloat",
@@ -3171,8 +3171,8 @@
   "ps": [
    "Enable-MMAgent -MemoryCompression"
   ],
-  "ps_undo": [
-   "Disable-MMAgent -MemoryCompression"
+  "manual_undo": [
+   "Não precisa: este é o padrão do Windows."
   ],
   "ps_ver": [
    "(Get-MMAgent).MemoryCompression"
@@ -4061,6 +4061,9 @@
  {
   "obj": "Garantir que o Windows avise o SSD sobre arquivos apagados.",
   "como": "O valor 0 significa TRIM ligado.",
+  "manual_undo": [
+   "Não precisa: este é o padrão do Windows."
+  ],
   "ver_ok": "\"NTFS DisableDeleteNotify = 0\".",
   "ganho": "Mantém a velocidade de gravação do SSD com o tempo.",
   "nivel": "documentado",
@@ -4082,9 +4085,7 @@
   "aplicar": [
    "fsutil behavior set disabledeletenotify 0"
   ],
-  "desfazer": [
-   "fsutil behavior set disabledeletenotify 1"
-  ],
+  "desfazer": [],
   "verificar": [
    "fsutil behavior query disabledeletenotify"
   ],
@@ -6091,8 +6092,11 @@
   "cat": "Jogos",
   "cls": "E",
   "perf": "",
+  "orig_txt": [
+   "GameDVR_FSEBehaviorMode vem com 2 no Windows recém-instalado; o próprio Windows troca para 0 quando a Game Bar atualiza a lista de jogos."
+  ],
   "volta": [
-   "reg add \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_FSEBehaviorMode\" /t REG_DWORD /d 2 /f",
+   "reg add \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_FSEBehaviorMode\" /t REG_DWORD /d 0 /f",
    "reg delete \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_FSEBehavior\" /f",
    "reg add \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_HonorUserFSEBehaviorMode\" /t REG_DWORD /d 0 /f",
    "reg add \"HKCU\\System\\GameConfigStore\" /v \"GameDVR_DXGIHonorFSEWindowsCompatible\" /t REG_DWORD /d 0 /f"
@@ -7277,7 +7281,7 @@
  },
  {
   "obj": "Impedir coletas que rodam quando o PC está ocioso.",
-  "como": "Desativa as tarefas do CEIP, do Compatibility Appraiser e do Feedback.",
+  "como": "Desativa as tarefas do CEIP, do Compatibility Appraiser e do Feedback. No Windows 11 26H2 o Appraiser mudou de nome e ganhou \"Exp\" no fim; os scripts que usam só o nome antigo não o encontram.",
   "ganho": "O Appraiser usa bastante CPU e disco quando roda, em geral uma vez por dia, com o PC parado.",
   "medido": [
    "telemetria"
@@ -7294,6 +7298,7 @@
    "Tarefas ativas."
   ],
   "aplicar": [
+   "schtasks /change /tn \"\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser Exp\" /disable",
    "schtasks /change /tn \"\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser\" /disable",
    "schtasks /change /tn \"\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater\" /disable",
    "schtasks /change /tn \"\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator\" /disable",
@@ -7302,6 +7307,7 @@
    "schtasks /change /tn \"\\Microsoft\\Windows\\Feedback\\Siuf\\DmClientOnScenarioDownload\" /disable"
   ],
   "desfazer": [
+   "schtasks /change /tn \"\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser Exp\" /enable",
    "schtasks /change /tn \"\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser\" /enable",
    "schtasks /change /tn \"\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater\" /enable",
    "schtasks /change /tn \"\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator\" /enable",
@@ -7310,6 +7316,7 @@
    "schtasks /change /tn \"\\Microsoft\\Windows\\Feedback\\Siuf\\DmClientOnScenarioDownload\" /enable"
   ],
   "verificar": [
+   "schtasks /query /tn \"\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser Exp\"",
    "schtasks /query /tn \"\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser\"",
    "schtasks /query /tn \"\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater\"",
    "schtasks /query /tn \"\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator\"",

@@ -90,14 +90,21 @@
   "nome": "Desligar os Widgets",
   "cls": "A",
   "perf": "EDX",
-  "aplicar": [
-   "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh\" /v \"AllowNewsAndInterests\" /t REG_DWORD /d 0 /f"
+  "ps": [
+   "Get-Process *Widget* -ErrorAction SilentlyContinue | Stop-Process -Force",
+   "foreach ($a in 'MicrosoftWindows.Client.WebExperience', 'Microsoft.WidgetsPlatformRuntime') { Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers; Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null }"
   ],
-  "desfazer": [
-   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh\" /v \"AllowNewsAndInterests\" /f"
+  "ps_undo": [
+   "winget install --id 9MSSGKG348SP --source msstore --exact --accept-source-agreements --accept-package-agreements"
   ],
-  "verificar": [
-   "reg query \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh\" /v \"AllowNewsAndInterests\""
+  "ps_ver": [
+   "Get-AppxPackage -AllUsers MicrosoftWindows.Client.WebExperience"
+  ],
+  "w10": [
+   "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Feeds\" /v \"EnableFeeds\" /t REG_DWORD /d 0 /f"
+  ],
+  "w10_undo": [
+   "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Feeds\" /v \"EnableFeeds\" /f"
   ],
   "pular": false
  },
@@ -489,9 +496,6 @@
   "ps": [
    "Enable-MMAgent -MemoryCompression"
   ],
-  "ps_undo": [
-   "Disable-MMAgent -MemoryCompression"
-  ],
   "ps_ver": [
    "(Get-MMAgent).MemoryCompression"
   ],
@@ -615,9 +619,6 @@
   "perf": "EDX",
   "aplicar": [
    "fsutil behavior set disabledeletenotify 0"
-  ],
-  "desfazer": [
-   "fsutil behavior set disabledeletenotify 1"
   ],
   "verificar": [
    "fsutil behavior query disabledeletenotify"
@@ -1167,6 +1168,7 @@
   "cls": "C",
   "perf": "DX",
   "aplicar": [
+   "schtasks /change /tn \"\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser Exp\" /disable",
    "schtasks /change /tn \"\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser\" /disable",
    "schtasks /change /tn \"\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater\" /disable",
    "schtasks /change /tn \"\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator\" /disable",
@@ -1175,6 +1177,7 @@
    "schtasks /change /tn \"\\Microsoft\\Windows\\Feedback\\Siuf\\DmClientOnScenarioDownload\" /disable"
   ],
   "desfazer": [
+   "schtasks /change /tn \"\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser Exp\" /enable",
    "schtasks /change /tn \"\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser\" /enable",
    "schtasks /change /tn \"\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater\" /enable",
    "schtasks /change /tn \"\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator\" /enable",
@@ -1183,6 +1186,7 @@
    "schtasks /change /tn \"\\Microsoft\\Windows\\Feedback\\Siuf\\DmClientOnScenarioDownload\" /enable"
   ],
   "verificar": [
+   "schtasks /query /tn \"\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser Exp\"",
    "schtasks /query /tn \"\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser\"",
    "schtasks /query /tn \"\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater\"",
    "schtasks /query /tn \"\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator\"",

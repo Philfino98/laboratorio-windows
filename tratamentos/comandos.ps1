@@ -1,4 +1,6 @@
-$lista = Get-Content "$PSScriptRoot\perfis.json" -Raw -Encoding UTF8 | ConvertFrom-Json | Where-Object { $_.cls -ne 'E' }
+$tudo = Get-Content "$PSScriptRoot\perfis.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+$lista = @($tudo | Where-Object { $_.cls -ne 'E' })
+$w10 = [Environment]::OSVersion.Version.Build -lt 22000
 $o = New-Object System.Collections.Generic.List[object]
 function C($l) { $t = Get-Date; $r = (cmd.exe /d /c $l 2>&1 | Out-String).Trim(); [ordered]@{ c = $l; codigo = $LASTEXITCODE; saida = $r.Substring(0, [math]::Min(600, $r.Length)); s = [math]::Round(((Get-Date) - $t).TotalSeconds, 1) } }
 function P($l) { $t = Get-Date; $b = $l -join "`n"; $f = 0; try { $r = (& ([scriptblock]::Create($b)) 2>&1 | Tee-Object -Variable z | Out-String).Trim(); $f = @($z | Where-Object { $_ -is [Management.Automation.ErrorRecord] }).Count } catch { $r = "FALHA: $_"; $f = 1 }; [ordered]@{ c = $b; codigo = $f; saida = $r.Substring(0, [math]::Min(900, $r.Length)); s = [math]::Round(((Get-Date) - $t).TotalSeconds, 1) } }
@@ -7,9 +9,11 @@ foreach ($x in $lista) {
     $h = [ordered]@{ id = $x.id }
     $h.antes = @(foreach ($l in $x.verificar) { C $l }); if ($x.ps_ver) { $h.antes += P $x.ps_ver }
     $h.aplicar = @(foreach ($l in $x.aplicar) { C $l }); if ($x.ps) { $h.aplicar += P $x.ps }
+    if ($w10) { foreach ($l in $x.w10) { $h.aplicar += C $l } }
     $h.depois = @(foreach ($l in $x.verificar) { C $l }); if ($x.ps_ver) { $h.depois += P $x.ps_ver }
     if (-not $x.apps -and $x.id -notin 'SEG-01', 'SEG-02', 'DEB-06') {
         $h.desfazer = @(foreach ($l in $x.desfazer) { C $l }); if ($x.ps_undo) { $h.desfazer += P $x.ps_undo }
+        if ($w10) { foreach ($l in $x.w10_undo) { $h.desfazer += C $l } }
         $h.voltou = @(foreach ($l in $x.verificar) { C $l }); if ($x.ps_ver) { $h.voltou += P $x.ps_ver }
     }
     $o.Add($h)

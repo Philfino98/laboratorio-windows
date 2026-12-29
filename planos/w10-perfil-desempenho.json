@@ -1,0 +1,21 @@
+{
+ "nome": "w10-perfil-desempenho",
+ "win": "10",
+ "rodadas": 5,
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "desempenho",
+   "passos": [
+    {
+     "script": "perfil.ps1",
+     "args": "-Perfil D",
+     "limite": 2400
+    }
+   ]
+  }
+ ],
+ "ocioso_s": 900
+}
