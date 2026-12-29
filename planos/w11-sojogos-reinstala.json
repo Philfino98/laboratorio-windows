@@ -1,0 +1,31 @@
+{
+ "nome": "w11-sojogos-reinstala",
+ "win": "11",
+ "bracos": [
+  {
+   "nome": "reinstala",
+   "passos": [
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao aplicar",
+     "limite": 3600
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao desfazer-tudo",
+     "limite": 5400
+    }
+   ]
+  }
+ ],
+ "rodadas": 0,
+ "saude": [
+  "saude",
+  "loja"
+ ],
+ "ocioso_s": 300,
+ "assentar_s": 60
+}

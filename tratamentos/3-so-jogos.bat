@@ -108,7 +108,7 @@ foreach ($itemFixo in @(
     [pscustomobject]@{ Uid = 'desempenho:sysmain'; Id = 'sysmain'; Aba = 'desempenho'; Tipo = 'sysmain'; Estilo = 'ajuste'; Nome = 'SysMain e compressão de memória'; Faco = 'Ligo o SysMain e a compressão de memória, e tiro a trava do 1-otimizar-tudo.bat.'; Porque = 'Foi o maior efeito do teste. Com 8 GB cheios, desligar o SysMain derrubou os quadros em 90%.'; Cuidado = 'Ele fica ligado mesmo se você desfizer tudo, porque é o padrão do Windows.'; Rec = $true; Win = 'Ambos'; RotuloSim = 'LIGADO'; RotuloNao = 'BLOQUEADO' },
     [pscustomobject]@{ Uid = 'desempenho:modojogo'; Id = 'modojogo'; Aba = 'desempenho'; Tipo = 'reg'; Estilo = 'ajuste'; Nome = 'Modo de Jogo do Windows'; Faco = 'Ligo o modo que dá preferência ao jogo aberto.'; Porque = 'Segura a instalação de drivers e os avisos de reinício durante a partida.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\GameBar'; Nome = 'AutoGameModeEnabled'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\GameBar'; Nome = 'AllowAutoGameMode'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'desempenho:gravacao'; Id = 'gravacao'; Aba = 'desempenho'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Gravação de jogos em segundo plano'; Faco = 'Desligo a gravação automática da Game Bar.'; Porque = 'Gravar o tempo todo ocupa a placa de vídeo e o disco.'; Cuidado = 'Win+Alt+G deixa de salvar clipes. O OBS não muda.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\System\GameConfigStore'; Nome = 'GameDVR_Enabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = 1; P10 = 1 }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\GameDVR'; Nome = 'AppCaptureEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\GameDVR'; Nome = 'HistoricalCaptureEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'desempenho:hags'; Id = 'hags'; Aba = 'desempenho'; Tipo = 'reg'; Estilo = 'ajuste'; Nome = 'Fila de quadros na placa de vídeo (HAGS)'; Faco = 'Deixo a placa de vídeo cuidar da própria fila de quadros.'; Porque = 'Nos testes publicados a diferença é pequena. A geração de quadros do DLSS exige.'; Cuidado = 'Se o OBS ou um jogo engasgar, volte este item.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SYSTEM\CurrentControlSet\Control\GraphicsDrivers'; Nome = 'HwSchMode'; Tipo = 'DWord'; Valor = 2; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'desempenho:hags'; Id = 'hags'; Aba = 'desempenho'; Tipo = 'reg'; Estilo = 'ajuste'; Nome = 'Fila de quadros na placa de vídeo (HAGS)'; Faco = 'Deixo a placa de vídeo cuidar da própria fila de quadros.'; Porque = 'Nos testes publicados a diferença é pequena e muda de jogo para jogo.'; Cuidado = 'Se o OBS ou um jogo engasgar, volte este item.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SYSTEM\CurrentControlSet\Control\GraphicsDrivers'; Nome = 'HwSchMode'; Tipo = 'DWord'; Valor = 2; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'desempenho:janela'; Id = 'janela'; Aba = 'desempenho'; Tipo = 'janela'; Estilo = 'ajuste'; Nome = 'Jogos em janela com menos atraso'; Faco = 'Ligo as otimizações para jogos em janela e a taxa de atualização variável.'; Porque = 'Segundo a Microsoft, jogos DirectX 10 e 11 em janela ou sem borda respondem mais rápido.'; Cuidado = 'Se um jogo antigo piscar, volte este item.'; Rec = $true; Win = 'Win11'; RotuloSim = ''; RotuloNao = '' },
     [pscustomobject]@{ Uid = 'desempenho:mmcss'; Id = 'mmcss'; Aba = 'desempenho'; Tipo = 'reg'; Estilo = 'ajuste'; Nome = 'Mais processador para o jogo'; Faco = 'Reservo 10% do processador para tarefas de fundo, em vez de 20%.'; Porque = 'No Windows 10, um programa registrado no MMCSS ganhou 13% de quadros com o processador cheio. No Windows 11 não muda nada.'; Cuidado = ''; Rec = $true; Win = 'Win10'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile'; Nome = 'SystemResponsiveness'; Tipo = 'DWord'; Valor = 10; Win = 'Ambos'; P11 = 20; P10 = 20 }) },
     [pscustomobject]@{ Uid = 'desempenho:energia'; Id = 'energia'; Aba = 'desempenho'; Tipo = 'energia'; Estilo = 'ajuste'; Nome = 'Modo de energia: melhor desempenho'; Faco = 'Escolho Melhor desempenho para quando o notebook está na tomada.'; Porque = 'O processador sobe de velocidade mais rápido.'; Cuidado = 'Quem manda na potência do LOQ é Fn+Q: deixe a luz do botão vermelha para jogar.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = '' },
@@ -159,7 +159,7 @@ foreach ($itemFixo in @(
     [pscustomobject]@{ Uid = 'servicos:compatibilidade'; Id = 'compatibilidade'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Assistente de Compatibilidade'; Faco = 'Desligo o serviço que vigia programas antigos e abre janelas de sugestão.'; Porque = 'Você ainda pode ajustar um jogo antigo em Propriedades > Compatibilidade.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'PcaSvc'; P11 = 'delayed-auto'; P10 = 'demand' }) },
     [pscustomobject]@{ Uid = 'servicos:mapas'; Id = 'mapas'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Mapas offline'; Faco = 'Desligo o serviço que cuida de mapas baixados.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'MapsBroker'; P11 = 'delayed-auto'; P10 = 'delayed-auto' }) },
     [pscustomobject]@{ Uid = 'servicos:atalhos'; Id = 'atalhos'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Rastreio de atalhos pela rede'; Faco = 'Desligo o serviço que segue arquivos movidos entre computadores.'; Porque = 'Só serve em rede de empresa.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'TrkWks'; P11 = 'auto'; P10 = 'auto' }) },
-    [pscustomobject]@{ Uid = 'servicos:nfc'; Id = 'nfc'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Pagamento por aproximação (NFC)'; Faco = 'Desligo o serviço de NFC.'; Porque = 'Seu notebook não tem NFC, e no Windows 10 o serviço fica rodando.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'SEMgrSvc'; P11 = 'demand'; P10 = 'demand' }) },
+    [pscustomobject]@{ Uid = 'servicos:nfc'; Id = 'nfc'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Pagamento por aproximação (NFC)'; Faco = 'Desligo o serviço de pagamento por NFC.'; Porque = 'Só serve para pagar encostando o celular ou o cartão. No Windows 10 ele fica rodando.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'SEMgrSvc'; P11 = 'demand'; P10 = 'demand' }) },
     [pscustomobject]@{ Uid = 'servicos:agenda'; Id = 'agenda'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Sincronização de e-mail, contatos e agenda'; Faco = 'Desligo o serviço que alimenta os aplicativos de e-mail e agenda.'; Porque = 'No Windows 10 ele liga junto com o PC.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'OneSyncSvc'; P11 = 'demand'; P10 = 'delayed-auto' }) },
     [pscustomobject]@{ Uid = 'apps:teams'; Id = 'teams'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Teams'; Faco = 'Removo. Chat e reuniões da Microsoft.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('MSTeams', 'MicrosoftTeams'); Loja = @([pscustomobject]@{ Pacote = 'MSTeams'; Codigo = 'XP8BT8DW290MPQ'; Opcional = $false }); Processos = @() },
     [pscustomobject]@{ Uid = 'apps:outlook'; Id = 'outlook'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Outlook, Email e Calendário'; Faco = 'Removo. Os aplicativos de e-mail que vêm com o Windows.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.OutlookForWindows', 'microsoft.windowscommunicationsapps'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.OutlookForWindows'; Codigo = '9NRX63209R7B'; Opcional = $false }); Processos = @() },
@@ -230,7 +230,8 @@ $sddlTemporario = 'D:P(A;CI;KA;;;BA)(A;CI;KA;;;SY)(A;CI;KR;;;BU)(A;CI;KR;;;AC)'
 $sddlHerdar = 'D:AI'
 $privilegios = @{ Tentado = $false; Ok = $false; Detalhe = '' }
 $memoria = @{ Guardado = $null; Escolhas = $null; Tarefas = $null; Instalados = $null; Provisionados = $null; Antigo = $null }
-$loja = @{ Aberta = $false; Situacao = '' }
+$loja = @{ Aberta = $false; Situacao = ''; WingetTentado = $false }
+$wingetRecusado = -1978335138
 function CarregarXml([string]$arquivo) {
     if (-not (Test-Path -LiteralPath $arquivo)) { return @{} }
     try {
@@ -1346,13 +1347,35 @@ function AtualizarCacheApp($item) {
     foreach ($pac in $nomes) { foreach ($p in @(PacotesInstalados $pac)) { [void]$agora.Add($p) } }
     $memoria.Instalados = @($outros) + @($agora)
 }
-function InstalarPelaLoja([string]$codigoLoja) {
+function VersaoWinget {
     $winget = CaminhoWinget
-    if (-not $winget) { return 'o winget não está neste Windows' }
-    $r = RodarEspera $winget ('install --id ' + $codigoLoja + ' --source msstore --accept-package-agreements --accept-source-agreements --silent') 900
-    if ($r.Erro) { return ('winget: ' + $r.Erro) }
-    if ($r.Codigo -ne 0) { return ('winget código ' + $r.Codigo) }
-    return ''
+    if (-not $winget) { return '' }
+    try { return ((& $winget --version 2>&1 | Out-String).Trim()) } catch { return '' }
+}
+function AtualizarWinget {
+    if ($loja.WingetTentado) { return $false }
+    $loja.WingetTentado = $true
+    $antes = VersaoWinget
+    Detalhe ('a Loja recusou este winget, que é antigo (' + $antes + '). Atualizo o winget e tento de novo')
+    [void](RodarEspera (CaminhoWinget) 'upgrade --id Microsoft.AppInstaller --source winget --accept-package-agreements --accept-source-agreements --silent' 600)
+    $limite = (Get-Date).AddSeconds(60)
+    while ((Get-Date) -lt $limite) {
+        $agora = VersaoWinget
+        if ($agora -and $agora -ne $antes) { Detalhe ('winget atualizado: ' + $antes + ' -> ' + $agora); return $true }
+        Start-Sleep -Seconds 3
+    }
+    return $false
+}
+function InstalarPelaLoja([string]$codigoLoja) {
+    foreach ($vez in 1, 2) {
+        $winget = CaminhoWinget
+        if (-not $winget) { return 'sem winget' }
+        $r = RodarEspera $winget ('install --id ' + $codigoLoja + ' --source msstore --accept-package-agreements --accept-source-agreements --silent') 900
+        if ($r.Erro) { return ('winget: ' + $r.Erro) }
+        if ($r.Codigo -eq 0) { return '' }
+        if ($r.Codigo -ne $wingetRecusado -or -not (AtualizarWinget)) { return ('winget código ' + $r.Codigo) }
+    }
+    return 'a Loja recusou o winget'
 }
 function LiberarLoja {
     if ($loja.Aberta) { return }
@@ -1413,7 +1436,11 @@ function VoltarApp($item, [bool]$exato) {
         if (-not $l.Opcional) { [void]$erros.Add([string]$l.Pacote + ': ' + $erro) }
     }
     AtualizarCacheApp $item
-    if ($erros.Count -gt 0) { return (Resposta 'falha' ((@($erros) -join ' | ') + '. Confira a internet ou instale pela Microsoft Store')) }
+    if ($erros.Count -gt 0) {
+        if (-not (CaminhoWinget)) { return (Resposta 'falha' 'este Windows não tem o winget, que eu uso para instalar. Abra a Microsoft Store, procure o aplicativo e clique em Instalar') }
+        if ((@($erros) -join ' ') -match ([string]$wingetRecusado)) { return (Resposta 'falha' 'a Loja recusou o winget deste Windows, que é antigo. Abra a Microsoft Store, procure o aplicativo e clique em Instalar') }
+        return (Resposta 'falha' ((@($erros) -join ' | ') + '. Confira a internet ou instale pela Microsoft Store'))
+    }
     if ($mudou) { return (Resposta 'ok' '') }
     return (Resposta 'ja' '')
 }
