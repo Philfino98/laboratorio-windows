@@ -1,7 +1,7 @@
 {
     "baixar":  {
                    "ok":  true,
-                   "s":  8.1,
+                   "s":  7.4,
                    "resultado":  [
                                      {
                                          "url":  "https://aka.ms/dotnet/11.0/windowsdesktop-runtime-win-x64.exe",
@@ -42,7 +42,7 @@
                },
     "instalar":  {
                      "ok":  true,
-                     "s":  38.5,
+                     "s":  20,
                      "resultado":  {
                                        "vc":  0,
                                        "dotnet":  0,
@@ -56,46 +56,252 @@
                  },
     "animacao":  {
                      "ok":  true,
-                     "s":  18.3,
+                     "s":  14.1,
                      "resultado":  {
                                        "compilador":  "",
-                                       "vivo":  true
+                                       "vivo":  true,
+                                       "saida":  [
+                                                     "driver 1 troca 4: 0x00000000",
+                                                     "nivel 0xB000 driver 1 troca 4 buffer 0x00000000 alvo 0x00000000",
+                                                     "quadro 1 em 0.01 s: 0x00000000",
+                                                     "quadro 300 em 4.84 s: 0x00000000"
+                                                 ]
                                    }
                  },
     "presentmon":  {
                        "ok":  false,
-                       "s":  14.4,
+                       "s":  13.4,
                        "resultado":  "O PresentMon não gravou nada (código 0). Confira o nome do processo."
                    },
     "sensores":  {
                      "ok":  true,
-                     "s":  9.6,
+                     "s":  9,
                      "resultado":  {
                                        "linhas":  168,
-                                       "texto":  "\r\nSensor                                                            Media Maximo\r\n------                                                            ----- ------\r\nAMD EPYC 9V74 80-Core Processor, Clock, Core #1 (Effective)           0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Core #2 (Effective)           0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Core #3 (Effective)           0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Core #4 (Effective)           0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Cores (Average Effective)     0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Cores (Average)               0      0\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core #1                 12.1   26.7\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core #2                 11.4   46.7\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core #3                  9.2     40\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core #4                    4   13.3\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core Max                15.5   46.7\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Total                    9.2   31.7\r\nAMD EPYC 9V74 80-Core Processor, Power, Core #1 (SMU)                 0      0\r\nAMD EPYC 9V74 80-Core Processor, Power, Core #2 (SMU)                 0      0\r\nAMD EPYC 9V74 80-Core Processor, Power, Core #3 (SMU)                 0      0\r\nAMD EPYC 9V74 80-Core Processor, Power, Core #4 (SMU)                 0      0\r\nAMD EPYC 9V74 80-Core Processor, Power, Package                       0      0\r\nAMD EPYC 9V74 80-Core Processor, Temperature, Core (Tctl/Tdie)        0      0\r\nTotal Memory, Data, Memory Available                                5.2    5.2\r\nTotal Memory, Data, Memory Used                                     2.8    2.8\r\nTotal Memory, Load, Memory                                         34.7   34.8\r\nVirtual Memory, Data, Memory Available                              7.3    7.4\r\nVirtual Memory, Data, Memory Used                                   2.5    2.5\r\nVirtual Memory, Load, Memory                                       25.5   25.6\r\n\r\n\r\n"
+                                       "texto":  "\r\nSensor                                                            Media Maximo\r\n------                                                            ----- ------\r\nAMD EPYC 9V74 80-Core Processor, Clock, Core #1 (Effective)           0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Core #2 (Effective)           0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Core #3 (Effective)           0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Core #4 (Effective)           0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Cores (Average Effective)     0      0\r\nAMD EPYC 9V74 80-Core Processor, Clock, Cores (Average)               0      0\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core #1                   24   43.3\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core #2                 22.4     60\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core #3                  5.6    7.7\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core #4                  4.3    7.6\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Core Max                  34     60\r\nAMD EPYC 9V74 80-Core Processor, Load, CPU Total                   14.1     19\r\nAMD EPYC 9V74 80-Core Processor, Power, Core #1 (SMU)                 0      0\r\nAMD EPYC 9V74 80-Core Processor, Power, Core #2 (SMU)                 0      0\r\nAMD EPYC 9V74 80-Core Processor, Power, Core #3 (SMU)                 0      0\r\nAMD EPYC 9V74 80-Core Processor, Power, Core #4 (SMU)                 0      0\r\nAMD EPYC 9V74 80-Core Processor, Power, Package                       0      0\r\nAMD EPYC 9V74 80-Core Processor, Temperature, Core (Tctl/Tdie)        0      0\r\nTotal Memory, Data, Memory Available                                5.1    5.1\r\nTotal Memory, Data, Memory Used                                     2.9    2.9\r\nTotal Memory, Load, Memory                                         35.7   35.9\r\nVirtual Memory, Data, Memory Available                              7.4    7.4\r\nVirtual Memory, Data, Memory Used                                   2.4    2.5\r\nVirtual Memory, Load, Memory                                       24.8   24.9\r\n\r\n\r\n"
                                    }
                  },
     "wpr":  {
                 "ok":  true,
-                "s":  41.1,
+                "s":  43.5,
                 "resultado":  {
-                                  "mb":  101,
-                                  "texto":  "\r\nMicrosoft Windows Performance Recorder Version 10.0.26100 (CoreSystem)\r\nCopyright (c) 2024 Microsoft Corporation. All rights reserved.\r\n\r\nWPR is not recording\r\n\r\nPress Ctrl+C to cancel the stop operation.\r\nThe trace was successfully saved.\r\nC:\\lab\\e10\\rastro.etl: 101 MB\r\nPara abrir o arquivo, instale o Windows Performance Toolkit (faz parte do Windows ADK) e use o Windows Performance Analyzer.\r\n"
+                                  "mb":  186,
+                                  "texto":  "\r\nMicrosoft Windows Performance Recorder Version 10.0.26100 (CoreSystem)\r\nCopyright (c) 2024 Microsoft Corporation. All rights reserved.\r\n\r\nWPR is not recording\r\n\r\nPress Ctrl+C to cancel the stop operation.\r\nThe trace was successfully saved.\r\nC:\\lab\\e10\\rastro.etl: 186 MB\r\nPara abrir o arquivo, instale o Windows Performance Toolkit (faz parte do Windows ADK) e use o Windows Performance Analyzer.\r\n"
                               }
             },
     "pester":  {
                    "ok":  true,
-                   "s":  25.5,
+                   "s":  31,
                    "resultado":  {
                                      "pester":  "6.3.0",
                                      "powershell":  "5.1.26100.9444",
-                                     "total":  255,
-                                     "passou":  254,
-                                     "falhou":  1,
+                                     "total":  259,
+                                     "passou":  259,
+                                     "falhou":  0,
                                      "pulou":  0,
                                      "falhas":  [
-                                                    "Registro de verdade, em uma chave descartável.restaura valor, tipo e ausência: Expected strings to be the same, but they were different.\nExpected length: 8\nActual length:   33\nStrings differ at index 0.\nExpected: \u0027%TEMP%\\x\u0027\nBut was:  \u0027C:\\Users\\lab\\AppData\\Local\\Temp\\x\u0027\n           ^"
+
                                                 ]
                                  }
-               }
+               },
+    "capframex":  {
+                      "ok":  true,
+                      "s":  17.9,
+                      "resultado":  {
+                                        "respondeu":  true,
+                                        "segundos":  6,
+                                        "vivo":  true,
+                                        "log":  [
+                                                    "{\"@t\":\"2026-12-29T04:31:23.6794433Z\",\"@mt\":\"Overlay renderer: {renderer}\",\"renderer\":\"InGame\",\"SourceContext\":\"CapFrameX.Overlay.OverlayService\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:23.8552061Z\",\"@mt\":\"HookOverlay: created empty user compatibility profiles at {path}\",\"path\":\"C:\\\\lab\\\\e10\\\\cfx\\\\Portable\\\\Config\\\\HookCompatibilityProfiles.xml\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:23.8562447Z\",\"@mt\":\"HookOverlay: loaded {count} external compatibility profiles from {path}\",\"count\":9,\"path\":\"C:\\\\lab\\\\e10\\\\cfx\\\\HookCompatibilityProfiles.xml\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:23.8736808Z\",\"@mt\":\"HookOverlay: loaded {count} external compatibility profiles from {path}\",\"count\":0,\"path\":\"C:\\\\lab\\\\e10\\\\cfx\\\\Portable\\\\Config\\\\HookCompatibilityProfiles.xml\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:24.0763421Z\",\"@mt\":\"Device node \u0027{HardwareId}\u0027 not present; creating it.\",\"HardwareId\":\"Root\\\\PawnIO\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:24.0992364Z\",\"@mt\":\"Created device node for \u0027{HardwareId}\u0027.\",\"HardwareId\":\"Root\\\\PawnIO\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:24.4109682Z\",\"@mt\":\"HookOverlay: metrics channel \u0027{name}\u0027 created\",\"name\":\"Global\\\\CfxOsdMetricsV1\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:24.4128822Z\",\"@mt\":\"HookOverlay: placement channel \u0027{name}\u0027 created\",\"name\":\"Global\\\\CfxOsdPlacementV1\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:24.5926508Z\",\"@mt\":\"Window dimensions are {width} x {height}. Window position is {positionLeft} x {positionTop}\",\"width\":1280,\"height\":752,\"positionLeft\":0,\"positionTop\":0,\"SourceContext\":\"CapFrameX.App\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:24.6725493Z\",\"@mt\":\"LoginManager {initializationTime}s initialization time\",\"initializationTime\":0.1,\"SourceContext\":\"CapFrameX.Data.LoginManager\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:26.8252866Z\",\"@mt\":\"Driver package \u0027{Inf}\u0027 installed. RebootRequired={RebootRequired}\",\"Inf\":\"C:\\\\lab\\\\e10\\\\cfx\\\\PawnIo\\\\PawnIO.inf\",\"RebootRequired\":false}",
+                                                    "{\"@t\":\"2026-12-29T04:31:26.8260519Z\",\"@mt\":\"Driver installed successfully; device is available.\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:26.8838900Z\",\"@mt\":\"Hardware detection: {Step}\",\"Step\":\"NVIDIA GPUs\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:26.8887964Z\",\"@mt\":\"Hardware detection: {Step}\",\"Step\":\"AMD GPUs\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:26.9045881Z\",\"@mt\":\"Hardware detection: {Step}\",\"Step\":\"Intel GPUs\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:26.9080088Z\",\"@mt\":\"Hardware detection: {Step}\",\"Step\":\"Memory\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:29.3640277Z\",\"@mt\":\"WebServer (http://*:1337) State - Loading\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:29.3675325Z\",\"@mt\":\"WebServer (http://*:1337) State - Listening\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:29.4239687Z\",\"@mt\":\"CapFrameX {appVersion} is up to date on the {channel} channel. The catalog contains {releaseCount} selectable versions.\",\"appVersion\":\"1.9.3.3\",\"channel\":\"Release\",\"releaseCount\":8,\"SourceContext\":\"CapFrameX.Updater.UpdateService\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:29.4980969Z\",\"@mt\":\"Memory: no SMBus controller for the DIMMs (PawnIO modules loaded: {Modules})\",\"Modules\":0}",
+                                                    "{\"@t\":\"2026-12-29T04:31:29.4985323Z\",\"@mt\":\"Hardware detection: {Step}\",\"Step\":\"Storage\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:29.7642623Z\",\"@mt\":\"Hotkey witness: raw keyboard input registered; every hotkey press the global hook misses is logged.\",\"SourceContext\":\"CapFrameX.Hotkey\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:29.7858114Z\",\"@mt\":\"Global keyboard hook {state}.\",\"state\":\"installed\",\"SourceContext\":\"CapFrameX.Hotkey\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:29.8446125Z\",\"@mt\":\"PresentMon successfully started\",\"SourceContext\":\"CapFrameX.PresentMonInterface.PresentMonCaptureService\"}",
+                                                    "{\"@t\":\"2026-12-29T04:31:29.8451626Z\",\"@mt\":\"Capture service restarted, success: {success}\",\"success\":true,\"SourceContext\":\"CapFrameX.Data.CaptureManager\"}"
+                                                ]
+                                    }
+                  },
+    "mcp_ferramentas":  {
+                            "ok":  true,
+                            "s":  0,
+                            "resultado":  {
+                                              "total":  0,
+                                              "nomes":  [
+                                                            null
+                                                        ],
+                                              "com_anotacao":  0
+                                          }
+                        },
+    "mcp_consultas":  {
+                          "ok":  true,
+                          "s":  0.1,
+                          "resultado":  {
+                                            "cfx_ping":  "erro: Cannot index into a null array.",
+                                            "cfx_get_etw_status":  "erro: Cannot index into a null array.",
+                                            "cfx_get_current_system":  "erro: Cannot index into a null array.",
+                                            "cfx_list_processes":  "erro: Cannot index into a null array.",
+                                            "cfx_get_capture_status":  "erro: Cannot index into a null array.",
+                                            "cfx_list_records":  "erro: Cannot index into a null array."
+                                        }
+                      },
+    "mcp_origem":  {
+                       "ok":  true,
+                       "s":  2.1,
+                       "resultado":  {
+                                         "http://pagina-qualquer.example":  {
+                                                                                "codigo":  200,
+                                                                                "cors":  "*",
+                                                                                "corpo":  "{\"Message\": \"Error\"}"
+                                                                            },
+                                         "null":  {
+                                                      "codigo":  200,
+                                                      "cors":  "*",
+                                                      "corpo":  "{\"Message\": \"Error\"}"
+                                                  },
+                                         "escuta":  [
+                                                        ":: processo System"
+                                                    ]
+                                     }
+                   },
+    "mcp_leitura":  {
+                        "ok":  true,
+                        "s":  2.8,
+                        "resultado":  {
+                                          "liberadas":  1,
+                                          "escrita_visivel":  [
+
+                                                              ],
+                                          "exemplo":  {
+
+                                                      },
+                                          "respostas":  [
+                                                            "{\"jsonrpc\":\"2.0\",\"id\":0,\"result\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"tools\":{\"listChanged\":false}},\"serverInfo\":{\"name\":\"capframex-leitura\",\"version\":\"1.0.0\"},\"instructions\":\"Somente consulta: capturas, métricas e diagnósticos do CapFrameX. Iniciar captura e mudar configuração estão bloqueados e dependem de autoriza",
+                                                            "{\"Message\": \"Error\"}",
+                                                            "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Bloqueado: \\u0027cfx_set_config\\u0027 muda o CapFrameX ou inicia uma captura, e este modo é só de leitura. Peça autorização ao usuário; para liberar, ele acrescenta -Permitir cfx_set_config na configuração.\"}],\"isError\":true}}",
+                                                            "{\"jsonrpc\":\"2.0\",\"id\":4,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Bloqueado: \\u0027cfx_start_capture\\u0027 muda o CapFrameX ou inicia uma captura, e este modo é só de leitura. Peça autorização ao usuário; para liberar, ele acrescenta -Permitir cfx_start_capture na configuração.\"}],\"isError\":true}}",
+                                                            "{\"jsonrpc\":\"2.0\",\"id\":5,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"CapFrameX aberto em http://localhost:1337/mcp. Ferramentas liberadas: cfx_ping, cfx_list_records, cfx_get_record, cfx_search_records, cfx_get_metrics, cfx_compare_records, cfx_get_frametimes, cfx_find_stutters, cfx_find_freezes, cfx_get_low_fps_windows, cfx_get_"
+                                                        ],
+                                          "erro":  [
+
+                                                   ]
+                                      }
+                    },
+    "mcp_captura":  {
+                        "ok":  true,
+                        "s":  20.1,
+                        "resultado":  {
+                                          "esquemas":  null,
+                                          "processos":  "erro: Cannot index into a null array.",
+                                          "inicio":  "erro: Cannot index into a null array.",
+                                          "fim":  "erro: Cannot index into a null array.",
+                                          "registros":  "erro: Cannot index into a null array.",
+                                          "arquivos":  [
+
+                                                       ]
+                                      }
+                    },
+    "mcp_metricas_pela_ponte":  {
+                                    "ok":  false,
+                                    "s":  0,
+                                    "resultado":  "sem captura para ler"
+                                },
+    "claude_code":  {
+                        "ok":  true,
+                        "s":  21,
+                        "resultado":  {
+                                          "instalador":  "Setting up Claude Code...\r\n\r\nChecking installationΓÇª\r\nInstalling Claude Code native build latestΓÇª\r\nSetting up launcher and shell integrationΓÇª\r\nΓêÜ Claude Code successfully installed!\r\n\r\n  Version: 2.1.358\r\n\r\n  Location: C:\\Users\\lab\\.local\\bin\\claude.exe\r\n\r\n\r\n  Next: Run claude to get started\r\n\r\nΓÇ╝ Setup notes:\r\n  ΓùÅ Native installation exists but C:\\Users\\lab\\.local\\bin is not in your PATH. Add it by opening: System Properties ΓåÆ Environment Variables ΓåÆ Edit User PATH ΓåÆ New ΓåÆ Add the path above. Then restart your terminal.\r\n\r\n\r\n? Installation complete!\r\n\r\n",
+                                          "assinatura":  "Valid",
+                                          "assinante":  "CN=\"Anthropic, PBC\", O=\"Anthropic, PBC\", L=San Francisco, S=California, C=US, SERIALNUMBER=4860621, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US",
+                                          "versao":  {
+                                                         "codigo":  0,
+                                                         "saida":  [
+                                                                       "2.1.358 (Claude Code)"
+                                                                   ],
+                                                         "erro":  [
+
+                                                                  ]
+                                                     }
+                                      }
+                    },
+    "claude_code_mcp":  {
+                            "ok":  true,
+                            "s":  1.7,
+                            "resultado":  {
+                                              "ponte":  {
+                                                            "codigo":  0,
+                                                            "saida":  [
+                                                                          "Added stdio MCP server capframex-leitura with command: powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\trat\\local\\capframex\\mcp-leitura.ps1 to user config",
+                                                                          "File modified: C:\\Users\\lab\\.claude.json"
+                                                                      ],
+                                                            "erro":  [
+
+                                                                     ]
+                                                        },
+                                              "direto":  {
+                                                             "codigo":  0,
+                                                             "saida":  [
+                                                                           "Added HTTP MCP server capframex-direto with URL: http://localhost:1337/mcp to user config",
+                                                                           "File modified: C:\\Users\\lab\\.claude.json"
+                                                                       ],
+                                                             "erro":  [
+
+                                                                      ]
+                                                         },
+                                              "lista":  {
+                                                            "codigo":  0,
+                                                            "saida":  [
+                                                                          "Checking MCP server health…",
+                                                                          "capframex-leitura: powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\trat\\local\\capframex\\mcp-leitura.ps1 - - Not checked (folder not trusted; run `claude` here)",
+                                                                          "capframex-direto: http://localhost:1337/mcp (HTTP) - × Failed to connect — [ { \"code\": \"invalid_union\", \"errors\": [ [ { \"code\": \"invalid_value\", \"values\": [ \"2.0\" ], \"path\": [ \"jsonrpc\" ], \"message\": \"Invalid input: expected \\\"2.0\\\"\" }, { \"code\": \"invalid_union\", \"errors\": [ [ { \"expected\": \"string\", \"code\": \"invalid_type\", \"path\": [], \"message\": \"Invalid input: expected string, received undefined\" } ], [ { \"expected\": \"number\", \"code\": \"invalid_type\", \"path\": [], \"message\": \"Invalid input: expected number, received undefined\" } ] ], \"path\": [ \"id\" ], \"message\": \"Inval…"
+                                                                      ],
+                                                            "erro":  [
+
+                                                                     ]
+                                                        },
+                                              "detalhe":  {
+                                                              "codigo":  0,
+                                                              "saida":  [
+                                                                            "capframex-leitura:",
+                                                                            "  Scope: User config (available in all your projects)",
+                                                                            "  Status: - Not checked (folder not trusted; run `claude` here)",
+                                                                            "  Type: stdio",
+                                                                            "  Command: powershell.exe",
+                                                                            "  Args: -NoProfile -ExecutionPolicy Bypass -File C:\\trat\\local\\capframex\\mcp-leitura.ps1",
+                                                                            "To remove this server, run: claude mcp remove capframex-leitura -s user"
+                                                                        ],
+                                                              "erro":  [
+
+                                                                       ]
+                                                          },
+                                              "remover":  {
+                                                              "codigo":  0,
+                                                              "saida":  [
+                                                                            "Removed MCP server capframex-direto from user config",
+                                                                            "File modified: C:\\Users\\lab\\.claude.json"
+                                                                        ],
+                                                              "erro":  [
+
+                                                                       ]
+                                                          }
+                                          }
+                        }
 }

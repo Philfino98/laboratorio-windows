@@ -1,12 +1,12 @@
 ﻿**********************
 Windows PowerShell transcript start
-Start time: 20261229012902
+Start time: 20261229042845
 Username: LAB-WIN11\lab
 RunAs User: LAB-WIN11\lab
 Configuration Name: 
 Machine: LAB-WIN11 (Microsoft Windows NT 10.0.26300.0)
 Host Application: powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\trat\testes\etapa10.ps1
-Process ID: 4604
+Process ID: 8708
 PSVersion: 5.1.26100.9444
 PSEdition: Desktop
 PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
@@ -86,6 +86,8 @@ PS>TerminatingError(): "ENE-06 está na lista de não recomendadas e não pode s
 >> TerminatingError(): "ENE-06 está na lista de não recomendadas e não pode ser aplicada."
 PS>TerminatingError(): "JOG-04 está na lista de não recomendadas e não pode ser aplicada."
 >> TerminatingError(): "JOG-04 está na lista de não recomendadas e não pode ser aplicada."
+PS>TerminatingError(): "JOG-08 está na lista de não recomendadas e não pode ser aplicada."
+>> TerminatingError(): "JOG-08 está na lista de não recomendadas e não pode ser aplicada."
 PS>TerminatingError(): "PRI-08 está na lista de não recomendadas e não pode ser aplicada."
 >> TerminatingError(): "PRI-08 está na lista de não recomendadas e não pode ser aplicada."
 PS>TerminatingError(): "SEG-05 está na lista de não recomendadas e não pode ser aplicada."
@@ -98,48 +100,20 @@ PS>TerminatingError(): "XXX-01 recusada: mexe em Microsoft Defender."
 >> TerminatingError(): "XXX-01 recusada: mexe em Microsoft Defender."
 PS>TerminatingError(): "TST-01: 'reg add "HKCU\Software\Lab" /v "Dois" /t REG_DWORD /d 5 /f' falhou (5) e o estado anterior foi restaurado."
 >> TerminatingError(): "TST-01: 'reg add "HKCU\Software\Lab" /v "Dois" /t REG_DWORD /d 5 /f' falhou (5) e o estado anterior foi restaurado."
-PS>TerminatingError(): "Expected strings to be the same, but they were different.
-Expected length: 8
-Actual length:   33
-Strings differ at index 0.
-Expected: '%TEMP%\x'
-But was:  'C:\Users\lab\AppData\Local\Temp\x'
-           ^"
->> TerminatingError(): "Expected strings to be the same, but they were different.
-Expected length: 8
-Actual length:   33
-Strings differ at index 0.
-Expected: '%TEMP%\x'
-But was:  'C:\Users\lab\AppData\Local\Temp\x'
-           ^"
->> TerminatingError(): "Expected strings to be the same, but they were different.
-Expected length: 8
-Actual length:   33
-Strings differ at index 0.
-Expected: '%TEMP%\x'
-But was:  'C:\Users\lab\AppData\Local\Temp\x'
-           ^"
->> TerminatingError(): "Expected strings to be the same, but they were different.
-Expected length: 8
-Actual length:   33
-Strings differ at index 0.
-Expected: '%TEMP%\x'
-But was:  'C:\Users\lab\AppData\Local\Temp\x'
-           ^"
 ==== capframex
 PS>TerminatingError(Invoke-RestMethod): "Unable to connect to the remote server"
 PS>TerminatingError(Invoke-RestMethod): "Unable to connect to the remote server"
-PS>TerminatingError(Invoke-RestMethod): "Unable to connect to the remote server"
-PS>TerminatingError(ConvertTo-Json): "Cannot convert value to type System.String."
-PS>TerminatingError(Salvar): "Thread failed to start."
-PS>TerminatingError(Passo): "Thread failed to start."
-PS>TerminatingError(etapa10.ps1): "Thread failed to start."
-Thread failed to start.
-C:\trat\testes\etapa10.ps1 : Thread failed to start.
-    + CategoryInfo          : NotSpecified: (:) [etapa10.ps1], ThreadStartException
-    + FullyQualifiedErrorId : System.Threading.ThreadStartException,etapa10.ps1
-
+==== mcp_ferramentas
+==== mcp_consultas
+==== mcp_origem
+==== mcp_leitura
+==== mcp_captura
+==== mcp_metricas_pela_ponte
+PS>TerminatingError(): "sem captura para ler"
+FALHA: sem captura para ler
+==== claude_code
+==== claude_code_mcp
 **********************
 Windows PowerShell transcript end
-End time: 20261229021227
+End time: 20261229043217
 **********************
