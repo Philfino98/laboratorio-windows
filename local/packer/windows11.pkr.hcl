@@ -59,7 +59,7 @@ variable "saida" {
 
 locals {
   desligar = "shutdown /s /t 10 /f /d p:4:1 /c \"Packer\""
-  teclas   = ["<enter><wait><enter><wait><enter><wait><enter><wait><enter><wait><enter><wait><enter><wait><enter><wait><enter><wait><enter>"]
+  teclas   = [join("", [for i in range(25) : "<enter><wait1s>"])]
 }
 
 source "hyperv-iso" "windows11" {
@@ -127,6 +127,7 @@ source "qemu" "windows11" {
   shutdown_command   = local.desligar
   shutdown_timeout   = "30m"
   headless           = true
+  qemuargs           = [["-global", "driver=cfi.pflash01,property=secure,value=on"]]
   output_directory   = "${var.saida}/qemu"
 }
 
