@@ -1,0 +1,64 @@
+{
+ "nome": "w11-memoria-cheia",
+ "win": "11",
+ "ferramentas": [
+  "win11debloat"
+ ],
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "win11debloat",
+   "passos": [
+    {
+     "script": "win11debloat.ps1",
+     "limite": 2400
+    }
+   ]
+  },
+  {
+   "nome": "sysmain",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual sysmain",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "compressao",
+   "passos": [
+    {
+     "script": "micro.ps1",
+     "args": "-Qual compressao",
+     "limite": 1500
+    }
+   ]
+  },
+  {
+   "nome": "equilibrado",
+   "passos": [
+    {
+     "script": "perfil.ps1",
+     "args": "-Perfil E",
+     "limite": 2400
+    }
+   ]
+  }
+ ],
+ "rodadas": 5,
+ "espera_s": 300,
+ "janela_s": 30,
+ "carga": "",
+ "pesado": false,
+ "saude": false,
+ "pressao": [
+  4608,
+  2040,
+  45
+ ],
+ "assentar_s": 120,
+ "ocioso_s": 900
+}

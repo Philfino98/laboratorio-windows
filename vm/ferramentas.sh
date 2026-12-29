@@ -6,6 +6,7 @@ shift
 mkdir -p "$O/bin" "$O/tratamentos"
 mcs -langversion:5 -target:winexe -platform:x64 -optimize+ -r:System.Windows.Forms.dll -r:System.Drawing.dll -out:"$O/bin/carga.exe" "$R/testes/carga.cs"
 mcs -langversion:5 -target:exe -platform:x64 -optimize+ -out:"$O/bin/medidor.exe" "$R/testes/medidor.cs"
+mcs -langversion:5 -unsafe -target:winexe -platform:x64 -optimize+ -out:"$O/bin/pressao.exe" "$R/testes/pressao.cs"
 for f in estado saude abrir atualizar; do printf '\xef\xbb\xbf' > "$O/bin/$f.ps1"; cat "$R/testes/$f.ps1" >> "$O/bin/$f.ps1"; done
 cp "$R/testes/chaves.json" "$O/bin/"
 for f in "$R"/tratamentos/*; do b="$(basename "$f")"; case "$b" in *.ps1) printf '\xef\xbb\xbf' > "$O/tratamentos/$b"; cat "$f" >> "$O/tratamentos/$b" ;; *) cp -r "$f" "$O/tratamentos/" ;; esac; done

@@ -143,6 +143,10 @@ def medir(vm, br, rodada):
         m['carga'] = json_do_guest(vm, 'C:\\lab\\carga.json') if ok else {'erro': 'nao terminou'}
         if rodada == 1:
             vm.foto('carga_%d' % rodada)
+    if plano.get('pressao'):
+        ok = como_usuario(vm, 'C:\\trat\\bin\\pressao.exe C:\\lab\\pressao.json ' + ' '.join(str(x) for x in plano['pressao']), 'C:\\lab\\pressao.json', 900)
+        m['pressao'] = json_do_guest(vm, 'C:\\lab\\pressao.json') if ok else {'erro': 'nao terminou'}
+        diz('  memoria cheia: %s' % json.dumps(m['pressao'])[:600])
     if plano.get('pesado', True):
         for nome, args in (('mt1', ['b', '1', '-mmt1', '-md22']), ('mt4', ['b', '1', '-mmt4', '-md22'])):
             try:
