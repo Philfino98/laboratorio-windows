@@ -6,7 +6,11 @@
   "perf": "EDX",
   "ps": [
    "$apps = @('Clipchamp.Clipchamp', 'Microsoft.BingNews', 'Microsoft.BingWeather', 'Microsoft.BingSearch', 'Microsoft.GetHelp', 'Microsoft.MicrosoftOfficeHub', 'Microsoft.MicrosoftSolitaireCollection', 'Microsoft.PowerAutomateDesktop', 'Microsoft.Todos', 'Microsoft.WindowsFeedbackHub', 'Microsoft.OutlookForWindows', 'MSTeams', 'MicrosoftCorporationII.MicrosoftFamily', 'Microsoft.Windows.DevHome', 'Microsoft.WindowsMaps', 'Microsoft.People', 'Microsoft.Microsoft3DViewer', 'Microsoft.MixedReality.Portal', 'Microsoft.SkypeApp', 'Microsoft.Office.OneNote', 'Microsoft.ZuneVideo')",
-   "foreach ($a in $apps) { Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue; Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null }"
+   "foreach ($a in $apps) {",
+   "    Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null",
+   "    Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers",
+   "    Get-AppxPackage $a | Remove-AppxPackage",
+   "}"
   ],
   "ps_undo": [
    "Abra a Microsoft Store, procure o aplicativo e clique em Instalar."
@@ -92,7 +96,10 @@
   "perf": "EDX",
   "ps": [
    "Get-Process *Widget* -ErrorAction SilentlyContinue | Stop-Process -Force",
-   "foreach ($a in 'MicrosoftWindows.Client.WebExperience', 'Microsoft.WidgetsPlatformRuntime') { Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers; Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null }"
+   "foreach ($a in 'MicrosoftWindows.Client.WebExperience', 'Microsoft.WidgetsPlatformRuntime') {",
+   "    Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null",
+   "    Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers",
+   "}"
   ],
   "ps_undo": [
    "winget install --id 9MSSGKG348SP --source msstore --exact --accept-source-agreements --accept-package-agreements"
@@ -146,7 +153,11 @@
   ],
   "ps": [
    "$apps = @('Microsoft.Copilot')",
-   "foreach ($a in $apps) { Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue; Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null }"
+   "foreach ($a in $apps) {",
+   "    Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null",
+   "    Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers",
+   "    Get-AppxPackage $a | Remove-AppxPackage",
+   "}"
   ],
   "ps_undo": [
    "Abra a Microsoft Store, procure o aplicativo e clique em Instalar."
@@ -165,7 +176,7 @@
   "cls": "C",
   "aplicar": [
    "taskkill /f /im OneDrive.exe",
-   "%SystemRoot%\\System32\\OneDriveSetup.exe /uninstall"
+   "if exist %SystemRoot%\\SysWOW64\\OneDriveSetup.exe (%SystemRoot%\\SysWOW64\\OneDriveSetup.exe /uninstall) else (%SystemRoot%\\System32\\OneDriveSetup.exe /uninstall)"
   ],
   "desfazer": [
    "winget install --id Microsoft.OneDrive --exact"
@@ -937,7 +948,11 @@
   "cls": "C",
   "ps": [
    "$apps = @('Microsoft.XboxGamingOverlay')",
-   "foreach ($a in $apps) { Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue; Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null }"
+   "foreach ($a in $apps) {",
+   "    Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null",
+   "    Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers",
+   "    Get-AppxPackage $a | Remove-AppxPackage",
+   "}"
   ],
   "ps_undo": [
    "Abra a Microsoft Store, procure o aplicativo e clique em Instalar."

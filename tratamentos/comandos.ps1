@@ -3,7 +3,7 @@ $lista = @($tudo | Where-Object { $_.cls -ne 'E' })
 $w10 = [Environment]::OSVersion.Version.Build -lt 22000
 $o = New-Object System.Collections.Generic.List[object]
 function C($l) { $t = Get-Date; $r = (cmd.exe /d /c $l 2>&1 | Out-String).Trim(); [ordered]@{ c = $l; codigo = $LASTEXITCODE; saida = $r.Substring(0, [math]::Min(600, $r.Length)); s = [math]::Round(((Get-Date) - $t).TotalSeconds, 1) } }
-function P($l) { $t = Get-Date; $b = $l -join "`n"; $f = 0; try { $r = (& ([scriptblock]::Create($b)) 2>&1 | Tee-Object -Variable z | Out-String).Trim(); $f = @($z | Where-Object { $_ -is [Management.Automation.ErrorRecord] }).Count } catch { $r = "FALHA: $_"; $f = 1 }; [ordered]@{ c = $b; codigo = $f; saida = $r.Substring(0, [math]::Min(900, $r.Length)); s = [math]::Round(((Get-Date) - $t).TotalSeconds, 1) } }
+function P($l) { $t = Get-Date; $b = $l -join "`n"; $r = (& ([scriptblock]::Create($b)) 2>&1 | Tee-Object -Variable z | Out-String).Trim(); $f = @($z | Where-Object { $_ -is [Management.Automation.ErrorRecord] }).Count; [ordered]@{ c = $b; codigo = $f; saida = $r.Substring(0, [math]::Min(900, $r.Length)); s = [math]::Round(((Get-Date) - $t).TotalSeconds, 1) } }
 foreach ($x in $lista) {
     "== $($x.id)"
     $h = [ordered]@{ id = $x.id }

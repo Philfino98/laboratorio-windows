@@ -10,6 +10,6 @@ foreach ($x in $lista) {
     $c = @(if ($Desfazer) { $x.desfazer } else { $x.aplicar }) + @(if ($w10) { if ($Desfazer) { $x.w10_undo } else { $x.w10 } })
     $p = if ($Desfazer) { $x.ps_undo } else { $x.ps }
     foreach ($l in $c) { if (-not $l) { continue }; "> $l"; cmd.exe /d /c $l 2>&1 | Out-String | ForEach-Object Trim; "  codigo $LASTEXITCODE" }
-    if ($p -and -not ($Desfazer -and $x.apps)) { $b = $p -join "`n"; "PS> $b"; try { & ([scriptblock]::Create($b)) 2>&1 | Out-String } catch { "FALHA $_" } }
+    if ($p -and -not ($Desfazer -and $x.apps)) { $b = $p -join "`n"; "PS> $b"; & ([scriptblock]::Create($b)) 2>&1 | Out-String }
 }
 "fim do perfil $Perfil"

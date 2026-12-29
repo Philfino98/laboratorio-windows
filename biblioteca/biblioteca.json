@@ -41,7 +41,11 @@
   "nivel": "medido",
   "ps": [
    "$apps = @('Clipchamp.Clipchamp', 'Microsoft.BingNews', 'Microsoft.BingWeather', 'Microsoft.BingSearch', 'Microsoft.GetHelp', 'Microsoft.MicrosoftOfficeHub', 'Microsoft.MicrosoftSolitaireCollection', 'Microsoft.PowerAutomateDesktop', 'Microsoft.Todos', 'Microsoft.WindowsFeedbackHub', 'Microsoft.OutlookForWindows', 'MSTeams', 'MicrosoftCorporationII.MicrosoftFamily', 'Microsoft.Windows.DevHome', 'Microsoft.WindowsMaps', 'Microsoft.People', 'Microsoft.Microsoft3DViewer', 'Microsoft.MixedReality.Portal', 'Microsoft.SkypeApp', 'Microsoft.Office.OneNote', 'Microsoft.ZuneVideo')",
-   "foreach ($a in $apps) { Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue; Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null }"
+   "foreach ($a in $apps) {",
+   "    Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null",
+   "    Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers",
+   "    Get-AppxPackage $a | Remove-AppxPackage",
+   "}"
   ],
   "ps_undo": [
    "Abra a Microsoft Store, procure o aplicativo e clique em Instalar."
@@ -492,7 +496,10 @@
   "como": "Remove o pacote que mostra o painel. A política pelo registro, que muitos scripts ainda usam, falhou no meu teste: o Windows 11 26H2 respondeu \"Acesso negado\", porque um driver de proteção (UCPD) barra o reg.exe e o PowerShell nessa chave.",
   "ps": [
    "Get-Process *Widget* -ErrorAction SilentlyContinue | Stop-Process -Force",
-   "foreach ($a in 'MicrosoftWindows.Client.WebExperience', 'Microsoft.WidgetsPlatformRuntime') { Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers; Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null }"
+   "foreach ($a in 'MicrosoftWindows.Client.WebExperience', 'Microsoft.WidgetsPlatformRuntime') {",
+   "    Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null",
+   "    Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers",
+   "}"
   ],
   "ps_undo": [
    "winget install --id 9MSSGKG348SP --source msstore --exact --accept-source-agreements --accept-package-agreements"
@@ -671,12 +678,12 @@
   "apps": [
    "Microsoft.Copilot"
   ],
-  "ganho": "Pequeno. O Recall só existe em computadores Copilot+ com NPU, então no seu notebook ele nunca chegou a rodar.",
+  "ganho": "No Windows 11, pequeno: o aplicativo Copilot não abre sozinho, e o Recall só existe em computadores Copilot+ com NPU, o que não é o caso do seu notebook. No Windows 10 é diferente: o Copilot abria com o Windows no teste e ocupava 208 MB.",
   "medido": [
    "widgets"
   ],
   "risco": "Baixo.",
-  "compat": "Windows 11 24H2 ou mais novo.",
+  "compat": "O aplicativo existe no Windows 10 e no 11. As políticas do Recall só valem no Windows 11 24H2 ou mais novo.",
   "prob": "Uma atualização pode reinstalar o aplicativo Copilot.",
   "id": "DEB-05",
   "nome": "Desligar Copilot, Recall e outros recursos de IA",
@@ -686,7 +693,11 @@
   "nivel": "medido",
   "ps": [
    "$apps = @('Microsoft.Copilot')",
-   "foreach ($a in $apps) { Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue; Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null }"
+   "foreach ($a in $apps) {",
+   "    Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null",
+   "    Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers",
+   "    Get-AppxPackage $a | Remove-AppxPackage",
+   "}"
   ],
   "ps_undo": [
    "Abra a Microsoft Store, procure o aplicativo e clique em Instalar."
@@ -803,7 +814,7 @@
   ],
   "aplicar": [
    "taskkill /f /im OneDrive.exe",
-   "%SystemRoot%\\System32\\OneDriveSetup.exe /uninstall"
+   "if exist %SystemRoot%\\SysWOW64\\OneDriveSetup.exe (%SystemRoot%\\SysWOW64\\OneDriveSetup.exe /uninstall) else (%SystemRoot%\\System32\\OneDriveSetup.exe /uninstall)"
   ],
   "desfazer": [
    "winget install --id Microsoft.OneDrive --exact"
@@ -1234,7 +1245,7 @@
   "como": "Desativa o serviço \"Experiências de Usuário Conectado e Telemetria\" (DiagTrack).",
   "ganho": "Privacidade. O efeito em memória e processador é pequeno.",
   "medido": [
-   "telemetria"
+   "diagtrack"
   ],
   "risco": "Baixo.",
   "nivel": "documentado",
@@ -6016,7 +6027,11 @@
   "perf": "",
   "ps": [
    "$apps = @('Microsoft.XboxGamingOverlay')",
-   "foreach ($a in $apps) { Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue; Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null }"
+   "foreach ($a in $apps) {",
+   "    Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $a | Remove-AppxProvisionedPackage -Online | Out-Null",
+   "    Get-AppxPackage -AllUsers $a | Remove-AppxPackage -AllUsers",
+   "    Get-AppxPackage $a | Remove-AppxPackage",
+   "}"
   ],
   "ps_undo": [
    "Abra a Microsoft Store, procure o aplicativo e clique em Instalar."
@@ -7287,7 +7302,7 @@
    "telemetria"
   ],
   "risco": "Baixo.",
-  "prob": "O Windows deixa de avisar se seu PC está pronto para a próxima versão.",
+  "prob": "Se um comando responder que a tarefa não existe, siga em frente: a lista cobre os nomes de todas as versões. O Windows deixa de avisar se seu PC está pronto para a próxima versão.",
   "nivel": "medido",
   "id": "PRI-06",
   "nome": "Desligar tarefas agendadas de telemetria",
