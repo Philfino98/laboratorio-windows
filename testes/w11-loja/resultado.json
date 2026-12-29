@@ -1,0 +1,290 @@
+{
+ "plano": {
+  "nome": "w11-loja",
+  "win": "11",
+  "bracos": [
+   {
+    "nome": "controle"
+   },
+   {
+    "nome": "equilibrado",
+    "passos": [
+     {
+      "script": "perfil.ps1",
+      "args": "-Perfil E",
+      "limite": 2400
+     }
+    ]
+   },
+   {
+    "nome": "webview",
+    "passos": [
+     {
+      "script": "busca.ps1",
+      "args": "-Qual webview",
+      "limite": 600
+     }
+    ]
+   },
+   {
+    "nome": "equilibrado-webview",
+    "passos": [
+     {
+      "script": "perfil.ps1",
+      "args": "-Perfil E",
+      "limite": 2400
+     },
+     {
+      "script": "busca.ps1",
+      "args": "-Qual webview",
+      "limite": 600
+     }
+    ]
+   }
+  ],
+  "rodadas": 0,
+  "saude": "loja",
+  "assentar_s": 60,
+  "ocioso_s": 600,
+  "espera_controle_s": 5
+ },
+ "inicio": "2026-12-29T12:38:07Z",
+ "host": {
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "nucleos": "4",
+  "kernel": "7.0.0-1024-azure",
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)"
+ },
+ "bracos": {
+  "controle": {
+   "aplicar_s": 0,
+   "mudou": 1,
+   "desligar_s": 3.1075611114501953,
+   "ok": true
+  },
+  "equilibrado": {
+   "passo1_terminou": true,
+   "aplicar_s": 35,
+   "mudou": 61,
+   "desligar_s": 3.005760669708252,
+   "ok": true
+  },
+  "webview": {
+   "passo1_terminou": true,
+   "aplicar_s": 9,
+   "mudou": 1,
+   "desligar_s": 3.007122278213501,
+   "ok": true
+  },
+  "equilibrado-webview": {
+   "passo1_terminou": true,
+   "passo2_terminou": true,
+   "aplicar_s": 43,
+   "mudou": 62,
+   "desligar_s": 2.8054299354553223,
+   "ok": true
+  }
+ },
+ "medidas": [],
+ "saude": {},
+ "erros": [
+  [
+   "loja webview",
+   "TimeoutError: sem resposta em /home/runner/work/_temp/trab/webview/qga.sock"
+  ]
+ ],
+ "manutencao_terminou": "False",
+ "loja": {
+  "controle": [
+   [
+    {
+     "abertura_s": "sem janela em 90 s",
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 247
+    },
+    {
+     "abertura_s": 0.8,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 253
+    },
+    {
+     "abertura_s": "sem janela em 90 s",
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 248
+    },
+    {
+     "abertura_s": 0.7,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 250
+    }
+   ],
+   [
+    {
+     "abertura_s": "sem janela em 90 s",
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 237
+    },
+    {
+     "abertura_s": 0.7,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 255
+    },
+    {
+     "abertura_s": "sem janela em 90 s",
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 242
+    },
+    {
+     "abertura_s": 0.8,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 257
+    }
+   ]
+  ],
+  "equilibrado": [
+   [
+    {
+     "abertura_s": "sem janela em 90 s",
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 246
+    },
+    {
+     "abertura_s": 0.6,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 260
+    },
+    {
+     "abertura_s": "sem janela em 90 s",
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 237
+    },
+    {
+     "abertura_s": 0.6,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 253
+    }
+   ],
+   [
+    {
+     "abertura_s": "sem janela em 90 s",
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 243
+    },
+    {
+     "abertura_s": 0.6,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 245
+    },
+    {
+     "abertura_s": 0.6,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 252
+    },
+    {
+     "abertura_s": 0.8,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 254
+    }
+   ]
+  ],
+  "webview": [
+   [
+    {
+     "abertura_s": "sem janela em 90 s",
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 246
+    },
+    {
+     "abertura_s": 0.8,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 249
+    },
+    {
+     "abertura_s": 0.6,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 256
+    },
+    {
+     "abertura_s": "sem janela em 90 s",
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 249
+    }
+   ]
+  ],
+  "equilibrado-webview": [
+   [
+    {
+     "abertura_s": "sem janela em 90 s",
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 246
+    },
+    {
+     "abertura_s": 0.6,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 256
+    },
+    {
+     "abertura_s": "sem janela em 90 s",
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 248
+    },
+    {
+     "abertura_s": 0.6,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 255
+    }
+   ],
+   [
+    {
+     "abertura_s": "sem janela em 90 s",
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 240
+    },
+    {
+     "abertura_s": 0.7,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 247
+    },
+    {
+     "abertura_s": 0.7,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 252
+    },
+    {
+     "abertura_s": 0.8,
+     "vivo_depois": true,
+     "titulo": "",
+     "memoria_mb": 253
+    }
+   ]
+  ]
+ },
+ "fim": "2026-12-29T13:47:48Z"
+}
