@@ -18,9 +18,9 @@
   "ocioso_s": 300,
   "assentar_s": 60
  },
- "inicio": "2026-12-29T16:35:14Z",
+ "inicio": "2026-12-29T18:15:53Z",
  "host": {
-  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
   "nucleos": "4",
   "kernel": "7.0.0-1024-azure",
   "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)"
@@ -29,28 +29,870 @@
   "janela": {
    "janela": [
     [
-     "NAO APARECEU",
-     [
-      "Terminei"
-     ],
-     2400
+     "apareceu",
+     "Terminei",
+     "23 s"
     ],
     [
      "clique",
      "Fechar$",
-     null
+     [
+      "Fechar",
+      "Pane",
+      243,
+      682,
+      110,
+      36,
+      true
+     ]
     ],
     [
-     "NAO APARECEU",
+     "apareceu",
+     "Marque o que você quer de volta e clique em DESFAZER MARCADOS.",
+     "9 s"
+    ],
+    [
+     "clique",
+     "1\\. Desempenho( \\(\\d+\\))?$",
      [
-      "Marque o que você quer de volta"
-     ],
-     300
+      "1. Desempenho",
+      "Pane",
+      54,
+      163,
+      115,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "2\\. Segundo plano( \\(\\d+\\))?$",
+     [
+      "2. Segundo plano",
+      "Pane",
+      174,
+      163,
+      126,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "3\\. Abre com o Windows( \\(\\d+\\))?$",
+     [
+      "3. Abre com o Windows",
+      "Pane",
+      305,
+      163,
+      162,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "4\\. Propaganda( \\(\\d+\\))?$",
+     [
+      "4. Propaganda",
+      "Pane",
+      472,
+      163,
+      108,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "5\\. Avisos e janelas( \\(\\d+\\))?$",
+     [
+      "5. Avisos e janelas",
+      "Pane",
+      585,
+      163,
+      128,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "6\\. Telemetria( \\(\\d+\\))?$",
+     [
+      "6. Telemetria",
+      "Pane",
+      718,
+      163,
+      99,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "7\\. Permissões( \\(\\d+\\))?$",
+     [
+      "7. Permissões",
+      "Pane",
+      822,
+      163,
+      102,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "8\\. Serviços( \\(\\d+\\))?$",
+     [
+      "8. Serviços",
+      "Pane",
+      929,
+      163,
+      85,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "9\\. Aplicativos( \\(\\d+\\))?$",
+     [
+      "9. Aplicativos",
+      "Pane",
+      1019,
+      163,
+      100,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "10\\. Edge( \\(\\d+\\))?$",
+     [
+      "10. Edge",
+      "Pane",
+      1124,
+      163,
+      75,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "11\\. Conta e nuvem( \\(\\d+\\))?$",
+     [
+      "11. Conta e nuvem",
+      "Pane",
+      54,
+      200,
+      132,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "12\\. Barra e menus( \\(\\d+\\))?$",
+     [
+      "12. Barra e menus",
+      "Pane",
+      191,
+      200,
+      127,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "13\\. Sistema( \\(\\d+\\))?$",
+     [
+      "13. Sistema",
+      "Pane",
+      323,
+      200,
+      90,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "14\\. Atualizações e segurança( \\(\\d+\\))?$",
+     [
+      "14. Atualizações e segurança",
+      "Pane",
+      418,
+      200,
+      190,
+      32,
+      true
+     ]
+    ],
+    [
+     "servico wuauserv",
+     "Start 4 | Stopped | protegida True"
+    ],
+    [
+     "clique",
+     "LIGAR ATUALIZAÇÕES",
+     [
+      "LIGAR ATUALIZAÇÕES",
+      "Pane",
+      1032,
+      116,
+      190,
+      32,
+      true
+     ]
+    ],
+    [
+     "apareceu",
+     "Atualizações ligadas. Atualize tudo e depois trave de novo.",
+     "11 s"
+    ],
+    [
+     "servico wuauserv",
+     "Start 3 | Running | protegida False"
+    ],
+    [
+     "registro",
+     "antes: 0\r\nsimulei a volta: 1"
+    ],
+    [
+     "clique",
+     "TRAVAR ATUALIZAÇÕES",
+     [
+      "TRAVAR ATUALIZAÇÕES",
+      "Pane",
+      1032,
+      116,
+      190,
+      32,
+      true
+     ]
+    ],
+    [
+     "apareceu",
+     "Atualizações travadas. Nada baixa nem reinicia sozinho.",
+     "23 s"
+    ],
+    [
+     "servico wuauserv",
+     "Start 4 | Stopped | protegida True"
+    ],
+    [
+     "apareceu",
+     "Mudei agora: 1. Reinicie o PC quando terminar.",
+     "9 s"
+    ],
+    [
+     "registro",
+     "depois: 0"
+    ],
+    [
+     "clique",
+     "5\\. Avisos e janelas( \\(\\d+\\))?$",
+     [
+      "5. Avisos e janelas",
+      "Pane",
+      585,
+      163,
+      128,
+      32,
+      true
+     ]
+    ],
+    [
+     "lista",
+     [
+      52,
+      235,
+      1176,
+      198
+     ]
+    ],
+    [
+     "clique",
+     "DESFAZER MARCADOS",
+     [
+      "DESFAZER MARCADOS (1)",
+      "Pane",
+      55,
+      524,
+      210,
+      36,
+      true
+     ]
+    ],
+    [
+     "apareceu",
+     "Voltei ao normal: 1. Reinicie o PC quando terminar.",
+     "9 s"
+    ],
+    [
+     "registro",
+     "som:"
+    ],
+    [
+     "clique",
+     "APLICAR MARCADOS",
+     [
+      "APLICAR MARCADOS (1)",
+      "Pane",
+      491,
+      524,
+      200,
+      36,
+      true
+     ]
+    ],
+    [
+     "apareceu",
+     "Mudei agora: 1. Reinicie o PC quando terminar.",
+     "9 s"
+    ],
+    [
+     "registro",
+     "som: 3"
+    ],
+    [
+     "clique",
+     "12\\. Barra e menus( \\(\\d+\\))?$",
+     [
+      "12. Barra e menus",
+      "Pane",
+      191,
+      200,
+      127,
+      32,
+      true
+     ]
+    ],
+    [
+     "clique",
+     "DESFAZER A ABA 12",
+     [
+      "DESFAZER A ABA 12 TODA",
+      "Pane",
+      273,
+      524,
+      210,
+      36,
+      true
+     ]
+    ],
+    [
+     "apareceu",
+     "Voltei ao normal: 3. Reinicie o PC quando terminar.",
+     "9 s"
+    ],
+    [
+     "registro",
+     "extensoes: 1"
+    ],
+    [
+     "clique",
+     "DESFAZER TUDO",
+     [
+      "DESFAZER TUDO",
+      "Pane",
+      1034,
+      55,
+      190,
+      38,
+      true
+     ]
+    ],
+    [
+     "apareceu",
+     "Voltou ao que era antes: 95. Reinicie o PC quando terminar.",
+     "51 s"
+    ],
+    [
+     "servico wuauserv",
+     "Start 3 | Running | protegida False"
     ]
    ],
-   "aplicar_s": 2888,
-   "mudou": 306,
-   "desligar_s": 3.1066267490386963,
+   "janela_aplicar": [
+    [
+     "1 - Aplicar",
+     "Window",
+     42,
+     10,
+     1196,
+     731,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     50,
+     41,
+     1180,
+     692,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     65,
+     52,
+     1150,
+     80,
+     false
+    ],
+    [
+     "Deixando o Windows pronto para jogos",
+     "Pane",
+     65,
+     52,
+     393,
+     33,
+     false
+    ],
+    [
+     "Terminei",
+     "Pane",
+     67,
+     86,
+     68,
+     25,
+     false
+    ],
+    [
+     "Mudei agora: 113.",
+     "Pane",
+     67,
+     112,
+     114,
+     23,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     64,
+     137,
+     1152,
+     16,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     62,
+     161,
+     1156,
+     512,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     64,
+     163,
+     340,
+     508,
+     false
+    ],
+    [
+     "Início: 29/12/2026 18:24 | Windows 11 26H2 (build 26300)\r\n\r\n=== Antes de mudar: ponto de restauração ===\r\nO que faço: peço ao Windows uma cópia do sistema, para você poder voltar por Win+R, rstrui.\r\n[PRONTO] Ponto criado.\r\n\r\n=== Passo 1 de 14: Desempenho ===\r\nO que ajuda o jogo de verdade. Cada item diz se o ganho foi medido no meu teste, publicado por outra pessoa ou se é só conforto.\r\n\r\n1 de 126 - SysMain e compressão de memória\r\n      O que faço: Ligo o SysMain e a compressão de memória, e tiro a trava do 1-otimizar-tudo.bat.\r\n      Por quê: Foi o maior efeito do teste. Com 8 GB cheios, desligar o SysMain derrubou os quadros em 90%.\r\n      Atenção: Ele fica ligado mesmo se você desfizer tudo, porque é o padrão do Windows.\r\n      [JÁ ESTAVA ASSIM]\r\n\r\n2 de 126 - Modo de Jogo do Windows\r\n      O que faço: Ligo o modo que dá preferência ao jogo aberto.\r\n      Por quê: Segura a instalação de drivers e os avisos de reinício durante a partida.\r\n        - AutoGameModeEnabled: não existia -> 1   (HKCU\\Software\\Microsoft\\GameBar)\r\n        - AllowAutoGameMode: não existia -> 1   (HKCU\\Software\\Microsoft\\GameBar)\r\n      [PRONTO]\r\n\r\n3 de 126 - Gravação de jogos em segundo plano\r\n      O que faço: Desligo a gravação automática da Game Bar.\r\n      Por quê: Gravar o tempo todo ocupa a placa de vídeo e o disco.\r\n      Atenção: Win+Alt+G deixa de salvar clipes. O OBS não muda.\r\n        - GameDVR_Enabled: 1 -> 0   (HKCU\\System\\GameConfigStore)\r\n        - AppCaptureEnabled: não existia -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR)\r\n        - HistoricalCaptureEnabled: não existia -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR)\r\n      [PRONTO]\r\n\r\n4 de 126 - Fila de quadros na placa de vídeo (HAGS)\r\n      O que faço: Deixo a placa de vídeo cuidar da própria fila de quadros.\r\n      Por quê: Nos testes publicados a diferença é pequena e muda de jogo para jogo.\r\n      Atenção: Se o OBS ou um jogo engasgar, desfaça este item.\r\n        - HwSchMode: não existia -> 2   (HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers)\r\n      [PRONTO]\r\n\r\n5 de 126 - Jogos em janela com menos atraso\r\n      O que faço: Ligo as otimizações para jogos em janela e a taxa de atualização variável.\r\n      Por quê: Segundo a Microsoft, jogos DirectX 10 e 11 em janela ou sem borda respondem mais rápido.\r\n      Atenção: Se um jogo antigo piscar, desfaça este item.\r\n        - DirectXUserGlobalSettings: não existia -> SwapEffectUpgradeEnable=1;VRROptimizeEnable=1;   (HKCU\\Software\\Microsoft\\DirectX\\UserGpuPreferences)\r\n      [PRONTO]\r\n\r\n6 de 126 - Mais processador para o jogo\r\n      O que faço: Reservo 10% do processador para tarefas de fundo, em vez de 20%.\r\n      Por quê: No Windows 10, um programa registrado no MMCSS ganhou 13% de quadros com o processador cheio. No Windows 11 não muda nada.\r\n      [NÃO EXISTE AQUI] Só existe no Windows 10, então pulei.\r\n\r\n7 de 126 - Modo de energia: melhor desempenho\r\n      O que faço: Uso o plano Equilibrado com o modo Melhor desempenho na tomada.\r\n      Por quê: O processador sobe de velocidade mais rápido. O plano Desempenho Máximo não mostrou ganho em nenhum teste que achei.\r\n      Atenção: Quem manda na potência do LOQ é Fn+Q: deixe a luz do botão vermelha para jogar.\r\n        - modo de energia na tomada: Melhor desempenho\r\n      [PRONTO]\r\n\r\n8 de 126 - Mouse sem aceleração\r\n      O que faço: Desligo a opção Aprimorar precisão do ponteiro.\r\n      Por quê: O cursor anda sempre a mesma distância para o mesmo movimento, e a mira fica previsível.\r\n      Atenção: Leva alguns dias para acostumar.\r\n        - MouseSpeed: 1 -> 0   (HKCU\\Control Panel\\Mouse)\r\n        - MouseThreshold1: 6 -> 0   (HKCU\\Control Panel\\Mouse)\r\n        - MouseThreshold2: 10 -> 0   (HKCU\\Control Panel\\Mouse)\r\n      [PRONTO]\r\n\r\n9 de 126 - Efeitos visuais leves\r\n      O que faço: Desligo a transparência e as animações das janelas e da barra.\r\n      Por quê: Menus e janelas abrem na hora. Não muda os quadros em tela cheia.\r\n        - EnableTransparency: 1 -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize)\r\n        - TaskbarAnimations: 1 -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced)\r\n        - MinAnimate: 1 -> 0   (HKCU\\Control Panel\\Desktop\\WindowMetrics)\r\n        - MenuShowDelay: 400 -> 100   (HKCU\\Control Panel\\Desktop)\r\n        - TurnOffSPIAnimations: não existia -> 1   (HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer)\r\n        - VisualFXSetting: não existia -> 3   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects)\r\n        - EnableAeroPeek: 1 -> 0   (HKCU\\Software\\Microsoft\\Windows\\DWM)\r\n        - ListviewAlphaSelect: 1 -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced)\r\n      [PRONTO]\r\n\r\n10 de 126 - Inicialização Rápida\r\n      O que faço: Desligo, para o PC ligar sempre do zero.\r\n      Por quê: Erro de driver e memória presa não passam de um dia para o outro.\r\n      Atenção: O PC liga alguns segundos mais devagar.\r\n        - HiberbootEnabled: 1 -> 0   (HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power)\r\n      [PRONTO]\r\n\r\n11 de 126 - Hibernação\r\n      O que faço: Desligo e apago o arquivo hiberfil.sys.\r\n      Por quê: Libera de 3 a 8 GB do SSD. Suspender continua funcionando.\r\n      Atenção: Se a bateria acabar com o PC suspenso, o que estava aberto se perde.\r\n        - hibernação desligada\r\n      [PRONTO]\r\n\r\n12 de 126 - Internet ligada com o notebook dormindo\r\n      O que faço: Corto a rede enquanto o notebook está suspenso.\r\n      Por quê: Sem isto ele continua conectado e gastando bateria com a tampa fechada.\r\n      Atenção: Downloads só andam com o PC acordado.\r\n        - ACSettingIndex: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9)\r\n        - DCSettingIndex: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9)\r\n      [PRONTO]\r\n\r\n13 de 126 - O que o 1-otimizar-tudo.bat exagerou\r\n      O que faço: Volto quatro coisas do arquivo antigo: Temas, Telefonia, correções para jogos antigos e o limite de download.\r\n      Por quê: A Microsoft pede para manter Temas e Telefonia. Sem as correções, jogo antigo pode não abrir, e o limite segura download da Loja e do Xbox.\r\n      Atenção: Se você nunca rodou o arquivo antigo, não há o que mudar.\r\n      [JÁ ESTAVA ASSIM] Não há nada exagerado para voltar.\r\n\r\n14 de 126 - Memória virtual de 16 a 32 GB\r\n      O que faço: Reservo de 16 a 32 GB do SSD para quando a memória encher.\r\n      Por quê: Foi o que resolveu o jogo que fechava por falta de memória no seu notebook.\r\n      Atenção: Só faço com 34 GB livres no C: e até 16 GB de memória. Vale depois de reiniciar.\r\n        - arquivo de paginação: de 16 a 32 GB no C:, vale depois de reiniciar\r\n      [PRONTO]\r\n\r\n15 de 126 - Otimização semanal do SSD (TRIM)\r\n      O que faço: Confiro se o TRIM e a otimização semanal estão ligados e ligo se algum programa desligou.\r\n      Por quê: Mantém o SSD rápido. O Windows já vem assim.\r\n      [JÁ ESTAVA ASSIM]\r\n\r\n16 de 126 - Processador para o programa aberto\r\n      O que faço: Confiro se ninguém trocou para o modo de servidor e corrijo se trocou.\r\n      Por quê: No teste, o modo de servidor derrubou os quadros em 24%.\r\n      [JÁ ESTAVA ASSIM]\r\n\r\n=== Passo 2 de 14: Segundo plano ===\r\nProgramas do Windows que ficam abertos sem você pedir. É daqui que sai quase todo o ganho de memória.\r\n\r\n17 de 126 - Widgets\r\n      O que faço: Removo o painel de notícias e clima e os processos que ele mantém abertos.\r\n      Por quê: Foi o maior ganho de memória do Windows 11: 167 MB no teste, junto com os três itens seguintes.\r\n        - pacote MicrosoftWindows.Client.WebExperience: removido\r\n        - pacote Microsoft.WidgetsPlatformRuntime: removido\r\n      [PRONTO]\r\n\r\n18 de 126 - Internet e propaganda na busca do Iniciar\r\n      O que faço: A busca mostra só programas, arquivos e configurações do seu PC.\r\n      Por quê: Ela deixa de enviar o que você digita e de carregar imagens e sugestões.\r\n        - DisableSearchBoxSuggestions: não existia -> 1   (HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer)\r\n        - BingSearchEnabled: não existia -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search)\r\n        - CortanaConsent: não existia -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search)\r\n        - IsDynamicSearchBoxEnabled: não existia -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings)\r\n        - DisableWebSearch: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search)\r\n        - ConnectedSearchUseWeb: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search)\r\n        - EnableDynamicContentInWSB: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search)\r\n        - AllowCloudSearch: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search)\r\n        - AllowSearchToUseLocation: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search)\r\n        - ConnectedSearchPrivacy: não existia -> 3   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search)\r\n      [PRONTO]\r\n\r\n19 de 126 - Aplicativos da Loja em segundo plano\r\n      O que faço: Aplicativo da Loja fechado fica fechado de verdade.\r\n      Por quê: Menos processos disputando memória com o jogo.\r\n      Atenção: WhatsApp e Relógio da Loja só avisam com o aplicativo aberto.\r\n        - LetAppsRunInBackground: não existia -> 2   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy)\r\n      [PRONTO]\r\n\r\n20 de 126 - Edge escondido dentro da busca\r\n      O que faço: A busca do Iniciar volta a usar a tela própria do Windows, sem o Edge por trás.\r\n      Por quê: Liberou mais 128 MB no teste e ligou o PC 1,2 segundo mais rápido.\r\n      Atenção: É uma chave interna, sem documentação da Microsoft. Se a busca abrir em branco, desfaça este item.\r\n        - EnabledState: não existia -> 1   (HKLM\\SYSTEM\\CurrentControlSet\\Control\\FeatureManagement\\Overrides\\8\\1694661260)\r\n      [PRONTO]\r\n\r\n21 de 126 - Notícias e interesses na barra\r\n      O que faço: Desligo o painel de notícias e clima da barra do Windows 10.\r\n      Por quê: Ele mantém processos do Edge abertos.\r\n      [NÃO EXISTE AQUI] Só existe no Windows 10, então pulei.\r\n\r\n22 de 126 - Widgets impedidos de voltar\r\n      O que faço: Uma política do Windows impede o painel de notícias de voltar.\r\n      Por quê: Uma atualização pode reinstalar os Widgets. Assim eles não abrem.\r\n        - o Windows não deixa mudar AllowNewsAndInterests direto. Faço no fim, pela Política de Grupo\r\n      [PRONTO]\r\n\r\n=== Passo 3 de 14: Abre com o Windows ===\r\nProgramas que abrem sozinhos quando você liga o PC. Eles continuam instalados e funcionam normal quando você abrir.\r\n\r\n23 de 126 - OneDrive\r\n      O que faço: Não abre mais sozinho. Continua instalado e funciona normal quando você abrir.\r\n      Por quê: Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.\r\n      Atenção: Comando: \"C:\\Users\\lab\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe\" /background\r\n        - marcado como desativado na mesma lista que o Gerenciador de Tarefas usa\r\n      [PRONTO]\r\n\r\n=== Passo 4 de 14: Propaganda ===\r\nAnúncios, sugestões e aplicativos que o Windows instala sozinho.\r\n\r\n24 de 126 - Aplicativos instalados sozinhos\r\n      O que faço: O Windows para de instalar jogos e aplicativos patrocinados e de sugerir coisas.\r\n      Por quê: Evita download, instalação e aviso que você não pediu.\r\n      Atenção: Se o seu papel de parede troca sozinho (Destaques do Windows), ele para na imagem atual.\r\n        - SilentInstalledAppsEnabled: 1 -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager)\r\n        - PreInstalledAppsEnabled: 1 -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager)\r\n        - OemPreInstalledAppsEnabled: 1 -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager)\r\n        - SystemPaneSuggestionsEnabled: 1 -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager)\r\n        - SoftLandingEnabled: 1 -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager)\r\n        - SubscribedContent-310093Enabled: não existia -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager)\r\n        - SubscribedContent-338388Enabled: não existia -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager)\r\n        - SubscribedContent-338389Enabled: 1 -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager)\r\n        - SubscribedContent-338393Enabled: não existia -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager)\r\n        - SubscribedContent-353694Enabled: não existia -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager)\r\n        - SubscribedContent-353696Enabled: não existia -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager)\r\n        - DisableWindowsConsumerFeatures: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent)\r\n        - DisableSoftLanding: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent)\r\n        - NoBalloonFeatureAdvertisements: não existia -> 1   (HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer)\r\n        - DisableCloudOptimizedContent: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent)\r\n        - DisableThirdPartySuggestions: não existia -> 1   (HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent)\r\n        - AllowSuggestedAppsInWindowsInkWorkspace: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsInkWorkspace)\r\n      [PRONTO]\r\n\r\n25 de 126 - Dicas e curiosidades na tela de bloqueio\r\n      O que faço: A tela de bloqueio fica só com a imagem e o relógio.\r\n      Por quê: Tira textos e links de propaganda da entrada.\r\n        - RotatingLockScreenOverlayEnabled: 1 -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager)\r\n        - SubscribedContent-338387Enabled: não existia -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager)\r\n      [PRONTO]\r\n\r\n26 de 126 - Anúncios feitos para você\r\n      O que faço: Desligo o número que identifica você para anunciantes e as ofertas personalizadas.\r\n      Por quê: Privacidade.\r\n        - Enabled: 1 -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo)\r\n        - TailoredExperiencesWithDiagnosticDataEnabled: 2 -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy)\r\n        - HttpAcceptLanguageOptOut: não existia -> 1   (HKCU\\Control Panel\\International\\User Profile)\r\n        - DisableTailoredExperiencesWithDiagnosticData: não existia -> 1   (HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent)\r\n        - DisabledByGroupPolicy: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AdvertisingInfo)\r\n      [PRONTO]\r\n\r\n27 de 126 - Recomendações no menu Iniciar\r\n      O que faço: Tiro sugestões de aplicativos, sites e avisos de conta do menu Iniciar.\r\n      Por quê: O menu mostra só o que é seu.\r\n        - Start_IrisRecommendations: não existia -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced)\r\n        - Start_AccountNotifications: não existia -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced)\r\n        - DisableAccountNotifications: não existia -> 1   (HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\AccountNotifications)\r\n        - DisableConsumerAccountStateContent: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent)\r\n      [PRONTO]\r\n\r\n28 de 126 - Tela \"Vamos terminar de configurar o PC\"\r\n      O que faço: Desligo a tela cheia que pede conta, OneDrive e Microsoft 365.\r\n      Por quê: Ela aparece depois de atualizações, na hora de usar o PC.\r\n        - ScoobeSystemSettingEnabled: não existia -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement)\r\n      [PRONTO]\r\n\r\n29 de 126 - Propaganda do OneDrive no Explorador\r\n      O que faço: Desligo os anúncios de armazenamento na nuvem dentro das pastas.\r\n        - ShowSyncProviderNotifications: não existia -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced)\r\n      [PRONTO]\r\n\r\n30 de 126 - Lembretes de conta nas Configurações\r\n      O que faço: Desligo os cartões que pedem conta Microsoft, backup e assinatura.\r\n        - EnableAccountNotifications: não existia -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\SystemSettings\\AccountNotifications)\r\n      [PRONTO]\r\n\r\n31 de 126 - Dicas e vídeos nas Configurações\r\n      O que faço: A tela de Configurações não carrega conteúdo da internet.\r\n        - AllowOnlineTips: não existia -> 0   (HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer)\r\n      [PRONTO]\r\n\r\n32 de 126 - Botões de IA no Paint, no Bloco de Notas e na tela\r\n      O que faço: Escondo os botões de IA e impeço o Recall e o Click to Do.\r\n      Por quê: O Recall e o Click to Do exigem um chip que o seu notebook não tem. Os outros pedem conta e créditos.\r\n        - AllowRecallEnablement: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI)\r\n        - DisableAIDataAnalysis: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI)\r\n        - DisableClickToDo: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI)\r\n        - DisableAIFeatures: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\WindowsNotepad)\r\n        - DisableCocreator: não existia -> 1   (HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint)\r\n        - DisableImageCreator: não existia -> 1   (HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint)\r\n        - DisableGenerativeFill: não existia -> 1   (HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint)\r\n        - DisableSettingsAgent: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI)\r\n      [PRONTO]\r\n\r\n33 de 126 - Botão Reunir Agora na barra\r\n      O que faço: Tiro o botão de chamada do Skype da barra do Windows 10.\r\n      [NÃO EXISTE AQUI] Só existe no Windows 10, então pulei.\r\n\r\n34 de 126 - Copilot e Cortana impedidos de voltar\r\n      O que faço: O Windows não reinstala o Copilot nem liga a Cortana.\r\n      Por quê: A Cortana já foi encerrada pela Microsoft.\r\n        - RemoveMicrosoftCopilotApp: não existia -> 1   (HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI)\r\n        - AllowCortana: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search)\r\n        - AllowCortanaAboveLock: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search)\r\n      [PRONTO]\r\n\r\n=== Passo 5 de 14: Avisos e janelas ===\r\nO que aparece na frente do jogo. Alertas de vírus e do firewall continuam.\r\n\r\n35 de 126 - Avisos de aplicativos na tela\r\n      O que faço: Nenhum aplicativo mostra aviso por cima do jogo.\r\n      Por quê: Alertas de vírus, perguntas do Firewall e avisos de reinício continuam.\r\n      Atenção: O Discord tem aviso próprio: desligue nas configurações dele.\r\n        - NoToastApplicationNotification: não existia -> 1   (HKCU\\Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications)\r\n        - TaskbarNoNotification: não existia -> 1   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer)\r\n      [PRONTO]\r\n\r\n36 de 126 - Janela das Teclas de Aderência\r\n      O que faço: Apertar Shift cinco vezes não abre mais nada.\r\n      Por quê: O jogo não perde o foco.\r\n        - Flags: 510 -> 506   (HKCU\\Control Panel\\Accessibility\\StickyKeys)\r\n        - Flags: 62 -> 58   (HKCU\\Control Panel\\Accessibility\\ToggleKeys)\r\n        - Flags: 126 -> 122   (HKCU\\Control Panel\\Accessibility\\Keyboard Response)\r\n      [PRONTO]\r\n\r\n37 de 126 - Dica da Game Bar e botão Xbox do controle\r\n      O que faço: A Game Bar não mostra dica ao abrir um jogo nem abre pelo botão do controle.\r\n      Por quê: O botão fica livre para o jogo e para a Steam.\r\n      Atenção: Win+G continua abrindo a Game Bar.\r\n        - ShowStartupPanel: não existia -> 0   (HKCU\\Software\\Microsoft\\GameBar)\r\n        - UseNexusForGameBarEnabled: não existia -> 0   (HKCU\\Software\\Microsoft\\GameBar)\r\n      [PRONTO]\r\n\r\n38 de 126 - Som do jogo baixando durante chamadas\r\n      O que faço: O Windows não abaixa mais o volume dos outros programas quando você fala.\r\n      Por quê: Por padrão ele corta o som do jogo em até 80% durante uma chamada.\r\n        - UserDuckingPreference: não existia -> 3   (HKCU\\Software\\Microsoft\\Multimedia\\Audio)\r\n      [PRONTO]\r\n\r\n39 de 126 - Janela ao conectar pendrive ou celular\r\n      O que faço: Conectar um aparelho não abre mais nada sozinho.\r\n      Por quê: Também é proteção: impede programa de pendrive de abrir sem você pedir.\r\n        - DisableAutoplay: 0 -> 1   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers)\r\n      [PRONTO]\r\n\r\n40 de 126 - Bandeja que aparece ao arrastar arquivos\r\n      O que faço: Tiro a faixa de compartilhar que desce do topo da tela.\r\n        - DragTrayEnabled: não existia -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\CDP)\r\n      [PRONTO]\r\n\r\n41 de 126 - Sugestões do próprio Windows\r\n      O que faço: Desligo avisos sugeridos, ações ao copiar texto e contadores nos ícones.\r\n        - Enabled: não existia -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Notifications\\Settings\\Windows.SystemToast.Suggested)\r\n        - Enabled: não existia -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Notifications\\Settings\\Windows.ActionCenter.SmartOptOut)\r\n        - Disabled: não existia -> 1   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\SmartActionPlatform\\SmartClipboard)\r\n        - TaskbarBadges: não existia -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced)\r\n      [PRONTO]\r\n\r\n42 de 126 - Resumos do antivírus\r\n      O que faço: O Defender não avisa mais que não achou nada.\r\n      Por quê: Aviso de vírus encontrado continua aparecendo.\r\n        - DisableEnhancedNotifications: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Reporting)\r\n        - DisableEnhancedNotifications: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender Security Center\\Notifications)\r\n      [PRONTO]\r\n\r\n43 de 126 - Pesquisas de opinião e avisos de conta\r\n      O que faço: Desligo as tarefas que pedem nota para o Windows e dados de recuperação da conta.\r\n        - tarefa agendada DmClient: desligada\r\n        - tarefa agendada DmClientOnScenarioDownload: desligada\r\n        - tarefa agendada RecoverabilityToastTask: desligada\r\n        - tarefa agendada WhesvcToast: desligada\r\n      [PRONTO]\r\n\r\n44 de 126 - Avisos na tela de bloqueio e em outros aparelhos\r\n      O que faço: Nada aparece com o PC bloqueado nem vai para outro aparelho.\r\n        - NoToastApplicationNotificationOnLockScreen: não existia -> 1   (HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications)\r\n        - DisableLockScreenAppNotifications: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System)\r\n        - DisallowNotificationMirroring: não existia -> 1   (HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications)\r\n      [PRONTO]\r\n\r\n45 de 126 - Aviso de aplicativo novo\r\n      O que faço: Desligo o aviso de aplicativo instalado e a sugestão de procurar na Loja.\r\n        - NoNewAppAlert: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer)\r\n        - NoUseStoreOpenWith: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer)\r\n      [PRONTO]\r\n\r\n=== Passo 6 de 14: Telemetria ===\r\nColeta de dados. Não aumenta os quadros, mas tira trabalho do disco e do processador quando o PC está parado.\r\n\r\n46 de 126 - Dados opcionais de diagnóstico\r\n      O que faço: O Windows envia só o mínimo obrigatório e não pede opinião.\r\n      Por quê: Uso o valor 1. O valor 0, que muitos scripts usam, desliga o Smart App Control.\r\n        - AllowTelemetry: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection)\r\n        - DoNotShowFeedbackNotifications: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection)\r\n        - NumberOfSIUFInPeriod: não existia -> 0   (HKCU\\Software\\Microsoft\\Siuf\\Rules)\r\n        - DisableTelemetryOptInChangeNotification: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection)\r\n        - LimitDumpCollection: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection)\r\n        - LimitDiagnosticLogCollection: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection)\r\n      [PRONTO]\r\n\r\n47 de 126 - Coletas quando o PC está parado\r\n      O que faço: Desligo as tarefas que vasculham programas e disco para enviar relatórios.\r\n      Por quê: A principal delas, o Compatibility Appraiser, usa bastante processador e disco quando roda.\r\n        - tarefa agendada Microsoft Compatibility Appraiser Exp: desligada\r\n        - tarefa agendada MareBackup: desligada\r\n        - tarefa agendada Proxy: desligada\r\n        - tarefa agendada Consolidator: desligada\r\n        - tarefa agendada UsbCeip: desligada\r\n        - tarefa agendada Microsoft-Windows-DiskDiagnosticDataCollector: desligada\r\n        - tarefa agendada AnalyzeSystem: desligada\r\n        - tarefa agendada WinSAT: desligada\r\n        - tarefa agendada MapsToastTask: desligada\r\n        - tarefa agendada FamilySafetyMonitor: desligada\r\n        - tarefa agendada FamilySafetyRefreshTask: desligada\r\n      [PRONTO]\r\n\r\n48 de 126 - Relatórios da NVIDIA\r\n      O que faço: Desligo as tarefas de relatório que o driver da NVIDIA instala.\r\n      Por quê: O driver, o DLSS e o NVIDIA App continuam normais.\r\n      [NÃO EXISTE AQUI] Essas tarefas não existem neste Windows.\r\n\r\n49 de 126 - Histórico do que você abre\r\n      O que faço: O Windows para de guardar e enviar a lista de programas e arquivos abertos.\r\n      Por quê: Privacidade.\r\n      Atenção: Continuar no PC, a partir do celular, deixa de funcionar.\r\n        - EnableActivityFeed: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System)\r\n        - PublishUserActivities: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System)\r\n        - UploadUserActivities: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System)\r\n      [PRONTO]\r\n\r\n50 de 126 - Voz e digitação enviadas à Microsoft\r\n      O que faço: Desligo o reconhecimento de voz pela internet e o aprendizado do que você digita.\r\n      Por quê: Privacidade.\r\n      Atenção: O ditado por voz (Win+H) para. O microfone nos jogos não muda.\r\n        - HasAccepted: não existia -> 0   (HKCU\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy)\r\n        - RestrictImplicitInkCollection: 0 -> 1   (HKCU\\Software\\Microsoft\\InputPersonalization)\r\n        - RestrictImplicitTextCollection: 0 -> 1   (HKCU\\Software\\Microsoft\\InputPersonalization)\r\n        - HarvestContacts: 1 -> 0   (HKCU\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore)\r\n        - AcceptedPrivacyPolicy: 1 -> 0   (HKCU\\Software\\Microsoft\\Personalization\\Settings)\r\n        - Enabled: não existia -> 0   (HKCU\\Software\\Microsoft\\Input\\TIPC)\r\n        - RestrictImplicitTextCollection: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\InputPersonalization)\r\n        - RestrictImplicitInkCollection: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\InputPersonalization)\r\n        - AllowLinguisticDataCollection: não existia -> 0   (HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\TextInput)\r\n        - PreventHandwritingDataSharing: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\TabletPC)\r\n        - PreventHandwritingErrorReports: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\HandwritingErrorReports)\r\n        - AllowInputPersonalization: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\InputPersonalization)\r\n        - AllowSpeechModelUpdate: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Speech)\r\n      [PRONTO]\r\n\r\n51 de 126 - Coleta sobre os programas que você usa\r\n      O que faço: O Windows não anota instalações, arquivos usados e compatibilidade para enviar.\r\n      Por quê: Privacidade, e menos trabalho em segundo plano.\r\n        - CEIPEnable: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\SQMClient\\Windows)\r\n        - AITEnable: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat)\r\n        - DisableInventory: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat)\r\n        - DisableUAR: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat)\r\n        - DisableAPISamping: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat)\r\n        - DisableApplicationFootprint: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat)\r\n        - DisableWin32AppBackup: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat)\r\n        - DisableInstallTracing: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat)\r\n      [PRONTO]\r\n\r\n52 de 126 - Outros relatórios do Windows\r\n      O que faço: Desligo relatórios de driver, de ativação de empresa e de desempenho.\r\n      Por quê: A sua ativação do Windows não muda.\r\n        - DisableSendGenericDriverNotFoundToWER: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeviceInstall\\Settings)\r\n        - DisableSendRequestAdditionalSoftwareToWER: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeviceInstall\\Settings)\r\n        - MicrosoftEventVwrDisableLinks: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\EventViewer)\r\n        - NoGenTicket: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\CurrentVersion\\Software Protection Platform)\r\n        - ScenarioExecutionEnabled: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WDI\\{9c5a40da-b965-4fc3-8781-88dd50a6299d})\r\n      [PRONTO]\r\n\r\n=== Passo 7 de 14: Permissões ===\r\nO que os aplicativos da Loja podem acessar. Jogos, OBS, Brave e programas comuns não mudam.\r\n\r\n53 de 126 - Localização\r\n      O que faço: Os aplicativos da Loja ficam sem acesso a isto.\r\n        - LetAppsAccessLocation: não existia -> 2   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy)\r\n      [PRONTO]\r\n\r\n54 de 126 - Contatos\r\n      O que faço: Os aplicativos da Loja ficam sem acesso a isto.\r\n        - LetAppsAccessContacts: não existia -> 2   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy)\r\n      [PRONTO]\r\n\r\n55 de 126 - Calendário\r\n      O que faço: Os aplicativos da Loja ficam sem acesso a isto.\r\n        - LetAppsAccessCalendar: não existia -> 2   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy)\r\n      [PRONTO]\r\n\r\n56 de 126 - E-mail\r\n      O que faço: Os aplicativos da Loja ficam sem acesso a isto.\r\n        - LetAppsAccessEmail: não existia -> 2   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy)\r\n      [PRONTO]\r\n\r\n57 de 126 - Mensagens (SMS)\r\n      O que faço: Os aplicativos da Loja ficam sem acesso a isto.\r\n        - LetAppsAccessMessaging: não existia -> 2   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy)\r\n      [PRONTO]\r\n\r\n58 de 126 - Fazer chamadas telefônicas\r\n      O que faço: Os aplicativos da Loja ficam sem acesso a isto.\r\n        - LetAppsAccessPhone: não existia -> 2   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy)\r\n      [PRONTO]\r\n\r\n59 de 126 - Histórico de chamadas\r\n      O que faço: Os aplicativos da Loja ficam sem acesso a isto.\r\n        - LetAppsAccessCallHistory: não existia -> 2   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy)\r\n      [PRONTO]\r\n\r\n60 de 126 - Tarefas e lembretes\r\n      O que faço: Os aplicativos da Loja ficam sem acesso a isto.\r\n        - LetAppsAccessTasks: não existia -> 2   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy)\r\n      [PRONTO]\r\n\r\n61 de 126 - Diagnóstico de outros apps\r\n      O que faço: Os aplicativos da Loja ficam sem acesso a isto.\r\n        - LetAppsGetDiagnosticInfo: não existia -> 2   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy)\r\n      [PRONTO]\r\n\r\n62 de 126 - Ativação por voz\r\n      O que faço: Os aplicativos da Loja ficam sem acesso a isto.\r\n        - LetAppsActivateWithVoice: não existia -> 2   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy)\r\n      [PRONTO]\r\n\r\n63 de 126 - Ativação por voz com o PC bloqueado\r\n      O que faço: Os aplicativos da Loja ficam sem acesso a isto.\r\n        - LetAppsActivateWithVoiceAboveLock: não existia -> 2   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy)\r\n      [PRONTO]\r\n\r\n64 de 126 - Modelos de IA do Windows\r\n      O que faço: Os aplicativos da Loja ficam sem acesso a isto.\r\n        - LetAppsAccessSystemAIModels: não existia -> 2   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy)\r\n      [PRONTO]\r\n\r\n65 de 126 - Sensores de movimento\r\n      O que faço: Os aplicativos da Loja ficam sem acesso a isto.\r\n        - LetAppsAccessMotion: não existia -> 2   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy)\r\n      [PRONTO]\r\n\r\n66 de 126 - Movimentos em segundo plano (realidade mista)\r\n      O que faço: Os aplicativos da Loja ficam sem acesso a isto.\r\n        - LetAppsAccessBackgroundSpatialPerception: não existia -> 2   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy)\r\n      [PRONTO]\r\n\r\n67 de 126 - Sensor de presença\r\n      O que faço: Os aplicativos da Loja ficam sem acesso a isto.\r\n        - LetAppsAccessHumanPresence: não existia -> 2   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy)\r\n      [PRONTO]\r\n\r\n68 de 126 - Rastreamento dos olhos\r\n      O que faço: Os aplicativos da Loja ficam sem acesso a isto.\r\n        - LetAppsAccessGazeInput: não existia -> 2   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy)\r\n      [PRONTO]\r\n\r\n=== Passo 8 de 14: Serviços ===\r\nProgramas que o Windows deixa rodando escondidos. Desligado aqui fica travado: nem o Windows liga de volta.\r\n\r\n69 de 126 - Impressão\r\n      O que faço: Desligo a fila de impressão e os serviços ligados a ela.\r\n      Por quê: Você disse que não imprime. Também fecha um serviço que já teve falhas graves.\r\n      Atenção: Impressora e Imprimir em PDF param. Se precisar, desfaça este item no 2-desfazer.bat.\r\n        - serviço PrintNotify: Manual -> desativado e travado\r\n        - serviço PrintScanBrokerService: Manual -> desativado e travado\r\n        - serviço PrintDeviceConfigurationService: Manual -> desativado e travado, parado agora\r\n        - serviço Spooler: Automático -> desativado e travado, parado agora\r\n      [PRONTO]\r\n\r\n70 de 126 - Envio de telemetria\r\n      O que faço: Desligo o serviço que junta e envia dados de uso.\r\n      Por quê: Privacidade, e um processo a menos.\r\n        - serviço DiagTrack: Automático -> desativado e travado, parado agora\r\n        - serviço dmwappushservice: Manual -> desativado e travado\r\n      [PRONTO]\r\n\r\n71 de 126 - Inventário de programas\r\n      O que faço: Desligo o serviço que analisa seus programas para a Microsoft.\r\n      Por quê: Existe só no Windows 11 novo e roda desde que o PC liga.\r\n        - serviço InventorySvc: Automático (atraso) -> desativado e travado\r\n      [PRONTO]\r\n\r\n72 de 126 - Saúde e experiências otimizadas do Windows\r\n      O que faço: Desligo o serviço que mede o PC e sugere mudanças.\r\n      Por quê: Ele coleta dados de desempenho e mostra avisos.\r\n        - serviço whesvc: Automático (atraso) -> desativado e travado\r\n      [PRONTO]\r\n\r\n73 de 126 - Serviço de IA do Windows\r\n      O que faço: Desligo o serviço que carrega modelos de IA.\r\n      Por quê: Ele serve a PCs com chip de IA, que o seu não tem, mas liga assim mesmo.\r\n        - serviço WSAIFabricSvc: Automático -> desativado e travado, parado agora\r\n      [PRONTO]\r\n\r\n74 de 126 - Indexação da pesquisa\r\n      O que faço: O Windows para de ler seus arquivos para montar o índice de busca.\r\n      Por quê: Evita uso de disco depois que um jogo é instalado ou atualizado. No PC parado não achei ganho.\r\n      Atenção: A busca no Explorador fica mais lenta. A do menu Iniciar continua achando programas e mostra um aviso para religar a indexação: pode ignorar.\r\n        - serviço WSearch: Automático (atraso) -> desativado e travado, parado agora\r\n      [PRONTO]\r\n\r\n75 de 126 - Assistente de Compatibilidade\r\n      O que faço: Desligo o serviço que vigia programas antigos e abre janelas de sugestão.\r\n      Por quê: Você ainda pode ajustar um jogo antigo em Propriedades > Compatibilidade.\r\n        - serviço PcaSvc: Automático (atraso) -> desativado e travado, parado agora\r\n      [PRONTO]\r\n\r\n76 de 126 - Mapas offline\r\n      O que faço: Desligo o serviço que cuida de mapas baixados.\r\n        - serviço MapsBroker: Automático (atraso) -> desativado e travado\r\n      [PRONTO]\r\n\r\n77 de 126 - Rastreio de atalhos pela rede\r\n      O que faço: Desligo o serviço que segue arquivos movidos entre computadores.\r\n      Por quê: Só serve em rede de empresa.\r\n        - serviço TrkWks: Automático -> desativado e travado, parado agora\r\n      [PRONTO]\r\n\r\n78 de 126 - Pagamento por aproximação (NFC)\r\n      O que faço: Desligo o serviço de pagamento por NFC.\r\n      Por quê: Só serve para pagar encostando o celular ou o cartão. No Windows 10 ele fica rodando.\r\n        - serviço SEMgrSvc: Manual -> desativado e travado\r\n      [PRONTO]\r\n\r\n79 de 126 - Sincronização de e-mail, contatos e agenda\r\n      O que faço: Desligo o serviço que alimenta os aplicativos de e-mail e agenda.\r\n      Por quê: No Windows 10 ele liga junto com o PC.\r\n        - serviço OneSyncSvc: Manual -> desativado e travado\r\n      [PRONTO]\r\n\r\n=== Passo 9 de 14: Aplicativos ===\r\nAplicativos que vêm com o Windows. Xbox, Game Bar, Loja, Calculadora, Fotos e Bloco de Notas ficam.\r\n\r\n80 de 126 - Teams\r\n      O que faço: Removo. Chat e reuniões da Microsoft.\r\n        - pacote MSTeams: removido\r\n      [PRONTO]\r\n\r\n81 de 126 - Outlook, Email e Calendário\r\n      O que faço: Removo. Os aplicativos de e-mail que vêm com o Windows.\r\n        - pacote Microsoft.OutlookForWindows: removido\r\n      [PRONTO]\r\n\r\n82 de 126 - Microsoft 365 Copilot (antigo Office Hub)\r\n      O que faço: Removo. Atalho de assinatura do Office. No Windows 10 ele abre sozinho e ocupava 208 MB no teste.\r\n      [JÁ ESTAVA ASSIM] Não está instalado.\r\n\r\n83 de 126 - Copilot\r\n      O que faço: Removo. Assistente de IA da Microsoft.\r\n      [JÁ ESTAVA ASSIM] Não está instalado.\r\n\r\n84 de 126 - Vincular ao Celular\r\n      O que faço: Removo. Mensagens e avisos do celular no PC. Deixa um processo aberto o tempo todo.\r\n        - pacote Microsoft.YourPhone: removido\r\n        - pacote MicrosoftWindows.CrossDevice: removido\r\n      [PRONTO]\r\n\r\n85 de 126 - Notícias, Clima e Bing\r\n      O que faço: Removo. Aplicativos de conteúdo da Microsoft.\r\n        - pacote Microsoft.BingNews: removido\r\n        - pacote Microsoft.BingWeather: removido\r\n        - pacote Microsoft.BingSearch: removido\r\n      [PRONTO]\r\n\r\n86 de 126 - Solitaire Collection\r\n      O que faço: Removo. Paciência com anúncios.\r\n      Atenção: Este não volta por comando. Se quiser de novo, procure por ele na Microsoft Store.\r\n        - pacote Microsoft.MicrosoftSolitaireCollection: removido\r\n      [PRONTO]\r\n\r\n87 de 126 - Clipchamp\r\n      O que faço: Removo. Editor de vídeo da Microsoft.\r\n        - pacote Clipchamp.Clipchamp: removido\r\n      [PRONTO]\r\n\r\n88 de 126 - Obter Ajuda e Dicas\r\n      O que faço: Removo. Ajuda e tutorial do Windows.\r\n        - pacote Microsoft.GetHelp: removido\r\n      [PRONTO]\r\n\r\n89 de 126 - Hub de Comentários\r\n      O que faço: Removo. Envio de opinião para a Microsoft.\r\n        - pacote Microsoft.WindowsFeedbackHub: removido\r\n      [PRONTO]\r\n\r\n90 de 126 - Microsoft To Do\r\n      O que faço: Removo. Lista de tarefas.\r\n        - pacote Microsoft.Todos: removido\r\n      [PRONTO]\r\n\r\n91 de 126 - Power Automate\r\n      O que faço: Removo. Automação de tarefas de escritório.\r\n        - pacote Microsoft.PowerAutomateDesktop: removido\r\n      [PRONTO]\r\n\r\n92 de 126 - Dev Home\r\n      O que faço: Removo. Painel para programadores.\r\n        - pacote Microsoft.Windows.DevHome: removido\r\n      [PRONTO]\r\n\r\n93 de 126 - Assistência Rápida\r\n      O que faço: Removo. Deixa outra pessoa controlar o seu PC. É muito usada por golpistas.\r\n        - pacote MicrosoftCorporationII.QuickAssist: removido\r\n      [PRONTO]\r\n\r\n94 de 126 - Family\r\n      O que faço: Removo. Controle dos pais.\r\n      [JÁ ESTAVA ASSIM] Não está instalado.\r\n\r\n95 de 126 - Aplicativos encerrados do Windows 10\r\n      O que faço: Removo. Cortana, Skype, Pessoas, Carteira, Mapas, OneNote antigo e outros que a Microsoft já encerrou.\r\n      Atenção: Este não volta: a Microsoft não oferece mais esses aplicativos.\r\n      [JÁ ESTAVA ASSIM] Não está instalado.\r\n\r\n96 de 126 - Visualizador 3D\r\n      O que faço: Removo. Abre arquivos 3D.\r\n      Atenção: Este não volta por comando. Se quiser de novo, procure por ele na Microsoft Store.\r\n      [JÁ ESTAVA ASSIM] Não está instalado.\r\n\r\n97 de 126 - OneDrive\r\n      O que faço: Desinstalo com o desinstalador da Microsoft. Suas pastas ficam onde estão.\r\n      Por quê: Abre com o Windows e ocupava 26 MB parado no teste.\r\n      Atenção: Se houver arquivos só na nuvem, eu não removo e aviso.\r\n        - OneDrive desinstalado pelo próprio desinstalador da Microsoft\r\n      [PRONTO]\r\n\r\n=== Passo 10 de 14: Edge ===\r\nDeixa o Edge fora do caminho. Ele continua instalado, porque o Windows não deixa tirar no Brasil.\r\n\r\n98 de 126 - Edge aberto escondido\r\n      O que faço: O Edge não carrega antes da hora nem continua aberto depois de fechado.\r\n      Por quê: São processos parados na memória. O Edge continua instalado.\r\n      Atenção: O Edge mostra Gerenciado pela sua organização. É só o aviso destas opções.\r\n        - StartupBoostEnabled: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge)\r\n        - BackgroundModeEnabled: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge)\r\n        - AllowTabPreloading: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\MicrosoftEdge\\TabPreloader)\r\n        - AllowPrelaunch: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\MicrosoftEdge\\Main)\r\n      [PRONTO]\r\n\r\n99 de 126 - Compras, notícias e barra lateral do Edge\r\n      O que faço: Desligo os extras do Edge e a tela de boas-vindas dele.\r\n      Por quê: Se um programa abrir o Edge, ele abre limpo.\r\n        - HubsSidebarEnabled: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge)\r\n        - EdgeShoppingAssistantEnabled: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge)\r\n        - PersonalizationReportingEnabled: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge)\r\n        - UserFeedbackAllowed: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge)\r\n        - ShowRecommendationsEnabled: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge)\r\n        - SpotlightExperiencesAndRecommendationsEnabled: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge)\r\n        - DefaultBrowserSettingsCampaignEnabled: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge)\r\n        - HideFirstRunExperience: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge)\r\n      [PRONTO]\r\n\r\n100 de 126 - Atalhos do Edge\r\n      O que faço: Tiro o Edge da área de trabalho e do menu Iniciar. Os atalhos ficam guardados.\r\n        - atalho guardado: C:\\Users\\Public\\Desktop\\Microsoft Edge.lnk\r\n        - atalho guardado: C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Microsoft Edge.lnk\r\n        - atalho guardado: C:\\Users\\lab\\AppData\\Roaming\\Microsoft\\Internet Explorer\\Quick Launch\\Microsoft Edge.lnk\r\n      [PRONTO]\r\n\r\n=== Passo 11 de 14: Conta e nuvem ===\r\nLigação com a conta Microsoft, o OneDrive, o celular e a localização.\r\n\r\n101 de 126 - OneDrive impedido de voltar\r\n      O que faço: O OneDrive não abre, não sincroniza e não usa a internet antes do login.\r\n      Por quê: Uma atualização pode reinstalar o OneDrive.\r\n      Atenção: Os seus arquivos na nuvem continuam em onedrive.com.\r\n        - DisableFileSyncNGSC: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\OneDrive)\r\n        - PreventNetworkTrafficPreUserSignIn: não existia -> 1   (HKLM\\SOFTWARE\\Microsoft\\OneDrive)\r\n      [PRONTO]\r\n\r\n102 de 126 - Continuar em outro aparelho e no celular\r\n      O que faço: O PC não se liga ao celular nem a outros PCs seus.\r\n      Atenção: O Compartilhar por Proximidade também para.\r\n        - EnableCdp: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System)\r\n        - EnableMmx: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System)\r\n      [PRONTO]\r\n\r\n103 de 126 - Área de transferência e SMS pela nuvem\r\n      O que faço: O que você copia fica só neste PC. Win+V continua funcionando.\r\n        - AllowCrossDeviceClipboard: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System)\r\n        - AllowMessageSync: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Messaging)\r\n      [PRONTO]\r\n\r\n104 de 126 - Configurações enviadas para a conta\r\n      O que faço: Tema, senhas de Wi-Fi e preferências não vão para a conta Microsoft.\r\n      Atenção: Em outro PC, você configura de novo.\r\n        - DisableSettingSync: não existia -> 2   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync)\r\n        - DisableSettingSyncUserOverride: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync)\r\n      [PRONTO]\r\n\r\n105 de 126 - E-mail na tela de entrada e entrada automática\r\n      O que faço: A tela de login não mostra o seu e-mail, e o Windows não entra sozinho após atualizar.\r\n      Por quê: É proteção.\r\n        - BlockUserFromShowingAccountDetailsOnSignin: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System)\r\n        - DisableAutomaticRestartSignOn: não existia -> 1   (HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System)\r\n      [PRONTO]\r\n\r\n=== Passo 12 de 14: Barra e menus ===\r\nAparência da barra de tarefas, do menu Iniciar e do Explorador. É gosto: quase tudo aqui é opcional.\r\n\r\n106 de 126 - Extensões de arquivo visíveis\r\n      O que faço: O Explorador mostra .exe, .png e .txt no nome dos arquivos.\r\n      Por quê: Ajuda a reconhecer vírus disfarçado de imagem.\r\n        - HideFileExt: 1 -> 0   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced)\r\n      [PRONTO]\r\n\r\n107 de 126 - Finalizar tarefa na barra\r\n      O que faço: Botão direito no ícone da barra ganha a opção Finalizar tarefa.\r\n      Por quê: Fecha um jogo travado sem abrir o Gerenciador de Tarefas.\r\n        - TaskbarEndTask: não existia -> 1   (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings)\r\n      [PRONTO]\r\n\r\n108 de 126 - Área da caneta (Windows Ink)\r\n      O que faço: Tiro o espaço de trabalho para caneta.\r\n      Por quê: O seu notebook não tem caneta.\r\n        - AllowWindowsInkWorkspace: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsInkWorkspace)\r\n      [PRONTO]\r\n\r\n=== Passo 13 de 14: Sistema ===\r\nFerramentas antigas, diagnósticos e tarefas de recursos que você não usa.\r\n\r\n109 de 126 - Tarefas de recursos que você não usa\r\n      O que faço: Desligo tarefas de mapas, modo vitrine, pastas de empresa, impressora de escola e chip.\r\n        - tarefa agendada Device: desligada\r\n        - tarefa agendada Device User: desligada\r\n        - tarefa agendada CleanupOfflineContent: desligada\r\n        - tarefa agendada Work Folders Logon Synchronization: desligada\r\n        - tarefa agendada Work Folders Maintenance Work: desligada\r\n        - tarefa agendada EduPrintProv: desligada\r\n      [PRONTO]\r\n\r\n110 de 126 - Mapas baixados sozinhos\r\n      O que faço: Nada de mapas baixados em segundo plano.\r\n        - AutoDownloadAndUpdateMapData: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Maps)\r\n        - AllowUntriggeredNetworkTrafficOnSettingsPage: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Maps)\r\n      [PRONTO]\r\n\r\n111 de 126 - Diagnósticos automáticos\r\n      O que faço: Desligo testes que só anotam lentidão ao ligar, desligar e suspender.\r\n      Por quê: Eles não corrigem nada.\r\n        - EnabledExecution: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\ScheduledDiagnostics)\r\n        - ScenarioExecutionEnabled: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WDI\\{67144949-5132-4859-8036-a737b43825d8})\r\n        - ScenarioExecutionEnabled: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WDI\\{86432a0b-3c7d-4ddf-a89c-172faa90485d})\r\n        - ScenarioExecutionEnabled: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WDI\\{2698178D-FDAD-40AE-9D3C-1371703ADC5B})\r\n        - ScenarioExecutionEnabled: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WDI\\{ffc42108-4920-4acf-a4fc-8abdcc68ada4})\r\n        - ScenarioExecutionEnabled: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WDI\\{a7a5847a-7511-4e4e-90b1-45ad2a002f51})\r\n        - ScenarioExecutionEnabled: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WDI\\{186f47ef-626c-4670-800a-4a30756babad})\r\n        - ScenarioExecutionEnabled: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WDI\\{ecfb03d1-58ee-4cc7-a1b5-9bc6febcb915})\r\n        - TroubleshootingAllowRecommendations: não existia -> 5   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Troubleshooting\\AllowRecommendations)\r\n        - EnableQueryRemoteServer: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\ScriptedDiagnosticsProvider\\Policy)\r\n      [PRONTO]\r\n\r\n112 de 126 - Manutenção acordando o notebook\r\n      O que faço: O Windows não tira o notebook da suspensão para fazer manutenção.\r\n      Por quê: Com o PC ligado, a manutenção continua.\r\n        - WakeUp: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Task Scheduler\\Maintenance)\r\n      [PRONTO]\r\n\r\n113 de 126 - Avisos do Assistente de Compatibilidade\r\n      O que faço: Não aparece mais a pergunta se o programa foi instalado corretamente.\r\n        - DisablePCA: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat)\r\n      [PRONTO]\r\n\r\n114 de 126 - Impressão pela internet\r\n      O que faço: O Windows não baixa driver nem imprime pela web.\r\n      Por quê: Você não imprime, e isso já foi usado em ataques.\r\n        - DisableHTTPPrinting: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Printers)\r\n        - DisableWebPnPDownload: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Printers)\r\n      [PRONTO]\r\n\r\n=== Passo 14 de 14: Atualizações e segurança ===\r\nA trava do Windows Update e o que mantém o PC protegido com ela.\r\n\r\n115 de 126 - Vacina do antivírus sem o Windows Update\r\n      O que faço: Faço o Defender buscar vacina direto no site da Microsoft, a cada 4 horas.\r\n      Por quê: Com o Windows Update travado, é o que mantém o antivírus em dia.\r\n        - o Defender procura vacina a cada 4 horas, direto no site da Microsoft\r\n        - a vacina já era a mais nova: 1.469.20.0\r\n      [PRONTO]\r\n\r\n116 de 126 - Windows Update\r\n      O que faço: Travo o Windows Update. Nada baixa, instala nem reinicia sozinho.\r\n      Por quê: Foi o que você pediu. O botão LIGAR ATUALIZAÇÕES do 2-desfazer.bat destrava quando você quiser.\r\n      Atenção: Sem ele o Windows não recebe correção de segurança, e Loja, Xbox e Minecraft não atualizam. Ligue uma vez por mês.\r\n        - serviço WaaSMedicSvc: Manual -> desativado e travado, parado agora\r\n        - serviço wuauserv: Manual -> desativado e travado\r\n      [PRONTO]\r\n\r\n117 de 126 - Drivers trocados pelo Windows Update\r\n      O que faço: Mesmo com as atualizações ligadas, o Windows não troca o driver da NVIDIA.\r\n      Por quê: Evita voltar para um driver de vídeo mais antigo.\r\n      Atenção: Drivers de Wi-Fi, Bluetooth e chipset passam a depender do Lenovo Vantage.\r\n        - ExcludeWUDriversInQualityUpdate: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate)\r\n      [PRONTO]\r\n\r\n118 de 126 - Acesso remoto ao seu PC\r\n      O que faço: Ninguém entra no seu PC pela Assistência Remota nem pela Área de Trabalho Remota.\r\n      Por quê: É proteção, e você não usa.\r\n        - fAllowToGetHelp: 1 -> 0   (HKLM\\SYSTEM\\CurrentControlSet\\Control\\Remote Assistance)\r\n        - fAllowToGetHelp: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services)\r\n        - fAllowUnsolicited: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services)\r\n      [PRONTO]\r\n\r\n119 de 126 - Programa de pendrive abrindo sozinho\r\n      O que faço: Nada roda sozinho ao conectar pendrive, disco, celular ou câmera.\r\n      Por quê: É proteção: vírus de pendrive usa isso.\r\n        - NoAutorun: não existia -> 1   (HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer)\r\n        - NoDriveTypeAutoRun: não existia -> 255   (HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer)\r\n        - NoAutoplayfornonVolume: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer)\r\n      [PRONTO]\r\n\r\n120 de 126 - Adware bloqueado pelo Defender\r\n      O que faço: O Defender também bloqueia programas indesejados, que vêm junto com instaladores.\r\n      Por quê: É proteção.\r\n      Atenção: Se um mod ou programa conhecido for bloqueado, libere em Segurança do Windows.\r\n        - PUAProtection: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender)\r\n      [PRONTO]\r\n\r\n121 de 126 - Ferramentas antigas usadas em ataques\r\n      O que faço: Desligo a MSDT e o desligamento do PC pela rede.\r\n      Por quê: É proteção. A Microsoft já encerrou a MSDT.\r\n        - DisableQueryRemoteServer: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\ScriptedDiagnosticsProvider\\Policy)\r\n        - ScenarioExecutionEnabled: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WDI\\{C295FBBA-FD47-46ac-8BEE-B1715EC634E5})\r\n        - DisableShutdownNamedPipe: não existia -> 1   (HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System)\r\n      [PRONTO]\r\n\r\n122 de 126 - Reinício no meio do jogo\r\n      O que faço: Com as atualizações ligadas, o Windows não reinicia com você no PC, nem das 8h às 2h.\r\n      Por quê: O notebook também não acorda sozinho para atualizar.\r\n        - NoAutoRebootWithLoggedOnUsers: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU)\r\n        - SetActiveHours: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate)\r\n        - ActiveHoursStart: não existia -> 8   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate)\r\n        - ActiveHoursEnd: não existia -> 2   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate)\r\n        - SetActiveHoursMaxRange: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate)\r\n        - ActiveHoursMaxRange: não existia -> 18   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate)\r\n        - AUPowerManagement: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate)\r\n      [PRONTO]\r\n\r\n123 de 126 - Troca de versão do Windows\r\n      O que faço: O Windows fica na versão atual e não pula para a próxima sozinho.\r\n      Por quê: A troca de versão demora e costuma trazer de volta o que foi removido.\r\n      Atenção: Quando a Microsoft encerrar o suporte desta versão, desfaça este item.\r\n        - TargetReleaseVersion: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate)\r\n        - ProductVersion: não existia -> Windows 11   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate)\r\n        - TargetReleaseVersionInfo: não existia -> 26H2   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate)\r\n      [PRONTO]\r\n\r\n124 de 126 - Atualizações enviadas para outros PCs\r\n      O que faço: O seu PC não usa a sua internet para mandar atualização aos outros.\r\n        - DODownloadMode: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization)\r\n      [PRONTO]\r\n\r\n125 de 126 - Programas instalados por aparelhos e pelo site\r\n      O que faço: Mouse, fone e controle não instalam programa, e ninguém manda instalar pelo site da Loja.\r\n        - PreventDeviceMetadataFromNetwork: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata)\r\n        - DisablePushToInstall: não existia -> 1   (HKLM\\SOFTWARE\\Policies\\Microsoft\\PushToInstall)\r\n      [PRONTO]\r\n\r\n126 de 126 - Jogos e aplicativos parados sendo arquivados\r\n      O que faço: O Windows não apaga os arquivos do que você usa pouco.\r\n      Por quê: Assim um jogo da Loja não precisa baixar tudo de novo.\r\n        - AllowAutomaticAppArchiving: não existia -> 0   (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Appx)\r\n      [PRONTO]\r\n\r\n=== Política de Grupo do Windows ===\r\nO que faço: 1 ajuste só vale se eu mudar também na Política de Grupo, a lista oficial de regras do Windows. Pode levar um minuto.\r\n        - políticas do Windows atualizadas (gpupdate)\r\n[PRONTO]\r\n\r\n=== Conferência ===\r\nO que faço: leio de novo cada item direto do Windows e tento outra vez o que não ficou.\r\n[PRONTO] Tudo o que eu mudei continua no lugar.\r\n\r\n=== Segurança do Windows agora ===\r\nO que faço: só confiro. Este programa não desliga nenhuma proteção.\r\nAntivírus: ligado, vacina de 29/12/2026\r\nFirewall: ligado\r\nPergunta de administrador (UAC): ligada\r\nSmartScreen: ligado\r\n\r\n=== Resumo ===\r\nMudei agora: 113\r\nJá estava assim: 9\r\nNão existe neste Windows: 4\r\nRelatório: C:\\backup-jogos\\relatorio-aplicar-20261229-182401.txt\r\n",
+     "Pane",
+     414,
+     163,
+     802,
+     508,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     62,
+     679,
+     1156,
+     44,
+     false
+    ],
+    [
+     "Reiniciar agora",
+     "Pane",
+     65,
+     682,
+     170,
+     36,
+     false
+    ],
+    [
+     "Fechar",
+     "Pane",
+     243,
+     682,
+     110,
+     36,
+     false
+    ],
+    [
+     "Reinicie para tudo valer. Para desfazer qualquer passo, abra o 2-desfazer.bat.",
+     "Pane",
+     366,
+     691,
+     446,
+     22,
+     false
+    ]
+   ],
+   "janela_desfazer": [
+    [
+     "2 - Desfazer",
+     "Window",
+     32,
+     10,
+     1216,
+     731,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     40,
+     41,
+     1200,
+     692,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     52,
+     49,
+     1176,
+     62,
+     false
+    ],
+    [
+     "Desfazer ou escolher",
+     "Pane",
+     52,
+     49,
+     207,
+     33,
+     false
+    ],
+    [
+     "Windows 11 (build 26300). Cada aba é um passo do 1-aplicar.bat, com o mesmo número.",
+     "Pane",
+     54,
+     83,
+     518,
+     22,
+     false
+    ],
+    [
+     "DESFAZER TUDO",
+     "Pane",
+     1034,
+     55,
+     190,
+     38,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     52,
+     111,
+     1176,
+     44,
+     false
+    ],
+    [
+     "Windows Update: TRAVADO. Nada baixa nem reinicia sozinho. Última atualização: hoje.",
+     "Pane",
+     62,
+     121,
+     544,
+     22,
+     false
+    ],
+    [
+     "LIGAR ATUALIZAÇÕES",
+     "Pane",
+     1032,
+     116,
+     190,
+     32,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     52,
+     161,
+     1176,
+     74,
+     false
+    ],
+    [
+     "1. Desempenho",
+     "Pane",
+     54,
+     163,
+     115,
+     32,
+     false
+    ],
+    [
+     "2. Segundo plano",
+     "Pane",
+     174,
+     163,
+     126,
+     32,
+     false
+    ],
+    [
+     "3. Abre com o Windows",
+     "Pane",
+     305,
+     163,
+     162,
+     32,
+     false
+    ],
+    [
+     "4. Propaganda",
+     "Pane",
+     472,
+     163,
+     108,
+     32,
+     false
+    ],
+    [
+     "5. Avisos e janelas",
+     "Pane",
+     585,
+     163,
+     128,
+     32,
+     false
+    ],
+    [
+     "6. Telemetria",
+     "Pane",
+     718,
+     163,
+     99,
+     32,
+     false
+    ],
+    [
+     "7. Permissões",
+     "Pane",
+     822,
+     163,
+     102,
+     32,
+     false
+    ],
+    [
+     "8. Serviços",
+     "Pane",
+     929,
+     163,
+     85,
+     32,
+     false
+    ],
+    [
+     "9. Aplicativos",
+     "Pane",
+     1019,
+     163,
+     100,
+     32,
+     false
+    ],
+    [
+     "10. Edge",
+     "Pane",
+     1124,
+     163,
+     75,
+     32,
+     false
+    ],
+    [
+     "11. Conta e nuvem",
+     "Pane",
+     54,
+     200,
+     132,
+     32,
+     false
+    ],
+    [
+     "12. Barra e menus",
+     "Pane",
+     191,
+     200,
+     127,
+     32,
+     false
+    ],
+    [
+     "13. Sistema",
+     "Pane",
+     323,
+     200,
+     90,
+     32,
+     false
+    ],
+    [
+     "14. Atualizações e segurança",
+     "Pane",
+     418,
+     200,
+     190,
+     32,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     52,
+     235,
+     1176,
+     198,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     52,
+     235,
+     1176,
+     198,
+     false
+    ],
+    [
+     "Passo 1 do 1-aplicar.bat. O que ajuda o jogo de verdade. Cada item diz se o ganho foi medido no meu teste, publicado por outra pessoa ou se é só conforto.\r\nMarque o que quer de volta e clique em DESFAZER MARCADOS. Clique em uma linha para ver o que ela faz.",
+     "Pane",
+     52,
+     437,
+     1176,
+     82,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     52,
+     521,
+     1176,
+     46,
+     false
+    ],
+    [
+     "DESFAZER MARCADOS (0)",
+     "Pane",
+     55,
+     524,
+     210,
+     36,
+     false
+    ],
+    [
+     "DESFAZER A ABA 1 TODA",
+     "Pane",
+     273,
+     524,
+     210,
+     36,
+     false
+    ],
+    [
+     "APLICAR MARCADOS (0)",
+     "Pane",
+     491,
+     524,
+     200,
+     36,
+     false
+    ],
+    [
+     "Limpar",
+     "Pane",
+     699,
+     524,
+     74,
+     36,
+     false
+    ],
+    [
+     "Atualizar",
+     "Pane",
+     781,
+     524,
+     84,
+     36,
+     false
+    ],
+    [
+     "Nesta aba: 15 feitas, 4 normais",
+     "Pane",
+     878,
+     533,
+     180,
+     22,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     52,
+     567,
+     1176,
+     156,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     52,
+     567,
+     1176,
+     30,
+     false
+    ],
+    [
+     "Marque o que você quer de volta e clique em DESFAZER MARCADOS.",
+     "Pane",
+     54,
+     571,
+     475,
+     24,
+     false
+    ],
+    [
+     "",
+     "Pane",
+     54,
+     599,
+     1172,
+     122,
+     false
+    ]
+   ],
+   "aplicar_s": 653,
+   "mudou": 58,
+   "desligar_s": 5.10923433303833,
    "ok": true
   }
  },
@@ -58,5 +900,5 @@
  "saude": {},
  "erros": [],
  "manutencao_terminou": "False",
- "fim": "2026-12-29T17:33:07Z"
+ "fim": "2026-12-29T18:36:51Z"
 }
