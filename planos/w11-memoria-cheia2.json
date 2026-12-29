@@ -1,0 +1,45 @@
+{
+ "nome": "w11-memoria-cheia2",
+ "win": "11",
+ "ferramentas": [
+  "winhance",
+  "optimizer"
+ ],
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "winhance-limpo",
+   "passos": [
+    {
+     "script": "winhance.ps1",
+     "limite": 3600,
+     "args": "-Config sem-programas"
+    }
+   ]
+  },
+  {
+   "nome": "optimizer",
+   "passos": [
+    {
+     "script": "optimizer.ps1",
+     "limite": 2400
+    }
+   ]
+  }
+ ],
+ "rodadas": 5,
+ "espera_s": 180,
+ "janela_s": 30,
+ "carga": "",
+ "pesado": false,
+ "saude": false,
+ "pressao": [
+  4608,
+  2040,
+  45
+ ],
+ "assentar_s": 120,
+ "ocioso_s": 900
+}
