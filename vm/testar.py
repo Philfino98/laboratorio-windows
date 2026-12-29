@@ -189,6 +189,32 @@ def estado(vm, br, nome):
         erro('estado ' + br.n, e)
 
 
+def atualizar(vm, br, d):
+    reg = d.setdefault('atualizacao', [])
+    vazio = 0
+    for i in range(5):
+        vm.gravar('C:\\lab\\atualizar.ps1', open(AQUI + '/../testes/atualizar.ps1', encoding='utf-8').read())
+        c, o, e = vm.rodar('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'C:\\lab\\atualizar.ps1', 'instalar'], 5400)
+        for l in (o + e).replace('\r', '').split('\n'):
+            if l.strip():
+                reg.append([i + 1, l.strip()[:300]])
+                diz('  ' + l.strip()[:200])
+        vazio = vazio + 1 if 'NADA' in o else 0
+        if vazio >= 2:
+            break
+        t, f = vm.desligar(3600)
+        ini = time.time()
+        vm = br.vm('on')
+        vm.ligar()
+        vm.agente(2700)
+        reg.append([i + 1, 'REINICIOU | desligar %.0f s, ligar %.0f s' % (t, time.time() - ini)])
+        diz('  ' + reg[-1][1])
+        explorer(vm, 600)
+        time.sleep(90)
+        salvar()
+    return vm
+
+
 def aplicar(br):
     vm = br.vm('on')
     vm.ligar()
@@ -206,6 +232,10 @@ def aplicar(br):
                 vm.agente(900)
                 explorer(vm, 600)
                 time.sleep(p.get('depois', 60))
+                continue
+            if p.get('acao') == 'atualizar':
+                estado(vm, br, 'antes_da_atualizacao')
+                vm = atualizar(vm, br, d)
                 continue
             if p.get('acao') == 'esperar':
                 time.sleep(p['s'])

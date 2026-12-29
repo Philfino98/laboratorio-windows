@@ -1,0 +1,50 @@
+{
+ "nome": "w11-atualizacao-b",
+ "win": "11",
+ "ferramentas": [
+  "winhance"
+ ],
+ "rodadas": 0,
+ "bracos": [
+  {
+   "nome": "controle",
+   "passos": [
+    {
+     "acao": "atualizar"
+    }
+   ]
+  },
+  {
+   "nome": "winhance",
+   "passos": [
+    {
+     "script": "winhance.ps1",
+     "limite": 3600
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "acao": "atualizar"
+    }
+   ]
+  },
+  {
+   "nome": "extremo",
+   "passos": [
+    {
+     "script": "perfil.ps1",
+     "args": "-Perfil X",
+     "limite": 2400
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "acao": "atualizar"
+    }
+   ]
+  }
+ ],
+ "ocioso_s": 600
+}

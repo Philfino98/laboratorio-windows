@@ -1,0 +1,50 @@
+{
+ "nome": "w11-atualizacao-a",
+ "win": "11",
+ "ferramentas": [
+  "win11debloat",
+  "winutil"
+ ],
+ "rodadas": 0,
+ "bracos": [
+  {
+   "nome": "controle",
+   "passos": [
+    {
+     "acao": "atualizar"
+    }
+   ]
+  },
+  {
+   "nome": "winutil",
+   "passos": [
+    {
+     "script": "winutil.ps1",
+     "limite": 5400
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "acao": "atualizar"
+    }
+   ]
+  },
+  {
+   "nome": "win11debloat",
+   "passos": [
+    {
+     "script": "win11debloat.ps1",
+     "limite": 2400
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "acao": "atualizar"
+    }
+   ]
+  }
+ ],
+ "ocioso_s": 600
+}
