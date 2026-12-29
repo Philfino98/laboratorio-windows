@@ -1,0 +1,61 @@
+{
+ "nome": "w11-dois-volta",
+ "win": "11",
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "dois",
+   "passos": [
+    {
+     "script": "dois.ps1",
+     "args": "-Acao aplicar",
+     "limite": 3600
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "script": "dois.ps1",
+     "args": "-Acao situacao",
+     "limite": 3600
+    },
+    {
+     "script": "dois.ps1",
+     "args": "-Acao ler",
+     "limite": 3600
+    },
+    {
+     "script": "dois.ps1",
+     "args": "-Acao aplicar",
+     "limite": 3600
+    },
+    {
+     "script": "dois.ps1",
+     "args": "-Acao desfazer-tudo",
+     "limite": 7200
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "script": "dois.ps1",
+     "args": "-Acao situacao",
+     "limite": 3600
+    },
+    {
+     "script": "dois.ps1",
+     "args": "-Acao ler",
+     "limite": 3600
+    }
+   ]
+  }
+ ],
+ "rodadas": 0,
+ "saude": [
+  "saude",
+  "jogos"
+ ],
+ "ocioso_s": 600
+}

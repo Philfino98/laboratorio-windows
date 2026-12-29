@@ -1,0 +1,61 @@
+{
+ "nome": "w10-dois-atualizacao",
+ "win": "10",
+ "bracos": [
+  {
+   "nome": "dois",
+   "passos": [
+    {
+     "script": "dois.ps1",
+     "args": "-Acao aplicar",
+     "limite": 3600
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "script": "dois.ps1",
+     "args": "-Acao situacao",
+     "limite": 3600
+    },
+    {
+     "script": "dois.ps1",
+     "args": "-Acao ligar-atualizacoes",
+     "limite": 3600
+    },
+    {
+     "acao": "atualizar"
+    },
+    {
+     "script": "dois.ps1",
+     "args": "-Acao situacao",
+     "limite": 3600
+    },
+    {
+     "script": "dois.ps1",
+     "args": "-Acao travar-atualizacoes",
+     "limite": 3600
+    },
+    {
+     "script": "dois.ps1",
+     "args": "-Acao aplicar",
+     "limite": 3600
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "script": "dois.ps1",
+     "args": "-Acao situacao",
+     "limite": 3600
+    }
+   ]
+  }
+ ],
+ "rodadas": 0,
+ "saude": [
+  "saude",
+  "jogos"
+ ],
+ "ocioso_s": 600
+}
