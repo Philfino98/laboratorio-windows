@@ -1,0 +1,743 @@
+{
+ "plano": {
+  "nome": "w10-atualizacao-a",
+  "win": "10",
+  "ferramentas": [
+   "win11debloat"
+  ],
+  "rodadas": 0,
+  "bracos": [
+   {
+    "nome": "controle",
+    "passos": [
+     {
+      "acao": "atualizar"
+     }
+    ]
+   },
+   {
+    "nome": "win11debloat",
+    "passos": [
+     {
+      "script": "win11debloat.ps1",
+      "limite": 2400
+     },
+     {
+      "acao": "reiniciar"
+     },
+     {
+      "acao": "atualizar"
+     }
+    ]
+   },
+   {
+    "nome": "desempenho",
+    "passos": [
+     {
+      "script": "perfil.ps1",
+      "args": "-Perfil D",
+      "limite": 2400
+     },
+     {
+      "acao": "reiniciar"
+     },
+     {
+      "acao": "atualizar"
+     }
+    ]
+   }
+  ],
+  "ocioso_s": 600
+ },
+ "inicio": "2026-12-29T12:43:28Z",
+ "host": {
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "nucleos": "4",
+  "kernel": "7.0.0-1024-azure",
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)"
+ },
+ "bracos": {
+  "controle": {
+   "atualizacao": [
+    [
+     1,
+     "ACHOU | Microsoft .NET Framework 4.8.1 for Windows 10 Version 22H2 for x64 (KB5011048) | 68 MB"
+    ],
+    [
+     1,
+     "ACHOU | 2025-10 Cumulative Update for .NET Framework 3.5, 4.8 and 4.8.1 for Windows 10 Version 22H2 for x64 (KB5066747) | 76 MB"
+    ],
+    [
+     1,
+     "ACHOU | Windows Malicious Software Removal Tool x64 - v5.148 (KB890830) | 86 MB"
+    ],
+    [
+     1,
+     "ACHOU | 2023-10 Update for Windows 10 Version 22H2 for x64-based Systems (KB4023057) | 3 MB"
+    ],
+    [
+     1,
+     "ACHOU | 2025-10 Cumulative Update for Windows 10 Version 22H2 for x64-based Systems (KB5066791) | 106798 MB"
+    ],
+    [
+     1,
+     "BAIXOU | 2"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | Microsoft .NET Framework 4.8.1 for Windows 10 Version 22H2 for x64 (KB5011048)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | 2025-10 Cumulative Update for .NET Framework 3.5, 4.8 and 4.8.1 for Windows 10 Version 22H2 for x64 (KB5066747)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | Windows Malicious Software Removal Tool x64 - v5.148 (KB890830)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | 2023-10 Update for Windows 10 Version 22H2 for x64-based Systems (KB4023057)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | 2025-10 Cumulative Update for Windows 10 Version 22H2 for x64-based Systems (KB5066791)"
+    ],
+    [
+     1,
+     "REINICIAR | True"
+    ],
+    [
+     1,
+     "VERSAO | 22H2 19045.2006"
+    ],
+    [
+     1,
+     "REINICIOU | desligar 68 s, ligar 95 s"
+    ],
+    [
+     2,
+     "ACHOU | 2025-10 Cumulative Update for .NET Framework 3.5, 4.8 and 4.8.1 for Windows 10 Version 22H2 for x64 (KB5066747) | 76 MB"
+    ],
+    [
+     2,
+     "ACHOU | 2026-09 Extended Security Updates (ESU) Licensing Preparation Package for Windows 10 Version 22H2 for x64-based Systems (KB5126256) | 1 MB"
+    ],
+    [
+     2,
+     "BAIXOU | 2"
+    ],
+    [
+     2,
+     "INSTALOU | 2 | 0x00000000 | 2025-10 Cumulative Update for .NET Framework 3.5, 4.8 and 4.8.1 for Windows 10 Version 22H2 for x64 (KB5066747)"
+    ],
+    [
+     2,
+     "INSTALOU | 2 | 0x00000000 | 2026-09 Extended Security Updates (ESU) Licensing Preparation Package for Windows 10 Version 22H2 for x64-based Systems (KB5126256)"
+    ],
+    [
+     2,
+     "REINICIAR | True"
+    ],
+    [
+     2,
+     "VERSAO | 22H2 19045.6456"
+    ],
+    [
+     2,
+     "REINICIOU | desligar 8 s, ligar 7 s"
+    ],
+    [
+     3,
+     "NADA"
+    ],
+    [
+     3,
+     "REINICIOU | desligar 3 s, ligar 7 s"
+    ],
+    [
+     4,
+     "NADA"
+    ]
+   ],
+   "disco_da_vm_gb": 11.2,
+   "aplicar_s": 1915,
+   "mudou": 96,
+   "desligar_s": 8.210584163665771,
+   "ok": true
+  },
+  "win11debloat": {
+   "passo1_terminou": true,
+   "atualizacao": [
+    [
+     1,
+     "ACHOU | Microsoft .NET Framework 4.8.1 for Windows 10 Version 22H2 for x64 (KB5011048) | 68 MB"
+    ],
+    [
+     1,
+     "ACHOU | 2025-10 Cumulative Update for .NET Framework 3.5, 4.8 and 4.8.1 for Windows 10 Version 22H2 for x64 (KB5066747) | 76 MB"
+    ],
+    [
+     1,
+     "ACHOU | Windows Malicious Software Removal Tool x64 - v5.148 (KB890830) | 86 MB"
+    ],
+    [
+     1,
+     "ACHOU | 2023-10 Update for Windows 10 Version 22H2 for x64-based Systems (KB4023057) | 3 MB"
+    ],
+    [
+     1,
+     "ACHOU | 2025-10 Cumulative Update for Windows 10 Version 22H2 for x64-based Systems (KB5066791) | 106798 MB"
+    ],
+    [
+     1,
+     "BAIXOU | 2"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | Microsoft .NET Framework 4.8.1 for Windows 10 Version 22H2 for x64 (KB5011048)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | 2025-10 Cumulative Update for .NET Framework 3.5, 4.8 and 4.8.1 for Windows 10 Version 22H2 for x64 (KB5066747)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | Windows Malicious Software Removal Tool x64 - v5.148 (KB890830)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | 2023-10 Update for Windows 10 Version 22H2 for x64-based Systems (KB4023057)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | 2025-10 Cumulative Update for Windows 10 Version 22H2 for x64-based Systems (KB5066791)"
+    ],
+    [
+     1,
+     "REINICIAR | True"
+    ],
+    [
+     1,
+     "VERSAO | 22H2 19045.2006"
+    ],
+    [
+     1,
+     "REINICIOU | desligar 54 s, ligar 93 s"
+    ],
+    [
+     2,
+     "ACHOU | 2025-10 Cumulative Update for .NET Framework 3.5, 4.8 and 4.8.1 for Windows 10 Version 22H2 for x64 (KB5066747) | 76 MB"
+    ],
+    [
+     2,
+     "ACHOU | 2026-09 Extended Security Updates (ESU) Licensing Preparation Package for Windows 10 Version 22H2 for x64-based Systems (KB5126256) | 1 MB"
+    ],
+    [
+     2,
+     "BAIXOU | 2"
+    ],
+    [
+     2,
+     "INSTALOU | 2 | 0x00000000 | 2025-10 Cumulative Update for .NET Framework 3.5, 4.8 and 4.8.1 for Windows 10 Version 22H2 for x64 (KB5066747)"
+    ],
+    [
+     2,
+     "INSTALOU | 2 | 0x00000000 | 2026-09 Extended Security Updates (ESU) Licensing Preparation Package for Windows 10 Version 22H2 for x64-based Systems (KB5126256)"
+    ],
+    [
+     2,
+     "REINICIAR | True"
+    ],
+    [
+     2,
+     "VERSAO | 22H2 19045.6456"
+    ],
+    [
+     2,
+     "REINICIOU | desligar 7 s, ligar 7 s"
+    ],
+    [
+     3,
+     "NADA"
+    ],
+    [
+     3,
+     "REINICIOU | desligar 3 s, ligar 7 s"
+    ],
+    [
+     4,
+     "NADA"
+    ]
+   ],
+   "disco_da_vm_gb": 11.8,
+   "aplicar_s": 1926,
+   "mudou": 106,
+   "desligar_s": 8.521526575088501,
+   "ok": true
+  },
+  "desempenho": {
+   "passo1_terminou": true,
+   "atualizacao": [
+    [
+     1,
+     "ACHOU | Microsoft .NET Framework 4.8.1 for Windows 10 Version 22H2 for x64 (KB5011048) | 68 MB"
+    ],
+    [
+     1,
+     "ACHOU | 2025-10 Cumulative Update for .NET Framework 3.5, 4.8 and 4.8.1 for Windows 10 Version 22H2 for x64 (KB5066747) | 76 MB"
+    ],
+    [
+     1,
+     "ACHOU | Windows Malicious Software Removal Tool x64 - v5.148 (KB890830) | 86 MB"
+    ],
+    [
+     1,
+     "ACHOU | 2023-10 Update for Windows 10 Version 22H2 for x64-based Systems (KB4023057) | 3 MB"
+    ],
+    [
+     1,
+     "ACHOU | 2025-10 Cumulative Update for Windows 10 Version 22H2 for x64-based Systems (KB5066791) | 106798 MB"
+    ],
+    [
+     1,
+     "BAIXOU | 2"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | Microsoft .NET Framework 4.8.1 for Windows 10 Version 22H2 for x64 (KB5011048)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | 2025-10 Cumulative Update for .NET Framework 3.5, 4.8 and 4.8.1 for Windows 10 Version 22H2 for x64 (KB5066747)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | Windows Malicious Software Removal Tool x64 - v5.148 (KB890830)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | 2023-10 Update for Windows 10 Version 22H2 for x64-based Systems (KB4023057)"
+    ],
+    [
+     1,
+     "INSTALOU | 2 | 0x00000000 | 2025-10 Cumulative Update for Windows 10 Version 22H2 for x64-based Systems (KB5066791)"
+    ],
+    [
+     1,
+     "REINICIAR | True"
+    ],
+    [
+     1,
+     "VERSAO | 22H2 19045.2006"
+    ],
+    [
+     1,
+     "REINICIOU | desligar 50 s, ligar 94 s"
+    ],
+    [
+     2,
+     "ACHOU | 2025-10 Cumulative Update for .NET Framework 3.5, 4.8 and 4.8.1 for Windows 10 Version 22H2 for x64 (KB5066747) | 76 MB"
+    ],
+    [
+     2,
+     "ACHOU | 2026-09 Extended Security Updates (ESU) Licensing Preparation Package for Windows 10 Version 22H2 for x64-based Systems (KB5126256) | 1 MB"
+    ],
+    [
+     2,
+     "BAIXOU | 2"
+    ],
+    [
+     2,
+     "INSTALOU | 2 | 0x00000000 | 2025-10 Cumulative Update for .NET Framework 3.5, 4.8 and 4.8.1 for Windows 10 Version 22H2 for x64 (KB5066747)"
+    ],
+    [
+     2,
+     "INSTALOU | 2 | 0x00000000 | 2026-09 Extended Security Updates (ESU) Licensing Preparation Package for Windows 10 Version 22H2 for x64-based Systems (KB5126256)"
+    ],
+    [
+     2,
+     "REINICIAR | True"
+    ],
+    [
+     2,
+     "VERSAO | 22H2 19045.6456"
+    ],
+    [
+     2,
+     "REINICIOU | desligar 6 s, ligar 7 s"
+    ],
+    [
+     3,
+     "NADA"
+    ],
+    [
+     3,
+     "REINICIOU | desligar 2 s, ligar 6 s"
+    ],
+    [
+     4,
+     "NADA"
+    ]
+   ],
+   "disco_da_vm_gb": 11.1,
+   "aplicar_s": 1694,
+   "mudou": 89,
+   "desligar_s": 3.006025791168213,
+   "ok": true
+  }
+ },
+ "medidas": [],
+ "saude": {
+  "controle": {
+   "internet": "Microsoft Connect Test | https 200",
+   "internet_s": 0.5,
+   "dns": 1,
+   "dns_s": 1.1,
+   "servicos_chave": {
+    "WinDefend": "Automatic/Running",
+    "MDCoreSvc": "Automatic/Running",
+    "WdNisSvc": "Manual/Running",
+    "mpssvc": "Automatic/Running",
+    "BFE": "Automatic/Running",
+    "wscsvc": "Automatic/Stopped",
+    "SecurityHealthService": "Manual/Running",
+    "wuauserv": "Manual/Stopped",
+    "UsoSvc": "Automatic/Stopped",
+    "WaaSMedicSvc": "Manual/Stopped",
+    "BITS": "Manual/Stopped",
+    "DoSvc": "Automatic/Stopped",
+    "CryptSvc": "Automatic/Running",
+    "TrustedInstaller": "Manual/Stopped",
+    "AppXSvc": "Manual/Running",
+    "ClipSVC": "Manual/Running",
+    "InstallService": "Manual/Stopped",
+    "LicenseManager": "Manual/Stopped",
+    "Audiosrv": "Automatic/Running",
+    "AudioEndpointBuilder": "Automatic/Running",
+    "Dhcp": "Automatic/Running",
+    "Dnscache": "Automatic/Running",
+    "NlaSvc": "Automatic/Running",
+    "netprofm": "Manual/Running",
+    "WlanSvc": "Manual/Stopped",
+    "bthserv": "Manual/Stopped",
+    "Spooler": "Automatic/Running",
+    "EventLog": "Automatic/Running",
+    "Schedule": "Automatic/Running",
+    "Themes": "Automatic/Running",
+    "WSearch": "Automatic/Running",
+    "SysMain": "Automatic/Running",
+    "DiagTrack": "Automatic/Running",
+    "DPS": "Automatic/Running",
+    "WdiServiceHost": "Manual/Running",
+    "TokenBroker": "Manual/Running",
+    "wlidsvc": "Manual/Running",
+    "XblAuthManager": "Manual/Stopped",
+    "GamingServices": "ausente",
+    "SharedAccess": "Manual/Stopped",
+    "LanmanWorkstation": "Automatic/Running",
+    "VSS": "Manual/Stopped",
+    "W32Time": "Manual/Stopped"
+   },
+   "servicos_chave_s": 0.5,
+   "automaticos_parados": [
+    "DoSvc (1077)",
+    "edgeupdate (1077)",
+    "MapsBroker (1077)",
+    "sppsvc (0)",
+    "uhssvc (1077)",
+    "UsoSvc (1077)",
+    "wscsvc (1077)",
+    "OneSyncSvc_2af3a (1077)"
+   ],
+   "automaticos_parados_s": 0.5,
+   "defender": {
+    "servico": true,
+    "tempo_real": true,
+    "tamper": true,
+    "assinatura": "1.469.20.0",
+    "comportamento": true,
+    "rede": true
+   },
+   "defender_s": 0.6,
+   "defender_atualiza": "codigo 0",
+   "defender_atualiza_s": 1.7,
+   "defender_bloqueia_teste": "bloqueou",
+   "defender_bloqueia_teste_s": 12.1,
+   "firewall": "Domain=True Private=True Public=True",
+   "firewall_s": 2.2,
+   "windows_update": "resultado 2, 0 disponiveis: ",
+   "windows_update_s": 16.7,
+   "windows_update_politicas": "",
+   "windows_update_politicas_s": 0,
+   "loja": "presente 22611.1401.10.0",
+   "loja_s": 0.3,
+   "winget": "ausente",
+   "winget_s": 0,
+   "instalar_msi": "instalar 0, arquivo True, remover 0",
+   "instalar_msi_s": 2.1,
+   "audio": "Running | Line In (High Definition Audio Device)=OK ; Speakers (High Definition Audio Device)=OK",
+   "audio_s": 0.3,
+   "dispositivos_com_erro": ":  (Error)",
+   "dispositivos_com_erro_s": 0,
+   "ponto_restauracao": 0,
+   "ponto_restauracao_s": 0.3,
+   "eventos": {},
+   "eventos_s": 0.2,
+   "eventos_total": 0,
+   "eventos_total_s": 0,
+   "dism": "No component store corruption detected. The operation completed successfully.",
+   "dism_s": 137.2,
+   "sfc": "Windows Resource Protection found integrity violations.",
+   "sfc_s": 107.1,
+   "programas": {
+    "bloco_de_notas": 396,
+    "paint": 730,
+    "gerenciador_tarefas": 623,
+    "mapa_de_caracteres": 489,
+    "prompt": "sem janela em 40 s",
+    "edge": 6194,
+    "configuracoes": 930,
+    "loja": 1458,
+    "seguranca": "sem janela em 40 s",
+    "calculadora": 838,
+    "pesquisa": "SearchApp SearchApp",
+    "menu_iniciar": "StartMenuExperienceHost"
+   }
+  },
+  "win11debloat": {
+   "internet": "Microsoft Connect Test | https 200",
+   "internet_s": 0.7,
+   "dns": 1,
+   "dns_s": 1.2,
+   "servicos_chave": {
+    "WinDefend": "Automatic/Running",
+    "MDCoreSvc": "Automatic/Running",
+    "WdNisSvc": "Manual/Running",
+    "mpssvc": "Automatic/Running",
+    "BFE": "Automatic/Running",
+    "wscsvc": "Automatic/Stopped",
+    "SecurityHealthService": "Manual/Running",
+    "wuauserv": "Manual/Stopped",
+    "UsoSvc": "Automatic/Stopped",
+    "WaaSMedicSvc": "Manual/Stopped",
+    "BITS": "Manual/Stopped",
+    "DoSvc": "Automatic/Stopped",
+    "CryptSvc": "Automatic/Running",
+    "TrustedInstaller": "Manual/Stopped",
+    "AppXSvc": "Manual/Running",
+    "ClipSVC": "Manual/Running",
+    "InstallService": "Manual/Stopped",
+    "LicenseManager": "Manual/Stopped",
+    "Audiosrv": "Automatic/Running",
+    "AudioEndpointBuilder": "Automatic/Running",
+    "Dhcp": "Automatic/Running",
+    "Dnscache": "Automatic/Running",
+    "NlaSvc": "Automatic/Running",
+    "netprofm": "Manual/Running",
+    "WlanSvc": "Manual/Stopped",
+    "bthserv": "Manual/Stopped",
+    "Spooler": "Automatic/Running",
+    "EventLog": "Automatic/Running",
+    "Schedule": "Automatic/Running",
+    "Themes": "Automatic/Running",
+    "WSearch": "Automatic/Running",
+    "SysMain": "Automatic/Running",
+    "DiagTrack": "Disabled/Stopped",
+    "DPS": "Automatic/Running",
+    "WdiServiceHost": "Manual/Running",
+    "TokenBroker": "Manual/Running",
+    "wlidsvc": "Manual/Running",
+    "XblAuthManager": "Manual/Stopped",
+    "GamingServices": "ausente",
+    "SharedAccess": "Manual/Stopped",
+    "LanmanWorkstation": "Automatic/Running",
+    "VSS": "Manual/Stopped",
+    "W32Time": "Manual/Stopped"
+   },
+   "servicos_chave_s": 0.7,
+   "automaticos_parados": [
+    "DoSvc (1077)",
+    "edgeupdate (1077)",
+    "MapsBroker (1077)",
+    "sppsvc (0)",
+    "uhssvc (1077)",
+    "UsoSvc (1077)",
+    "wscsvc (1077)",
+    "OneSyncSvc_28d2d (1077)"
+   ],
+   "automaticos_parados_s": 0.6,
+   "defender": {
+    "servico": true,
+    "tempo_real": true,
+    "tamper": true,
+    "assinatura": "1.469.20.0",
+    "comportamento": true,
+    "rede": true
+   },
+   "defender_s": 0.9,
+   "defender_atualiza": "codigo 0",
+   "defender_atualiza_s": 2.4,
+   "defender_bloqueia_teste": "bloqueou",
+   "defender_bloqueia_teste_s": 12.1,
+   "firewall": "Domain=True Private=True Public=True",
+   "firewall_s": 1.8,
+   "windows_update": "resultado 2, 0 disponiveis: ",
+   "windows_update_s": 2.9,
+   "windows_update_politicas": "",
+   "windows_update_politicas_s": 0,
+   "loja": "presente 22611.1401.10.0",
+   "loja_s": 0.3,
+   "winget": "ausente",
+   "winget_s": 0.1,
+   "instalar_msi": "instalar 0, arquivo True, remover 0",
+   "instalar_msi_s": 2.1,
+   "audio": "Running | Line In (High Definition Audio Device)=OK ; Speakers (High Definition Audio Device)=OK",
+   "audio_s": 0.7,
+   "dispositivos_com_erro": ":  (Error)",
+   "dispositivos_com_erro_s": 0,
+   "ponto_restauracao": 1,
+   "ponto_restauracao_s": 0.3,
+   "eventos": {},
+   "eventos_s": 0.2,
+   "eventos_total": 0,
+   "eventos_total_s": 0,
+   "dism": "No component store corruption detected. The operation completed successfully.",
+   "dism_s": 137.4,
+   "sfc": "Windows Resource Protection found integrity violations.",
+   "sfc_s": 76.6,
+   "programas": {
+    "bloco_de_notas": 455,
+    "paint": 714,
+    "gerenciador_tarefas": 614,
+    "mapa_de_caracteres": 865,
+    "prompt": "sem janela em 40 s",
+    "edge": 4043,
+    "configuracoes": 879,
+    "loja": 2086,
+    "seguranca": "sem janela em 40 s",
+    "calculadora": 897,
+    "pesquisa": "SearchApp SearchApp",
+    "menu_iniciar": "StartMenuExperienceHost"
+   }
+  },
+  "desempenho": {
+   "internet": "Microsoft Connect Test | https 200",
+   "internet_s": 0.5,
+   "dns": 1,
+   "dns_s": 0.8,
+   "servicos_chave": {
+    "WinDefend": "Automatic/Running",
+    "MDCoreSvc": "Automatic/Running",
+    "WdNisSvc": "Manual/Running",
+    "mpssvc": "Automatic/Running",
+    "BFE": "Automatic/Running",
+    "wscsvc": "Automatic/Stopped",
+    "SecurityHealthService": "Manual/Running",
+    "wuauserv": "Manual/Stopped",
+    "UsoSvc": "Automatic/Stopped",
+    "WaaSMedicSvc": "Manual/Stopped",
+    "BITS": "Manual/Stopped",
+    "DoSvc": "Automatic/Stopped",
+    "CryptSvc": "Automatic/Running",
+    "TrustedInstaller": "Manual/Stopped",
+    "AppXSvc": "Manual/Running",
+    "ClipSVC": "Manual/Running",
+    "InstallService": "Manual/Stopped",
+    "LicenseManager": "Manual/Stopped",
+    "Audiosrv": "Automatic/Running",
+    "AudioEndpointBuilder": "Automatic/Running",
+    "Dhcp": "Automatic/Running",
+    "Dnscache": "Automatic/Running",
+    "NlaSvc": "Automatic/Running",
+    "netprofm": "Manual/Running",
+    "WlanSvc": "Manual/Stopped",
+    "bthserv": "Manual/Stopped",
+    "Spooler": "Automatic/Running",
+    "EventLog": "Automatic/Running",
+    "Schedule": "Automatic/Running",
+    "Themes": "Automatic/Running",
+    "WSearch": "Automatic/Running",
+    "SysMain": "Automatic/Running",
+    "DiagTrack": "Disabled/Stopped",
+    "DPS": "Automatic/Running",
+    "WdiServiceHost": "Manual/Running",
+    "TokenBroker": "Manual/Running",
+    "wlidsvc": "Manual/Running",
+    "XblAuthManager": "Manual/Stopped",
+    "GamingServices": "ausente",
+    "SharedAccess": "Manual/Stopped",
+    "LanmanWorkstation": "Automatic/Running",
+    "VSS": "Manual/Stopped",
+    "W32Time": "Manual/Stopped"
+   },
+   "servicos_chave_s": 0.4,
+   "automaticos_parados": [
+    "DoSvc (1077)",
+    "edgeupdate (1077)",
+    "sppsvc (0)",
+    "uhssvc (1077)",
+    "UsoSvc (1077)",
+    "wscsvc (1077)",
+    "OneSyncSvc_27d3a (1077)"
+   ],
+   "automaticos_parados_s": 0.5,
+   "defender": {
+    "servico": true,
+    "tempo_real": true,
+    "tamper": true,
+    "assinatura": "1.469.20.0",
+    "comportamento": true,
+    "rede": true
+   },
+   "defender_s": 0.7,
+   "defender_atualiza": "codigo 0",
+   "defender_atualiza_s": 2,
+   "defender_bloqueia_teste": "bloqueou",
+   "defender_bloqueia_teste_s": 12.1,
+   "firewall": "Domain=True Private=True Public=True",
+   "firewall_s": 1.6,
+   "windows_update": "resultado 2, 0 disponiveis: ",
+   "windows_update_s": 2.3,
+   "windows_update_politicas": "",
+   "windows_update_politicas_s": 0,
+   "loja": "presente 22611.1401.10.0",
+   "loja_s": 0.3,
+   "winget": "ausente",
+   "winget_s": 0,
+   "instalar_msi": "instalar 0, arquivo True, remover 0",
+   "instalar_msi_s": 2.1,
+   "audio": "Running | Line In (High Definition Audio Device)=OK ; Speakers (High Definition Audio Device)=OK",
+   "audio_s": 0.2,
+   "dispositivos_com_erro": ":  (Error)",
+   "dispositivos_com_erro_s": 0,
+   "ponto_restauracao": 0,
+   "ponto_restauracao_s": 0.3,
+   "eventos": {},
+   "eventos_s": 0.1,
+   "eventos_total": 0,
+   "eventos_total_s": 0,
+   "dism": "No component store corruption detected. The operation completed successfully.",
+   "dism_s": 139.5,
+   "sfc": "Windows Resource Protection found integrity violations.",
+   "sfc_s": 72.2,
+   "programas": {
+    "bloco_de_notas": 249,
+    "paint": 394,
+    "gerenciador_tarefas": 313,
+    "mapa_de_caracteres": 366,
+    "prompt": "sem janela em 40 s",
+    "edge": 4291,
+    "configuracoes": 682,
+    "loja": 1159,
+    "seguranca": "sem janela em 40 s",
+    "calculadora": 596,
+    "pesquisa": "SearchApp",
+    "menu_iniciar": "StartMenuExperienceHost"
+   }
+  }
+ },
+ "erros": [],
+ "manutencao_terminou": "False",
+ "fim": "2026-12-29T15:12:18Z"
+}
