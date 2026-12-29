@@ -1,0 +1,46 @@
+{
+ "nome": "w11-sojogos-vacina",
+ "win": "11",
+ "bracos": [
+  {
+   "nome": "so-trava",
+   "passos": [
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao travar-atualizacoes",
+     "limite": 3600
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "script": "vacina.ps1",
+     "args": "-Minutos 80",
+     "limite": 7200
+    }
+   ]
+  },
+  {
+   "nome": "sojogos",
+   "passos": [
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao aplicar",
+     "limite": 3600
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "script": "vacina.ps1",
+     "args": "-Minutos 80",
+     "limite": 7200
+    }
+   ]
+  }
+ ],
+ "rodadas": 0,
+ "saude": false,
+ "ocioso_s": 300,
+ "assentar_s": 60
+}

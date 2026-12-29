@@ -1,0 +1,55 @@
+{
+ "nome": "w10-sojogos-volta",
+ "win": "10",
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "volta",
+   "passos": [
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao aplicar",
+     "limite": 3600
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao situacao",
+     "limite": 3600
+    },
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao desfazer-tudo",
+     "limite": 3600
+    }
+   ]
+  },
+  {
+   "nome": "duas",
+   "passos": [
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao aplicar",
+     "limite": 3600
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao aplicar",
+     "limite": 3600
+    }
+   ]
+  }
+ ],
+ "rodadas": 0,
+ "saude": [
+  "saude"
+ ],
+ "ocioso_s": 600
+}

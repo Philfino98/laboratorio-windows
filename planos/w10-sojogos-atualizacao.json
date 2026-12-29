@@ -1,0 +1,56 @@
+{
+ "nome": "w10-sojogos-atualizacao",
+ "win": "10",
+ "bracos": [
+  {
+   "nome": "sojogos",
+   "passos": [
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao aplicar",
+     "limite": 3600
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao situacao",
+     "limite": 3600
+    },
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao ligar-atualizacoes",
+     "limite": 3600
+    },
+    {
+     "acao": "atualizar"
+    },
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao situacao",
+     "limite": 3600
+    },
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao travar-atualizacoes",
+     "limite": 3600
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao situacao",
+     "limite": 3600
+    }
+   ]
+  }
+ ],
+ "rodadas": 0,
+ "saude": [
+  "saude",
+  "jogos"
+ ],
+ "ocioso_s": 600
+}

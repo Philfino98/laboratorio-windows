@@ -96,6 +96,16 @@ class VM:
     def tecla(self, k='ret'):
         self.mon('send-key', keys=[{'type': 'qcode', 'data': k}])
 
+    def tecla_junto(self, ks):
+        self.mon('send-key', keys=[{'type': 'qcode', 'data': k} for k in ks])
+
+    def clicar(self, x, y, larg=1280, alt=800):
+        self.mon('input-send-event', events=[{'type': 'abs', 'data': {'axis': 'x', 'value': int(x * 32767 / larg)}}, {'type': 'abs', 'data': {'axis': 'y', 'value': int(y * 32767 / alt)}}])
+        time.sleep(0.4)
+        for baixo in (True, False):
+            self.mon('input-send-event', events=[{'type': 'btn', 'data': {'button': 'left', 'down': baixo}}])
+            time.sleep(0.15)
+
     def foto(self, nome):
         arq = '%s/%s.png' % (self.pasta, nome)
         self.mon('screendump', filename=arq, format='png')

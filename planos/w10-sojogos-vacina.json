@@ -1,0 +1,28 @@
+{
+ "nome": "w10-sojogos-vacina",
+ "win": "10",
+ "bracos": [
+  {
+   "nome": "sojogos",
+   "passos": [
+    {
+     "script": "sojogos.ps1",
+     "args": "-Acao aplicar",
+     "limite": 3600
+    },
+    {
+     "acao": "reiniciar"
+    },
+    {
+     "script": "vacina.ps1",
+     "args": "-Minutos 80",
+     "limite": 7200
+    }
+   ]
+  }
+ ],
+ "rodadas": 0,
+ "saude": false,
+ "ocioso_s": 300,
+ "assentar_s": 60
+}

@@ -271,6 +271,13 @@ def aplicar(br):
                 estado(vm, br, 'antes_da_atualizacao')
                 vm = atualizar(vm, br, d)
                 continue
+            if p.get('acao') == 'janela':
+                try:
+                    janela(vm, br, d)
+                except Exception as e:
+                    erro('janela ' + br.n, e)
+                    traceback.print_exc()
+                continue
             if p.get('acao') == 'esperar':
                 time.sleep(p['s'])
                 continue
@@ -392,9 +399,125 @@ def pesquisar(vm, br):
         vm.tecla('esc')
 
 
-def saude(br):
-    if plano.get('saude') == 'jogos': return jogos(br)
-    if plano.get('saude') == 'loja': return loja(br)
+def alvos(vm):
+    ok = como_usuario(vm, 'powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\\trat\\bin\\alvos.ps1 C:\\lab\\alvos.json', 'C:\\lab\\alvos.json', 180, True)
+    x = json_do_guest(vm, 'C:\\lab\\alvos.json') if ok else []
+    return x if isinstance(x, list) else ([] if 'erro' in x else [x])
+
+
+def janela(vm, br, d):
+    reg = d.setdefault('janela', [])
+    conta = [0]
+
+    def foto(nome):
+        conta[0] += 1
+        vm.foto('j')
+        shutil.copy(br.pasta + '/j.png', '%s/%s_janela_%02d_%s.png' % (SAIDA, br.n, conta[0], nome))
+
+    def anotar(*t):
+        reg.append(list(t))
+        diz('  janela: %s' % ' | '.join(str(x)[:300] for x in t))
+        salvar()
+
+    def achar(prefixo, tipo=None, l=None):
+        for a in (alvos(vm) if l is None else l):
+            if (a.get('nome') or '').startswith(prefixo) and (not tipo or a['tipo'] == tipo) and a['w'] > 0: return a
+
+    def clicar(prefixo, tipo='Button', espera=2.0):
+        a = achar(prefixo, tipo)
+        anotar('clique', prefixo, a and [a['x'], a['y'], a['w'], a['h'], a['ativo']])
+        if not a: return False
+        vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2)
+        time.sleep(espera)
+        return True
+
+    def aguardar(prefixos, limite):
+        ini = time.time()
+        while time.time() - ini < limite:
+            l = alvos(vm)
+            for p in prefixos:
+                a = achar(p, None, l)
+                if a:
+                    anotar('apareceu', a['nome'], '%.0f s' % (time.time() - ini))
+                    return l
+            time.sleep(5)
+        anotar('NAO APARECEU', prefixos, limite)
+        return None
+
+    def servico(nome):
+        c, o, e = vm.ps("$k='HKLM:\\SYSTEM\\CurrentControlSet\\Services\\%s'; $a=Get-Acl $k; \"Start $((Get-ItemProperty $k).Start) | $((Get-Service %s).Status) | protegida $($a.AreAccessRulesProtected)\"" % (nome, nome), 90)
+        anotar('servico ' + nome, o.strip())
+
+    como_usuario(vm, 'cmd.exe /c C:\\trat\\tratamentos\\3-so-jogos.bat', 'C:\\lab\\nao-existe.txt', 1, True)
+    time.sleep(20)
+    l = aguardar(['Já marquei'], 300)
+    foto('inicio')
+    if not l: return
+    d['janela_alvos'] = [[a['nome'], a['tipo'], a['x'], a['y'], a['w'], a['h']] for a in l if a['tipo'] in ('Button', 'Text')]
+    for nome in ('Segundo plano', 'Abre com', 'Propaganda', 'Avisos', 'Telemetria', 'Serviços', 'Aplicativos', 'Barra', 'Atualizações e', 'Desempenho'):
+        clicar(nome, 'Button', 1.5)
+        foto('aba_' + re.sub(r'\W+', '_', nome.lower()).strip('_'))
+    clicar('APLICAR TUDO')
+    foto('pergunta_aplicar')
+    vm.tecla('ret')
+    time.sleep(75)
+    foto('aplicando')
+    aguardar(['Mudei agora'], 2400)
+    time.sleep(3)
+    foto('aplicou')
+    servico('wuauserv')
+    clicar('LIGAR ATUALIZAÇÕES')
+    foto('pergunta_ligar')
+    vm.tecla('ret')
+    aguardar(['Atualizações ligadas'], 120)
+    time.sleep(8)
+    foto('ligou')
+    servico('wuauserv')
+    vm.ps("Get-Process SystemSettings -ErrorAction SilentlyContinue | Stop-Process -Force", 60)
+    clicar('TRAVAR ATUALIZAÇÕES')
+    foto('pergunta_travar')
+    vm.tecla('ret')
+    aguardar(['Atualizações travadas'], 120)
+    foto('travou')
+    servico('wuauserv')
+    clicar('Avisos')
+    a = achar('Som do jogo')
+    anotar('linha', a and [a['x'], a['y'], a['w'], a['h']])
+    if a:
+        vm.clicar(a['x'] + 9, a['y'] + a['h'] / 2)
+        time.sleep(1)
+        foto('marcou_uma')
+        clicar('Reativar marcados')
+        foto('pergunta_reativar')
+        vm.tecla('ret')
+        aguardar(['Voltei ao normal'], 120)
+        foto('reativou')
+        c, o, e = vm.ps("$s=(Get-CimInstance Win32_UserProfile | Where-Object { $_.LocalPath -like '*\\lab' }).SID; \"som: $((Get-ItemProperty \"Registry::HKEY_USERS\\$s\\Software\\Microsoft\\Multimedia\\Audio\").UserDuckingPreference)\"", 60)
+        anotar('registro', o.strip())
+    clicar('DESFAZER TUDO')
+    foto('pergunta_desfazer')
+    vm.tecla('n')
+    aguardar(['Voltou ao que era'], 1200)
+    time.sleep(3)
+    foto('desfez')
+    servico('wuauserv')
+    vm.tecla_junto(['alt', 'f4'])
+    time.sleep(3)
+    foto('fechar')
+    vm.tecla('n')
+    time.sleep(5)
+    foto('fechou')
+    c, o, e = vm.ps("Get-ChildItem C:\\backup-so-jogos | ForEach-Object { $_.Name }; (Get-ChildItem C:\\backup-so-jogos\\relatorio-*.txt | Sort-Object LastWriteTime | ForEach-Object { \"##### $($_.Name)\"; Get-Content $_.FullName -Encoding UTF8 }) -join \"`n\"", 120)
+    open('%s/%s_janela_relatorios.log' % (SAIDA, br.n), 'w').write(o)
+
+
+def saude(br, quais=None):
+    q = plano.get('saude')
+    if quais is None and isinstance(q, list):
+        for x in q: saude(br, x)
+        return
+    if (quais or q) == 'jogos': return jogos(br)
+    if (quais or q) == 'loja': return loja(br)
     vm = br.vm('on')
     vm.ligar()
     try:
