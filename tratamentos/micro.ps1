@@ -6,7 +6,8 @@ function Gravar($k, $n, $t, $v, [switch]$PodeRecusar) {
         New-ItemProperty "Registry::$k" -Name $n -PropertyType $t -Value $v -Force | Out-Null
     } catch { if ($PodeRecusar) { "recusado: $k : $n : $_"; return }; throw }
     $lido = (Get-ItemProperty "Registry::$k" -Name $n).$n
-    if ((@($lido) -join ',') -ne (@($v) -join ',')) { throw "$k : $n ficou $lido e era para ser $v" }
+    $igual = if ($t -eq 'DWord') { ([int64]$lido -band 4294967295) -eq ([int64]$v -band 4294967295) } else { (@($lido) -join ',') -eq (@($v) -join ',') }
+    if (-not $igual) { throw "$k : $n ficou $lido e era para ser $v" }
     "$k : $n = $lido"
 }
 function Bcd { $r = & bcdedit.exe $args; if ($LASTEXITCODE) { throw "bcdedit $args : $r" }; $r }

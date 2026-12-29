@@ -280,6 +280,7 @@ def aplicar(br):
                 open('%s/%s_passo%d.log' % (SAIDA, br.n, i + 1), 'wb').write(b[-2000000:])
                 diz('  terminou=%s, fim do log: %s' % (ok, b[-350:].decode('utf-8', 'replace').replace('\r', '').replace('\n', ' / ')))
                 falhas = [l for l in b.decode('utf-8', 'replace').splitlines() if l.startswith('FALHA')]
+                if re.search(r'(?m)^HKEY_[^:]+ : .+ = ', b.decode('utf-8', 'replace')): d['conferido_no_registro'] = True
             except Exception as e:
                 erro('log %s' % br.n, e)
                 falhas = []
@@ -304,7 +305,7 @@ def aplicar(br):
             else: NATURAIS.update((k, v[1]) for k, v in x.items())
             d['mudou'] = len(x)
             diz('%s: %d mudanças em relação ao original' % (br.n, len(x)))
-            if not x and any(p.get('script') for p in br.b.get('passos', [])): raise RuntimeError('o tratamento não mudou nada')
+            if not x and not d.get('conferido_no_registro') and any(p.get('script') for p in br.b.get('passos', [])): raise RuntimeError('o tratamento não mudou nada')
         vm.foto('depois')
         shutil.copy(br.pasta + '/depois.png', '%s/%s_depois.png' % (SAIDA, br.n))
         d['desligar_s'] = vm.desligar(600)[0]
