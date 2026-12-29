@@ -6,7 +6,7 @@ Nada nesta pasta foi instalado ou executado no seu PC. Leia a linha da ferrament
 
 | Ferramenta | Finalidade | Requisitos | Permissões | Efeitos colaterais | Avaliação |
 | --- | --- | --- | --- | --- | --- |
-| CapFrameX 1.9.3 | Medir FPS, tempo de quadro e sensores durante o jogo | .NET 11 Desktop Runtime e Visual C++ | Administrador | A versão instalada registra uma camada Vulkan; a portátil pergunta antes. O servidor local fica aberto na porta 1337 | Use a versão portátil |
+| CapFrameX 1.9.3 | Medir FPS, tempo de quadro e sensores durante o jogo | .NET 11 Desktop Runtime e Visual C++ | Administrador | Ao abrir, instala o driver PawnIO, que lê os sensores, mesmo na versão portátil. A versão instalada também registra uma camada Vulkan; a portátil pergunta antes | Use a versão portátil |
 | PresentMon 2.6.1 | Gravar cada quadro em CSV, sem interface | Nenhum: um .exe | Administrador | Nenhum depois de fechar | A mais simples para comparar antes e depois |
 | LibreHardwareMonitor 0.9.6 | Temperatura, energia e frequência | Nenhum: um .zip | Administrador | Usa um driver para ler sensores | Boa companhia para o PresentMon |
 | WPR | Gravar um rastro do sistema para achar engasgos | Já vem no Windows | Administrador | Arquivo grande, de centenas de MB; o jogo fica mais lento enquanto grava | Só para investigar um problema |
@@ -14,8 +14,8 @@ Nada nesta pasta foi instalado ou executado no seu PC. Leia a linha da ferrament
 | Pester 5 | Testar os scripts com operações simuladas | PowerShell 5.1 ou 7 | Usuário comum | Instala um módulo do PowerShell | Obrigatório antes de publicar scripts |
 | Packer | Construir a imagem do Windows sozinho | Hyper-V, Windows ADK (oscdimg) e cerca de 60 GB livres | Administrador | Cria e apaga uma máquina virtual | Funciona; exige Hyper-V |
 | Vagrant | Ligar e descartar cópias da imagem | Hyper-V e a imagem do Packer | Administrador | Ocupa disco com cada cópia | Útil depois do Packer |
-| AutomatedLab | Fazer o mesmo só com PowerShell | Hyper-V e a ISO | Administrador | Cria um comutador de rede virtual | Alternativa ao par Packer e Vagrant |
-| Phoronix Test Suite | Repetir baterias de benchmark | PHP e Cygwin no Windows | Administrador | Instala muitos programas de teste | Não vale para este objetivo |
+| AutomatedLab | Fazer o mesmo só com PowerShell | Hyper-V e a ISO | Administrador | Para falar com as máquinas, afrouxa a segurança do seu Windows: `TrustedHosts` vira `*`, o CredSSP passa a aceitar qualquer computador e `AllowEncryptionOracle` vai para 2. `Undo-LabHostRemoting` volta ao padrão | Não use no PC principal |
+| Phoronix Test Suite | Repetir baterias de benchmark | PHP e Cygwin no Windows | Administrador | Baixa o PHP e o Cygwin por http, sem conferir os arquivos | Não use no PC principal |
 
 **Hyper-V:** ligar o Hyper-V ativa o hipervisor do Windows o tempo todo, o que também mantém a segurança baseada em virtualização disponível. Em jogos isso pode custar alguns quadros. Com 8 GB de RAM, uma máquina virtual do Windows 11 deixa pouco para o resto. Por isso os testes deste laboratório rodam no GitHub.
 
