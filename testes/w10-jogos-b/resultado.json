@@ -1,0 +1,247 @@
+{
+ "plano": {
+  "nome": "w10-jogos-b",
+  "win": "10",
+  "ferramentas": [
+   "optimizer",
+   "winhance"
+  ],
+  "bracos": [
+   {
+    "nome": "controle"
+   },
+   {
+    "nome": "optimizer",
+    "passos": [
+     {
+      "script": "optimizer.ps1",
+      "args": "-Win 10",
+      "limite": 2400
+     }
+    ]
+   },
+   {
+    "nome": "winhance-limpo",
+    "passos": [
+     {
+      "script": "winhance.ps1",
+      "limite": 3600,
+      "args": "-Config sem-programas"
+     }
+    ]
+   }
+  ],
+  "rodadas": 0,
+  "saude": "jogos",
+  "assentar_s": 60,
+  "ocioso_s": 300,
+  "espera_controle_s": 5
+ },
+ "inicio": "2026-12-29T09:00:27Z",
+ "host": {
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "nucleos": "4",
+  "kernel": "7.0.0-1024-azure",
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)"
+ },
+ "bracos": {
+  "controle": {
+   "aplicar_s": 0,
+   "mudou": 2,
+   "desligar_s": 5.708334445953369,
+   "ok": true
+  },
+  "optimizer": {
+   "passo1_terminou": true,
+   "aplicar_s": 13,
+   "mudou": 253,
+   "desligar_s": 1.605210781097412,
+   "ok": true
+  },
+  "winhance-limpo": {
+   "passo1_terminou": true,
+   "aplicar_s": 84,
+   "mudou": 389,
+   "desligar_s": 3.505293607711792,
+   "ok": true
+  }
+ },
+ "medidas": [],
+ "saude": {},
+ "erros": [],
+ "manutencao_terminou": "False",
+ "jogos": {
+  "controle": {
+   "servicos": {
+    "XblAuthManager": "Manual/Stopped -> Running (0)",
+    "XblGameSave": "Manual/Stopped -> Running (0)",
+    "XboxNetApiSvc": "Manual/Stopped -> Running (0)",
+    "XboxGipSvc": "Manual/Stopped -> Running (0)",
+    "GameInputSvc": "nao existe",
+    "GameInputRedistService": "nao existe",
+    "hidserv": "Manual/Stopped -> Running (0)",
+    "Audiosrv": "Auto/Running -> Running (0)"
+   },
+   "aplicativos": {
+    "Microsoft.XboxGamingOverlay": true,
+    "Microsoft.XboxGameOverlay": true,
+    "Microsoft.GamingApp": false,
+    "Microsoft.XboxApp": true,
+    "Microsoft.XboxIdentityProvider": true,
+    "Microsoft.Xbox.TCUI": true,
+    "Microsoft.XboxSpeechToTextOverlay": true,
+    "Microsoft.WindowsStore": true,
+    "Microsoft.VCLibs.140.00": true
+   },
+   "direct3d11": {
+    "compilador": "",
+    "vivo": true,
+    "saida": [
+     "driver 1 troca 4: 0x00000000",
+     "nivel 0xB000 driver 1 troca 4 buffer 0x00000000 alvo 0x00000000",
+     "quadro 1 em 0.00 s: 0x00000000",
+     "quadro 300 em 7.91 s: 0x00000000"
+    ]
+   },
+   "dxdiag": [
+    "DirectX Version: DirectX 12",
+    "DirectX Database Version: 1.0.8",
+    "Sound Tab 1: No problems found.",
+    "Input Tab: No problems found.",
+    "Device Problem Code: No Problem",
+    "Driver Problem Code: Unknown",
+    "DDI Version: 12",
+    "Feature Levels: 12_1,12_0,11_1,11_0,10_1,10_0,9_3,9_2,9_1",
+    "Problem signature:"
+   ],
+   "xinput": "responde (nenhum controle ligado)",
+   "barra_de_jogos": "nao abre em 25 s",
+   "pagina_gaming-gamemode": "abre em 0 s",
+   "pagina_gaming-gamebar": "abre em 0 s",
+   "valores": {
+    "AutoGameModeEnabled": "ausente",
+    "AllowAutoGameMode": "ausente",
+    "GameDVR_Enabled": "1",
+    "AppCaptureEnabled": "ausente",
+    "AllowGameDVR": "ausente",
+    "HwSchMode": "ausente",
+    "DirectXUserGlobalSettings": "ausente"
+   }
+  },
+  "optimizer": {
+   "servicos": {
+    "XblAuthManager": "Disabled/Stopped -> Stopped (1077)",
+    "XblGameSave": "Disabled/Stopped -> Stopped (1077)",
+    "XboxNetApiSvc": "Disabled/Stopped -> Stopped (1077)",
+    "XboxGipSvc": "Disabled/Stopped -> Stopped (1077)",
+    "GameInputSvc": "nao existe",
+    "GameInputRedistService": "nao existe",
+    "hidserv": "Manual/Stopped -> Running (0)",
+    "Audiosrv": "Auto/Running -> Running (0)"
+   },
+   "aplicativos": {
+    "Microsoft.XboxGamingOverlay": true,
+    "Microsoft.XboxGameOverlay": true,
+    "Microsoft.GamingApp": false,
+    "Microsoft.XboxApp": true,
+    "Microsoft.XboxIdentityProvider": true,
+    "Microsoft.Xbox.TCUI": true,
+    "Microsoft.XboxSpeechToTextOverlay": true,
+    "Microsoft.WindowsStore": true,
+    "Microsoft.VCLibs.140.00": true
+   },
+   "direct3d11": {
+    "compilador": "",
+    "vivo": true,
+    "saida": [
+     "driver 1 troca 4: 0x00000000",
+     "nivel 0xB000 driver 1 troca 4 buffer 0x00000000 alvo 0x00000000",
+     "quadro 1 em 0.00 s: 0x00000000",
+     "quadro 300 em 7.61 s: 0x00000000"
+    ]
+   },
+   "dxdiag": [
+    "DirectX Version: DirectX 12",
+    "DirectX Database Version: 1.0.8",
+    "Sound Tab 1: No problems found.",
+    "Input Tab: No problems found.",
+    "Device Problem Code: No Problem",
+    "Driver Problem Code: Unknown",
+    "DDI Version: 12",
+    "Feature Levels: 12_1,12_0,11_1,11_0,10_1,10_0,9_3,9_2,9_1",
+    "Problem signature:"
+   ],
+   "xinput": "responde (nenhum controle ligado)",
+   "barra_de_jogos": "nao abre em 25 s",
+   "pagina_gaming-gamemode": "abre em 0 s",
+   "pagina_gaming-gamebar": "abre em 0 s",
+   "valores": {
+    "AutoGameModeEnabled": "1",
+    "AllowAutoGameMode": "1",
+    "GameDVR_Enabled": "0",
+    "AppCaptureEnabled": "0",
+    "AllowGameDVR": "0",
+    "HwSchMode": "ausente",
+    "DirectXUserGlobalSettings": "ausente"
+   }
+  },
+  "winhance-limpo": {
+   "servicos": {
+    "XblAuthManager": "Manual/Stopped -> Running (0)",
+    "XblGameSave": "Manual/Stopped -> Running (0)",
+    "XboxNetApiSvc": "Manual/Stopped -> Running (0)",
+    "XboxGipSvc": "Manual/Stopped -> Running (0)",
+    "GameInputSvc": "nao existe",
+    "GameInputRedistService": "nao existe",
+    "hidserv": "Manual/Stopped -> Running (0)",
+    "Audiosrv": "Auto/Running -> Running (0)"
+   },
+   "aplicativos": {
+    "Microsoft.XboxGamingOverlay": false,
+    "Microsoft.XboxGameOverlay": false,
+    "Microsoft.GamingApp": false,
+    "Microsoft.XboxApp": false,
+    "Microsoft.XboxIdentityProvider": false,
+    "Microsoft.Xbox.TCUI": false,
+    "Microsoft.XboxSpeechToTextOverlay": true,
+    "Microsoft.WindowsStore": false,
+    "Microsoft.VCLibs.140.00": true
+   },
+   "direct3d11": {
+    "compilador": "",
+    "vivo": true,
+    "saida": [
+     "driver 1 troca 4: 0x00000000",
+     "nivel 0xB000 driver 1 troca 4 buffer 0x00000000 alvo 0x00000000",
+     "quadro 1 em 0.08 s: 0x00000000",
+     "quadro 300 em 7.55 s: 0x00000000"
+    ]
+   },
+   "dxdiag": [
+    "DirectX Version: DirectX 12",
+    "DirectX Database Version: 1.0.8",
+    "Sound Tab 1: No problems found.",
+    "Input Tab: No problems found.",
+    "Device Problem Code: No Problem",
+    "Driver Problem Code: Unknown",
+    "DDI Version: 12",
+    "Feature Levels: 12_1,12_0,11_1,11_0,10_1,10_0,9_3,9_2,9_1",
+    "Problem signature:"
+   ],
+   "xinput": "responde (nenhum controle ligado)",
+   "barra_de_jogos": "nao abre em 25 s",
+   "pagina_gaming-gamemode": "abre em 0 s",
+   "pagina_gaming-gamebar": "abre em 0 s",
+   "valores": {
+    "AutoGameModeEnabled": "1",
+    "AllowAutoGameMode": "ausente",
+    "GameDVR_Enabled": "0",
+    "AppCaptureEnabled": "0",
+    "AllowGameDVR": "0",
+    "HwSchMode": "2",
+    "DirectXUserGlobalSettings": "SwapEffectUpgradeEnable=1;VRROptimizeEnable=1;"
+   }
+  }
+ },
+ "fim": "2026-12-29T09:24:30Z"
+}
