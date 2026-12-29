@@ -21,6 +21,20 @@
   "volta_ps": []
  },
  {
+  "id": "SER-03",
+  "nome": "Desligar o SysMain (antigo Superfetch)",
+  "ruim": [
+   "sc config \"SysMain\" start= disabled"
+  ],
+  "volta": [
+   "sc config \"SysMain\" start= auto",
+   "sc start \"SysMain\""
+  ],
+  "volta_ps": [
+   "Enable-MMAgent -MemoryCompression"
+  ]
+ },
+ {
   "id": "SER-07",
   "nome": "Desligar o Relatório de Erros (WerSvc)",
   "ruim": [

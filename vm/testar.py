@@ -238,21 +238,31 @@ def atualizar(vm, br, d):
     return vm
 
 
+def ligar(br, limite=420):
+    for vez in range(3):
+        vm = br.vm('on')
+        vm.ligar()
+        try:
+            vm.agente(limite)
+            return vm
+        except TimeoutError:
+            R.setdefault('parou_ao_ligar', []).append(br.n)
+            diz('%s: parou antes de entrar no Windows; ligando de novo' % br.n)
+            vm.matar()
+    raise TimeoutError('a máquina não passou da inicialização em 3 tentativas')
+
+
 def aplicar(br):
-    vm = br.vm('on')
-    vm.ligar()
+    vm = ligar(br)
     d = R['bracos'].setdefault(br.n, {})
     try:
-        vm.agente(420)
         explorer(vm)
         ini = time.time()
         for i, p in enumerate(br.b.get('passos', [])):
             diz('%s: passo %d %s' % (br.n, i + 1, p.get('script') or p.get('acao')))
             if p.get('acao') == 'reiniciar':
                 vm.desligar(600)
-                vm = br.vm('on')
-                vm.ligar()
-                vm.agente(900)
+                vm = ligar(br, 900)
                 explorer(vm, 600)
                 time.sleep(p.get('depois', 60))
                 continue
@@ -292,9 +302,7 @@ def aplicar(br):
         if not br.b.get('passos'):
             time.sleep(plano.get('espera_controle_s', 300))
         vm.desligar(900)
-        vm = br.vm('on')
-        vm.ligar()
-        vm.agente(900)
+        vm = ligar(br, 900)
         explorer(vm, 600)
         time.sleep(plano.get('assentar_s', 240))
         estado(vm, br, 'depois')
@@ -324,11 +332,9 @@ def aplicar(br):
 
 
 def jogos(br):
-    vm = br.vm('on')
-    vm.ligar()
+    vm = ligar(br)
     r = R.setdefault('jogos', {}).setdefault(br.n, {})
     try:
-        vm.agente(420)
         explorer(vm)
         time.sleep(90)
         vm.rodar('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'C:\\trat\\bin\\jogos.ps1', 'C:\\lab\\jogos1.json'], 600)

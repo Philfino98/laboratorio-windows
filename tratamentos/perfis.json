@@ -286,18 +286,7 @@
  {
   "id": "SER-03",
   "nome": "Desligar o SysMain (antigo Superfetch)",
-  "cls": "D",
-  "aplicar": [
-   "sc config \"SysMain\" start= disabled",
-   "sc stop \"SysMain\""
-  ],
-  "desfazer": [
-   "sc config \"SysMain\" start= auto",
-   "sc start \"SysMain\""
-  ],
-  "verificar": [
-   "sc qc \"SysMain\""
-  ],
+  "cls": "E",
   "pular": false
  },
  {
