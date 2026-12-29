@@ -58,6 +58,9 @@ Passo 'phoronix_instalar' {
     $a = (Start-Process "$L\vc.exe" '/install /quiet /norestart' -Wait -PassThru).ExitCode
     Expand-Archive "$L\pts.zip" "$L\pts" -Force
     Expand-Archive "$L\php.zip" 'C:\PHP' -Force
+    & curl.exe -sSfL -o C:\PHP\cacert.pem https://curl.se/ca/cacert.pem
+    $ini = [IO.File]::ReadAllText('C:\PHP\php.ini-production') + "`r`nextension_dir = `"C:\PHP\ext`"`r`n" + (('openssl', 'curl', 'zip', 'gd', 'bz2', 'sqlite3', 'sockets', 'mbstring' | ForEach-Object { if (Test-Path "C:\PHP\ext\php_$_.dll") { "extension=$_" } }) -join "`r`n") + "`r`nopenssl.cafile = `"C:\PHP\cacert.pem`"`r`ncurl.cainfo = `"C:\PHP\cacert.pem`"`r`nmemory_limit = 1G`r`n"
+    [IO.File]::WriteAllText('C:\PHP\php.ini', $ini, (New-Object Text.UTF8Encoding($false)))
     $p = Start-Process "$L\cygwin.exe" "-q -W -n -N -d -l $L\cyg -s https://cygwin.osuosl.org/ -P unzip,wget,psmisc,procps-ng,bc,which,p7zip" -PassThru
     $null = $p.Handle
     if (-not $p.WaitForExit(900000)) { throw 'Cygwin passou de 900 s' }
