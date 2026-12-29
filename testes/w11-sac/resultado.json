@@ -1,0 +1,158 @@
+{
+ "plano": {
+  "nome": "w11-sac",
+  "win": "11",
+  "bracos": [
+   {
+    "nome": "controle",
+    "passos": [
+     {
+      "acao": "reiniciar",
+      "depois": 600
+     }
+    ]
+   },
+   {
+    "nome": "politica1",
+    "passos": [
+     {
+      "script": "micro.ps1",
+      "args": "-Qual politica1",
+      "limite": 1500
+     },
+     {
+      "acao": "reiniciar",
+      "depois": 600
+     }
+    ]
+   },
+   {
+    "nome": "politica0",
+    "passos": [
+     {
+      "script": "micro.ps1",
+      "args": "-Qual politica0",
+      "limite": 1500
+     },
+     {
+      "acao": "reiniciar",
+      "depois": 600
+     }
+    ]
+   },
+   {
+    "nome": "opcional",
+    "passos": [
+     {
+      "script": "micro.ps1",
+      "args": "-Qual opcional",
+      "limite": 1500
+     },
+     {
+      "acao": "reiniciar",
+      "depois": 600
+     }
+    ]
+   },
+   {
+    "nome": "diagtrack",
+    "passos": [
+     {
+      "script": "micro.ps1",
+      "args": "-Qual diagtrack",
+      "limite": 1500
+     },
+     {
+      "acao": "reiniciar",
+      "depois": 600
+     }
+    ]
+   }
+  ],
+  "rodadas": 0,
+  "saude": false,
+  "assentar_s": 300,
+  "ocioso_s": 900
+ },
+ "inicio": "2026-12-29T04:52:18Z",
+ "host": {
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "nucleos": "4",
+  "kernel": "7.0.0-1021-aws",
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)"
+ },
+ "bracos": {
+  "controle": {
+   "aplicar_s": 622,
+   "mudou": 9,
+   "desligar_s": 3.406026840209961,
+   "ok": true
+  },
+  "politica1": {
+   "passo1_terminou": true,
+   "falhas": [
+    "FALHA: The term '﻿param' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again."
+   ],
+   "ok": false
+  },
+  "politica0": {
+   "passo1_terminou": true,
+   "falhas": [
+    "FALHA: The term '﻿param' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again."
+   ],
+   "ok": false
+  },
+  "opcional": {
+   "passo1_terminou": true,
+   "falhas": [
+    "FALHA: The term '﻿param' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again."
+   ],
+   "ok": false
+  },
+  "diagtrack": {
+   "passo1_terminou": true,
+   "falhas": [
+    "FALHA: The term '﻿param' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again."
+   ],
+   "ok": false
+  }
+ },
+ "medidas": [],
+ "saude": {},
+ "erros": [
+  [
+   "politica1 passo 1",
+   "RuntimeError: 1 falhas, a primeira: FALHA: The term '﻿param' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again."
+  ],
+  [
+   "aplicar politica1",
+   "RuntimeError: o ajuste não foi aplicado"
+  ],
+  [
+   "politica0 passo 1",
+   "RuntimeError: 1 falhas, a primeira: FALHA: The term '﻿param' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again."
+  ],
+  [
+   "aplicar politica0",
+   "RuntimeError: o ajuste não foi aplicado"
+  ],
+  [
+   "opcional passo 1",
+   "RuntimeError: 1 falhas, a primeira: FALHA: The term '﻿param' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again."
+  ],
+  [
+   "aplicar opcional",
+   "RuntimeError: o ajuste não foi aplicado"
+  ],
+  [
+   "diagtrack passo 1",
+   "RuntimeError: 1 falhas, a primeira: FALHA: The term '﻿param' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again."
+  ],
+  [
+   "aplicar diagtrack",
+   "RuntimeError: o ajuste não foi aplicado"
+  ]
+ ],
+ "manutencao_terminou": "True",
+ "fim": "2026-12-29T05:29:59Z"
+}
