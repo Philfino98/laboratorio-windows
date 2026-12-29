@@ -1,0 +1,24 @@
+{
+ "nome": "w11-winhance-limpo",
+ "win": "11",
+ "ferramentas": [
+  "winhance"
+ ],
+ "rodadas": 6,
+ "bracos": [
+  {
+   "nome": "controle"
+  },
+  {
+   "nome": "winhance-limpo",
+   "passos": [
+    {
+     "script": "winhance.ps1",
+     "limite": 3600,
+     "args": "-Config sem-programas"
+    }
+   ]
+  }
+ ],
+ "ocioso_s": 900
+}

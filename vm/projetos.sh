@@ -17,7 +17,8 @@ for p in "$@"; do
     winutil) mkdir -p "$O/winutil"; gh ChrisTitusTech/winutil/releases/download/26.12.13/winutil.ps1 "$O/winutil/winutil.ps1" ;;
     win11debloat) gh Raphire/Win11Debloat/releases/download/2026.12.28-r2/Win11Debloat.zip /tmp/w.zip; mkdir -p "$O/win11debloat"; zipar /tmp/w.zip "$O/win11debloat" ;;
     winhance) mkdir -p "$O/winhance"; gh memstechtips/Winhance/releases/download/v26.12.20/Winhance.Installer.exe "$O/winhance/Winhance.Installer.exe"
-      curl -sSfL -o "$O/winhance/recomendado.winhance" https://raw.githubusercontent.com/memstechtips/Winhance/v26.12.20/src/Winhance.UI/Features/Common/Resources/Configs/Winhance_Recommended_Config.winhance ;;
+      curl -sSfL -o "$O/winhance/recomendado.winhance" https://raw.githubusercontent.com/memstechtips/Winhance/v26.12.20/src/Winhance.UI/Features/Common/Resources/Configs/Winhance_Recommended_Config.winhance
+      jq '.ExternalApps.IsIncluded = false | .ExternalApps.Items = []' "$O/winhance/recomendado.winhance" > "$O/winhance/sem-programas.winhance" ;;
     optimizer) mkdir -p "$O/optimizer"; gh hellzerg/optimizer/releases/download/18.1/Optimizer.exe "$O/optimizer/Optimizer.exe"
       for v in 10 11; do curl -sSfL -o "$O/optimizer/template-windows$v.json" "https://raw.githubusercontent.com/hellzerg/optimizer/18.1/templates/template-windows$v.json"; done ;;
     sophia11) gh farag2/Sophia-Script-for-Windows/releases/download/8.2.0/Sophia.Script.for.Windows.11.v8.2.0.zip /tmp/s.zip; mkdir -p "$O/sophia"; zipar /tmp/s.zip "$O/sophia" ;;
