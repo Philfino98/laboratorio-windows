@@ -1,0 +1,52 @@
+{
+ "plano": {
+  "nome": "w10-sojogos-vacina",
+  "win": "10",
+  "bracos": [
+   {
+    "nome": "sojogos",
+    "passos": [
+     {
+      "script": "sojogos.ps1",
+      "args": "-Acao aplicar",
+      "limite": 3600
+     },
+     {
+      "acao": "reiniciar"
+     },
+     {
+      "script": "vacina.ps1",
+      "args": "-Minutos 80",
+      "limite": 7200
+     }
+    ]
+   }
+  ],
+  "rodadas": 0,
+  "saude": false,
+  "ocioso_s": 300,
+  "assentar_s": 60
+ },
+ "inicio": "2026-12-29T13:35:14Z",
+ "host": {
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "nucleos": "4",
+  "kernel": "7.0.0-1024-azure",
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)"
+ },
+ "bracos": {
+  "sojogos": {
+   "passo1_terminou": true,
+   "passo3_terminou": true,
+   "aplicar_s": 4985,
+   "mudou": 205,
+   "desligar_s": 2.3036868572235107,
+   "ok": true
+  }
+ },
+ "medidas": [],
+ "saude": {},
+ "erros": [],
+ "manutencao_terminou": "False",
+ "fim": "2026-12-29T15:07:18Z"
+}
