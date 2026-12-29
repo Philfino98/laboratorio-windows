@@ -322,26 +322,31 @@ def saude(br):
     salvar()
 
 
+def preparar():
+    derivar(BASE + '/base.qcow2', comum.disco)
+    copiar(BASE + '/vars.fd', comum.vars)
+    vm = comum.vm('on')
+    vm.ligar()
+    vm.agente(600)
+    diz('comum: agente respondeu')
+    explorer(vm)
+    copiar_ferramentas(vm)
+    for p in plano.get('preparo', []):
+        diz('preparo: ' + p['script'])
+        c, o, e = vm.rodar('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'C:\\trat\\tratamentos\\' + p['script']] + p.get('args', '').split(), p.get('limite', 3600))
+        diz('  %s | %s' % (o.strip()[-1200:], e.strip()[-300:]))
+        if p.get('reiniciar'):
+            vm.desligar(1800)
+            vm = comum.vm('on')
+            vm.ligar()
+            vm.agente(1800)
+            explorer(vm, 600)
+            time.sleep(60)
+    return vm
+
+
 comum = Braco({'nome': 'comum'})
-derivar(BASE + '/base.qcow2', comum.disco)
-copiar(BASE + '/vars.fd', comum.vars)
-vm = comum.vm('on')
-vm.ligar()
-vm.agente(600)
-diz('comum: agente respondeu')
-explorer(vm)
-copiar_ferramentas(vm)
-for p in plano.get('preparo', []):
-    diz('preparo: ' + p['script'])
-    c, o, e = vm.rodar('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'C:\\trat\\tratamentos\\' + p['script']] + p.get('args', '').split(), p.get('limite', 3600))
-    diz('  %s | %s' % (o.strip()[-1200:], e.strip()[-300:]))
-    if p.get('reiniciar'):
-        vm.desligar(1800)
-        vm = comum.vm('on')
-        vm.ligar()
-        vm.agente(1800)
-        explorer(vm, 600)
-        time.sleep(60)
+vm = preparar()
 ocioso = int(plano.get('ocioso_s', 1500))
 try:
     c, o, e = vm.ps("$p=Start-Process rundll32.exe 'advapi32.dll,ProcessIdleTasks' -PassThru; $p.WaitForExit(%d)" % (ocioso * 1000), ocioso + 90)
@@ -349,6 +354,14 @@ try:
     R['manutencao_terminou'] = o.strip()
 except Exception as e:
     erro('manutencao', e)
+    try:
+        vm.agente(180)
+        vm.ps("'ok'", 120)
+    except Exception as e:
+        erro('refazendo a imagem comum sem a manutencao', e)
+        vm.matar()
+        os.remove(comum.disco)
+        vm = preparar()
 time.sleep(plano.get('assentar_s', 240))
 estado(vm, comum, 'original')
 diz('comum: desligou em %.1fs' % vm.desligar(600)[0])

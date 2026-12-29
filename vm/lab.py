@@ -127,7 +127,7 @@ class VM:
                 time.sleep(1)
         raise TimeoutError('agente nao respondeu em %ds' % limite)
 
-    def gx(self, cmd, limite=60, **a):
+    def gx(self, cmd, limite=180, **a):
         d = {'execute': cmd}
         if a:
             d['arguments'] = a
@@ -142,7 +142,17 @@ class VM:
         fim = time.time() + limite
         espera = 0.3
         while time.time() < fim:
-            s = self.gx('guest-exec-status', pid=pid)
+            try:
+                s = self.gx('guest-exec-status', pid=pid, limite=90)
+            except (TimeoutError, ConnectionError, OSError):
+                if time.time() > fim: raise
+                self.travou = getattr(self, 'travou', 0) + 1
+                try:
+                    self.ga.s.close()
+                except Exception:
+                    pass
+                self.agente(min(600, max(60, fim - time.time())))
+                continue
             if s.get('exited'):
                 o = base64.b64decode(s.get('out-data', '')).decode('utf-8', 'replace')
                 e = base64.b64decode(s.get('err-data', '')).decode('utf-8', 'replace')
