@@ -1,0 +1,39 @@
+{
+ "nome": "w11-busca-ambos",
+ "win": "11",
+ "bracos": [
+  {
+   "nome": "controle",
+   "passos": [
+    {
+     "script": "perfil.ps1",
+     "args": "-Perfil E",
+     "limite": 2400
+    }
+   ]
+  },
+  {
+   "nome": "ambos",
+   "passos": [
+    {
+     "script": "perfil.ps1",
+     "args": "-Perfil E",
+     "limite": 2400
+    },
+    {
+     "script": "busca.ps1",
+     "args": "-Qual ambos",
+     "limite": 600
+    }
+   ]
+  }
+ ],
+ "carga": "m",
+ "rodadas": 5,
+ "espera_s": 300,
+ "janela_s": 60,
+ "pesado": false,
+ "saude": true,
+ "assentar_s": 120,
+ "ocioso_s": 900
+}

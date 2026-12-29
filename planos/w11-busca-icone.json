@@ -1,0 +1,39 @@
+{
+ "nome": "w11-busca-icone",
+ "win": "11",
+ "bracos": [
+  {
+   "nome": "controle",
+   "passos": [
+    {
+     "script": "perfil.ps1",
+     "args": "-Perfil E",
+     "limite": 2400
+    }
+   ]
+  },
+  {
+   "nome": "icone",
+   "passos": [
+    {
+     "script": "perfil.ps1",
+     "args": "-Perfil E",
+     "limite": 2400
+    },
+    {
+     "script": "busca.ps1",
+     "args": "-Qual icone",
+     "limite": 600
+    }
+   ]
+  }
+ ],
+ "carga": "m",
+ "rodadas": 5,
+ "espera_s": 300,
+ "janela_s": 60,
+ "pesado": false,
+ "saude": false,
+ "assentar_s": 120,
+ "ocioso_s": 900
+}
