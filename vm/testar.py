@@ -253,9 +253,10 @@ def ligar(br, limite=420):
 
 
 def aplicar(br):
-    vm = ligar(br)
+    vm = None
     d = R['bracos'].setdefault(br.n, {})
     try:
+        vm = ligar(br)
         explorer(vm)
         ini = time.time()
         for i, p in enumerate(br.b.get('passos', [])):
@@ -326,15 +327,16 @@ def aplicar(br):
             shutil.copy(br.pasta + '/falha.png', '%s/%s_falha.png' % (SAIDA, br.n))
         except Exception:
             pass
-        vm.matar()
+        if vm: vm.matar()
         d['ok'] = False
     salvar()
 
 
 def jogos(br):
-    vm = ligar(br)
+    vm = None
     r = R.setdefault('jogos', {}).setdefault(br.n, {})
     try:
+        vm = ligar(br)
         explorer(vm)
         time.sleep(90)
         vm.rodar('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'C:\\trat\\bin\\jogos.ps1', 'C:\\lab\\jogos1.json'], 600)
@@ -347,7 +349,7 @@ def jogos(br):
         vm.desligar(600)
     except Exception as e:
         erro('jogos ' + br.n, e)
-        vm.matar()
+        if vm: vm.matar()
     salvar()
 
 
