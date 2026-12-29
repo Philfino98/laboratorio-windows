@@ -769,22 +769,13 @@
  {
   "id": "RED-03",
   "nome": "Desligar o algoritmo de Nagle (TcpAckFrequency, TCPNoDelay)",
-  "cls": "D",
-  "ps": [
-   "Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces' | ForEach-Object { New-ItemProperty $_.PSPath -Name TcpAckFrequency -PropertyType DWord -Value 1 -Force; New-ItemProperty $_.PSPath -Name TCPNoDelay -PropertyType DWord -Value 1 -Force }"
-  ],
-  "ps_undo": [
-   "Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces' | ForEach-Object { Remove-ItemProperty $_.PSPath -Name TcpAckFrequency,TCPNoDelay -ErrorAction SilentlyContinue }"
-  ],
-  "ps_ver": [
-   "Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces' | Get-ItemProperty | Select-Object PSChildName, TcpAckFrequency, TCPNoDelay"
-  ],
+  "cls": "E",
   "pular": false
  },
  {
   "id": "RED-04",
   "nome": "NetworkThrottlingIndex = FFFFFFFF",
-  "cls": "D",
+  "cls": "C",
   "aplicar": [
    "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" /v \"NetworkThrottlingIndex\" /t REG_DWORD /d 4294967295 /f"
   ],

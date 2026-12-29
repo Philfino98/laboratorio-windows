@@ -4940,18 +4940,8 @@
  },
  {
   "obj": "Enviar pacotes TCP pequenos na hora.",
-  "como": "Confirma cada pacote TCP sem esperar até 200 ms e não junta pacotes pequenos. Vale só para TCP: a maioria dos jogos de ação usa UDP.",
-  "ps": [
-   "Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces' | ForEach-Object { New-ItemProperty $_.PSPath -Name TcpAckFrequency -PropertyType DWord -Value 1 -Force; New-ItemProperty $_.PSPath -Name TCPNoDelay -PropertyType DWord -Value 1 -Force }"
-  ],
-  "ps_undo": [
-   "Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces' | ForEach-Object { Remove-ItemProperty $_.PSPath -Name TcpAckFrequency,TCPNoDelay -ErrorAction SilentlyContinue }"
-  ],
-  "ps_ver": [
-   "Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces' | Get-ItemProperty | Select-Object PSChildName, TcpAckFrequency, TCPNoDelay"
-  ],
-  "ver_ok": "1 nas duas colunas.",
-  "ganho": "Só em jogos que usam TCP e não desligam o Nagle sozinhos.",
+  "como": "grava TcpAckFrequency e TCPNoDelay em cada placa de rede, para confirmar cada pacote TCP na hora e não juntar pacotes pequenos.",
+  "ganho": "Nenhum: os valores ficaram gravados, mas o Windows atual não muda de comportamento. E a maioria dos jogos de ação usa UDP, que o ajuste nem alcança.",
   "medido": [
    "nagle"
   ],
@@ -4961,16 +4951,21 @@
     "https://learn.microsoft.com/troubleshoot/windows-server/networking/registry-entry-control-tcp-acknowledgment-behavior"
    ]
   ],
-  "risco": "Baixo: mais pacotes e um pouco mais de CPU.",
+  "risco": "Baixo: só engana.",
   "id": "RED-03",
   "nome": "Desligar o algoritmo de Nagle (TcpAckFrequency, TCPNoDelay)",
   "cat": "Rede",
-  "cls": "D",
+  "cls": "E",
   "perf": "",
   "nivel": "medido",
   "orig_txt": [
    "TcpAckFrequency e TCPNoDelay não existem: o Nagle fica ligado."
   ],
+  "volta": [],
+  "volta_ps": [
+   "Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces' | ForEach-Object { Remove-ItemProperty $_.PSPath -Name TcpAckFrequency, TCPNoDelay, TcpDelAckTicks -ErrorAction SilentlyContinue }"
+  ],
+  "volta_nota": "Rode no PowerShell, como administrador, e reinicie.",
   "aplicar": [],
   "desfazer": [],
   "verificar": [],
@@ -5013,8 +5008,8 @@
  },
  {
   "obj": "Tirar o limite de pacotes por milissegundo que vale enquanto toca áudio ou vídeo.",
-  "como": "O limite protege o áudio de engasgos quando a rede está cheia.",
-  "ganho": "Só em redes gigabit com áudio tocando. Não reduz ping. O valor não aparece na documentação atual da Microsoft.",
+  "como": "O limite protege o áudio de engasgos quando a rede está cheia. O valor FFFFFFFF desliga essa proteção.",
+  "ganho": "Downloads mais rápidos enquanto toca som. Só interessa se a sua internet passa de 100 Mbit/s. Não reduz ping nem muda quadros. O valor não aparece na documentação atual da Microsoft.",
   "medido": [
    "limiterede"
   ],
@@ -5023,7 +5018,7 @@
   "id": "RED-04",
   "nome": "NetworkThrottlingIndex = FFFFFFFF",
   "cat": "Rede",
-  "cls": "D",
+  "cls": "C",
   "perf": "",
   "nivel": "medido",
   "aplicar": [

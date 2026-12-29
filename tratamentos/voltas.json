@@ -280,6 +280,15 @@
   ]
  },
  {
+  "id": "RED-03",
+  "nome": "Desligar o algoritmo de Nagle (TcpAckFrequency, TCPNoDelay)",
+  "ruim": [],
+  "volta": [],
+  "volta_ps": [
+   "Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces' | ForEach-Object { Remove-ItemProperty $_.PSPath -Name TcpAckFrequency, TCPNoDelay, TcpDelAckTicks -ErrorAction SilentlyContinue }"
+  ]
+ },
+ {
   "id": "RED-05",
   "nome": "Desligar o ajuste automático da janela TCP",
   "ruim": [
