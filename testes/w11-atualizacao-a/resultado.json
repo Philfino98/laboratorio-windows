@@ -1,0 +1,95 @@
+{
+ "plano": {
+  "nome": "w11-atualizacao-a",
+  "win": "11",
+  "ferramentas": [
+   "win11debloat",
+   "winutil"
+  ],
+  "rodadas": 0,
+  "bracos": [
+   {
+    "nome": "controle",
+    "passos": [
+     {
+      "acao": "atualizar"
+     }
+    ]
+   },
+   {
+    "nome": "winutil",
+    "passos": [
+     {
+      "script": "winutil.ps1",
+      "limite": 5400
+     },
+     {
+      "acao": "reiniciar"
+     },
+     {
+      "acao": "atualizar"
+     }
+    ]
+   },
+   {
+    "nome": "win11debloat",
+    "passos": [
+     {
+      "script": "win11debloat.ps1",
+      "limite": 2400
+     },
+     {
+      "acao": "reiniciar"
+     },
+     {
+      "acao": "atualizar"
+     }
+    ]
+   }
+  ],
+  "ocioso_s": 600
+ },
+ "inicio": "2026-12-29T04:36:54Z",
+ "host": {
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "nucleos": "4",
+  "kernel": "7.0.0-1024-azure",
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)"
+ },
+ "bracos": {
+  "controle": {
+   "ok": false
+  },
+  "winutil": {
+   "ok": false
+  },
+  "win11debloat": {
+   "ok": false
+  }
+ },
+ "medidas": [],
+ "saude": {},
+ "erros": [
+  [
+   "manutencao",
+   "TimeoutError: sem resposta em /home/runner/work/_temp/trab/comum/qga.sock"
+  ],
+  [
+   "estado comum",
+   "TimeoutError: sem resposta em /home/runner/work/_temp/trab/comum/qga.sock"
+  ],
+  [
+   "aplicar controle",
+   "TimeoutError: sem resposta em /home/runner/work/_temp/trab/controle/qga.sock"
+  ],
+  [
+   "aplicar winutil",
+   "TimeoutError: sem resposta em /home/runner/work/_temp/trab/winutil/qga.sock"
+  ],
+  [
+   "aplicar win11debloat",
+   "TimeoutError: sem resposta em /home/runner/work/_temp/trab/win11debloat/qga.sock"
+  ]
+ ],
+ "fim": "2026-12-29T05:02:50Z"
+}
