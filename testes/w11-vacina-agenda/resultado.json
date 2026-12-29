@@ -1,0 +1,52 @@
+{
+ "plano": {
+  "nome": "w11-vacina-agenda",
+  "win": "11",
+  "bracos": [
+   {
+    "nome": "agenda",
+    "passos": [
+     {
+      "script": "sojogos.ps1",
+      "args": "-Acao aplicar",
+      "limite": 3600
+     },
+     {
+      "acao": "reiniciar"
+     },
+     {
+      "script": "vacina.ps1",
+      "args": "-Fase agenda -Minutos 100 -Intervalo 1",
+      "limite": 8400
+     }
+    ]
+   }
+  ],
+  "rodadas": 0,
+  "saude": false,
+  "ocioso_s": 300,
+  "assentar_s": 60
+ },
+ "inicio": "2026-12-29T15:21:03Z",
+ "host": {
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "nucleos": "4",
+  "kernel": "7.0.0-1024-azure",
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)"
+ },
+ "bracos": {
+  "agenda": {
+   "passo1_terminou": true,
+   "passo3_terminou": true,
+   "aplicar_s": 6226,
+   "mudou": 184,
+   "desligar_s": 6.509196996688843,
+   "ok": true
+  }
+ },
+ "medidas": [],
+ "saude": {},
+ "erros": [],
+ "manutencao_terminou": "False",
+ "fim": "2026-12-29T17:14:21Z"
+}
