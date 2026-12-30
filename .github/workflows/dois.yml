@@ -34,7 +34,8 @@ jobs:
       - run: |
           sudo chmod 666 /dev/kvm
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
-          sudo timeout 240 apt-get update -qq || sudo timeout 240 apt-get update -qq; for i in 1 2 3; do sudo timeout 420 apt-get install -y -qq qemu-system-x86 qemu-utils ovmf xorriso mono-mcs libmono-system-windows-forms4.0-cil libmono-system-drawing4.0-cil zip unzip imagemagick >/dev/null && break; done
+          echo 'Acquire::Retries "5"; Acquire::http::Timeout "15"; Acquire::https::Timeout "15"; Acquire::Languages "none";' | sudo tee /etc/apt/apt.conf.d/99lab >/dev/null
+          for i in 1 2 3 4 5; do sudo timeout 90 apt-get update -qq && sudo timeout 240 apt-get install -y -qq --no-install-recommends qemu-system-x86 qemu-utils ovmf xorriso mono-mcs zip unzip imagemagick >/dev/null && break; sudo sed -i 's#http://azure.archive.ubuntu.com#https://archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null; sleep 5; done; which qemu-system-x86_64
       - uses: actions/download-artifact@v4
         with:
           name: base-win${{ matrix.win }}

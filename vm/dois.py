@@ -1,3 +1,7 @@
+import random
+import shutil
+
+import julga
 import robo
 from robo import *
 from robo import Teste as Base
@@ -22,6 +26,21 @@ class Teste(Base):
         self.ligar()
         self.explorer()
         time.sleep(depois)
+
+    def prova(self, nome, tentar=False, sem_apps=False):
+        self.usuario('powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\\trat\\prova.ps1 C:\\lab\\prova.json%s%s' % (' -Tentar' if tentar else '', ' -SemApps' if sem_apps else ''), 'C:\\lab\\prova.json', 420, True)
+        b = self.vm.ler('C:\\lab\\prova.json').decode('utf-8-sig', 'replace')
+        open('%s/estado_%s_%s.json' % (saida, self.nome, nome), 'w').write(b)
+        return json.loads(b)
+
+    def bat(self, arquivo, acao, itens=None, limite=3600, nome=None):
+        ambiente = "$env:OTIM_ACAO='%s'; $env:OTIM_ITENS='%s'; " % (acao, ';;'.join(itens or []).replace("'", "''"))
+        self.vm.gravar('C:\\lab\\envelope.ps1', "\ufeff[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)\n%s& cmd.exe /d /c 'C:\\trat\\%s' 2>&1 | ForEach-Object { \"$_\" } | Set-Content C:\\lab\\saida.txt -Encoding UTF8\n'fim' | Set-Content C:\\lab\\saida.fim\n" % (ambiente, arquivo))
+        ini = time.time()
+        ok = self.usuario('powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\\lab\\envelope.ps1', 'C:\\lab\\saida.fim', limite, True)
+        o = self.vm.ler('C:\\lab\\saida.txt').decode('utf-8-sig', 'replace').replace('\r', '')
+        if nome: open('%s/%s_%s.txt' % (saida, self.nome, nome), 'w').write(o)
+        return ok, o, time.time() - ini
 
     def janelas(self):
         return self.ps("Get-Process | Where-Object { $_.MainWindowHandle -ne 0 } | ForEach-Object { \"$($_.ProcessName): $($_.MainWindowTitle)\" }")
@@ -96,7 +115,310 @@ def explora():
     t.desligar()
 
 
+
+ARQ = ['dois7/prova.ps1', 'dois7/acoes.json', 'dois7/itens.json', 'dois7/efeitos.ps1', 'dois7/aviso.ps1', 'arranque/testes/alvos.ps1', 'testes/quadros_d3d11.cs', 'tratamentos/1-aplicar.bat', 'tratamentos/2-desfazer.bat']
+VERSAO = ('Windows ' + win, {'11': '26H2', '10': '22H2'}[win])
+PLANTADOS = [('Steam', 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'), ('Discord', 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'), ('MeuPrograma', 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'),
+             ('EpicGamesLauncher', 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'), ('ProgramaDe32', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Run'), ('RtkAudUService', 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run')]
+
+
+def plantar(t):
+    c = "$f=(Get-Item C:\\lab).FullName; "
+    for n, k in PLANTADOS: c += "New-ItemProperty '%s' -Name '%s' -Value 'cmd.exe /c echo ligou>>C:\\lab\\ligou_%s.txt' -Force | Out-Null; " % (k.replace('HKCU:', 'Registry::HKEY_USERS\\$sid'), n, n) if 'HKLM' in k else "New-ItemProperty \"%s\" -Name '%s' -Value 'cmd.exe /c echo ligou>>C:\\lab\\ligou_%s.txt' -Force | Out-Null; " % (k.replace('HKCU:', 'Registry::HKEY_USERS\\$sid'), n, n)
+    c += "$w=New-Object -ComObject WScript.Shell; foreach($p in @('C:\\Users\\lab\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\Atalho da conta.lnk','conta'),@('C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\StartUp\\Atalho de todos.lnk','todos')){ $a=$w.CreateShortcut($p[0]); $a.TargetPath='C:\\Windows\\System32\\cmd.exe'; $a.Arguments=\"/c echo ligou>>C:\\lab\\ligou_$($p[1]).txt\"; $a.Save() }"
+    return t.ps("$sid=(Get-CimInstance Win32_UserAccount -Filter \"Name='lab'\").SID; " + c)
+
+
+def ligaram(t):
+    o = t.ps("Get-ChildItem C:\\lab\\ligou_*.txt -ErrorAction SilentlyContinue | ForEach-Object { $_.BaseName.Substring(6) }; Remove-Item C:\\lab\\ligou_*.txt -Force -ErrorAction SilentlyContinue")
+    return sorted(o.replace('\r', '').split('\n')) if o else []
+
+
+def lista_do_programa(t):
+    ok, o, s = t.bat('2-desfazer.bat', 'ler', nome='ler_%d' % conta[0])
+    l = [x.split(' | ') for x in o.split('\n') if x.count(' | ') == 2]
+    return [(a.strip(), b.strip(), c.strip() == 'True') for a, b, c in l]
+
+
+def tudo_desligado(t, e, uids, quando, reiniciou=True):
+    faltam, nao, sim = [], [], 0
+    for u in uids:
+        if u in ('servicos:sysmain', 'desempenho:plano_maximo'): continue
+        f = julga.desligado(u, e, win, VERSAO, reiniciou)
+        if f is None: nao.append(u)
+        elif f: faltam.append([u, f])
+        else: sim += 1
+    anotar('%s: %d itens desligados, %d não existem neste Windows, %d faltando' % (quando, sim, len(nao), len(faltam)), faltam or 'nenhum', not faltam)
+    R.setdefault('nao_existem', {})[quando] = nao
+    return faltam
+
+
+def comeco():
+    t = preparar()
+    plantar(t)
+    t.reiniciar(150)
+    anotar('programas que abriram com o Windows antes', ligaram(t))
+    return t
+
+
+def itens(parte, de):
+    t = comeco()
+    s0 = t.prova('original')
+    ok, o, s = t.bat('1-aplicar.bat', 'aplicar', nome='aplicar')
+    ruins = [l.strip() for l in o.split('\n') if 'CONSEGUI' in l or 'inesperado' in l]
+    anotar('1-aplicar.bat levou %.0f s' % s, ruins or 'nenhuma falha relatada', ok and not ruins)
+    prog = lista_do_programa(t)
+    uids = [u for u, e, r in prog]
+    s1 = t.prova('aplicado')
+    tudo_desligado(t, s1, uids, 'logo depois de aplicar', False)
+    t.reiniciar(120)
+    anotar('programas que abriram com o Windows depois de aplicar', ligaram(t))
+    s2 = t.prova('aplicado_reiniciado', tentar=True)
+    tudo_desligado(t, s2, uids, 'depois de reiniciar')
+    prog = lista_do_programa(t)
+    estranhos = [(u, e) for u, e, r in prog if e in ('ligado', 'parcial', 'solto', 'erro') and u not in ('servicos:sysmain', 'desempenho:plano_maximo')]
+    anotar('o próprio 2-desfazer.bat vê tudo desligado', estranhos or 'sim', not estranhos)
+    s2 = t.prova('antes_do_ciclo')
+    quadro = R.setdefault('quadro', {})
+    minhas = [u for u, e, r in prog if u.split(':')[0] in de]
+    diz('%d itens nesta parte' % len(minhas))
+    for n, u in enumerate(minhas, 1):
+        if julga.desligado(u, s2, win, VERSAO) is None:
+            quadro[u] = {'existe': False}
+            continue
+        q = quadro[u] = {'existe': True}
+        juntos = [u] + julga.L(julga.ITENS.get(u, {}).get('Libera'))
+        opcional = u in ('servicos:sysmain', 'desempenho:plano_maximo')
+        par = {'servicos:sysmain': 'desempenho:sysmain', 'desempenho:plano_maximo': 'desempenho:energia', 'desempenho:energia': 'desempenho:plano_maximo'}.get(u)
+        if par: juntos.append(par)
+        passos = [('aplicar-itens', 'desligou'), ('desfazer-itens', 'voltou')] if opcional else [('desfazer-itens', 'voltou'), ('aplicar-itens', 'desligou')]
+        antes = s2
+        for acao, oque in passos:
+            ok, o, s = t.bat('2-desfazer.bat', acao, [u], 1800)
+            relato = [l.strip() for l in o.split('\n') if re.search(r'\[(PRONTO|JÁ ESTAVA|NÃO|PULEI)', l) or 'inesperado' in l][:4]
+            e = t.prova('ultimo')
+            if oque == 'desligou': f = julga.desligado(u, e, win, VERSAO, False)
+            elif opcional: f = julga.desligado(par, e, win, VERSAO, False)
+            else: f = julga.voltou(u, e, s0, win)
+            mais = julga.mexeu_a_mais(antes, e, juntos, win)
+            q[oque] = {'faltou': f, 'a_mais': mais, 's': round(s), 'relato': relato}
+            if acao == 'aplicar-itens' and not opcional and len(juntos) > 1 and not par:
+                for x in juntos[1:]: t.bat('2-desfazer.bat', 'aplicar-itens', [x], 900)
+                e = t.prova('ultimo')
+            antes = e
+        ruim = q['voltou']['faltou'] or q['desligou']['faltou'] or q['voltou']['a_mais'] or q['desligou']['a_mais']
+        anotar('%d de %d %s' % (n, len(minhas), u), {k: v for k, v in q.items() if k != 'existe'} if ruim else 'volta e desliga (%d s e %d s)' % (q['voltou']['s'], q['desligou']['s']), not ruim)
+        s2 = antes
+    t.reiniciar(120)
+    s3 = t.prova('fim', tentar=True)
+    tudo_desligado(t, s3, uids, 'no fim, depois de reiniciar de novo')
+    t.desligar()
+
+
+ABAS = ['Desempenho', 'Segundo plano', 'Abre com o Windows', 'Propaganda', 'Avisos e janelas', 'Telemetria', 'Permissões', 'Serviços', 'Aplicativos', 'Edge', 'Conta e nuvem', 'Barra e menus', 'Sistema', 'Atualizações e segurança']
+IDS = ['desempenho', 'fundo', 'inicio', 'propaganda', 'avisos', 'telemetria', 'permissoes', 'servicos', 'apps', 'edge', 'conta', 'barra', 'sistema', 'seguranca']
+OPCIONAIS = ('servicos:sysmain', 'desempenho:plano_maximo')
+
+
+def ligado_em(t): return t.ps("(Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToString('s')", 60)
+
+
+def esperar_reinicio(t, antes, limite=900):
+    fim = time.time() + limite
+    while time.time() < fim:
+        time.sleep(6)
+        try:
+            t.vm.agente(90)
+            x = ligado_em(t)
+            if x and x != antes:
+                t.explorer()
+                time.sleep(120)
+                return True
+        except (TimeoutError, ConnectionError, OSError, RuntimeError): pass
+    return False
+
+
+def abrir_bat(t, arquivo, espera, limite, foto=None):
+    """Como a pessoa faz: dois cliques no arquivo, Sim na pergunta de administrador."""
+    t.usuario('explorer.exe C:\\trat\\' + arquivo)
+    fim = time.time() + 40
+    while time.time() < fim and t.ps("@(Get-Process consent -ErrorAction SilentlyContinue).Count", 60) in ('', '0'): time.sleep(1.5)
+    time.sleep(3)
+    if foto: t.foto(foto + '_pergunta_de_administrador')
+    t.vm.tecla_junto(['alt', 'y'])
+    l = t.aguardar(espera, limite, 'powershell')
+    if foto: t.foto(foto)
+    return l
+
+
+def clicar(t, padrao, espera=1.5):
+    l = t.alvos('powershell')
+    a = t.achar(padrao, l)
+    if not a:
+        anotar('clicar em ' + padrao, 'não achei: %s' % [x['nome'] for x in l if x['tipo'] == 'Button'][:40], False)
+        return None
+    t.vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2)
+    time.sleep(espera)
+    return a
+
+
+def marcar_linha(t, nome):
+    l = t.alvos('powershell')
+    a = next((x for x in l if x['nome'] == nome and x['tipo'] in ('ListItem', 'DataItem') and not x.get('fora')), None)
+    if not a:
+        anotar('marcar a linha ' + nome, 'não achei', False)
+        return False
+    t.vm.clicar(a['x'] + 11, a['y'] + a['h'] / 2)
+    time.sleep(0.8)
+    return True
+
+
+def fechar_desfazer(t):
+    t.vm.tecla_junto(['alt', 'f4'])
+    time.sleep(3)
+    t.vm.tecla('n')
+    time.sleep(4)
+
+
+def relatorios(t):
+    o = t.ps("(Get-ChildItem C:\\backup-jogos\\relatorio-*.txt | Sort-Object LastWriteTime | ForEach-Object { \"##### $($_.Name)\"; Get-Content $_.FullName -Encoding UTF8 }) -join \"`n\"; '##### erros internos'; Get-Content C:\\backup-jogos\\erros-internos.txt -ErrorAction SilentlyContinue; '##### pasta'; Get-ChildItem C:\\backup-jogos -Recurse | ForEach-Object { \"$($_.Length) $($_.FullName)\" }", 240)
+    open('%s/%s_relatorios.txt' % (saida, t.nome), 'w').write(o)
+    e = o.split('##### erros internos')[1].split('##### pasta')[0].strip()
+    anotar('erros internos do programa', e or 'nenhum', not e)
+    ruins = sorted({l.strip() for l in o.split('\n') if 'CONSEGUI' in l or 'inesperado' in l})
+    anotar('falhas nos relatórios', ruins or 'nenhuma', not ruins)
+
+
+def efeitos(t, q):
+    vm = t.vm
+    t.ps("Get-Process msedge,SystemSettings,notepad -ErrorAction SilentlyContinue | Stop-Process -Force")
+    t.usuario('powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\\trat\\efeitos.ps1 C:\\lab\\efeitos.json', 'C:\\lab\\efeitos.json', 240)
+    try: x = json.loads(vm.ler('C:\\lab\\efeitos.json').decode('utf-8-sig', 'replace'))
+    except Exception as e: x = {'erro': str(e)}
+    R.setdefault('efeitos', {})[q] = x
+    anotar('efeitos ' + q, {k: v for k, v in x.items() if k != 'no_menu_iniciar'})
+    vm.tecla_junto(['meta_l', 'm']); time.sleep(2)
+    t.foto(q + '_area_de_trabalho')
+    t.ps("Remove-Item C:\\lab\\aviso.fim -ErrorAction SilentlyContinue")
+    t.usuario('powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\\trat\\aviso.ps1', 'C:\\lab\\aviso.fim', 60)
+    t.foto(q + '_aviso_na_tela')
+    time.sleep(6)
+    for teclas, nome, espera in ((['meta_l', 'g'], 'win_g', 7), (['meta_l', 'w'], 'win_w', 9), (['meta_l'], 'iniciar', 6)):
+        vm.tecla_junto(teclas); time.sleep(espera); t.foto(q + '_' + nome); vm.tecla('esc'); time.sleep(1.5)
+        if nome == 'win_g': t.ps("Get-Process OpenWith -ErrorAction SilentlyContinue | Stop-Process -Force")
+    vm.tecla('meta_l'); time.sleep(3)
+    t.escrever('weather'); time.sleep(9); t.foto(q + '_pesquisa'); vm.tecla('esc'); time.sleep(1); vm.tecla('esc'); time.sleep(1)
+    for _ in range(5): vm.tecla('shift'); time.sleep(0.12)
+    time.sleep(3); t.foto(q + '_shift_cinco_vezes'); vm.tecla('esc'); time.sleep(1)
+    vm.clicar(640, 380, botao='right'); time.sleep(4); t.foto(q + '_botao_direito'); vm.tecla('esc'); time.sleep(1)
+    for c, nome, espera in (('explorer.exe', 'explorador', 6), ('explorer.exe ms-settings:themes', 'config_temas', 9), ('explorer.exe ms-settings:windowsupdate', 'config_update', 10), ('explorer.exe ms-settings:storagepolicies', 'config_sensor', 9), ('explorer.exe ms-settings:privacy-location', 'config_local', 9)):
+        t.usuario(c); time.sleep(espera); t.foto(q + '_' + nome)
+        t.ps("Get-Process SystemSettings -ErrorAction SilentlyContinue | Stop-Process -Force; (New-Object -ComObject Shell.Application).Windows() | ForEach-Object { $_.Quit() }")
+    vm.tecla_junto(['meta_l', 'm']); time.sleep(1)
+
+
+def janela():
+    t = comeco()
+    vm = t.vm
+    s0 = t.prova('original')
+    efeitos(t, 'antes')
+    ini = time.time()
+    l = abrir_bat(t, '1-aplicar.bat', '^Deixando o Windows pronto', 90, 'aplicar')
+    if not l: return anotar('abrir o 1-aplicar.bat', 'não abriu', False)
+    time.sleep(45); t.foto('aplicar_no_meio')
+    l = t.aguardar('^Terminei', 2400, 'powershell')
+    anotar('1-aplicar.bat terminou sozinho em %.0f s' % (time.time() - ini), bool(l), bool(l))
+    t.foto('aplicar_terminou')
+    antes = ligado_em(t)
+    clicar(t, '^Reiniciar agora')
+    anotar('o botão Reiniciar agora reiniciou o PC', '', esperar_reinicio(t, antes))
+    vm = t.vm
+    anotar('programas que abriram com o Windows depois de aplicar', ligaram(t))
+    prog = lista_do_programa(t); uids = [u for u, e, r in prog]
+    s1 = t.prova('aplicado', tentar=True)
+    tudo_desligado(t, s1, uids, 'depois do 1-aplicar.bat pela janela')
+    efeitos(t, 'depois')
+    l = abrir_bat(t, '2-desfazer.bat', '^Marque o que você quer de volta', 240, 'desfazer')
+    if not l: return anotar('abrir o 2-desfazer.bat', 'não abriu', False)
+    s = t.prova('antes_das_abas')
+    for n, (nome, idd) in enumerate(zip(ABAS, IDS), 1):
+        daqui = [u for u in uids if u.split(':')[0] == idd and u not in OPCIONAIS and julga.desligado(u, s1, win, VERSAO) is not None]
+        juntos = sorted({x for u in daqui for x in [u] + julga.L(julga.ITENS.get(u, {}).get('Libera'))})
+        ini = time.time()
+        if not clicar(t, '^%d\\. %s' % (n, nome)): continue
+        if n % 3 == 0: clicar(t, '^DESFAZER A ABA %d TODA' % n, 2.5)
+        else:
+            clicar(t, '^Marcar todos$', 1.5)
+            t.foto('aba_%02d_marcada' % n)
+            clicar(t, '^DESFAZER MARCADOS', 2.5)
+        t.foto('aba_%02d_pergunta' % n)
+        vm.tecla('ret')
+        ok = t.aguardar('^Voltei ao normal', 1500, 'powershell')
+        time.sleep(2); t.foto('aba_%02d_desfeita' % n)
+        e = t.prova('aba_%02d_desfeita' % n)
+        ruins = [[u, f] for u in daqui for f in [julga.voltou(u, e, s0, win)] if f]
+        mais = julga.mexeu_a_mais(s, e, juntos, win)
+        anotar('aba %d: %d itens voltaram ao que eram (%.0f s)' % (n, len(daqui) - len(ruins), time.time() - ini), {'não voltou': ruins, 'mexeu a mais': mais} if ruins or mais else 'todos', bool(ok) and not ruins and not mais)
+        ini = time.time()
+        clicar(t, '^Marcar todos$', 1.5)
+        clicar(t, '^APLICAR MARCADOS', 2.5)
+        vm.tecla('ret')
+        ok = t.aguardar('^Mudei agora', 1500, 'powershell')
+        time.sleep(2); t.foto('aba_%02d_aplicada' % n)
+        s = t.prova('aba_%02d_aplicada' % n)
+        ruins = [[u, f] for u in daqui for f in [julga.desligado(u, s, win, VERSAO, False)] if f]
+        anotar('aba %d: %d itens desligados de novo (%.0f s)' % (n, len(daqui) - len(ruins), time.time() - ini), ruins or 'todos', bool(ok) and not ruins)
+        extras = [x for x in juntos if x not in daqui]
+        if extras: s = t.prova('aba_%02d_aplicada2' % n)
+    for n, idd, linha, uid in ((8, 'servicos', 'Temas', 'servicos:temas'), (8, 'servicos', 'Telefonia antiga', 'servicos:telefonia'), (9, 'apps', 'Xbox e Game Bar', 'apps:xbox'), (5, 'avisos', 'Avisos de aplicativos na tela', 'avisos:telinhas'), (13, 'sistema', 'Correções para programas antigos', 'sistema:compat')):
+        clicar(t, '^%d\\. ' % n)
+        if n in (8, 9, 13): vm.clicar(300, 420); vm.tecla('end'); time.sleep(1)
+        marcar_linha(t, linha)
+    t.foto('cinco_marcados')
+    clicar(t, '^DESFAZER MARCADOS', 2.5); t.foto('cinco_pergunta'); vm.tecla('ret')
+    t.aguardar('^Voltei ao normal', 900, 'powershell'); time.sleep(2); t.foto('cinco_desfeitos')
+    e = t.prova('cinco_desfeitos')
+    ruins = [[u, f] for u in ('servicos:temas', 'servicos:telefonia', 'apps:xbox', 'avisos:telinhas', 'sistema:compat') for f in [julga.voltou(u, e, s0, win)] if f]
+    anotar('cinco itens de abas diferentes desfeitos juntos', ruins or 'os cinco voltaram', not ruins)
+    fechar_desfazer(t)
+    ini = time.time()
+    l = abrir_bat(t, '1-aplicar.bat', '^Terminei', 2400)
+    t.foto('aplicar_de_novo')
+    anotar('1-aplicar.bat de novo, em %.0f s' % (time.time() - ini), bool(l), bool(l))
+    clicar(t, '^Fechar$', 4)
+    e = t.prova('aplicado_de_novo')
+    tudo_desligado(t, e, uids, 'depois de rodar o 1-aplicar.bat de novo', False)
+    l = abrir_bat(t, '2-desfazer.bat', '^Marque o que você quer de volta', 240)
+    ini = time.time()
+    clicar(t, '^DESFAZER TUDO$', 2.5); t.foto('pergunta_desfazer_tudo'); vm.tecla('ret')
+    l = t.aguardar('^Voltou ao que era antes', 2400, 'powershell')
+    time.sleep(2); t.foto('desfez_tudo')
+    anotar('DESFAZER TUDO terminou em %.0f s' % (time.time() - ini), bool(l), bool(l))
+    vm.tecla_junto(['alt', 'f4']); time.sleep(3); t.foto('pergunta_reiniciar')
+    antes = ligado_em(t)
+    vm.tecla('ret')
+    anotar('reiniciou ao fechar', '', esperar_reinicio(t, antes))
+    vm = t.vm
+    anotar('programas que abriram com o Windows depois de desfazer tudo', ligaram(t))
+    e = t.prova('desfeito')
+    comparar_com_o_original(t, s0, e, uids)
+    efeitos(t, 'volta')
+    relatorios(t)
+    t.desligar()
+
+
+def comparar_com_o_original(t, s0, e, uids):
+    ruins = [[u, f] for u in uids if u not in OPCIONAIS for f in [julga.voltou(u, e, s0, win)] if f]
+    anotar('depois de desfazer tudo e reiniciar: %d itens iguais ao Windows de antes' % (len([u for u in uids if u not in OPCIONAIS]) - len(ruins)), ruins or 'todos', not ruins)
+    a, d = julga.achatar(s0), julga.achatar(e)
+    outros = ['%s %s: %s -> %s' % (k[0], k[1], str(a.get(k))[:100], str(d.get(k))[:100]) for k in sorted(set(a) | set(d)) if a.get(k) != d.get(k) and k not in julga.RUIDO]
+    anotar('diferenças em relação ao começo', outros or 'nenhuma')
+
+
+PARTES = {'a': ('desempenho', 'fundo', 'inicio', 'propaganda'), 'b': ('avisos', 'telemetria', 'permissoes', 'servicos'), 'c': ('apps', 'edge', 'conta', 'barra'), 'd': ('sistema', 'seguranca')}
 FASES = {'explora': (explora, ['dois7/explora.ps1', 'arranque/testes/alvos.ps1', 'testes/quadros_d3d11.cs'])}
+FASES['janela'] = (janela, ARQ)
+for _p, _de in PARTES.items(): FASES['itens_' + _p] = ((lambda p, de: lambda: itens(p, de))(_p, _de), ARQ)
 if __name__ == '__main__':
     R['host'] = subprocess.run("lscpu | sed -n 's/^Model name: *//p'", shell=True, capture_output=True, text=True).stdout.strip()
     f, arqs = FASES[fase]

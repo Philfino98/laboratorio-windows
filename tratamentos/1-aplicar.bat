@@ -117,22 +117,23 @@ foreach ($itemFixo in @(
     [pscustomobject]@{ Uid = 'desempenho:janela'; Id = 'janela'; Aba = 'desempenho'; Tipo = 'janela'; Estilo = 'ajuste'; Nome = 'Jogos em janela com menos atraso'; Faco = 'Ligo as otimizações para jogos em janela e a taxa de atualização variável.'; Porque = 'Segundo a Microsoft, jogos DirectX 10 e 11 em janela ou sem borda respondem mais rápido.'; Cuidado = 'Se um jogo antigo piscar, desfaça este item.'; Rec = $true; Win = 'Win11'; RotuloSim = ''; RotuloNao = '' },
     [pscustomobject]@{ Uid = 'desempenho:mmcss'; Id = 'mmcss'; Aba = 'desempenho'; Tipo = 'reg'; Estilo = 'ajuste'; Nome = 'Mais processador para o jogo'; Faco = 'Reservo 10% do processador para tarefas de fundo, em vez de 20%.'; Porque = 'No Windows 10, um programa registrado no MMCSS ganhou 13% de quadros com o processador cheio. No Windows 11 não muda nada.'; Cuidado = ''; Rec = $true; Win = 'Win10'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile'; Nome = 'SystemResponsiveness'; Tipo = 'DWord'; Valor = 10; Win = 'Ambos'; P11 = 20; P10 = 20 }) },
     [pscustomobject]@{ Uid = 'desempenho:energia'; Id = 'energia'; Aba = 'desempenho'; Tipo = 'energia'; Estilo = 'ajuste'; Nome = 'Modo de energia: melhor desempenho'; Faco = 'Uso o plano Equilibrado com o modo Melhor desempenho na tomada.'; Porque = 'O processador sobe de velocidade mais rápido. O plano Desempenho Máximo não mostrou ganho em nenhum teste que achei.'; Cuidado = 'Quem manda na potência do LOQ é Fn+Q: deixe a luz do botão vermelha para jogar.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = '' },
+    [pscustomobject]@{ Uid = 'desempenho:plano_maximo'; Id = 'plano_maximo'; Aba = 'desempenho'; Tipo = 'planomaximo'; Estilo = 'ajuste'; Nome = 'Plano de energia Desempenho Máximo'; Faco = 'Ligo o plano Desempenho Máximo, como o arquivo antigo fazia.'; Porque = 'Não achei teste que mostrasse ganho sobre o item de cima.'; Cuidado = 'Gasta mais energia com o PC parado. O 1-aplicar.bat volta para o item de cima.'; Rec = $false; Win = 'Ambos'; RotuloSim = 'LIGADO'; RotuloNao = 'DESLIGADO' },
     [pscustomobject]@{ Uid = 'desempenho:mouse'; Id = 'mouse'; Aba = 'desempenho'; Tipo = 'reg'; Estilo = 'ajuste'; Nome = 'Mouse sem aceleração'; Faco = 'Desligo a opção Aprimorar precisão do ponteiro.'; Porque = 'O cursor anda sempre a mesma distância para o mesmo movimento, e a mira fica previsível.'; Cuidado = 'Leva alguns dias para acostumar.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Control Panel\Mouse'; Nome = 'MouseSpeed'; Tipo = 'String'; Valor = '0'; Win = 'Ambos'; P11 = '1'; P10 = '1' }, [pscustomobject]@{ Caminho = 'HKCU:\Control Panel\Mouse'; Nome = 'MouseThreshold1'; Tipo = 'String'; Valor = '0'; Win = 'Ambos'; P11 = '6'; P10 = '6' }, [pscustomobject]@{ Caminho = 'HKCU:\Control Panel\Mouse'; Nome = 'MouseThreshold2'; Tipo = 'String'; Valor = '0'; Win = 'Ambos'; P11 = '10'; P10 = '10' }) },
     [pscustomobject]@{ Uid = 'desempenho:visual'; Id = 'visual'; Aba = 'desempenho'; Tipo = 'reg'; Estilo = 'ajuste'; Nome = 'Efeitos visuais leves'; Faco = 'Desligo a transparência e as animações das janelas e da barra.'; Porque = 'Menus e janelas abrem na hora. Não muda os quadros em tela cheia.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'; Nome = 'EnableTransparency'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = 1; P10 = 1 }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Nome = 'TaskbarAnimations'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = 1; P10 = 1 }, [pscustomobject]@{ Caminho = 'HKCU:\Control Panel\Desktop\WindowMetrics'; Nome = 'MinAnimate'; Tipo = 'String'; Valor = '0'; Win = 'Ambos'; P11 = '1'; P10 = '1' }, [pscustomobject]@{ Caminho = 'HKCU:\Control Panel\Desktop'; Nome = 'MenuShowDelay'; Tipo = 'String'; Valor = '100'; Win = 'Ambos'; P11 = '400'; P10 = '400' }, [pscustomobject]@{ Caminho = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Nome = 'TurnOffSPIAnimations'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects'; Nome = 'VisualFXSetting'; Tipo = 'DWord'; Valor = 3; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\DWM'; Nome = 'EnableAeroPeek'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = 1; P10 = 1 }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Nome = 'ListviewAlphaSelect'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = 1; P10 = 1 }) },
     [pscustomobject]@{ Uid = 'desempenho:rapida'; Id = 'rapida'; Aba = 'desempenho'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Inicialização Rápida'; Faco = 'Desligo, para o PC ligar sempre do zero.'; Porque = 'Erro de driver e memória presa não passam de um dia para o outro.'; Cuidado = 'O PC liga alguns segundos mais devagar.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Power'; Nome = 'HiberbootEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = 1; P10 = 1 }) },
     [pscustomobject]@{ Uid = 'desempenho:hibernacao'; Id = 'hibernacao'; Aba = 'desempenho'; Tipo = 'hibernacao'; Estilo = 'desliga'; Nome = 'Hibernação'; Faco = 'Desligo e apago o arquivo hiberfil.sys.'; Porque = 'Libera de 3 a 8 GB do SSD. Suspender continua funcionando.'; Cuidado = 'Se a bateria acabar com o PC suspenso, o que estava aberto se perde.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = '' },
     [pscustomobject]@{ Uid = 'desempenho:espera'; Id = 'espera'; Aba = 'desempenho'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Internet ligada com o notebook dormindo'; Faco = 'Corto a rede enquanto o notebook está suspenso.'; Porque = 'Sem isto ele continua conectado e gastando bateria com a tampa fechada.'; Cuidado = 'Downloads só andam com o PC acordado.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Power\PowerSettings\f15576e8-98b7-4186-b944-eafa664402d9'; Nome = 'ACSettingIndex'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Power\PowerSettings\f15576e8-98b7-4186-b944-eafa664402d9'; Nome = 'DCSettingIndex'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'desempenho:rede'; Id = 'rede'; Aba = 'desempenho'; Tipo = 'reg'; Estilo = 'ajuste'; Nome = 'Freio da internet enquanto toca som'; Faco = 'Tiro o limite de rede que vale quando há áudio tocando.'; Porque = 'No teste, o teto do download dobrou. A média não melhorou de forma comprovada.'; Cuidado = 'Se o som estalar durante um download, desfaça este item.'; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile'; Nome = 'NetworkThrottlingIndex'; Tipo = 'DWord'; Valor = 4294967295; Win = 'Ambos'; P11 = 10; P10 = 10 }) },
-    [pscustomobject]@{ Uid = 'desempenho:correcoes'; Id = 'correcoes'; Aba = 'desempenho'; Tipo = 'correcoes'; Estilo = 'ajuste'; Nome = 'O que o 1-otimizar-tudo.bat exagerou'; Faco = 'Volto quatro coisas do arquivo antigo: Temas, Telefonia, correções para jogos antigos e o limite de download.'; Porque = 'A Microsoft pede para manter Temas e Telefonia. Sem as correções, jogo antigo pode não abrir, e o limite segura download da Loja e do Xbox.'; Cuidado = 'Se você nunca rodou o arquivo antigo, não há o que mudar.'; Rec = $true; Win = 'Ambos'; RotuloSim = 'CERTO'; RotuloNao = 'EXAGERADO' },
+    [pscustomobject]@{ Uid = 'desempenho:rede'; Id = 'rede'; Aba = 'desempenho'; Tipo = 'reg'; Estilo = 'ajuste'; Nome = 'Freio da internet enquanto toca som'; Faco = 'Tiro o limite de rede que vale quando há áudio tocando.'; Porque = 'No teste, o teto do download dobrou. A média não melhorou de forma comprovada.'; Cuidado = 'Se o som estalar durante um download, desfaça este item.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile'; Nome = 'NetworkThrottlingIndex'; Tipo = 'DWord'; Valor = 4294967295; Win = 'Ambos'; P11 = 10; P10 = 10 }) },
     [pscustomobject]@{ Uid = 'desempenho:memoria'; Id = 'memoria'; Aba = 'desempenho'; Tipo = 'memoria'; Estilo = 'ajuste'; Nome = 'Memória virtual de 16 a 32 GB'; Faco = 'Reservo de 16 a 32 GB do SSD para quando a memória encher.'; Porque = 'Foi o que resolveu o jogo que fechava por falta de memória no seu notebook.'; Cuidado = 'Só faço com 34 GB livres no C: e até 16 GB de memória. Vale depois de reiniciar.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = '' },
+    [pscustomobject]@{ Uid = 'desempenho:placa_rede'; Id = 'placa_rede'; Aba = 'desempenho'; Tipo = 'placarede'; Estilo = 'ajuste'; Nome = 'Placa de rede sem economia de energia'; Faco = 'O Windows não desliga mais a placa de Wi-Fi nem a de cabo para economizar energia.'; Porque = 'Evita queda e pico de ping em placa com esse defeito. Não medi ganho.'; Cuidado = 'Gasta um pouco mais de bateria.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = '' },
     [pscustomobject]@{ Uid = 'desempenho:trim'; Id = 'trim'; Aba = 'desempenho'; Tipo = 'trim'; Estilo = 'ajuste'; Nome = 'Otimização semanal do SSD (TRIM)'; Faco = 'Confiro se o TRIM e a otimização semanal estão ligados e ligo se algum programa desligou.'; Porque = 'Mantém o SSD rápido. O Windows já vem assim.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = '' },
     [pscustomobject]@{ Uid = 'desempenho:prioridade'; Id = 'prioridade'; Aba = 'desempenho'; Tipo = 'prioridade'; Estilo = 'ajuste'; Nome = 'Processador para o programa aberto'; Faco = 'Confiro se ninguém trocou para o modo de servidor e corrijo se trocou.'; Porque = 'No teste, o modo de servidor derrubou os quadros em 24%.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = '' },
-    [pscustomobject]@{ Uid = 'desempenho:gravacao_total'; Id = 'gravacao_total'; Aba = 'desempenho'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Gravação da Game Bar por completo'; Faco = 'Desligo também a gravação manual da Game Bar.'; Porque = 'O item de gravação em segundo plano já resolve o desempenho.'; Cuidado = 'Win+Alt+R deixa de gravar. O OBS não muda.'; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\GameDVR'; Nome = 'AllowGameDVR'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'desempenho:login'; Id = 'login'; Aba = 'desempenho'; Tipo = 'reg'; Estilo = 'ajuste'; Nome = 'Programas sem espera ao ligar'; Faco = 'Os programas que abrem com o Windows não esperam alguns segundos.'; Porque = 'O tempo total não muda: só abre tudo junto.'; Cuidado = 'Não recomendo. Com o disco cheio de trabalho, o PC pode ficar mais lento logo que liga.'; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize'; Nome = 'StartupDelayInMSec'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'desempenho:ntfs'; Id = 'ntfs'; Aba = 'desempenho'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Data de último acesso aos arquivos'; Faco = 'O Windows não grava a data toda vez que um arquivo é lido.'; Porque = 'Um pouco menos de escrita no SSD. Não medi ganho.'; Cuidado = ''; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem'; Nome = 'NtfsDisableLastAccessUpdate'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = 2147483650; P10 = 2147483650 }) },
+    [pscustomobject]@{ Uid = 'desempenho:gravacao_total'; Id = 'gravacao_total'; Aba = 'desempenho'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Gravação da Game Bar por completo'; Faco = 'Desligo também a gravação manual da Game Bar.'; Porque = ''; Cuidado = 'Win+Alt+R deixa de gravar. O OBS não muda.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\GameDVR'; Nome = 'AllowGameDVR'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'desempenho:login'; Id = 'login'; Aba = 'desempenho'; Tipo = 'reg'; Estilo = 'ajuste'; Nome = 'Programas sem espera ao ligar'; Faco = 'Os programas que abrem com o Windows não esperam alguns segundos.'; Porque = 'O tempo total não muda: só abre tudo junto.'; Cuidado = 'Se o PC ficar lento logo que liga, desfaça este item.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize'; Nome = 'StartupDelayInMSec'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'desempenho:ntfs'; Id = 'ntfs'; Aba = 'desempenho'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Data de último acesso aos arquivos'; Faco = 'O Windows não grava a data toda vez que um arquivo é lido.'; Porque = 'Um pouco menos de escrita no SSD. Não medi ganho.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem'; Nome = 'NtfsDisableLastAccessUpdate'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = 2147483650; P10 = 2147483650 }) },
     [pscustomobject]@{ Uid = 'fundo:widgets'; Id = 'widgets'; Aba = 'fundo'; Tipo = 'app'; Estilo = 'app'; Nome = 'Widgets'; Faco = 'Removo o painel de notícias e clima e os processos que ele mantém abertos.'; Porque = 'Foi o maior ganho de memória do Windows 11: 167 MB no teste, junto com os três itens seguintes.'; Cuidado = ''; Rec = $true; Win = 'Win11'; RotuloSim = ''; RotuloNao = ''; Libera = @('fundo:widgets_politica'); Pacotes = @('MicrosoftWindows.Client.WebExperience', 'Microsoft.WidgetsPlatformRuntime'); Loja = @([pscustomobject]@{ Pacote = 'MicrosoftWindows.Client.WebExperience'; Codigo = '9MSSGKG348SP'; Opcional = $false }); Processos = @('Widgets', 'WidgetService', 'WidgetBoard') },
     [pscustomobject]@{ Uid = 'fundo:busca_web'; Id = 'busca_web'; Aba = 'fundo'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Internet e propaganda na busca do Iniciar'; Faco = 'A busca mostra só programas, arquivos e configurações do seu PC.'; Porque = 'Ela deixa de enviar o que você digita e de carregar imagens e sugestões.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Policies\Microsoft\Windows\Explorer'; Nome = 'DisableSearchBoxSuggestions'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Search'; Nome = 'BingSearchEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Search'; Nome = 'CortanaConsent'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\SearchSettings'; Nome = 'IsDynamicSearchBoxEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Nome = 'DisableWebSearch'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Nome = 'ConnectedSearchUseWeb'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Nome = 'EnableDynamicContentInWSB'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Nome = 'AllowCloudSearch'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Nome = 'AllowSearchToUseLocation'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Nome = 'ConnectedSearchPrivacy'; Tipo = 'DWord'; Valor = 3; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'fundo:apps_fundo'; Id = 'apps_fundo'; Aba = 'fundo'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Aplicativos da Loja em segundo plano'; Faco = 'Aplicativo da Loja fechado fica fechado de verdade.'; Porque = 'Menos processos disputando memória com o jogo.'; Cuidado = 'WhatsApp e Relógio da Loja só avisam com o aplicativo aberto.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy'; Nome = 'LetAppsRunInBackground'; Tipo = 'DWord'; Valor = 2; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'fundo:apps_fundo'; Id = 'apps_fundo'; Aba = 'fundo'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Aplicativos da Loja em segundo plano'; Faco = 'Aplicativo da Loja fechado fica fechado de verdade.'; Porque = 'Menos processos disputando memória com o jogo.'; Cuidado = 'WhatsApp da Loja só avisa com o aplicativo aberto.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy'; Nome = 'LetAppsRunInBackground'; Tipo = 'DWord'; Valor = 2; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'fundo:busca_webview'; Id = 'busca_webview'; Aba = 'fundo'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Edge escondido dentro da busca'; Faco = 'A busca do Iniciar volta a usar a tela própria do Windows, sem o Edge por trás.'; Porque = 'Liberou mais 128 MB no teste e ligou o PC 1,2 segundo mais rápido.'; Cuidado = 'É uma chave interna, sem documentação da Microsoft. Se a busca abrir em branco, desfaça este item.'; Rec = $true; Win = 'Win11'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SYSTEM\CurrentControlSet\Control\FeatureManagement\Overrides\8\1694661260'; Nome = 'EnabledState'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'fundo:noticias'; Id = 'noticias'; Aba = 'fundo'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Notícias e interesses na barra'; Faco = 'Desligo o painel de notícias e clima da barra do Windows 10.'; Porque = 'Ele mantém processos do Edge abertos.'; Cuidado = ''; Rec = $true; Win = 'Win10'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Feeds'; Nome = 'EnableFeeds'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'fundo:widgets_politica'; Id = 'widgets_politica'; Aba = 'fundo'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Widgets impedidos de voltar'; Faco = 'Uma política do Windows impede o painel de notícias de voltar.'; Porque = 'Uma atualização pode reinstalar os Widgets. Assim eles não abrem.'; Cuidado = ''; Rec = $true; Win = 'Win11'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Dsh'; Nome = 'AllowNewsAndInterests'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
@@ -149,14 +150,14 @@ foreach ($itemFixo in @(
     [pscustomobject]@{ Uid = 'propaganda:copilot'; Id = 'copilot'; Aba = 'propaganda'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Copilot e Cortana impedidos de voltar'; Faco = 'O Windows não reinstala o Copilot nem liga a Cortana.'; Porque = 'A Cortana já foi encerrada pela Microsoft.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\SOFTWARE\Policies\Microsoft\Windows\WindowsAI'; Nome = 'RemoveMicrosoftCopilotApp'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Nome = 'AllowCortana'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Nome = 'AllowCortanaAboveLock'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'avisos:telinhas'; Id = 'telinhas'; Aba = 'avisos'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Avisos de aplicativos na tela'; Faco = 'Nenhum aplicativo mostra aviso por cima do jogo.'; Porque = 'Alertas de vírus, perguntas do Firewall e avisos de reinício continuam.'; Cuidado = 'O Discord tem aviso próprio: desligue nas configurações dele.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Policies\Microsoft\Windows\CurrentVersion\PushNotifications'; Nome = 'NoToastApplicationNotification'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Nome = 'TaskbarNoNotification'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'avisos:aderencia'; Id = 'aderencia'; Aba = 'avisos'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Janela das Teclas de Aderência'; Faco = 'Apertar Shift cinco vezes não abre mais nada.'; Porque = 'O jogo não perde o foco.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Control Panel\Accessibility\StickyKeys'; Nome = 'Flags'; Tipo = 'String'; Valor = '506'; Win = 'Ambos'; P11 = '510'; P10 = '510' }, [pscustomobject]@{ Caminho = 'HKCU:\Control Panel\Accessibility\ToggleKeys'; Nome = 'Flags'; Tipo = 'String'; Valor = '58'; Win = 'Ambos'; P11 = '62'; P10 = '62' }, [pscustomobject]@{ Caminho = 'HKCU:\Control Panel\Accessibility\Keyboard Response'; Nome = 'Flags'; Tipo = 'String'; Valor = '122'; Win = 'Ambos'; P11 = '126'; P10 = '126' }) },
-    [pscustomobject]@{ Uid = 'avisos:gamebar'; Id = 'gamebar'; Aba = 'avisos'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Dica da Game Bar e botão Xbox do controle'; Faco = 'A Game Bar não mostra dica ao abrir um jogo nem abre pelo botão do controle.'; Porque = 'O botão fica livre para o jogo e para a Steam.'; Cuidado = 'Win+G continua abrindo a Game Bar.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\GameBar'; Nome = 'ShowStartupPanel'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\GameBar'; Nome = 'UseNexusForGameBarEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'avisos:gamebar'; Id = 'gamebar'; Aba = 'avisos'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Dica da Game Bar e botão Xbox do controle'; Faco = 'A Game Bar não mostra dica ao abrir um jogo nem abre pelo botão do controle.'; Porque = 'O botão fica livre para o jogo e para a Steam.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\GameBar'; Nome = 'ShowStartupPanel'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\GameBar'; Nome = 'UseNexusForGameBarEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'avisos:volume'; Id = 'volume'; Aba = 'avisos'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Som do jogo baixando durante chamadas'; Faco = 'O Windows não abaixa mais o volume dos outros programas quando você fala.'; Porque = 'Por padrão ele corta o som do jogo em até 80% durante uma chamada.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Multimedia\Audio'; Nome = 'UserDuckingPreference'; Tipo = 'DWord'; Valor = 3; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'avisos:pendrive'; Id = 'pendrive'; Aba = 'avisos'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Janela ao conectar pendrive ou celular'; Faco = 'Conectar um aparelho não abre mais nada sozinho.'; Porque = 'Também é proteção: impede programa de pendrive de abrir sem você pedir.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers'; Nome = 'DisableAutoplay'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = 0; P10 = 0 }) },
     [pscustomobject]@{ Uid = 'avisos:arrastar'; Id = 'arrastar'; Aba = 'avisos'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Bandeja que aparece ao arrastar arquivos'; Faco = 'Tiro a faixa de compartilhar que desce do topo da tela.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Win11'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\CDP'; Nome = 'DragTrayEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'avisos:sugestoes'; Id = 'sugestoes'; Aba = 'avisos'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Sugestões do próprio Windows'; Faco = 'Desligo avisos sugeridos, ações ao copiar texto e contadores nos ícones.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Win11'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.Suggested'; Nome = 'Enabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.ActionCenter.SmartOptOut'; Nome = 'Enabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\SmartActionPlatform\SmartClipboard'; Nome = 'Disabled'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Nome = 'TaskbarBadges'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'avisos:antivirus'; Id = 'antivirus'; Aba = 'avisos'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Resumos do antivírus'; Faco = 'O Defender não avisa mais que não achou nada.'; Porque = 'Aviso de vírus encontrado continua aparecendo.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\Reporting'; Nome = 'DisableEnhancedNotifications'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Notifications'; Nome = 'DisableEnhancedNotifications'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'avisos:opiniao'; Id = 'opiniao'; Aba = 'avisos'; Tipo = 'tarefas'; Estilo = 'desliga'; Nome = 'Pesquisas de opinião e avisos de conta'; Faco = 'Desligo as tarefas que pedem nota para o Windows e dados de recuperação da conta.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Tarefas = @([pscustomobject]@{ Pasta = '\Microsoft\Windows\Feedback\Siuf\'; Nome = 'DmClient'; Parada = $false }, [pscustomobject]@{ Pasta = '\Microsoft\Windows\Feedback\Siuf\'; Nome = 'DmClientOnScenarioDownload'; Parada = $false }, [pscustomobject]@{ Pasta = '\Microsoft\Windows\AccountHealth\'; Nome = 'RecoverabilityToastTask'; Parada = $false }, [pscustomobject]@{ Pasta = '\Microsoft\Windows\PerformanceTrace\'; Nome = 'WhesvcToast'; Parada = $false }) },
-    [pscustomobject]@{ Uid = 'avisos:encaixe'; Id = 'encaixe'; Aba = 'avisos'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Faixa de encaixe ao arrastar janelas'; Faco = 'Tiro os modelos de encaixe que aparecem no topo ao arrastar uma janela.'; Porque = ''; Cuidado = ''; Rec = $false; Win = 'Win11'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Nome = 'EnableSnapBar'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'avisos:encaixe'; Id = 'encaixe'; Aba = 'avisos'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Faixa de encaixe ao arrastar janelas'; Faco = 'Tiro os modelos de encaixe que aparecem no topo ao arrastar uma janela.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Win11'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Nome = 'EnableSnapBar'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'avisos:bloqueio'; Id = 'bloqueio'; Aba = 'avisos'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Avisos na tela de bloqueio e em outros aparelhos'; Faco = 'Nada aparece com o PC bloqueado nem vai para outro aparelho.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\PushNotifications'; Nome = 'NoToastApplicationNotificationOnLockScreen'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Nome = 'DisableLockScreenAppNotifications'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\PushNotifications'; Nome = 'DisallowNotificationMirroring'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'avisos:novo_app'; Id = 'novo_app'; Aba = 'avisos'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Aviso de aplicativo novo'; Faco = 'Desligo o aviso de aplicativo instalado e a sugestão de procurar na Loja.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer'; Nome = 'NoNewAppAlert'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer'; Nome = 'NoUseStoreOpenWith'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'telemetria:diagnostico'; Id = 'diagnostico'; Aba = 'telemetria'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Dados opcionais de diagnóstico'; Faco = 'O Windows envia só o mínimo obrigatório e não pede opinião.'; Porque = 'Uso o valor 1. O valor 0, que muitos scripts usam, desliga o Smart App Control.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Nome = 'AllowTelemetry'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Nome = 'DoNotShowFeedbackNotifications'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Siuf\Rules'; Nome = 'NumberOfSIUFInPeriod'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Nome = 'DisableTelemetryOptInChangeNotification'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Nome = 'LimitDumpCollection'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Nome = 'LimitDiagnosticLogCollection'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
@@ -166,9 +167,9 @@ foreach ($itemFixo in @(
     [pscustomobject]@{ Uid = 'telemetria:digitacao'; Id = 'digitacao'; Aba = 'telemetria'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Voz e digitação enviadas à Microsoft'; Faco = 'Desligo o reconhecimento de voz pela internet e o aprendizado do que você digita.'; Porque = 'Privacidade.'; Cuidado = 'O ditado por voz (Win+H) para. O microfone nos jogos não muda.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy'; Nome = 'HasAccepted'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\InputPersonalization'; Nome = 'RestrictImplicitInkCollection'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = 0; P10 = 0 }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\InputPersonalization'; Nome = 'RestrictImplicitTextCollection'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = 0; P10 = 0 }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\InputPersonalization\TrainedDataStore'; Nome = 'HarvestContacts'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = 1; P10 = 1 }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Personalization\Settings'; Nome = 'AcceptedPrivacyPolicy'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = 1; P10 = 1 }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Input\TIPC'; Nome = 'Enabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\InputPersonalization'; Nome = 'RestrictImplicitTextCollection'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\InputPersonalization'; Nome = 'RestrictImplicitInkCollection'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\TextInput'; Nome = 'AllowLinguisticDataCollection'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\TabletPC'; Nome = 'PreventHandwritingDataSharing'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\HandwritingErrorReports'; Nome = 'PreventHandwritingErrorReports'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\InputPersonalization'; Nome = 'AllowInputPersonalization'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Speech'; Nome = 'AllowSpeechModelUpdate'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'telemetria:programas'; Id = 'programas'; Aba = 'telemetria'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Coleta sobre os programas que você usa'; Faco = 'O Windows não anota instalações, arquivos usados e compatibilidade para enviar.'; Porque = 'Privacidade, e menos trabalho em segundo plano.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\SQMClient\Windows'; Nome = 'CEIPEnable'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat'; Nome = 'AITEnable'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat'; Nome = 'DisableInventory'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat'; Nome = 'DisableUAR'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat'; Nome = 'DisableAPISamping'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat'; Nome = 'DisableApplicationFootprint'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat'; Nome = 'DisableWin32AppBackup'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat'; Nome = 'DisableInstallTracing'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'telemetria:relatorios'; Id = 'relatorios'; Aba = 'telemetria'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Outros relatórios do Windows'; Faco = 'Desligo relatórios de driver, de ativação de empresa e de desempenho.'; Porque = 'A sua ativação do Windows não muda.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeviceInstall\Settings'; Nome = 'DisableSendGenericDriverNotFoundToWER'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeviceInstall\Settings'; Nome = 'DisableSendRequestAdditionalSoftwareToWER'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\EventViewer'; Nome = 'MicrosoftEventVwrDisableLinks'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\CurrentVersion\Software Protection Platform'; Nome = 'NoGenTicket'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WDI\{9c5a40da-b965-4fc3-8781-88dd50a6299d}'; Nome = 'ScenarioExecutionEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'telemetria:erros'; Id = 'erros'; Aba = 'telemetria'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Relatórios de erro enviados à Microsoft'; Faco = 'Os travamentos deixam de ser enviados.'; Porque = 'O Monitor de Confiabilidade continua mostrando as falhas.'; Cuidado = 'Não recomendo. Se um jogo fechar sozinho, estes relatórios ajudam a achar a causa.'; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting'; Nome = 'Disabled'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting'; Nome = 'DontSendAdditionalData'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting\Consent'; Nome = 'DefaultConsent'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'telemetria:travamentos'; Id = 'travamentos'; Aba = 'telemetria'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Registro dos travamentos'; Faco = 'O Visualizador de Eventos deixa de anotar programas que travaram.'; Porque = ''; Cuidado = 'Não recomendo. É onde se descobre por que um jogo fechou.'; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting'; Nome = 'LoggingDisabled'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'telemetria:remoto'; Id = 'remoto'; Aba = 'telemetria'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Ajustes remotos da Microsoft'; Faco = 'O Windows não baixa ajustes à distância (OneSettings).'; Porque = ''; Cuidado = 'Não recomendo. É por aí que a Microsoft desfaz uma atualização com defeito.'; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Nome = 'DisableOneSettingsDownloads'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'telemetria:erros'; Id = 'erros'; Aba = 'telemetria'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Relatórios de erro enviados à Microsoft'; Faco = 'O relatório de um programa que travou deixa de ser enviado.'; Porque = 'Privacidade.'; Cuidado = 'Se um jogo passar a fechar sozinho, desfaça este item: o relatório ajuda a achar a causa.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting'; Nome = 'Disabled'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting'; Nome = 'DontSendAdditionalData'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting\Consent'; Nome = 'DefaultConsent'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'telemetria:travamentos'; Id = 'travamentos'; Aba = 'telemetria'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Registro dos travamentos'; Faco = 'O Visualizador de Eventos deixa de guardar o relatório do travamento.'; Porque = ''; Cuidado = 'A anotação de que o programa fechou continua lá.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting'; Nome = 'LoggingDisabled'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'telemetria:remoto'; Id = 'remoto'; Aba = 'telemetria'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Ajustes remotos da Microsoft'; Faco = 'O Windows não baixa ajustes à distância (OneSettings).'; Porque = ''; Cuidado = 'É por aí que a Microsoft desfaz uma atualização com defeito.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Nome = 'DisableOneSettingsDownloads'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'permissoes:localizacao'; Id = 'localizacao'; Aba = 'permissoes'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Localização'; Faco = 'Os aplicativos da Loja ficam sem acesso a isto.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy'; Nome = 'LetAppsAccessLocation'; Tipo = 'DWord'; Valor = 2; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'permissoes:contatos'; Id = 'contatos'; Aba = 'permissoes'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Contatos'; Faco = 'Os aplicativos da Loja ficam sem acesso a isto.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy'; Nome = 'LetAppsAccessContacts'; Tipo = 'DWord'; Valor = 2; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'permissoes:calendario'; Id = 'calendario'; Aba = 'permissoes'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Calendário'; Faco = 'Os aplicativos da Loja ficam sem acesso a isto.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy'; Nome = 'LetAppsAccessCalendar'; Tipo = 'DWord'; Valor = 2; Win = 'Ambos'; P11 = $null; P10 = $null }) },
@@ -185,7 +186,7 @@ foreach ($itemFixo in @(
     [pscustomobject]@{ Uid = 'permissoes:movimento_plano'; Id = 'movimento_plano'; Aba = 'permissoes'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Movimentos em segundo plano (realidade mista)'; Faco = 'Os aplicativos da Loja ficam sem acesso a isto.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy'; Nome = 'LetAppsAccessBackgroundSpatialPerception'; Tipo = 'DWord'; Valor = 2; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'permissoes:presenca'; Id = 'presenca'; Aba = 'permissoes'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Sensor de presença'; Faco = 'Os aplicativos da Loja ficam sem acesso a isto.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy'; Nome = 'LetAppsAccessHumanPresence'; Tipo = 'DWord'; Valor = 2; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'permissoes:olhos'; Id = 'olhos'; Aba = 'permissoes'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Rastreamento dos olhos'; Faco = 'Os aplicativos da Loja ficam sem acesso a isto.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy'; Nome = 'LetAppsAccessGazeInput'; Tipo = 'DWord'; Valor = 2; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'permissoes:conta'; Id = 'conta'; Aba = 'permissoes'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Nome e foto da conta'; Faco = 'Os aplicativos da Loja ficam sem ver o seu nome e a sua foto.'; Porque = ''; Cuidado = 'Não recomendo. O aplicativo Xbox usa isto para mostrar o seu perfil.'; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy'; Nome = 'LetAppsAccessAccountInfo'; Tipo = 'DWord'; Valor = 2; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Nome = 'AllowUserInfoAccess'; Tipo = 'DWord'; Valor = 2; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'permissoes:conta'; Id = 'conta'; Aba = 'permissoes'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Nome e foto da conta'; Faco = 'Os aplicativos da Loja ficam sem ver o seu nome e a sua foto.'; Porque = ''; Cuidado = 'O aplicativo Xbox usa isto para mostrar o seu perfil.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy'; Nome = 'LetAppsAccessAccountInfo'; Tipo = 'DWord'; Valor = 2; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Nome = 'AllowUserInfoAccess'; Tipo = 'DWord'; Valor = 2; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'servicos:impressao'; Id = 'impressao'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Impressão'; Faco = 'Desligo a fila de impressão e os serviços ligados a ela.'; Porque = 'Você disse que não imprime. Também fecha um serviço que já teve falhas graves.'; Cuidado = 'Impressora e Imprimir em PDF param. Se precisar, desfaça este item no 2-desfazer.bat.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'PrintNotify'; P11 = 'demand'; P10 = 'demand' }, [pscustomobject]@{ Nome = 'PrintScanBrokerService'; P11 = 'demand'; P10 = 'demand' }, [pscustomobject]@{ Nome = 'PrintDeviceConfigurationService'; P11 = 'demand'; P10 = 'demand' }, [pscustomobject]@{ Nome = 'Spooler'; P11 = 'auto'; P10 = 'auto' }) },
     [pscustomobject]@{ Uid = 'servicos:telemetria'; Id = 'telemetria'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Envio de telemetria'; Faco = 'Desligo o serviço que junta e envia dados de uso.'; Porque = 'Privacidade, e um processo a menos.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'DiagTrack'; P11 = 'auto'; P10 = 'auto' }, [pscustomobject]@{ Nome = 'dmwappushservice'; P11 = 'demand'; P10 = 'demand' }) },
     [pscustomobject]@{ Uid = 'servicos:inventario'; Id = 'inventario'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Inventário de programas'; Faco = 'Desligo o serviço que analisa seus programas para a Microsoft.'; Porque = 'Existe só no Windows 11 novo e roda desde que o PC liga.'; Cuidado = ''; Rec = $true; Win = 'Win11'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'InventorySvc'; P11 = 'delayed-auto'; P10 = 'demand' }) },
@@ -197,20 +198,22 @@ foreach ($itemFixo in @(
     [pscustomobject]@{ Uid = 'servicos:atalhos'; Id = 'atalhos'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Rastreio de atalhos pela rede'; Faco = 'Desligo o serviço que segue arquivos movidos entre computadores.'; Porque = 'Só serve em rede de empresa.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'TrkWks'; P11 = 'auto'; P10 = 'auto' }) },
     [pscustomobject]@{ Uid = 'servicos:nfc'; Id = 'nfc'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Pagamento por aproximação (NFC)'; Faco = 'Desligo o serviço de pagamento por NFC.'; Porque = 'Só serve para pagar encostando o celular ou o cartão. No Windows 10 ele fica rodando.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'SEMgrSvc'; P11 = 'demand'; P10 = 'demand' }) },
     [pscustomobject]@{ Uid = 'servicos:agenda'; Id = 'agenda'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Sincronização de e-mail, contatos e agenda'; Faco = 'Desligo o serviço que alimenta os aplicativos de e-mail e agenda.'; Porque = 'No Windows 10 ele liga junto com o PC.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'OneSyncSvc'; P11 = 'demand'; P10 = 'delayed-auto' }) },
-    [pscustomobject]@{ Uid = 'servicos:hotspot'; Id = 'hotspot'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Hotspot móvel'; Faco = 'Desligo o serviço que divide a internet do notebook por Wi-Fi.'; Porque = 'Já fica parado quando não é usado, então desligar não libera nada.'; Cuidado = ''; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'icssvc'; P11 = 'demand'; P10 = 'demand' }) },
-    [pscustomobject]@{ Uid = 'servicos:cartao'; Id = 'cartao'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Cartão inteligente'; Faco = 'Desligo os serviços de leitor de cartão e certificado digital.'; Porque = 'Já fica parado quando não é usado, então desligar não libera nada.'; Cuidado = ''; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'SCardSvr'; P11 = 'demand'; P10 = 'demand' }, [pscustomobject]@{ Nome = 'ScDeviceEnum'; P11 = 'demand'; P10 = 'demand' }, [pscustomobject]@{ Nome = 'SCPolicySvc'; P11 = 'demand'; P10 = 'demand' }) },
-    [pscustomobject]@{ Uid = 'servicos:parados'; Id = 'parados'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Fax, telefone, carteira e modo vitrine'; Faco = 'Desligo quatro serviços de recursos antigos.'; Porque = 'Já fica parado quando não é usado, então desligar não libera nada.'; Cuidado = ''; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'Fax'; P11 = 'demand'; P10 = 'demand' }, [pscustomobject]@{ Nome = 'PhoneSvc'; P11 = 'demand'; P10 = 'demand' }, [pscustomobject]@{ Nome = 'WalletService'; P11 = 'demand'; P10 = 'demand' }, [pscustomobject]@{ Nome = 'RetailDemo'; P11 = 'demand'; P10 = 'demand' }) },
-    [pscustomobject]@{ Uid = 'servicos:insider'; Id = 'insider'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Programa Windows Insider'; Faco = 'Desligo o serviço das versões de teste do Windows.'; Porque = 'Já fica parado quando não é usado, então desligar não libera nada.'; Cuidado = ''; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'wisvc'; P11 = 'demand'; P10 = 'demand' }) },
-    [pscustomobject]@{ Uid = 'servicos:pais'; Id = 'pais'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Controle dos pais'; Faco = 'Desligo o serviço das regras de família.'; Porque = 'Já fica parado quando não é usado, então desligar não libera nada.'; Cuidado = ''; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'WpcMonSvc'; P11 = 'demand'; P10 = 'demand' }) },
-    [pscustomobject]@{ Uid = 'servicos:telefonia'; Id = 'telefonia'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Telefonia antiga'; Faco = 'Desligo o serviço usado por modems e VPNs discadas.'; Porque = 'Já fica parado quando não é usado, então desligar não libera nada.'; Cuidado = 'Não recomendo. A Microsoft pede para manter.'; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'TapiSrv'; P11 = 'demand'; P10 = 'demand' }) },
-    [pscustomobject]@{ Uid = 'servicos:temas'; Id = 'temas'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Temas'; Faco = 'Desligo o serviço de temas e cores.'; Porque = 'Não medi ganho em tirar.'; Cuidado = 'Não recomendo. A Microsoft pede para manter, e as janelas ficam com a aparência antiga.'; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'Themes'; P11 = 'auto'; P10 = 'auto' }) },
+    [pscustomobject]@{ Uid = 'servicos:hotspot'; Id = 'hotspot'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Hotspot móvel'; Faco = 'Desligo o serviço que divide a internet do notebook por Wi-Fi.'; Porque = 'Já ficava parado. Agora nada consegue ligar.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'icssvc'; P11 = 'demand'; P10 = 'demand' }) },
+    [pscustomobject]@{ Uid = 'servicos:cartao'; Id = 'cartao'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Cartão inteligente'; Faco = 'Desligo os serviços de leitor de cartão e certificado digital.'; Porque = 'Já ficava parado. Agora nada consegue ligar.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'SCardSvr'; P11 = 'demand'; P10 = 'demand' }, [pscustomobject]@{ Nome = 'ScDeviceEnum'; P11 = 'demand'; P10 = 'demand' }, [pscustomobject]@{ Nome = 'SCPolicySvc'; P11 = 'demand'; P10 = 'demand' }) },
+    [pscustomobject]@{ Uid = 'servicos:parados'; Id = 'parados'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Fax, telefone, carteira e modo vitrine'; Faco = 'Desligo quatro serviços de recursos antigos.'; Porque = 'Já ficava parado. Agora nada consegue ligar.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'Fax'; P11 = 'demand'; P10 = 'demand' }, [pscustomobject]@{ Nome = 'PhoneSvc'; P11 = 'demand'; P10 = 'demand' }, [pscustomobject]@{ Nome = 'WalletService'; P11 = 'demand'; P10 = 'demand' }, [pscustomobject]@{ Nome = 'RetailDemo'; P11 = 'demand'; P10 = 'demand' }) },
+    [pscustomobject]@{ Uid = 'servicos:insider'; Id = 'insider'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Programa Windows Insider'; Faco = 'Desligo o serviço das versões de teste do Windows.'; Porque = 'Já ficava parado. Agora nada consegue ligar.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'wisvc'; P11 = 'demand'; P10 = 'demand' }) },
+    [pscustomobject]@{ Uid = 'servicos:pais'; Id = 'pais'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Controle dos pais'; Faco = 'Desligo o serviço das regras de família.'; Porque = 'Já ficava parado. Agora nada consegue ligar.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'WpcMonSvc'; P11 = 'demand'; P10 = 'demand' }) },
+    [pscustomobject]@{ Uid = 'servicos:telefonia'; Id = 'telefonia'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Telefonia antiga'; Faco = 'Desligo o serviço usado por modems e VPNs discadas.'; Porque = 'Já ficava parado. Agora nada consegue ligar.'; Cuidado = 'A VPN do próprio Windows pode parar. A Microsoft pede para manter este serviço.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'TapiSrv'; P11 = 'demand'; P10 = 'demand' }) },
+    [pscustomobject]@{ Uid = 'servicos:temas'; Id = 'temas'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Temas'; Faco = 'Desligo o serviço de temas e cores.'; Porque = 'Não medi ganho em tirar.'; Cuidado = 'Janelas e botões ficam com a aparência antiga. A Microsoft pede para manter este serviço.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'Themes'; P11 = 'auto'; P10 = 'auto' }) },
+    [pscustomobject]@{ Uid = 'servicos:assinaturas'; Id = 'assinaturas'; Aba = 'servicos'; Tipo = 'assinaturas'; Estilo = 'ajuste'; Nome = 'Serviços de criptografia'; Faco = 'Confiro se este serviço está ligado e ligo se alguém desligou.'; Porque = 'É ele que confere a assinatura dos programas. Sem ele, a Loja e vários instaladores falham.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = 'LIGADO'; RotuloNao = 'DESLIGADO' },
+    [pscustomobject]@{ Uid = 'servicos:sysmain'; Id = 'sysmain'; Aba = 'servicos'; Tipo = 'semsysmain'; Estilo = 'desliga'; Nome = 'SysMain desligado'; Faco = 'Desligo e travo o SysMain, como o arquivo antigo fazia.'; Porque = ''; Cuidado = 'Com 8 GB cheios, desligar derrubou os quadros em 90% no meu teste. O 1-aplicar.bat liga de novo.'; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = '' },
     [pscustomobject]@{ Uid = 'apps:teams'; Id = 'teams'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Teams'; Faco = 'Removo. Chat e reuniões da Microsoft.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('MSTeams', 'MicrosoftTeams'); Loja = @([pscustomobject]@{ Pacote = 'MSTeams'; Codigo = 'XP8BT8DW290MPQ'; Opcional = $false }); Processos = @() },
     [pscustomobject]@{ Uid = 'apps:outlook'; Id = 'outlook'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Outlook, Email e Calendário'; Faco = 'Removo. Os aplicativos de e-mail que vêm com o Windows.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.OutlookForWindows', 'microsoft.windowscommunicationsapps'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.OutlookForWindows'; Codigo = '9NRX63209R7B'; Opcional = $false }); Processos = @() },
     [pscustomobject]@{ Uid = 'apps:office'; Id = 'office'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Microsoft 365 Copilot (antigo Office Hub)'; Faco = 'Removo. Atalho de assinatura do Office. No Windows 10 ele abre sozinho e ocupava 208 MB no teste.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.MicrosoftOfficeHub'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.MicrosoftOfficeHub'; Codigo = '9WZDNCRD29V9'; Opcional = $false }); Processos = @() },
-    [pscustomobject]@{ Uid = 'apps:copilot'; Id = 'copilot'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Copilot'; Faco = 'Removo. Assistente de IA da Microsoft.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Libera = @('propaganda:copilot'); Pacotes = @('Microsoft.Copilot', 'Microsoft.MicrosoftCopilot', 'Microsoft.Windows.Ai.Copilot.Provider', 'Microsoft.Windows.Copilot'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.Copilot'; Codigo = 'XP9CXNGPPJ97XX'; Opcional = $false }); Processos = @() },
+    [pscustomobject]@{ Uid = 'apps:copilot'; Id = 'copilot'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Copilot'; Faco = 'Removo. Assistente de IA da Microsoft.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Libera = @('propaganda:copilot'); Pacotes = @('Microsoft.Copilot', 'Microsoft.MicrosoftCopilot', 'Microsoft.Windows.Ai.Copilot.Provider', 'Microsoft.Windows.Copilot'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.Copilot'; Codigo = 'XP9CXNGPPJ97XX|9NHT9RB2F4HD'; Opcional = $false }); Processos = @() },
     [pscustomobject]@{ Uid = 'apps:celular'; Id = 'celular'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Vincular ao Celular'; Faco = 'Removo. Mensagens e avisos do celular no PC. Deixa um processo aberto o tempo todo.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Libera = @('conta:celular'); Pacotes = @('Microsoft.YourPhone', 'MicrosoftWindows.CrossDevice'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.YourPhone'; Codigo = '9NMPJ99VJBWV'; Opcional = $false }); Processos = @() },
     [pscustomobject]@{ Uid = 'apps:noticias'; Id = 'noticias'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Notícias, Clima e Bing'; Faco = 'Removo. Aplicativos de conteúdo da Microsoft.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.BingNews', 'Microsoft.BingWeather', 'Microsoft.BingSearch'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.BingNews'; Codigo = '9WZDNCRFHVFW'; Opcional = $false }, [pscustomobject]@{ Pacote = 'Microsoft.BingWeather'; Codigo = '9WZDNCRFJ3Q2'; Opcional = $false }, [pscustomobject]@{ Pacote = 'Microsoft.BingSearch'; Codigo = '9NZBF4GT040C'; Opcional = $false }); Processos = @() },
-    [pscustomobject]@{ Uid = 'apps:paciencia'; Id = 'paciencia'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Solitaire Collection'; Faco = 'Removo. Paciência com anúncios.'; Porque = ''; Cuidado = 'Este não volta por comando. Se quiser de novo, procure por ele na Microsoft Store.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.MicrosoftSolitaireCollection'); Loja = @(); Processos = @() },
+    [pscustomobject]@{ Uid = 'apps:paciencia'; Id = 'paciencia'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Solitaire Collection'; Faco = 'Removo. Paciência com anúncios.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.MicrosoftSolitaireCollection'); Loja = @(); Processos = @() },
     [pscustomobject]@{ Uid = 'apps:clipchamp'; Id = 'clipchamp'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Clipchamp'; Faco = 'Removo. Editor de vídeo da Microsoft.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Clipchamp.Clipchamp'); Loja = @([pscustomobject]@{ Pacote = 'Clipchamp.Clipchamp'; Codigo = '9P1J8S7CCWWT'; Opcional = $false }); Processos = @() },
     [pscustomobject]@{ Uid = 'apps:ajuda'; Id = 'ajuda'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Obter Ajuda e Dicas'; Faco = 'Removo. Ajuda e tutorial do Windows.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.GetHelp', 'Microsoft.Getstarted'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.GetHelp'; Codigo = '9PKDZBMV1H3T'; Opcional = $false }); Processos = @() },
     [pscustomobject]@{ Uid = 'apps:comentarios'; Id = 'comentarios'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Hub de Comentários'; Faco = 'Removo. Envio de opinião para a Microsoft.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.WindowsFeedbackHub'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.WindowsFeedbackHub'; Codigo = '9NBLGGH4R32N'; Opcional = $false }); Processos = @() },
@@ -219,48 +222,50 @@ foreach ($itemFixo in @(
     [pscustomobject]@{ Uid = 'apps:devhome'; Id = 'devhome'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Dev Home'; Faco = 'Removo. Painel para programadores.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.Windows.DevHome'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.Windows.DevHome'; Codigo = '9N8MHTPHNGVV'; Opcional = $false }); Processos = @() },
     [pscustomobject]@{ Uid = 'apps:remota'; Id = 'remota'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Assistência Rápida'; Faco = 'Removo. Deixa outra pessoa controlar o seu PC. É muito usada por golpistas.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('MicrosoftCorporationII.QuickAssist'); Loja = @([pscustomobject]@{ Pacote = 'MicrosoftCorporationII.QuickAssist'; Codigo = '9P7BP5VNWKX5'; Opcional = $false }); Processos = @() },
     [pscustomobject]@{ Uid = 'apps:familia'; Id = 'familia'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Family'; Faco = 'Removo. Controle dos pais.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('MicrosoftCorporationII.MicrosoftFamily'); Loja = @([pscustomobject]@{ Pacote = 'MicrosoftCorporationII.MicrosoftFamily'; Codigo = '9PDJDJS743XF'; Opcional = $false }); Processos = @() },
-    [pscustomobject]@{ Uid = 'apps:antigos'; Id = 'antigos'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Aplicativos encerrados do Windows 10'; Faco = 'Removo. Cortana, Skype, Pessoas, Carteira, Mapas, OneNote antigo e outros que a Microsoft já encerrou.'; Porque = ''; Cuidado = 'Este não volta: a Microsoft não oferece mais esses aplicativos.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.549981C3F5F10', 'Microsoft.SkypeApp', 'Microsoft.People', 'Microsoft.Wallet', 'Microsoft.MixedReality.Portal', 'Microsoft.Print3D', 'Microsoft.3DBuilder', 'Microsoft.Office.OneNote', 'Microsoft.WindowsMaps', 'Microsoft.Messaging', 'Microsoft.OneConnect'); Loja = @(); Processos = @() },
-    [pscustomobject]@{ Uid = 'apps:3d'; Id = '3d'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Visualizador 3D'; Faco = 'Removo. Abre arquivos 3D.'; Porque = ''; Cuidado = 'Este não volta por comando. Se quiser de novo, procure por ele na Microsoft Store.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.Microsoft3DViewer'); Loja = @(); Processos = @() },
-    [pscustomobject]@{ Uid = 'apps:gravador'; Id = 'gravador'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Gravador de Som'; Faco = 'Removo. Grava o microfone. O OBS não depende dele.'; Porque = ''; Cuidado = ''; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.WindowsSoundRecorder'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.WindowsSoundRecorder'; Codigo = '9WZDNCRFHWKN'; Opcional = $false }); Processos = @() },
-    [pscustomobject]@{ Uid = 'apps:notas'; Id = 'notas'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Notas Autoadesivas'; Faco = 'Removo. Lembretes na tela. Só ocupa memória quando aberto.'; Porque = ''; Cuidado = ''; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.MicrosoftStickyNotes'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.MicrosoftStickyNotes'; Codigo = '9NBLGGH4QGHW'; Opcional = $false }); Processos = @() },
-    [pscustomobject]@{ Uid = 'apps:relogio'; Id = 'relogio'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Relógio'; Faco = 'Removo. Alarmes e cronômetro.'; Porque = ''; Cuidado = ''; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.WindowsAlarms'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.WindowsAlarms'; Codigo = '9WZDNCRFJ3PR'; Opcional = $false }); Processos = @() },
-    [pscustomobject]@{ Uid = 'apps:camera'; Id = 'camera'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Câmera'; Faco = 'Removo. Foto e vídeo da webcam. O OBS e o Discord não dependem dele.'; Porque = ''; Cuidado = ''; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.WindowsCamera'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.WindowsCamera'; Codigo = '9WZDNCRFJBBG'; Opcional = $false }); Processos = @() },
-    [pscustomobject]@{ Uid = 'apps:midia'; Id = 'midia'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Media Player e Filmes'; Faco = 'Removo. Tocador de música e vídeo do Windows.'; Porque = ''; Cuidado = ''; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.ZuneMusic', 'Microsoft.ZuneVideo'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.ZuneMusic'; Codigo = '9WZDNCRFJ3PT'; Opcional = $false }); Processos = @() },
+    [pscustomobject]@{ Uid = 'apps:antigos'; Id = 'antigos'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Aplicativos encerrados do Windows 10'; Faco = 'Removo. Cortana, Skype, Pessoas, Carteira, Mapas, OneNote antigo e outros que a Microsoft já encerrou.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.549981C3F5F10', 'Microsoft.SkypeApp', 'Microsoft.People', 'Microsoft.Wallet', 'Microsoft.MixedReality.Portal', 'Microsoft.Print3D', 'Microsoft.3DBuilder', 'Microsoft.Office.OneNote', 'Microsoft.WindowsMaps', 'Microsoft.Messaging', 'Microsoft.OneConnect'); Loja = @(); Processos = @() },
+    [pscustomobject]@{ Uid = 'apps:3d'; Id = '3d'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Visualizador 3D'; Faco = 'Removo. Abre arquivos 3D.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.Microsoft3DViewer'); Loja = @(); Processos = @() },
+    [pscustomobject]@{ Uid = 'apps:gravador'; Id = 'gravador'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Gravador de Som'; Faco = 'Removo. Grava o microfone. O OBS não depende dele.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.WindowsSoundRecorder'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.WindowsSoundRecorder'; Codigo = '9WZDNCRFHWKN'; Opcional = $false }); Processos = @() },
+    [pscustomobject]@{ Uid = 'apps:notas'; Id = 'notas'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Notas Autoadesivas'; Faco = 'Removo. Lembretes na tela. Só ocupa memória quando aberto.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.MicrosoftStickyNotes'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.MicrosoftStickyNotes'; Codigo = '9NBLGGH4QGHW'; Opcional = $false }); Processos = @() },
+    [pscustomobject]@{ Uid = 'apps:relogio'; Id = 'relogio'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Relógio'; Faco = 'Removo. Alarmes e cronômetro.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.WindowsAlarms'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.WindowsAlarms'; Codigo = '9WZDNCRFJ3PR'; Opcional = $false }); Processos = @() },
+    [pscustomobject]@{ Uid = 'apps:camera'; Id = 'camera'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Câmera'; Faco = 'Removo. Foto e vídeo da webcam. O OBS e o Discord não dependem dele.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.WindowsCamera'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.WindowsCamera'; Codigo = '9WZDNCRFJBBG'; Opcional = $false }); Processos = @() },
+    [pscustomobject]@{ Uid = 'apps:midia'; Id = 'midia'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Media Player e Filmes'; Faco = 'Removo. Tocador de música e vídeo do Windows.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.ZuneMusic', 'Microsoft.ZuneVideo'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.ZuneMusic'; Codigo = '9WZDNCRFJ3PT'; Opcional = $false }); Processos = @() },
     [pscustomobject]@{ Uid = 'apps:onedrive'; Id = 'onedrive'; Aba = 'apps'; Tipo = 'onedrive'; Estilo = 'app'; Nome = 'OneDrive'; Faco = 'Desinstalo com o desinstalador da Microsoft. Suas pastas ficam onde estão.'; Porque = 'Abre com o Windows e ocupava 26 MB parado no teste.'; Cuidado = 'Se houver arquivos só na nuvem, eu não removo e aviso.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Libera = @('conta:onedrive') },
-    [pscustomobject]@{ Uid = 'apps:xbox'; Id = 'xbox'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Xbox e Game Bar'; Faco = 'Removo. Lista de amigos, convites e painel da Game Bar.'; Porque = ''; Cuidado = 'Não recomendo. Sem eles, amigos e convites do Minecraft e dos jogos da Loja param.'; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.GamingApp', 'Microsoft.XboxApp', 'Microsoft.XboxGamingOverlay', 'Microsoft.Xbox.TCUI', 'Microsoft.XboxSpeechToTextOverlay'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.GamingApp'; Codigo = '9MV0B5HZVK9Z'; Opcional = $false }, [pscustomobject]@{ Pacote = 'Microsoft.XboxGamingOverlay'; Codigo = '9NZKPSTSNW4P'; Opcional = $false }, [pscustomobject]@{ Pacote = 'Microsoft.Xbox.TCUI'; Codigo = '9NKNC0LD5NN6'; Opcional = $true }); Processos = @() },
+    [pscustomobject]@{ Uid = 'apps:xbox'; Id = 'xbox'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Xbox e Game Bar'; Faco = 'Removo. Lista de amigos, convites e painel da Game Bar.'; Porque = ''; Cuidado = 'Amigos e convites do Minecraft e dos jogos da Loja param. A entrada na conta Xbox continua.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.GamingApp', 'Microsoft.XboxApp', 'Microsoft.XboxGamingOverlay', 'Microsoft.XboxGameOverlay', 'Microsoft.Xbox.TCUI', 'Microsoft.XboxSpeechToTextOverlay'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.GamingApp'; Codigo = '9MV0B5HZVK9Z'; Opcional = $false }, [pscustomobject]@{ Pacote = 'Microsoft.XboxGamingOverlay'; Codigo = '9NZKPSTSNW4P'; Opcional = $false }, [pscustomobject]@{ Pacote = 'Microsoft.Xbox.TCUI'; Codigo = '9NKNC0LD5NN6'; Opcional = $true }); Processos = @() },
     [pscustomobject]@{ Uid = 'edge:edge'; Id = 'edge'; Aba = 'edge'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Edge aberto escondido'; Faco = 'O Edge não carrega antes da hora nem continua aberto depois de fechado.'; Porque = 'São processos parados na memória. O Edge continua instalado.'; Cuidado = 'O Edge mostra Gerenciado pela sua organização. É só o aviso destas opções.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Nome = 'StartupBoostEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Nome = 'BackgroundModeEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\MicrosoftEdge\TabPreloader'; Nome = 'AllowTabPreloading'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\MicrosoftEdge\Main'; Nome = 'AllowPrelaunch'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'edge:edge_extras'; Id = 'edge_extras'; Aba = 'edge'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Compras, notícias e barra lateral do Edge'; Faco = 'Desligo os extras do Edge e a tela de boas-vindas dele.'; Porque = 'Se um programa abrir o Edge, ele abre limpo.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Nome = 'HubsSidebarEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Nome = 'EdgeShoppingAssistantEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Nome = 'PersonalizationReportingEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Nome = 'UserFeedbackAllowed'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Nome = 'ShowRecommendationsEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Nome = 'SpotlightExperiencesAndRecommendationsEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Nome = 'DefaultBrowserSettingsCampaignEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Nome = 'HideFirstRunExperience'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'edge:atalhos'; Id = 'atalhos'; Aba = 'edge'; Tipo = 'edgeatalhos'; Estilo = 'desliga'; Nome = 'Atalhos do Edge'; Faco = 'Tiro o Edge da área de trabalho e do menu Iniciar. Os atalhos ficam guardados.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = '' },
-    [pscustomobject]@{ Uid = 'edge:atualizacao'; Id = 'atualizacao'; Aba = 'edge'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Atualização automática do Edge'; Faco = 'O Edge só atualiza quando você manda.'; Porque = 'Só serve para quem nunca abre o Edge.'; Cuidado = 'Não recomendo. Um programa pode abrir o Edge, e desatualizado ele fica com falhas conhecidas.'; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\EdgeUpdate'; Nome = 'Update{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}'; Tipo = 'DWord'; Valor = 2; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'edge:atualizacao'; Id = 'atualizacao'; Aba = 'edge'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Atualização automática do Edge'; Faco = 'O Edge só atualiza quando você manda.'; Porque = ''; Cuidado = 'Um programa pode abrir o Edge, e desatualizado ele fica com falhas conhecidas.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\EdgeUpdate'; Nome = 'Update{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}'; Tipo = 'DWord'; Valor = 2; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'conta:onedrive'; Id = 'onedrive'; Aba = 'conta'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'OneDrive impedido de voltar'; Faco = 'O OneDrive não abre, não sincroniza e não usa a internet antes do login.'; Porque = 'Uma atualização pode reinstalar o OneDrive.'; Cuidado = 'Os seus arquivos na nuvem continuam em onedrive.com.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\OneDrive'; Nome = 'DisableFileSyncNGSC'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Microsoft\OneDrive'; Nome = 'PreventNetworkTrafficPreUserSignIn'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'conta:celular'; Id = 'celular'; Aba = 'conta'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Continuar em outro aparelho e no celular'; Faco = 'O PC não se liga ao celular nem a outros PCs seus.'; Porque = ''; Cuidado = 'O Compartilhar por Proximidade também para.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Nome = 'EnableCdp'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Nome = 'EnableMmx'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'conta:copiar'; Id = 'copiar'; Aba = 'conta'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Área de transferência e SMS pela nuvem'; Faco = 'O que você copia fica só neste PC. Win+V continua funcionando.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Nome = 'AllowCrossDeviceClipboard'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Messaging'; Nome = 'AllowMessageSync'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'conta:sincronizacao'; Id = 'sincronizacao'; Aba = 'conta'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Configurações enviadas para a conta'; Faco = 'Tema, senhas de Wi-Fi e preferências não vão para a conta Microsoft.'; Porque = ''; Cuidado = 'Em outro PC, você configura de novo.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\SettingSync'; Nome = 'DisableSettingSync'; Tipo = 'DWord'; Valor = 2; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\SettingSync'; Nome = 'DisableSettingSyncUserOverride'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'conta:entrada'; Id = 'entrada'; Aba = 'conta'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'E-mail na tela de entrada e entrada automática'; Faco = 'A tela de login não mostra o seu e-mail, e o Windows não entra sozinho após atualizar.'; Porque = 'É proteção.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Nome = 'BlockUserFromShowingAccountDetailsOnSignin'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Nome = 'DisableAutomaticRestartSignOn'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'conta:localizacao'; Id = 'localizacao'; Aba = 'conta'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Localização do Windows'; Faco = 'Nenhum programa sabe onde você está.'; Porque = 'Privacidade.'; Cuidado = 'Não recomendo. Fuso horário automático e Localizar Meu Dispositivo param.'; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors'; Nome = 'DisableLocation'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors'; Nome = 'DisableLocationScripting'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors'; Nome = 'DisableWindowsLocationProvider'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'conta:achar'; Id = 'achar'; Aba = 'conta'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Localizar Meu Dispositivo'; Faco = 'O Windows não guarda onde o notebook está.'; Porque = ''; Cuidado = 'Não recomendo. É o que ajuda a achar o notebook se ele for roubado.'; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\FindMyDevice'; Nome = 'AllowFindMyDevice'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'conta:localizacao'; Id = 'localizacao'; Aba = 'conta'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Localização do Windows'; Faco = 'Nenhum programa sabe onde você está.'; Porque = 'Privacidade.'; Cuidado = 'Fuso horário automático e Localizar Meu Dispositivo param.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors'; Nome = 'DisableLocation'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors'; Nome = 'DisableLocationScripting'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors'; Nome = 'DisableWindowsLocationProvider'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'conta:achar'; Id = 'achar'; Aba = 'conta'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Localizar Meu Dispositivo'; Faco = 'O Windows não guarda onde o notebook está.'; Porque = ''; Cuidado = 'Se o notebook for roubado, ele não aparece no mapa da conta Microsoft.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\FindMyDevice'; Nome = 'AllowFindMyDevice'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'barra:extensoes'; Id = 'extensoes'; Aba = 'barra'; Tipo = 'reg'; Estilo = 'ajuste'; Nome = 'Extensões de arquivo visíveis'; Faco = 'O Explorador mostra .exe, .png e .txt no nome dos arquivos.'; Porque = 'Ajuda a reconhecer vírus disfarçado de imagem.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Nome = 'HideFileExt'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = 1; P10 = 1 }) },
     [pscustomobject]@{ Uid = 'barra:finalizar'; Id = 'finalizar'; Aba = 'barra'; Tipo = 'reg'; Estilo = 'ajuste'; Nome = 'Finalizar tarefa na barra'; Faco = 'Botão direito no ícone da barra ganha a opção Finalizar tarefa.'; Porque = 'Fecha um jogo travado sem abrir o Gerenciador de Tarefas.'; Cuidado = ''; Rec = $true; Win = 'Win11'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings'; Nome = 'TaskbarEndTask'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'barra:tarefas'; Id = 'tarefas'; Aba = 'barra'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Botão Visão de Tarefas'; Faco = 'Tiro o botão da barra. Win+Tab continua funcionando.'; Porque = ''; Cuidado = ''; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Nome = 'ShowTaskViewButton'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer'; Nome = 'HideTaskViewButton'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'barra:pesquisa'; Id = 'pesquisa'; Aba = 'barra'; Tipo = 'reg'; Estilo = 'ajuste'; Nome = 'Caixa de pesquisa grande na barra'; Faco = 'Troco a caixa por um ícone pequeno.'; Porque = ''; Cuidado = ''; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Search'; Nome = 'SearchboxTaskbarMode'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = 2; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Nome = 'SearchOnTaskbarMode'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'barra:classico'; Id = 'classico'; Aba = 'barra'; Tipo = 'classico'; Estilo = 'ajuste'; Nome = 'Menu do botão direito completo'; Faco = 'O menu do Windows 11 volta a ser o antigo, sem Mostrar mais opções.'; Porque = ''; Cuidado = ''; Rec = $false; Win = 'Win11'; RotuloSim = ''; RotuloNao = '' },
-    [pscustomobject]@{ Uid = 'barra:este_pc'; Id = 'este_pc'; Aba = 'barra'; Tipo = 'reg'; Estilo = 'ajuste'; Nome = 'Explorador abrindo em Este Computador'; Faco = 'O Explorador abre nos discos, e não na tela de arquivos recentes.'; Porque = ''; Cuidado = ''; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Nome = 'LaunchTo'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'barra:fixados'; Id = 'fixados'; Aba = 'barra'; Tipo = 'reg'; Estilo = 'ajuste'; Nome = 'Mais fixados no menu Iniciar'; Faco = 'O menu Iniciar mostra mais programas fixados e menos recomendações.'; Porque = ''; Cuidado = ''; Rec = $false; Win = 'Win11'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Nome = 'Start_Layout'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'barra:tarefas'; Id = 'tarefas'; Aba = 'barra'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Botão Visão de Tarefas'; Faco = 'Tiro o botão da barra. Win+Tab continua funcionando.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Nome = 'ShowTaskViewButton'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer'; Nome = 'HideTaskViewButton'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'barra:pesquisa'; Id = 'pesquisa'; Aba = 'barra'; Tipo = 'reg'; Estilo = 'ajuste'; Nome = 'Caixa de pesquisa grande na barra'; Faco = 'Troco a caixa por um ícone pequeno.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Search'; Nome = 'SearchboxTaskbarMode'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = 2; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Nome = 'SearchOnTaskbarMode'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'barra:classico'; Id = 'classico'; Aba = 'barra'; Tipo = 'classico'; Estilo = 'ajuste'; Nome = 'Menu do botão direito completo'; Faco = 'O menu do Windows 11 volta a ser o antigo, sem Mostrar mais opções.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Win11'; RotuloSim = ''; RotuloNao = '' },
+    [pscustomobject]@{ Uid = 'barra:este_pc'; Id = 'este_pc'; Aba = 'barra'; Tipo = 'reg'; Estilo = 'ajuste'; Nome = 'Explorador abrindo em Este Computador'; Faco = 'O Explorador abre nos discos, e não na tela de arquivos recentes.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Nome = 'LaunchTo'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'barra:fixados'; Id = 'fixados'; Aba = 'barra'; Tipo = 'reg'; Estilo = 'ajuste'; Nome = 'Mais fixados no menu Iniciar'; Faco = 'O menu Iniciar mostra mais programas fixados e menos recomendações.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Win11'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Nome = 'Start_Layout'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'barra:caneta'; Id = 'caneta'; Aba = 'barra'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Área da caneta (Windows Ink)'; Faco = 'Tiro o espaço de trabalho para caneta.'; Porque = 'O seu notebook não tem caneta.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\WindowsInkWorkspace'; Nome = 'AllowWindowsInkWorkspace'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'barra:recentes'; Id = 'recentes'; Aba = 'barra'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Arquivos recentes'; Faco = 'O Iniciar, o Explorador e os ícones da barra não mostram o que você abriu.'; Porque = ''; Cuidado = ''; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Nome = 'NoRecentDocsHistory'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = 0 }, [pscustomobject]@{ Caminho = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Nome = 'ClearRecentDocsOnExit'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer'; Nome = 'DisableGraphRecentItems'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'barra:mais_usados'; Id = 'mais_usados'; Aba = 'barra'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Programas mais usados e adicionados'; Faco = 'O menu Iniciar não mostra essas duas listas.'; Porque = ''; Cuidado = ''; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer'; Nome = 'ShowOrHideMostUsedApps'; Tipo = 'DWord'; Valor = 2; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer'; Nome = 'HideRecentlyAddedApps'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Nome = 'NoInstrumentation'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'barra:historico'; Id = 'historico'; Aba = 'barra'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Histórico da pesquisa'; Faco = 'As buscas que você faz não ficam guardadas.'; Porque = ''; Cuidado = ''; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\SOFTWARE\Policies\Microsoft\Windows\Explorer'; Nome = 'DisableSearchHistory'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'barra:login'; Id = 'login'; Aba = 'barra'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Animação e desfoque da tela de entrada'; Faco = 'Tiro a animação de usuário novo e deixo o fundo do login nítido.'; Porque = ''; Cuidado = ''; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Nome = 'EnableFirstLogonAnimation'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Nome = 'DisableAcrylicBackgroundOnLogon'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'barra:recentes'; Id = 'recentes'; Aba = 'barra'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Arquivos recentes'; Faco = 'O Iniciar, o Explorador e os ícones da barra não mostram o que você abriu.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Nome = 'NoRecentDocsHistory'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = 0 }, [pscustomobject]@{ Caminho = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Nome = 'ClearRecentDocsOnExit'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer'; Nome = 'DisableGraphRecentItems'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'barra:mais_usados'; Id = 'mais_usados'; Aba = 'barra'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Programas mais usados e adicionados'; Faco = 'O menu Iniciar não mostra essas duas listas.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer'; Nome = 'ShowOrHideMostUsedApps'; Tipo = 'DWord'; Valor = 2; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer'; Nome = 'HideRecentlyAddedApps'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Nome = 'NoInstrumentation'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'barra:historico'; Id = 'historico'; Aba = 'barra'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Histórico da pesquisa'; Faco = 'As buscas que você faz não ficam guardadas.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\SOFTWARE\Policies\Microsoft\Windows\Explorer'; Nome = 'DisableSearchHistory'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'barra:login'; Id = 'login'; Aba = 'barra'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Animação e desfoque da tela de entrada'; Faco = 'Tiro a animação de usuário novo e deixo o fundo do login nítido.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Nome = 'EnableFirstLogonAnimation'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Nome = 'DisableAcrylicBackgroundOnLogon'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'sistema:tarefas'; Id = 'tarefas'; Aba = 'sistema'; Tipo = 'tarefas'; Estilo = 'desliga'; Nome = 'Tarefas de recursos que você não usa'; Faco = 'Desligo tarefas de mapas, modo vitrine, pastas de empresa, impressora de escola e chip.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Tarefas = @([pscustomobject]@{ Pasta = '\Microsoft\Windows\Device Information\'; Nome = 'Device'; Parada = $false }, [pscustomobject]@{ Pasta = '\Microsoft\Windows\Device Information\'; Nome = 'Device User'; Parada = $false }, [pscustomobject]@{ Pasta = '\Microsoft\Windows\Maps\'; Nome = 'MapsUpdateTask'; Parada = $false }, [pscustomobject]@{ Pasta = '\Microsoft\Windows\RetailDemo\'; Nome = 'CleanupOfflineContent'; Parada = $false }, [pscustomobject]@{ Pasta = '\Microsoft\Windows\Work Folders\'; Nome = 'Work Folders Logon Synchronization'; Parada = $false }, [pscustomobject]@{ Pasta = '\Microsoft\Windows\Work Folders\'; Nome = 'Work Folders Maintenance Work'; Parada = $false }, [pscustomobject]@{ Pasta = '\Microsoft\Windows\Printing\'; Nome = 'EduPrintProv'; Parada = $false }, [pscustomobject]@{ Pasta = '\Microsoft\Windows\Mobile Broadband Accounts\'; Nome = 'MNO Metadata Parser'; Parada = $false }) },
     [pscustomobject]@{ Uid = 'sistema:mapas'; Id = 'mapas'; Aba = 'sistema'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Mapas baixados sozinhos'; Faco = 'Nada de mapas baixados em segundo plano.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Maps'; Nome = 'AutoDownloadAndUpdateMapData'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Maps'; Nome = 'AllowUntriggeredNetworkTrafficOnSettingsPage'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'sistema:diagnosticos'; Id = 'diagnosticos'; Aba = 'sistema'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Diagnósticos automáticos'; Faco = 'Desligo testes que só anotam lentidão ao ligar, desligar e suspender.'; Porque = 'Eles não corrigem nada.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\ScheduledDiagnostics'; Nome = 'EnabledExecution'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WDI\{67144949-5132-4859-8036-a737b43825d8}'; Nome = 'ScenarioExecutionEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WDI\{86432a0b-3c7d-4ddf-a89c-172faa90485d}'; Nome = 'ScenarioExecutionEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WDI\{2698178D-FDAD-40AE-9D3C-1371703ADC5B}'; Nome = 'ScenarioExecutionEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WDI\{ffc42108-4920-4acf-a4fc-8abdcc68ada4}'; Nome = 'ScenarioExecutionEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WDI\{a7a5847a-7511-4e4e-90b1-45ad2a002f51}'; Nome = 'ScenarioExecutionEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WDI\{186f47ef-626c-4670-800a-4a30756babad}'; Nome = 'ScenarioExecutionEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WDI\{ecfb03d1-58ee-4cc7-a1b5-9bc6febcb915}'; Nome = 'ScenarioExecutionEnabled'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Troubleshooting\AllowRecommendations'; Nome = 'TroubleshootingAllowRecommendations'; Tipo = 'DWord'; Valor = 5; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\ScriptedDiagnosticsProvider\Policy'; Nome = 'EnableQueryRemoteServer'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'sistema:manutencao'; Id = 'manutencao'; Aba = 'sistema'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Manutenção acordando o notebook'; Faco = 'O Windows não tira o notebook da suspensão para fazer manutenção.'; Porque = 'Com o PC ligado, a manutenção continua.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Task Scheduler\Maintenance'; Nome = 'WakeUp'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'sistema:compat_avisos'; Id = 'compat_avisos'; Aba = 'sistema'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Avisos do Assistente de Compatibilidade'; Faco = 'Não aparece mais a pergunta se o programa foi instalado corretamente.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat'; Nome = 'DisablePCA'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'sistema:impressao'; Id = 'impressao'; Aba = 'sistema'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Impressão pela internet'; Faco = 'O Windows não baixa driver nem imprime pela web.'; Porque = 'Você não imprime, e isso já foi usado em ataques.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\Printers'; Nome = 'DisableHTTPPrinting'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\Printers'; Nome = 'DisableWebPnPDownload'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'sistema:compat'; Id = 'compat'; Aba = 'sistema'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Correções para programas antigos'; Faco = 'O Windows não aplica ajustes em programas feitos para versões antigas.'; Porque = ''; Cuidado = 'Não recomendo. Jogo antigo pode não abrir.'; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat'; Nome = 'DisableEngine'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat'; Nome = 'SbEnable'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'sistema:indexador'; Id = 'indexador'; Aba = 'sistema'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Regras do indexador'; Faco = 'O indexador para na bateria e com pouco espaço.'; Porque = 'Só faz diferença se a indexação estiver ligada, e eu já desligo.'; Cuidado = ''; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Nome = 'PreventIndexOnBattery'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Nome = 'PreventRemoteQueries'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Nome = 'PreventIndexingLowDiskSpaceMB'; Tipo = 'DWord'; Valor = 5000; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Nome = 'AlwaysUseAutoLangDetection'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'sistema:assistentes'; Id = 'assistentes'; Aba = 'sistema'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Assistentes antigos do Explorador'; Faco = 'Tiro os assistentes de publicar na web e pedir fotos.'; Porque = 'Ninguém usa mais, e tirar não muda nada.'; Cuidado = ''; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Nome = 'NoPublishingWizard'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Nome = 'NoOnlinePrintsWizard'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Nome = 'NoWebServices'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'sistema:criptografia'; Id = 'criptografia'; Aba = 'sistema'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Criptografia automática do disco'; Faco = 'O Windows não liga a criptografia do SSD sozinho.'; Porque = 'Pode deixar o SSD mais lento.'; Cuidado = 'Não recomendo. Com o disco criptografado, quem roubar o notebook não lê os seus arquivos.'; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SYSTEM\CurrentControlSet\Control\BitLocker'; Nome = 'PreventDeviceEncryption'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'sistema:compat'; Id = 'compat'; Aba = 'sistema'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Correções para programas antigos'; Faco = 'O Windows não aplica ajustes em programas feitos para versões antigas.'; Porque = ''; Cuidado = 'Se um jogo antigo não abrir, desfaça este item.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat'; Nome = 'DisableEngine'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat'; Nome = 'SbEnable'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'sistema:indexador'; Id = 'indexador'; Aba = 'sistema'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Regras do indexador'; Faco = 'O indexador para na bateria e com pouco espaço.'; Porque = 'Só faz diferença se a indexação estiver ligada, e eu já desligo.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Nome = 'PreventIndexOnBattery'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Nome = 'PreventRemoteQueries'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Nome = 'PreventIndexingLowDiskSpaceMB'; Tipo = 'DWord'; Valor = 5000; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Nome = 'AlwaysUseAutoLangDetection'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'sistema:assistentes'; Id = 'assistentes'; Aba = 'sistema'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Assistentes antigos do Explorador'; Faco = 'Tiro os assistentes de publicar na web e pedir fotos.'; Porque = 'Ninguém usa mais, e tirar não muda nada.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Nome = 'NoPublishingWizard'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Nome = 'NoOnlinePrintsWizard'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Nome = 'NoWebServices'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'sistema:criptografia'; Id = 'criptografia'; Aba = 'sistema'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Criptografia automática do disco'; Faco = 'O Windows não liga a criptografia do SSD sozinho.'; Porque = 'Pode deixar o SSD mais lento.'; Cuidado = 'Sem criptografia, quem roubar o notebook consegue ler os seus arquivos.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SYSTEM\CurrentControlSet\Control\BitLocker'; Nome = 'PreventDeviceEncryption'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'sistema:limpeza'; Id = 'limpeza'; Aba = 'sistema'; Tipo = 'reg'; Estilo = 'ajuste'; Nome = 'Limpeza dos arquivos temporários'; Faco = 'O Sensor de Armazenamento do Windows apaga os temporários uma vez por mês.'; Porque = 'SSD quase cheio grava mais devagar.'; Cuidado = 'Não mexe na Lixeira nem na pasta Downloads.'; Rec = $true; Win = 'Ambos'; RotuloSim = 'LIGADA'; RotuloNao = 'PADRÃO'; Valores = @([pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy'; Nome = '01'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = 1; P10 = 0 }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy'; Nome = '04'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy'; Nome = '08'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy'; Nome = '256'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy'; Nome = '32'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy'; Nome = '512'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy'; Nome = '2048'; Tipo = 'DWord'; Valor = 30; Win = 'Ambos'; P11 = 0; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'sistema:caminhos'; Id = 'caminhos'; Aba = 'sistema'; Tipo = 'reg'; Estilo = 'ajuste'; Nome = 'Caminhos de arquivo longos'; Faco = 'Programas preparados para isso passam a aceitar caminhos com mais de 260 letras.'; Porque = 'Evita erro em pastas muito fundas, como as de mods e de projetos.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem'; Nome = 'LongPathsEnabled'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = 0; P10 = 0 }) },
     [pscustomobject]@{ Uid = 'seguranca:vacinas'; Id = 'vacinas'; Aba = 'seguranca'; Tipo = 'vacinas'; Estilo = 'ajuste'; Nome = 'Vacina do antivírus sem o Windows Update'; Faco = 'Faço o Defender buscar vacina direto no site da Microsoft, a cada 4 horas.'; Porque = 'Com o Windows Update travado, é o que mantém o antivírus em dia.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = '' },
     [pscustomobject]@{ Uid = 'seguranca:update'; Id = 'update'; Aba = 'seguranca'; Tipo = 'update'; Estilo = 'desliga'; Nome = 'Windows Update'; Faco = 'Travo o Windows Update. Nada baixa, instala nem reinicia sozinho.'; Porque = 'Foi o que você pediu. O botão LIGAR ATUALIZAÇÕES do 2-desfazer.bat destrava quando você quiser.'; Cuidado = 'Sem ele o Windows não recebe correção de segurança, e Loja, Xbox e Minecraft não atualizam. Ligue uma vez por mês.'; Rec = $true; Win = 'Ambos'; RotuloSim = 'TRAVADO'; RotuloNao = 'LIGADO'; Servicos = @([pscustomobject]@{ Nome = 'WaaSMedicSvc'; P11 = 'demand'; P10 = 'demand' }, [pscustomobject]@{ Nome = 'wuauserv'; P11 = 'demand'; P10 = 'demand' }) },
     [pscustomobject]@{ Uid = 'seguranca:drivers'; Id = 'drivers'; Aba = 'seguranca'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Drivers trocados pelo Windows Update'; Faco = 'Mesmo com as atualizações ligadas, o Windows não troca o driver da NVIDIA.'; Porque = 'Evita voltar para um driver de vídeo mais antigo.'; Cuidado = 'Drivers de Wi-Fi, Bluetooth e chipset passam a depender do Lenovo Vantage.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'; Nome = 'ExcludeWUDriversInQualityUpdate'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
@@ -273,11 +278,12 @@ foreach ($itemFixo in @(
     [pscustomobject]@{ Uid = 'seguranca:compartilhar'; Id = 'compartilhar'; Aba = 'seguranca'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Atualizações enviadas para outros PCs'; Faco = 'O seu PC não usa a sua internet para mandar atualização aos outros.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization'; Nome = 'DODownloadMode'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'seguranca:fabricantes'; Id = 'fabricantes'; Aba = 'seguranca'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Programas instalados por aparelhos e pelo site'; Faco = 'Mouse, fone e controle não instalam programa, e ninguém manda instalar pelo site da Loja.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Device Metadata'; Nome = 'PreventDeviceMetadataFromNetwork'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\PushToInstall'; Nome = 'DisablePushToInstall'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
     [pscustomobject]@{ Uid = 'seguranca:arquivar'; Id = 'arquivar'; Aba = 'seguranca'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Jogos e aplicativos parados sendo arquivados'; Faco = 'O Windows não apaga os arquivos do que você usa pouco.'; Porque = 'Assim um jogo da Loja não precisa baixar tudo de novo.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Appx'; Nome = 'AllowAutomaticAppArchiving'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'seguranca:procura'; Id = 'procura'; Aba = 'seguranca'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Procura automática do Windows Update'; Faco = 'O Windows não procura atualização sozinho.'; Porque = 'A trava do Windows Update já faz isso.'; Cuidado = ''; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU'; Nome = 'NoAutoUpdate'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'seguranca:avisos_update'; Id = 'avisos_update'; Aba = 'seguranca'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Avisos do Windows Update'; Faco = 'O Windows não avisa sobre atualizações.'; Porque = ''; Cuidado = 'Não recomendo. Quando você liga as atualizações, estes avisos dizem se falta reiniciar.'; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'; Nome = 'SetUpdateNotificationLevel'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'; Nome = 'UpdateNotificationLevel'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'seguranca:driver_novo'; Id = 'driver_novo'; Aba = 'seguranca'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Driver procurado ao conectar aparelho'; Faco = 'O Windows não procura driver na internet para aparelho novo.'; Porque = ''; Cuidado = 'Não recomendo. Um controle ou fone novo pode não funcionar.'; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DriverSearching'; Nome = 'SearchOrderConfig'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'seguranca:banda'; Id = 'banda'; Aba = 'seguranca'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Limite de internet para downloads do Windows'; Faco = 'Downloads em segundo plano usam até metade da conexão.'; Porque = ''; Cuidado = 'Não recomendo. Também segura o download de jogos da Loja e do Xbox.'; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization'; Nome = 'DOPercentageMaxBackgroundBandwidth'; Tipo = 'DWord'; Valor = 50; Win = 'Ambos'; P11 = $null; P10 = $null }) },
-    [pscustomobject]@{ Uid = 'seguranca:loja_automatica'; Id = 'loja_automatica'; Aba = 'seguranca'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Atualização automática dos aplicativos da Loja'; Faco = 'Os aplicativos da Loja só atualizam quando você manda.'; Porque = ''; Cuidado = 'Não recomendo. Com as atualizações ligadas, é ela que atualiza Minecraft e Xbox.'; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\WindowsStore'; Nome = 'AutoDownload'; Tipo = 'DWord'; Valor = 2; Win = 'Ambos'; P11 = $null; P10 = $null }) }
+    [pscustomobject]@{ Uid = 'seguranca:procura'; Id = 'procura'; Aba = 'seguranca'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Procura automática do Windows Update'; Faco = 'O Windows não procura atualização sozinho.'; Porque = 'Com as atualizações ligadas, ele só procura e baixa quando você mandar.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU'; Nome = 'NoAutoUpdate'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'seguranca:avisos_update'; Id = 'avisos_update'; Aba = 'seguranca'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Avisos do Windows Update'; Faco = 'O Windows não avisa que há atualização. O aviso de reinício continua.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'; Nome = 'SetUpdateNotificationLevel'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }, [pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'; Nome = 'UpdateNotificationLevel'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'seguranca:driver_novo'; Id = 'driver_novo'; Aba = 'seguranca'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Driver procurado ao conectar aparelho'; Faco = 'O Windows não procura driver na internet para aparelho novo.'; Porque = ''; Cuidado = 'Se um controle ou fone novo não funcionar, desfaça este item, reinicie e conecte de novo.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DriverSearching'; Nome = 'SearchOrderConfig'; Tipo = 'DWord'; Valor = 0; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'seguranca:banda'; Id = 'banda'; Aba = 'seguranca'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Limite de internet para downloads do Windows'; Faco = 'Downloads em segundo plano usam até metade da conexão.'; Porque = ''; Cuidado = 'Também segura o download de jogos da Loja e do Xbox.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization'; Nome = 'DOPercentageMaxBackgroundBandwidth'; Tipo = 'DWord'; Valor = 50; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'seguranca:loja_automatica'; Id = 'loja_automatica'; Aba = 'seguranca'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Atualização automática dos aplicativos da Loja'; Faco = 'Os aplicativos da Loja só atualizam quando você manda.'; Porque = ''; Cuidado = 'Para atualizar Minecraft e outros, ligue as atualizações e procure por elas dentro da Loja.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SOFTWARE\Policies\Microsoft\WindowsStore'; Nome = 'AutoDownload'; Tipo = 'DWord'; Valor = 2; Win = 'Ambos'; P11 = $null; P10 = $null }) },
+    [pscustomobject]@{ Uid = 'seguranca:bios'; Id = 'bios'; Aba = 'seguranca'; Tipo = 'reg'; Estilo = 'desliga'; Nome = 'Programas instalados pela BIOS'; Faco = 'O Windows não roda mais o programa que o fabricante guarda na placa-mãe (WPBT).'; Porque = 'Impede que programas removidos voltem sozinhos.'; Cuidado = 'Rastreador antifurto instalado pela BIOS também para.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Valores = @([pscustomobject]@{ Caminho = 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager'; Nome = 'DisableWpbtExecution'; Tipo = 'DWord'; Valor = 1; Win = 'Ambos'; P11 = $null; P10 = $null }) }
 )) {
     if ($itemFixo.Uid -eq 'seguranca:versao') {
         foreach ($valorVersao in $itemFixo.Valores) {
@@ -296,17 +302,18 @@ $abas = @(
     [pscustomobject]@{ Id = 'telemetria'; Nome = 'Telemetria'; Descricao = 'Coleta de dados. Não aumenta os quadros, mas tira trabalho do disco e do processador quando o PC está parado.' },
     [pscustomobject]@{ Id = 'permissoes'; Nome = 'Permissões'; Descricao = 'O que os aplicativos da Loja podem acessar. Jogos, OBS, Brave e programas comuns não mudam.' },
     [pscustomobject]@{ Id = 'servicos'; Nome = 'Serviços'; Descricao = 'Programas que o Windows deixa rodando escondidos. Desligado aqui fica travado: nem o Windows liga de volta.' },
-    [pscustomobject]@{ Id = 'apps'; Nome = 'Aplicativos'; Descricao = 'Aplicativos que vêm com o Windows. Xbox, Game Bar, Loja, Calculadora, Fotos e Bloco de Notas ficam.' },
+    [pscustomobject]@{ Id = 'apps'; Nome = 'Aplicativos'; Descricao = 'Aplicativos que vêm com o Windows. Loja, Calculadora, Fotos, Paint e Bloco de Notas ficam.' },
     [pscustomobject]@{ Id = 'edge'; Nome = 'Edge'; Descricao = 'Deixa o Edge fora do caminho. Ele continua instalado, porque o Windows não deixa tirar no Brasil.' },
     [pscustomobject]@{ Id = 'conta'; Nome = 'Conta e nuvem'; Descricao = 'Ligação com a conta Microsoft, o OneDrive, o celular e a localização.' },
-    [pscustomobject]@{ Id = 'barra'; Nome = 'Barra e menus'; Descricao = 'Aparência da barra de tarefas, do menu Iniciar e do Explorador. É gosto: quase tudo aqui é opcional.' },
+    [pscustomobject]@{ Id = 'barra'; Nome = 'Barra e menus'; Descricao = 'Aparência da barra de tarefas, do menu Iniciar e do Explorador. Não muda os jogos.' },
     [pscustomobject]@{ Id = 'sistema'; Nome = 'Sistema'; Descricao = 'Ferramentas antigas, diagnósticos e tarefas de recursos que você não usa.' },
     [pscustomobject]@{ Id = 'seguranca'; Nome = 'Atualizações e segurança'; Descricao = 'A trava do Windows Update e o que mantém o PC protegido com ela.' }
 )
-$corrigir = @('servicos:temas', 'servicos:telefonia', 'sistema:compat', 'seguranca:banda')
+$chavesCopia = @('HKLM\SOFTWARE\Policies', 'HKCU\SOFTWARE\Policies', 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies', 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies', 'HKLM\SOFTWARE\Microsoft\OneDrive', 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager', 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\UserProfileEngagement', 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\AdvertisingInfo', 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Privacy', 'HKCU\SOFTWARE\Microsoft\InputPersonalization', 'HKCU\SOFTWARE\Microsoft\Siuf', 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Notifications\Settings', 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SmartActionPlatform', 'HKCU\SOFTWARE\Microsoft\GameBar', 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects', 'HKCU\SOFTWARE\Microsoft\Windows\DWM', 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\GameDVR', 'HKCU\SOFTWARE\Microsoft\DirectX\UserGpuPreferences', 'HKCU\Control Panel\Mouse', 'HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl', 'HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers', 'HKLM\SYSTEM\CurrentControlSet\Control\Terminal Server', 'HKLM\SYSTEM\CurrentControlSet\Control\Remote Assistance', 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management', 'HKLM\SYSTEM\CurrentControlSet\Control\BitLocker', 'HKLM\SYSTEM\CurrentControlSet\Control\FileSystem', 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Serialize', 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run', 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved', 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved', 'HKLM\SYSTEM\CurrentControlSet\Control\Power', 'HKCU\Control Panel\Accessibility\Keyboard Response', 'HKCU\Control Panel\Accessibility\StickyKeys', 'HKCU\Control Panel\Accessibility\ToggleKeys', 'HKCU\Control Panel\Desktop', 'HKCU\Control Panel\International\User Profile', 'HKCU\Software\Microsoft\Input\TIPC', 'HKCU\Software\Microsoft\Multimedia\Audio', 'HKCU\Software\Microsoft\Personalization\Settings', 'HKCU\Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy', 'HKCU\Software\Microsoft\Windows\CurrentVersion\CDP', 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers', 'HKCU\Software\Microsoft\Windows\CurrentVersion\Search', 'HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings', 'HKCU\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy', 'HKCU\Software\Microsoft\Windows\CurrentVersion\SystemSettings\AccountNotifications', 'HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize', 'HKCU\System\GameConfigStore', 'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile', 'HKLM\SYSTEM\CurrentControlSet\Control\FeatureManagement\Overrides\8\1694661260', 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager')
 $protegidos = @('bthserv', 'BthAvctpSvc', 'BTAGService', 'BthHFSrv', 'BluetoothUserService*', 'DeviceAssociationService', 'DeviceAssociationBrokerSvc*', 'DevicePickerUserSvc*', 'DevicesFlowUserSvc*', 'RmSvc', 'Audiosrv', 'AudioEndpointBuilder', 'XblAuthManager', 'XblGameSave', 'XboxNetApiSvc', 'XboxGipSvc', 'GamingServices', 'GamingServicesNet', 'InstallService', 'ClipSVC', 'AppXSvc', 'LicenseManager', 'wlidsvc', 'TokenBroker', 'iphlpsvc', 'Dhcp', 'Dnscache', 'NlaSvc', 'netprofm', 'nsi', 'WlanSvc', 'Wcmsvc', 'CaptureService*', 'mpssvc', 'BFE', 'WinDefend', 'SecurityHealthService', 'wscsvc', 'BITS', 'DoSvc', 'W32Time', 'tzautoupdate', 'Schedule', 'EventLog', 'Winmgmt', 'CryptSvc', 'StateRepository', 'RpcSs')
 $appsProtegidos = @('Microsoft.WindowsStore*', 'Microsoft.StorePurchaseApp*', 'Microsoft.DesktopAppInstaller*', 'Microsoft.SecHealthUI*', 'Microsoft.Windows.SecHealthUI*', 'Microsoft.UI.Xaml*', 'Microsoft.VCLibs*', 'Microsoft.NET.Native*', 'Microsoft.Services.Store*', 'Microsoft.WindowsAppRuntime*', 'Microsoft.WinAppRuntime*', 'MicrosoftWindows.Client.*', 'Microsoft.Windows.ShellExperienceHost*', 'Microsoft.Windows.StartMenuExperienceHost*', 'Microsoft.Windows.Search*', 'Microsoft.AAD.BrokerPlugin*', 'Microsoft.AccountsControl*', 'Microsoft.Windows.CloudExperienceHost*', 'Microsoft.LockApp*', 'Microsoft.XboxIdentityProvider*', 'Microsoft.XboxGameCallableUI*', 'Microsoft.GamingServices*', 'Microsoft.Windows.Photos*', 'Microsoft.Windows.Peop*', 'Microsoft.HEIFImageExtension*', 'Microsoft.HEVCVideoExtension*', 'Microsoft.VP9VideoExtensions*', 'Microsoft.WebpImageExtension*', 'Microsoft.RawImageExtension*', 'Microsoft.AV1VideoExtension*', 'Microsoft.MPEG2VideoExtension*', 'Microsoft.WebMediaExtensions*', 'Microsoft.AVCEncoderVideoExtension*', 'Microsoft.WindowsNotepad*', 'Microsoft.Paint*', 'Microsoft.MSPaint*', 'Microsoft.ScreenSketch*', 'Microsoft.WindowsCalculator*', 'Microsoft.WindowsTerminal*', 'Microsoft.MicrosoftEdge*', 'Microsoft.MicrosoftEdgeDevToolsClient*', 'Microsoft.AsyncTextService*', 'Microsoft.BioEnrollment*', 'Microsoft.CredDialogHost*', 'Microsoft.ECApp*', 'Microsoft.Win32WebViewHost*', 'Microsoft.Windows.NarratorQuickStart*', 'Microsoft.Windows.ParentalControls*', 'Microsoft.Windows.PeopleExperienceHost*', 'Microsoft.Windows.PinningConfirmationDialog*', 'Microsoft.Windows.XGpuEjectDialog*', 'Microsoft.XboxGameOverlay*', 'NcsiUwpApp*', 'Microsoft.Windows.AppResolverUX*', 'Microsoft.Windows.CapturePicker*', 'Microsoft.Windows.ContentDeliveryManager*', 'windows.immersivecontrolpanel*', 'c5e2524a-ea46-4f67-841f-6a9465d9d515*', 'E2A4F912-2574-4A75-9BB0-0D023378592B*', 'F46D4000-FD22-4DB4-AC8E-4E1DDDE828FE*')
 $appsLiberados = @('MicrosoftWindows.Client.WebExperience', 'Microsoft.WidgetsPlatformRuntime')
+$linksDaGameBar = @('ms-gamebar', 'ms-gamebarservices', 'ms-gamingoverlay')
 $arquivoGuardado = Join-Path $pasta 'estado-original.xml'
 $arquivoEscolhas = Join-Path $pasta 'mantidos.xml'
 $arquivoLiberadosAntigo = 'C:\backup-reg\servicos-liberados.xml'
@@ -332,7 +339,7 @@ $sddlTrava = 'D:P(A;CI;KR;;;SY)(A;CI;0x60019;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC)(A
 $sddlTemporario = 'D:P(A;CI;KA;;;BA)(A;CI;KA;;;SY)(A;CI;KR;;;BU)(A;CI;KR;;;AC)'
 $sddlHerdar = 'D:AI'
 $privilegios = @{ Tentado = $false; Ok = $false; Detalhe = '' }
-$memoria = @{ Guardado = $null; Escolhas = $null; Tarefas = $null; Instalados = $null; Provisionados = $null; Antigo = $null }
+$memoria = @{ Guardado = $null; Escolhas = $null; Tarefas = $null; Instalados = $null; Antigo = $null }
 $loja = @{ Aberta = $false; Situacao = ''; WingetTentado = $false; WingetPedido = $false }
 $wingetRecusado = -1978335138
 $wingetNaoAchou = -1978335212
@@ -1242,24 +1249,11 @@ function ImportarAntigo {
         if ($lista.Count -gt 0) { $parte[$idNovo] = $lista }
     }
     if ($e.ContainsKey('__onedrive__') -and -not $extras.ContainsKey('onedrive')) { $extras['onedrive'] = [string]$e['__onedriverun__'] }
-    $manter = 0
-    $nomes = New-Object System.Collections.ArrayList
-    $escolhidos = New-Object System.Collections.ArrayList
-    foreach ($id in @((LerXmlAntigo 'C:\backup-reg\itens-reativados.xml').Keys)) { [void]$escolhidos.Add([string]$id) }
-    foreach ($id in @((LerXmlAntigo $arquivoLiberadosAntigo).Keys)) { [void]$escolhidos.Add('servico:' + [string]$id) }
-    foreach ($id in @($escolhidos)) {
-        if (-not $primeira -or -not $mapaAntigo.ContainsKey($id)) { continue }
-        $item = $porUid[[string]$mapaAntigo[$id]]
-        if ($null -eq $item -or $item.Uid -in @('desempenho:sysmain', 'desempenho:energia')) { continue }
-        if (-not (EstaMantido $item)) { MarcarMantido $item $true; $manter++; [void]$nomes.Add([string]$item.Nome) }
-    }
     if (-not $primeira -and ($valores + $quantosServicos + $tarefas + $quantosApps) -eq 0) { return }
     $extras['importado'] = (Get-Date).ToString('dd/MM/yyyy HH:mm')
     [void](SalvarGuardado)
-    if ($manter -gt 0) { [void](SalvarXml (Escolhas) $arquivoEscolhas) }
     Titulo 'Cópias do 1-otimizar-tudo.bat'
     Aviso 'O que faço: leio o que o arquivo antigo guardou, para o DESFAZER TUDO voltar ao Windows de antes dele.' 'DarkCyan'
-    foreach ($nome in $nomes) { Detalhe ('você tinha ligado de volta no painel antigo, então não mexo: ' + $nome) }
     Aviso ('[PRONTO] Li ' + $valores + (Flexao $valores ' valor, ' ' valores, ') + $quantosServicos + (Flexao $quantosServicos ' serviço, ' ' serviços, ') + $tarefas + (Flexao $tarefas ' tarefa' ' tarefas') + ' e ' + $quantosApps + (Flexao $quantosApps ' aplicativo.' ' aplicativos.')) 'Green'
 }
 function AvisarBatAntigo($uids) {
@@ -1348,6 +1342,14 @@ function MudarTarefa([string]$pastaTarefa, [string]$nome, [bool]$ligar) {
     try { & schtasks.exe /Change /TN ($pastaTarefa + $nome) $opcao 2>&1 | Out-Null; $codigo = $LASTEXITCODE } catch { }
     if (((SituacaoTarefa $pastaTarefa $nome) -ne 'Disabled') -eq $ligar) { return '' }
     [void]$erros.Add('schtasks código ' + $codigo)
+    try {
+        $agendador = New-Object -ComObject 'Schedule.Service' -ErrorAction Stop
+        $agendador.Connect()
+        $caminho = $pastaTarefa.TrimEnd('\')
+        if ($caminho -eq '') { $caminho = '\' }
+        $agendador.GetFolder($caminho).GetTask($nome).Enabled = $ligar
+    } catch { [void]$erros.Add($_.Exception.Message) }
+    if (((SituacaoTarefa $pastaTarefa $nome) -ne 'Disabled') -eq $ligar) { return '' }
     return (@($erros) -join ' | ')
 }
 function AplicarTarefas($item) {
@@ -1836,6 +1838,7 @@ function EstadoSysmain {
     return 'parcial'
 }
 function AplicarSysmain {
+    MarcarAplicado $porUid['servicos:sysmain'] $false
     $r = LiberarServico 'SysMain' 'auto' $true
     if ($r.Codigo -eq 'falha' -or $r.Codigo -eq 'naoexiste') { return $r }
     AvisarBatAntigo @('desempenho:sysmain')
@@ -1903,19 +1906,15 @@ function EstadoEnergia {
     return 'ligado'
 }
 function SairDoDesempenhoMaximo {
-    $extras = Guardado 'extras'
     & powercfg.exe /setactive $planoEquilibrado 2>&1 | Out-Null
     if ((PlanoAtivo) -ne $planoEquilibrado) { return $false }
     Detalhe 'plano de energia: Equilibrado, no lugar do Desempenho Máximo'
-    if ($extras.ContainsKey('planocriado') -and [bool]$extras['planocriado']) {
-        & powercfg.exe /delete $planoCriadoAntigo 2>&1 | Out-Null
-        Detalhe 'plano que o 1-otimizar-tudo.bat criou: apagado'
-        $extras.Remove('planocriado')
-    }
+    ApagarPlanoCriado
     AvisarBatAntigo @('desempenho:energia')
     return $true
 }
 function AplicarEnergia {
+    MarcarAplicado $porUid['desempenho:plano_maximo'] $false
     $extras = Guardado 'extras'
     if (-not $extras.ContainsKey('energia')) { $extras['energia'] = [pscustomobject]@{ Plano = (PlanoAtivo); Overlay = (OverlayAtivo) } }
     if ((EstadoEnergia) -eq 'desligado') { return (Resposta 'ja' '') }
@@ -1947,6 +1946,7 @@ function VoltarEnergia([bool]$exato) {
         if ((OverlayAtivo) -ne $overlay) { [void](GravarRegistro $chaveOverlay 'ActiveOverlayAcPowerScheme' 'String' $overlay); $estadoRun.Reiniciar = $true }
         $mudou = $true
     }
+    ApagarPlanoCriado
     if (-not $mudou) { return (Resposta 'ja' '') }
     Detalhe 'modo de energia: como era antes'
     return (Resposta 'ok' '')
@@ -1962,7 +1962,9 @@ function MudarHibernacao([bool]$ligar) {
     $saida = ''
     try { $saida = (& powercfg.exe /hibernate $opcao 2>&1 | Out-String) } catch { $saida = $_.Exception.Message }
     if ((HibernacaoLigada) -eq $ligar) { return '' }
-    return (TextoSaida $saida)
+    $erro = GravarRegistro $chaveEnergia 'HibernateEnabled' 'DWord' ([int]$ligar)
+    if ((HibernacaoLigada) -eq $ligar) { $estadoRun.Reiniciar = $true; return '' }
+    return ((TextoSaida $saida) + ' | ' + $erro)
 }
 function EstadoHibernacao {
     if (HibernacaoLigada) { return 'ligado' }
@@ -2214,9 +2216,27 @@ function AplicarEdgeAtalhos {
     } catch { return (Resposta 'falha' $_.Exception.Message) }
     return (Resposta 'ok' '')
 }
+function CriarAtalhoEdge {
+    $exe = ''
+    foreach ($raiz in @([string]${env:ProgramFiles(x86)}, [string]$env:ProgramFiles)) {
+        if ($raiz -and -not $exe -and (Test-Path -LiteralPath (Join-Path $raiz 'Microsoft\Edge\Application\msedge.exe'))) { $exe = Join-Path $raiz 'Microsoft\Edge\Application\msedge.exe' }
+    }
+    if (-not $exe) { return (Resposta 'naoexiste' 'o Edge não está instalado') }
+    try {
+        $casca = New-Object -ComObject WScript.Shell -ErrorAction Stop
+        $atalho = $casca.CreateShortcut((Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Microsoft Edge.lnk'))
+        $atalho.TargetPath = $exe
+        $atalho.Save()
+    } catch { return (Resposta 'falha' $_.Exception.Message) }
+    Detalhe 'atalho criado de novo no menu Iniciar'
+    return (Resposta 'ok' '')
+}
 function VoltarEdgeAtalhos([bool]$exato) {
     $guardados = @(AtalhosGuardados)
-    if ($guardados.Count -eq 0) { return (Resposta 'ja' '') }
+    if ($guardados.Count -eq 0) {
+        if ($exato -or (EstadoEdgeAtalhos) -ne 'desligado') { return (Resposta 'ja' '') }
+        return (CriarAtalhoEdge)
+    }
     $restam = New-Object System.Collections.ArrayList
     $erros = New-Object System.Collections.ArrayList
     foreach ($a in $guardados) {
@@ -2229,35 +2249,252 @@ function VoltarEdgeAtalhos([bool]$exato) {
     if ($erros.Count -gt 0) { return (Resposta 'falha' (@($erros) -join ' | ')) }
     return (Resposta 'ok' '')
 }
-function ExageradosAgora {
-    $r = New-Object System.Collections.ArrayList
-    $meus = Guardado 'aplicados'
-    foreach ($uid in $corrigir) {
-        $alvo = $porUid[$uid]
-        if ($null -eq $alvo -or $meus.ContainsKey($uid)) { continue }
-        if ((EstadoDe $alvo) -in @('desligado', 'solto', 'parcial')) { [void]$r.Add($alvo) }
+function EstadoAssinaturas {
+    if (-not (ServicoExiste 'CryptSvc')) { return 'naoexiste' }
+    if ((ModoAtual 'CryptSvc') -in @('auto', 'delayed-auto')) { return 'desligado' }
+    return 'ligado'
+}
+function AplicarAssinaturas {
+    if (-not (ServicoExiste 'CryptSvc')) { return (Resposta 'naoexiste' '') }
+    if ((EstadoAssinaturas) -eq 'desligado') { [void](IniciarServico 'CryptSvc'); return (Resposta 'ja' '') }
+    $antes = ModoAtual 'CryptSvc'
+    $r = DefinirModo 'CryptSvc' 'auto'
+    if (-not $r.Ok) { return (Resposta 'falha' $r.Detalhe) }
+    $nota = ', vale ao reiniciar'
+    if ($r.Metodo -eq 'registro') { $estadoRun.Reiniciar = $true } else { $nota = IniciarServico 'CryptSvc' }
+    Detalhe ('serviço CryptSvc: ' + (NomeModo $antes) + ' -> Automático' + $nota)
+    return (Resposta 'ok' '')
+}
+function EstadoSemSysmain {
+    if (-not (ServicoExiste 'SysMain')) { return 'naoexiste' }
+    if ((ModoAtual 'SysMain') -ne 'disabled') { return 'ligado' }
+    $info = LerSeguranca 'SysMain'
+    if ($null -ne $info -and (EstaTravada $info.Seguranca)) { return 'desligado' }
+    return 'solto'
+}
+function AplicarSemSysmain {
+    $r = BloquearServico 'SysMain'
+    if ($r.Codigo -notin @('ok', 'ja')) { return $r }
+    (Guardado 'extras').Remove('compressao')
+    MarcarAplicado $porUid['desempenho:sysmain'] $false
+    if ($r.Codigo -eq 'ok') { $estadoRun.Reiniciar = $true }
+    return $r
+}
+function VoltarSemSysmain {
+    if ((EstadoSemSysmain) -notin @('desligado', 'solto')) { return (Resposta 'ja' '') }
+    $r = AplicarSysmain
+    if ($r.Codigo -in @('ok', 'ja')) { MarcarAplicado $porUid['desempenho:sysmain'] $true }
+    return $r
+}
+function ListaPlanos {
+    return (& powercfg.exe /list 2>&1 | Out-String)
+}
+function ApagarPlanoCriado {
+    $extras = Guardado 'extras'
+    if (-not $extras.ContainsKey('planocriado') -or -not [bool]$extras['planocriado']) { return }
+    if ((PlanoAtivo) -eq $planoCriadoAntigo) { return }
+    if ((ListaPlanos) -match $planoCriadoAntigo) { & powercfg.exe /delete $planoCriadoAntigo 2>&1 | Out-Null; Detalhe 'plano Desempenho Máximo: apagado' }
+    $extras.Remove('planocriado')
+}
+function EstadoPlanoMaximo {
+    $ativo = PlanoAtivo
+    if ($ativo -eq '') { return 'naoexiste' }
+    if ($planosMaximos -contains $ativo) { return 'desligado' }
+    return 'ligado'
+}
+function AplicarPlanoMaximo {
+    $extras = Guardado 'extras'
+    if (-not $extras.ContainsKey('energia')) { $extras['energia'] = [pscustomobject]@{ Plano = (PlanoAtivo); Overlay = (OverlayAtivo) } }
+    if ((EstadoPlanoMaximo) -eq 'desligado') { return (Resposta 'ja' '') }
+    if ((ListaPlanos) -notmatch $planoCriadoAntigo) {
+        & powercfg.exe /duplicatescheme $planosMaximos[0] $planoCriadoAntigo 2>&1 | Out-Null
+        if ((ListaPlanos) -match $planoCriadoAntigo) { $extras['planocriado'] = $true }
     }
-    return ,$r
+    & powercfg.exe /setactive $planoCriadoAntigo 2>&1 | Out-Null
+    if ((PlanoAtivo) -eq $planoCriadoAntigo) {
+        MarcarAplicado $porUid['desempenho:energia'] $false
+        Detalhe 'plano de energia: Desempenho Máximo'
+        return (Resposta 'ok' '')
+    }
+    ApagarPlanoCriado
+    return (Resposta 'pulou' 'este notebook não aceita trocar de plano. O modo Melhor desempenho, do item de cima, continua valendo')
 }
-function EstadoCorrecoes {
-    $lista = ExageradosAgora
-    if ($lista.Count -gt 0) { return 'ligado' }
-    return 'desligado'
+function VoltarPlanoMaximo([bool]$exato) {
+    if ($exato -or (EstadoPlanoMaximo) -ne 'desligado') { return (Resposta 'ja' '') }
+    $r = AplicarEnergia
+    if ($r.Codigo -in @('ok', 'ja')) { MarcarAplicado $porUid['desempenho:energia'] $true }
+    return $r
 }
-function AplicarCorrecoes {
-    $lista = ExageradosAgora
-    if ($lista.Count -eq 0) { return (Resposta 'ja' 'não há nada exagerado para voltar') }
+function PlacasDeRede {
+    $lista = New-Object System.Collections.ArrayList
+    $placas = @()
+    try { $placas = @(Get-NetAdapter -Physical -ErrorAction Stop) } catch { $placas = @() }
+    foreach ($a in $placas) {
+        $pm = $null
+        try { $pm = Get-NetAdapterPowerManagement -Name ([string]$a.Name) -ErrorAction Stop | Select-Object -First 1 } catch { $pm = $null }
+        if ($null -eq $pm) { continue }
+        $modo = [string]$pm.AllowComputerToTurnOffDevice
+        if ($modo -notin @('Enabled', 'Disabled')) { continue }
+        [void]$lista.Add([pscustomobject]@{ Nome = [string]$a.Name; Id = [string]$a.InterfaceGuid; Modelo = [string]$a.InterfaceDescription; Economiza = ($modo -eq 'Enabled') })
+    }
+    return ,$lista
+}
+function EstadoPlacaRede {
+    $placas = PlacasDeRede
+    if ($placas.Count -eq 0) { return 'naoexiste' }
+    $economizam = @($placas | Where-Object { $_.Economiza }).Count
+    if ($economizam -eq 0) { return 'desligado' }
+    if ($economizam -eq $placas.Count) { return 'ligado' }
+    return 'parcial'
+}
+function MudarPlacaRede($placa, [bool]$economizar) {
+    $modo = 'Disabled'
+    if ($economizar) { $modo = 'Enabled' }
+    try {
+        $pm = Get-NetAdapterPowerManagement -Name ([string]$placa.Nome) -ErrorAction Stop | Select-Object -First 1
+        $pm.AllowComputerToTurnOffDevice = $modo
+        $pm | Set-NetAdapterPowerManagement -NoRestart -ErrorAction Stop
+    } catch { return $_.Exception.Message }
+    foreach ($p in (PlacasDeRede)) { if ([string]$p.Id -eq [string]$placa.Id -and [bool]$p.Economiza -ne $economizar) { return 'o Windows não guardou a mudança' } }
+    $estadoRun.Reiniciar = $true
+    return ''
+}
+function AplicarPlacaRede {
+    $placas = PlacasDeRede
+    if ($placas.Count -eq 0) { return (Resposta 'naoexiste' 'a placa de rede deste PC não tem essa opção') }
+    $extras = Guardado 'extras'
+    if (-not $extras.ContainsKey('placas')) { $extras['placas'] = @{} }
     $respostas = New-Object System.Collections.ArrayList
-    $valores = New-Object System.Collections.ArrayList
-    foreach ($alvo in $lista) {
-        Detalhe ('volto ao normal: ' + $alvo.Nome)
-        [void]$respostas.Add((VoltarItem $alvo $false))
-        foreach ($v in @($alvo.Valores | Where-Object { $null -ne $_ })) { [void]$valores.Add($v) }
-        [void](AvisarEstado $alvo)
+    foreach ($placa in $placas) {
+        if (-not $extras['placas'].ContainsKey($placa.Id)) { $extras['placas'][$placa.Id] = [bool]$placa.Economiza }
+        if (-not $placa.Economiza) { [void]$respostas.Add((Resposta 'ja' '')); continue }
+        $erro = MudarPlacaRede $placa $false
+        if ($erro) { [void]$respostas.Add((Resposta 'falha' ($placa.Modelo + ': ' + $erro))); continue }
+        Detalhe ($placa.Modelo + ': o Windows não desliga mais a placa para economizar energia')
+        [void]$respostas.Add((Resposta 'ok' ''))
     }
-    AcertarGrupoLocal $valores $false $false
-    AvisarBatAntigo @($lista | ForEach-Object { [string]$_.Uid })
     return (FecharRespostas $respostas)
+}
+function VoltarPlacaRede([bool]$exato) {
+    $extras = Guardado 'extras'
+    $antes = @{}
+    if ($extras.ContainsKey('placas')) { $antes = $extras['placas'] }
+    $respostas = New-Object System.Collections.ArrayList
+    foreach ($placa in (PlacasDeRede)) {
+        $economizava = $true
+        if ($antes.ContainsKey($placa.Id)) { $economizava = [bool]$antes[$placa.Id] } elseif ($exato) { continue }
+        if (-not $economizava -or $placa.Economiza) { [void]$respostas.Add((Resposta 'ja' '')); continue }
+        $erro = MudarPlacaRede $placa $true
+        if ($erro) { [void]$respostas.Add((Resposta 'falha' ($placa.Modelo + ': ' + $erro))); continue }
+        Detalhe ($placa.Modelo + ': economia de energia de volta')
+        [void]$respostas.Add((Resposta 'ok' ''))
+    }
+    if ($respostas.Count -eq 0) { return (Resposta 'ja' '') }
+    return (FecharRespostas $respostas)
+}
+function TestarServicosDesligados($lista) {
+    $total = 0
+    $ligaram = New-Object System.Collections.ArrayList
+    foreach ($item in $lista) {
+        foreach ($s in @($item.Servicos | Where-Object { $null -ne $_ })) {
+            $nome = [string]$s.Nome
+            if (-not (ServicoExiste $nome) -or (ModoAtual $nome) -ne 'disabled') { continue }
+            $total++
+            try { & sc.exe start $nome 2>&1 | Out-Null } catch { }
+            Start-Sleep -Milliseconds 120
+            $svc = ObterServico $nome
+            if ($null -eq $svc -or [string]$svc.Status -eq 'Stopped') { continue }
+            [void](PararServico $nome)
+            [void]$ligaram.Add($nome)
+        }
+    }
+    if ($total -eq 0) { return }
+    if ($ligaram.Count -eq 0) { Aviso ('[PRONTO] Tentei ligar ' + (Flexao $total 'o serviço desativado e ele não ligou.' ('os ' + $total + ' serviços desativados e nenhum ligou.'))) 'Green'; return }
+    $estadoRun.Reiniciar = $true
+    Aviso ('Estes serviços só param de vez depois de reiniciar: ' + (@($ligaram) -join ', ')) 'Yellow'
+}
+function SituacaoDaCriptografia {
+    $v = $null
+    try { $v = Get-CimInstance -Namespace 'root\CIMV2\Security\MicrosoftVolumeEncryption' -ClassName 'Win32_EncryptableVolume' -Filter "DriveLetter='C:'" -ErrorAction Stop | Select-Object -First 1 } catch { $v = $null }
+    if ($null -eq $v) { return -1 }
+    try {
+        $r = Invoke-CimMethod -InputObject $v -MethodName GetConversionStatus -ErrorAction Stop
+        if ([int]$r.ReturnValue -eq 0) { return [int]$r.ConversionStatus }
+    } catch { }
+    return -1
+}
+function MostrarCriptografia {
+    $situacao = SituacaoDaCriptografia
+    if ($situacao -lt 0) { return }
+    switch ($situacao) {
+        0 { Aviso 'Disco C: sem criptografia, e o Windows não liga sozinho' 'Gray' }
+        3 { Aviso 'Disco C: a criptografia está sendo tirada. Deixe o notebook ligado até acabar' 'Yellow' }
+        5 { Aviso 'Disco C: a criptografia está sendo tirada. Deixe o notebook ligado até acabar' 'Yellow' }
+        default { Aviso 'Disco C: criptografado. Eu não tiro a criptografia: só impeço que ela seja ligada sozinha. Para tirar, use Configurações > Privacidade e segurança > Criptografia do dispositivo' 'Gray' }
+    }
+}
+function FazerCopias {
+    Titulo 'Antes de mudar: cópias de segurança'
+    $recente = $null
+    try { $recente = Get-ChildItem -LiteralPath $pasta -Directory -Filter 'copias-*' -ErrorAction Stop | Where-Object { $_.CreationTime -gt (Get-Date).AddHours(-24) } | Select-Object -Last 1 } catch { $recente = $null }
+    if ($null -ne $recente) { Aviso ('[PRONTO] Já há uma cópia de hoje em ' + $recente.FullName + '.') 'Green'; return }
+    Aviso 'O que faço: copio as partes do registro, os serviços e as tarefas que vou mudar.' 'DarkCyan'
+    $destino = Join-Path $pasta ('copias-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+    $chaves = 0
+    $quantosServicos = 0
+    $quantasTarefas = 0
+    try {
+        foreach ($parte in @('registro', 'servicos', 'tarefas')) { New-Item -ItemType Directory -Force -Path (Join-Path $destino $parte) -ErrorAction Stop | Out-Null }
+        foreach ($chave in $chavesCopia) {
+            & reg.exe export $chave (Join-Path $destino ('registro\' + ($chave -replace '[\\ :{}]', '_') + '.reg')) /y 2>&1 | Out-Null
+            if ($LASTEXITCODE -eq 0) { $chaves++ }
+        }
+        foreach ($nome in @($itens | ForEach-Object { $_.Servicos } | Where-Object { $null -ne $_ } | ForEach-Object { [string]$_.Nome } | Select-Object -Unique)) {
+            if (-not (ServicoExiste $nome)) { continue }
+            & reg.exe export ('HKLM\SYSTEM\CurrentControlSet\Services\' + $nome) (Join-Path $destino ('servicos\' + $nome + '.reg')) /y 2>&1 | Out-Null
+            if ($LASTEXITCODE -eq 0) { $quantosServicos++ }
+        }
+        foreach ($t in @($itens | ForEach-Object { $_.Tarefas } | Where-Object { $null -ne $_ })) {
+            try {
+                $texto = Export-ScheduledTask -TaskPath ([string]$t.Pasta) -TaskName ([string]$t.Nome) -ErrorAction Stop
+                if ($texto) { [System.IO.File]::WriteAllText((Join-Path $destino ('tarefas\' + (([string]$t.Pasta + [string]$t.Nome) -replace '[\\/:*?"<>|{} ]', '_') + '.xml')), [string]$texto, [System.Text.Encoding]::Unicode); $quantasTarefas++ }
+            } catch { }
+        }
+    } catch { Aviso ('[ATENÇÃO] A cópia não terminou (' + $_.Exception.Message + '). Sigo assim mesmo: cada valor antigo também fica em ' + $arquivoGuardado + '.') 'Yellow'; return }
+    Aviso ('[PRONTO] Copiei ' + $chaves + ' partes do registro, ' + $quantosServicos + ' serviços e ' + $quantasTarefas + ' tarefas para ' + $destino + '.') 'Green'
+}
+function RegiaoDoEdge([string]$texto) {
+    try { $j = $texto | ConvertFrom-Json -ErrorAction Stop } catch { return '' }
+    foreach ($p in @($j.policies)) { if ($null -ne $p -and [string]$p.'$comment' -eq 'Edge is uninstallable.') { return [string]$p.defaultState } }
+    return ''
+}
+function DevolverArquivoDoEdge {
+    $copia = 'C:\backup-edge\IntegratedServicesRegionPolicySet.json.bak'
+    $arquivo = Join-Path $env:SystemRoot 'System32\IntegratedServicesRegionPolicySet.json'
+    if (-not (Test-Path -LiteralPath $copia) -or -not (Test-Path -LiteralPath $arquivo)) { return }
+    $utf8 = New-Object System.Text.UTF8Encoding($false)
+    $original = ''
+    $atual = ''
+    try {
+        $original = [System.IO.File]::ReadAllText($copia, $utf8)
+        $atual = [System.IO.File]::ReadAllText($arquivo, $utf8)
+    } catch { return }
+    if ((RegiaoDoEdge $original) -ne 'disabled' -or (RegiaoDoEdge $atual) -ne 'enabled') { return }
+    $padrao = '(?s)("\$comment":\s*"' + [regex]::Escape('Edge is uninstallable.') + '"(?:(?!"\$comment").)*?"defaultState":\s*")enabled(")'
+    $novo = (New-Object System.Text.RegularExpressions.Regex($padrao)).Replace($atual, '${1}disabled${2}', 1)
+    if ((RegiaoDoEdge $novo) -ne 'disabled') { return }
+    try {
+        & takeown.exe /f $arquivo /a 2>&1 | Out-Null
+        & icacls.exe $arquivo /grant '*S-1-5-32-544:F' 2>&1 | Out-Null
+        if ($novo -eq $original) { [System.IO.File]::WriteAllBytes($arquivo, [System.IO.File]::ReadAllBytes($copia)) }
+        else { [System.IO.File]::WriteAllText($arquivo, $novo, $utf8) }
+        & icacls.exe $arquivo /grant:r '*S-1-5-32-544:RX' 2>&1 | Out-Null
+        & icacls.exe $arquivo /setowner '*S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464' 2>&1 | Out-Null
+    } catch { }
+    $lido = ''
+    try { $lido = [System.IO.File]::ReadAllText($arquivo, $utf8) } catch { }
+    if ($lido -eq $novo) { Aviso 'O arquivo do Windows que o antigo remover-edge.bat tinha alterado voltou ao original.' 'Green' }
+    else { Aviso 'O arquivo do Windows que o antigo remover-edge.bat alterou não voltou. A cópia está em C:\backup-edge.' 'Yellow' }
 }
 function AppProtegido([string]$nome) {
     if ($appsLiberados -contains $nome) { return $false }
@@ -2272,33 +2509,23 @@ function InstaladoParaAlguem($pacote) {
 }
 function LerApps {
     $memoria.Instalados = $null
-    $memoria.Provisionados = $null
     try { $memoria.Instalados = @(Get-AppxPackage -AllUsers -ErrorAction Stop | Where-Object { InstaladoParaAlguem $_ }) } catch { }
-    try { $memoria.Provisionados = @(Get-AppxProvisionedPackage -Online -ErrorAction Stop) } catch { }
 }
 function PacotesInstalados([string]$nome) {
     try { return @(Get-AppxPackage -AllUsers -Name $nome -ErrorAction Stop | Where-Object { InstaladoParaAlguem $_ }) } catch { return @() }
 }
-function PacotesProvisionados([string]$nome) {
-    if ($null -eq $memoria.Provisionados) { LerApps }
-    return @($memoria.Provisionados | Where-Object { [string]$_.DisplayName -eq $nome })
-}
-function FamiliaDoProvisionado($p) {
-    $partes = ([string]$p.PackageName) -split '_'
-    return ([string]$p.DisplayName + '_' + $partes[-1])
+function PacotesParados([string]$nome) {
+    try { return @(Get-AppxPackage -AllUsers -Name $nome -ErrorAction Stop | Where-Object { -not (InstaladoParaAlguem $_) -and $_.InstallLocation -and (Test-Path -LiteralPath (Join-Path $_.InstallLocation 'AppxManifest.xml')) } | Sort-Object -Property @{ Expression = { try { [version]$_.Version } catch { [version]'0.0' } } } -Descending) } catch { return @() }
 }
 function ChaveDeprovision([string]$familia) {
     return ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $familia)
 }
 function TirarPacote($p) {
     $completo = [string]$p.PackageFullName
+    $nome = [string]$p.Name
     $ultimo = ''
-    try { Remove-AppxPackage -Package $completo -AllUsers -ErrorAction Stop } catch { $ultimo = $_.Exception.Message }
-    if (@(PacotesInstalados ([string]$p.Name)).Count -eq 0) { return '' }
     try { Remove-AppxPackage -Package $completo -ErrorAction Stop } catch { $ultimo = $_.Exception.Message }
-    $restam = @(PacotesInstalados ([string]$p.Name))
-    if ($restam.Count -eq 0) { return '' }
-    foreach ($r in $restam) {
+    foreach ($r in @(PacotesInstalados $nome)) {
         foreach ($u in @($r.PackageUserInformation | Where-Object { $null -ne $_ -and [string]$_.InstallState -eq 'Installed' })) {
             $sid = [string]$u.UserSecurityId
             if ($sid -notmatch '^S-1-') { try { $sid = [string]$u.UserSecurityId.Sid } catch { $sid = '' } }
@@ -2306,17 +2533,10 @@ function TirarPacote($p) {
             try { Remove-AppxPackage -Package ([string]$r.PackageFullName) -User $sid -ErrorAction Stop } catch { $ultimo = $_.Exception.Message }
         }
     }
-    if (@(PacotesInstalados ([string]$p.Name)).Count -eq 0) { return '' }
+    foreach ($r in @(PacotesInstalados $nome)) { try { Remove-AppxPackage -Package ([string]$r.PackageFullName) -AllUsers -ErrorAction Stop } catch { $ultimo = $_.Exception.Message } }
+    if (@(PacotesInstalados $nome).Count -eq 0) { return '' }
     if (-not $ultimo) { $ultimo = 'continua instalado' }
     return $ultimo
-}
-function TirarProvisionado($p) {
-    $nome = [string]$p.PackageName
-    try { Remove-AppxProvisionedPackage -Online -PackageName $nome -ErrorAction Stop | Out-Null; return '' } catch { $erro = $_.Exception.Message }
-    $codigo = -1
-    try { & dism.exe /Online /Remove-ProvisionedAppxPackage ('/PackageName:' + $nome) /NoRestart 2>&1 | Out-Null; $codigo = $LASTEXITCODE } catch { }
-    if ($codigo -eq 0 -or $codigo -eq 3010) { return '' }
-    return ($erro + ' | dism código ' + $codigo)
 }
 function ImpedirVolta([string]$familia) {
     $chave = ChaveDeprovision $familia
@@ -2340,16 +2560,32 @@ function CaminhoWinget {
 function EstadoApp($item) {
     if ($null -eq $memoria.Instalados) { LerApps }
     if ($null -eq $memoria.Instalados) { return 'erro' }
-    $guardados = Guardado 'apps'
-    $presentes = 0
     foreach ($pac in $item.Pacotes) {
-        $tem = @($memoria.Instalados | Where-Object { [string]$_.Name -eq $pac }).Count -gt 0
-        if (-not $tem) { $tem = @($memoria.Provisionados | Where-Object { [string]$_.DisplayName -eq $pac }).Count -gt 0 }
-        if ($tem) { $presentes++ }
+        if (@($memoria.Instalados | Where-Object { [string]$_.Name -eq $pac }).Count -gt 0) { return 'ligado' }
     }
-    if ($presentes -gt 0) { return 'ligado' }
-    if ($guardados.ContainsKey($item.Id)) { return 'desligado' }
+    if ((Guardado 'apps').ContainsKey($item.Id)) { return 'desligado' }
     return 'ausente'
+}
+function CalarLinksDaGameBar {
+    foreach ($nome in $linksDaGameBar) {
+        $chave = 'HKCU:\Software\Classes\' + $nome
+        if (Test-Path -LiteralPath ($chave + '\shell\open\command')) { continue }
+        try {
+            New-Item -Path ($chave + '\shell\open\command') -Force -ErrorAction Stop | Out-Null
+            Set-Item -LiteralPath $chave -Value ('URL:' + $nome) -ErrorAction Stop
+            foreach ($vazio in @('URL Protocol', 'NoOpenWith')) { New-ItemProperty -LiteralPath $chave -Name $vazio -PropertyType String -Value '' -Force -ErrorAction Stop | Out-Null }
+            Set-Item -LiteralPath ($chave + '\shell\open\command') -Value ('"' + $env:SystemRoot + '\System32\systray.exe"') -ErrorAction Stop
+        } catch { Detalhe ('Win+G pode mostrar uma janela pedindo outro aplicativo: ' + $_.Exception.Message) }
+    }
+}
+function DevolverLinksDaGameBar {
+    foreach ($nome in $linksDaGameBar) {
+        $chave = 'HKCU:\Software\Classes\' + $nome
+        $comando = ''
+        try { $comando = [string](Get-Item -LiteralPath ($chave + '\shell\open\command') -ErrorAction Stop).GetValue('') } catch { continue }
+        if ($comando -notlike '*systray.exe*') { continue }
+        try { Remove-Item -LiteralPath $chave -Recurse -Force -ErrorAction Stop } catch { Detalhe ('o atalho Win+G não voltou: ' + $_.Exception.Message) }
+    }
 }
 function AplicarApp($item) {
     $guardados = Guardado 'apps'
@@ -2359,34 +2595,28 @@ function AplicarApp($item) {
     foreach ($pac in $item.Pacotes) {
         if (AppProtegido $pac) { Detalhe ($pac + ' é protegido, nunca removo'); continue }
         $instalados = @(PacotesInstalados $pac)
-        $provisionados = @(PacotesProvisionados $pac)
-        if ($instalados.Count -eq 0 -and $provisionados.Count -eq 0) { continue }
+        if ($instalados.Count -eq 0) { continue }
         $existia = $true
-        $familias = New-Object System.Collections.ArrayList
-        foreach ($p in $instalados) { if ($p.PackageFamilyName) { [void]$familias.Add([string]$p.PackageFamilyName) } }
-        foreach ($p in $provisionados) { [void]$familias.Add((FamiliaDoProvisionado $p)) }
-        $unicas = @($familias | Select-Object -Unique)
+        $familias = @($instalados | Where-Object { $_.PackageFamilyName } | ForEach-Object { [string]$_.PackageFamilyName } | Select-Object -Unique)
         $lista = New-Object System.Collections.ArrayList
         if ($guardados.ContainsKey($item.Id)) { foreach ($f in @($guardados[$item.Id])) { [void]$lista.Add([string]$f) } }
-        foreach ($f in $unicas) { if (@($lista) -notcontains $f) { [void]$lista.Add($f) } }
+        foreach ($f in $familias) { if (@($lista) -notcontains $f) { [void]$lista.Add($f) } }
         $guardados[$item.Id] = $lista
         [void](SalvarGuardado)
-        foreach ($p in $provisionados) {
-            $erro = TirarProvisionado $p
-            if ($erro) { [void]$falhas.Add($pac + ': ' + $erro) }
-            else { $memoria.Provisionados = @($memoria.Provisionados | Where-Object { [string]$_.PackageName -ne [string]$p.PackageName }) }
-        }
         foreach ($p in $instalados) {
             if (@(PacotesInstalados $pac).Count -eq 0) { break }
             if ($p.NonRemovable -eq $true) { [void]$falhas.Add($pac + ': faz parte do Windows e não sai'); continue }
             $erro = TirarPacote $p
             if ($erro) { [void]$falhas.Add($pac + ': ' + $erro) }
         }
-        if (@(PacotesInstalados $pac).Count -eq 0) {
-            foreach ($f in $unicas) { ImpedirVolta $f }
-            Detalhe ('pacote ' + $pac + ': removido')
+        if (@(PacotesInstalados $pac).Count -gt 0) { continue }
+        if (@(PacotesParados $pac).Count -gt 0) { Detalhe ('pacote ' + $pac + ': desinstalado. O Windows guarda uma cópia para ele poder voltar') }
+        else {
+            foreach ($f in $familias) { ImpedirVolta $f }
+            Detalhe ('pacote ' + $pac + ': desinstalado')
         }
     }
+    if ($item.Id -eq 'xbox') { CalarLinksDaGameBar }
     AtualizarCacheApp $item
     if (-not $existia) { return (Resposta 'ja' 'não está instalado') }
     if ($falhas.Count -gt 0) { return (Resposta 'falha' (@($falhas) -join ' | ')) }
@@ -2477,15 +2707,11 @@ function FecharLoja {
 }
 function VoltarPacote([string]$pac) {
     if (@(PacotesInstalados $pac).Count -gt 0) { return $true }
-    try {
-        foreach ($p in @(Get-AppxPackage -AllUsers -Name $pac -ErrorAction Stop)) {
-            if (-not $p.InstallLocation) { continue }
-            $manifesto = Join-Path $p.InstallLocation 'AppxManifest.xml'
-            if (-not (Test-Path -LiteralPath $manifesto)) { continue }
-            try { Add-AppxPackage -DisableDevelopmentMode -Register $manifesto -ErrorAction Stop } catch { }
-        }
-    } catch { }
-    return (@(PacotesInstalados $pac).Count -gt 0)
+    foreach ($p in @(PacotesParados $pac)) {
+        try { Add-AppxPackage -DisableDevelopmentMode -Register (Join-Path $p.InstallLocation 'AppxManifest.xml') -ErrorAction Stop } catch { Detalhe ('a cópia de ' + $pac + ' não abriu: ' + $_.Exception.Message) }
+        if (@(PacotesInstalados $pac).Count -gt 0) { return $true }
+    }
+    return $false
 }
 function EsperarPacote([string]$pac, [int]$segundos) {
     $limite = (Get-Date).AddSeconds($segundos)
@@ -2495,12 +2721,12 @@ function EsperarPacote([string]$pac, [int]$segundos) {
     }
 }
 function AppsSemVolta($item) {
-    $nomes = @{ 'Microsoft.Getstarted' = 'Dicas'; 'microsoft.windowscommunicationsapps' = 'Email e Calendário'; 'MicrosoftTeams' = 'Teams antigo'; 'Microsoft.ZuneVideo' = 'Filmes e TV'; 'Microsoft.XboxApp' = 'Xbox antigo' }
+    $nomes = @{ 'Microsoft.Getstarted' = 'Dicas'; 'microsoft.windowscommunicationsapps' = 'Email e Calendário'; 'MicrosoftTeams' = 'Teams antigo'; 'Microsoft.ZuneVideo' = 'Filmes e TV'; 'Microsoft.XboxApp' = 'Xbox antigo'; 'Microsoft.XboxGameOverlay' = 'parte antiga da Game Bar'; 'Microsoft.XboxSpeechToTextOverlay' = 'legendas da Game Bar'; 'MicrosoftWindows.CrossDevice' = 'parte do Vincular ao Celular' }
     $r = New-Object System.Collections.ArrayList
     $guardados = @((Guardado 'apps')[$item.Id])
     foreach ($pac in @($item.Pacotes)) {
-        if (-not $nomes.ContainsKey($pac) -or @(PacotesInstalados $pac).Count -gt 0) { continue }
-        foreach ($f in $guardados) { if ([string]$f -like ($pac + '_*')) { [void]$r.Add($nomes[$pac]); break } }
+        if (@(PacotesInstalados $pac).Count -gt 0 -or @($item.Loja | Where-Object { $null -ne $_ -and [string]$_.Pacote -eq $pac }).Count -gt 0) { continue }
+        foreach ($f in $guardados) { if ([string]$f -like ($pac + '_*')) { if ($nomes.ContainsKey($pac)) { [void]$r.Add($nomes[$pac]) } else { [void]$r.Add($pac) }; break } }
     }
     return (@($r) -join ', ')
 }
@@ -2508,31 +2734,32 @@ function VoltarApp($item, [bool]$exato) {
     $guardados = Guardado 'apps'
     if ($exato -and -not $guardados.ContainsKey($item.Id)) { return (Resposta 'ja' '') }
     $familias = @()
-    if ($guardados.ContainsKey($item.Id)) { $familias = @($guardados[$item.Id]) }
-    foreach ($pac in $item.Pacotes) { $familias += ($pac + '_8wekyb3d8bbwe') }
-    foreach ($familia in @($familias | Select-Object -Unique)) {
+    if ($guardados.ContainsKey($item.Id)) { $familias = @($guardados[$item.Id] | ForEach-Object { [string]$_ }) }
+    foreach ($familia in @(@($familias) + @($item.Pacotes | ForEach-Object { $_ + '_8wekyb3d8bbwe' }) | Select-Object -Unique)) {
         $chave = ChaveDeprovision ([string]$familia)
         if (Test-Path -LiteralPath $chave) { try { Remove-Item -LiteralPath $chave -Recurse -Force -ErrorAction Stop } catch { } }
     }
-    $lista = @($item.Loja)
-    if ($lista.Count -eq 0) {
-        foreach ($pac in $item.Pacotes) { if (VoltarPacote $pac) { AtualizarCacheApp $item; return (Resposta 'ok' '') } }
-        if ($item.Id -eq 'antigos') { return (Resposta 'pulou' 'a Microsoft encerrou estes aplicativos, então não há de onde reinstalar') }
-        return (Resposta 'pulou' 'este não volta por comando. Abra a Microsoft Store e procure por ele')
-    }
+    if ($item.Id -eq 'xbox') { DevolverLinksDaGameBar }
     $erros = New-Object System.Collections.ArrayList
     $mudou = $false
-    foreach ($l in $lista) {
-        if (@(PacotesInstalados ([string]$l.Pacote)).Count -gt 0) { continue }
-        if ($exato -and @($guardados[$item.Id] | Where-Object { [string]$_ -like ([string]$l.Pacote + '_*') }).Count -eq 0) { continue }
-        if (VoltarPacote ([string]$l.Pacote)) { $mudou = $true; Detalhe ('pacote ' + $l.Pacote + ': de volta'); continue }
+    foreach ($pac in $item.Pacotes) {
+        if (@(PacotesInstalados $pac).Count -gt 0) { continue }
+        $eraMeu = (@($familias | Where-Object { $_ -like ($pac + '_*') }).Count -gt 0)
+        if (-not $eraMeu -and ($exato -or $familias.Count -gt 0)) { continue }
+        if (VoltarPacote $pac) { $mudou = $true; Detalhe ('pacote ' + $pac + ': de volta, da cópia guardada pelo Windows'); continue }
+        $l = @($item.Loja | Where-Object { $null -ne $_ -and [string]$_.Pacote -eq $pac }) | Select-Object -First 1
+        if ($null -eq $l) { continue }
         LiberarLoja
-        Detalhe ('baixando ' + $l.Pacote + ' da Loja, pode demorar...')
-        $erro = InstalarPelaLoja ([string]$l.Codigo)
-        if (-not $erro) { EsperarPacote ([string]$l.Pacote) 120 }
-        if (@(PacotesInstalados ([string]$l.Pacote)).Count -gt 0) { $mudou = $true; Detalhe ('pacote ' + $l.Pacote + ': instalado'); continue }
-        if (-not $erro) { $erro = 'a Loja terminou, mas o aplicativo não apareceu' }
-        if (-not $l.Opcional) { [void]$erros.Add([string]$l.Pacote + ': ' + $erro) }
+        Detalhe ('baixando ' + $pac + ' da Loja, pode demorar...')
+        $erro = ''
+        foreach ($codigo in @(([string]$l.Codigo) -split '\|')) {
+            $erro = InstalarPelaLoja $codigo
+            if (-not $erro) { EsperarPacote $pac 120 }
+            if (@(PacotesInstalados $pac).Count -gt 0) { break }
+            if (-not $erro) { $erro = 'a Loja terminou, mas o aplicativo não apareceu' }
+        }
+        if (@(PacotesInstalados $pac).Count -gt 0) { $mudou = $true; Detalhe ('pacote ' + $pac + ': instalado'); continue }
+        if (-not $l.Opcional) { [void]$erros.Add($pac + ': ' + $erro) }
     }
     AtualizarCacheApp $item
     if ($erros.Count -gt 0) {
@@ -2541,9 +2768,12 @@ function VoltarApp($item, [bool]$exato) {
         return (Resposta 'falha' ((@($erros) -join ' | ') + '. Confira a internet ou instale pela Microsoft Store'))
     }
     $perdidos = AppsSemVolta $item
-    if ($perdidos -and -not $mudou) { return (Resposta 'pulou' ('a Microsoft encerrou este aplicativo, então não há de onde reinstalar: ' + $perdidos)) }
-    if ($perdidos) { Detalhe ('não volta, porque a Microsoft encerrou: ' + $perdidos) }
-    if ($mudou) { return (Resposta 'ok' '') }
+    if ($mudou) {
+        if ($perdidos) { Detalhe ('não volta por aqui: ' + $perdidos) }
+        return (Resposta 'ok' '')
+    }
+    if (@($item.Pacotes | Where-Object { @(PacotesInstalados $_).Count -gt 0 }).Count -gt 0) { return (Resposta 'ja' '') }
+    if ($perdidos -or $item.Id -in @('antigos', 'paciencia', '3d')) { return (Resposta 'pulou' 'não há mais cópia dele neste PC, e ele não volta por comando. Abra a Microsoft Store e procure por ele') }
     return (Resposta 'ja' '')
 }
 function ExecutaveisOneDrive {
@@ -2693,8 +2923,8 @@ function NovoInicio([string]$modo, [string]$nome, [string]$aprovado, [string]$va
     $uid = 'inicio:' + $modo + ':' + $aprovado + '|' + $valor
     foreach ($jaTem in $itens) { if ($jaTem.Uid -eq $uid) { return } }
     $dica = 'Não abre mais sozinho. Continua instalado e funciona normal quando você abrir.'
-    if (-not $n[2]) { $dica = 'Opcional: não conheço este programa. ' + $dica }
-    [void]$itens.Add([pscustomobject]@{ Uid = $uid; Id = $valor; Aba = 'inicio'; Tipo = 'inicio'; Estilo = 'desliga'; Nome = $rotulo; Faco = $dica; Porque = 'Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.'; Cuidado = ('Comando: ' + $comando); Rec = [bool]$n[2]; Win = 'Ambos'; Modo = $modo; Aprovado = $aprovado; Valor = $valor; RotuloSim = 'NÃO ABRE SOZINHO'; RotuloNao = 'ABRE SOZINHO' })
+    if (-not $n[2]) { $dica = $dica + ' Não conheço este programa: se ele precisa ligar junto com o PC, desfaça este item.' }
+    [void]$itens.Add([pscustomobject]@{ Uid = $uid; Id = $valor; Aba = 'inicio'; Tipo = 'inicio'; Estilo = 'desliga'; Nome = $rotulo; Faco = $dica; Porque = 'Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.'; Cuidado = ('Comando: ' + $comando); Rec = $true; Win = 'Ambos'; Modo = $modo; Aprovado = $aprovado; Valor = $valor; RotuloSim = 'NÃO ABRE SOZINHO'; RotuloNao = 'ABRE SOZINHO' })
 }
 function ListarInicio {
     $cv = 'Software\Microsoft\Windows\CurrentVersion'
@@ -2805,7 +3035,10 @@ function EstadoDe($item) {
             'trim' { return (EstadoTrim) }
             'prioridade' { return (EstadoPrioridade) }
             'edgeatalhos' { return (EstadoEdgeAtalhos) }
-            'correcoes' { return (EstadoCorrecoes) }
+            'assinaturas' { return (EstadoAssinaturas) }
+            'semsysmain' { return (EstadoSemSysmain) }
+            'planomaximo' { return (EstadoPlanoMaximo) }
+            'placarede' { return (EstadoPlacaRede) }
         }
     } catch { }
     return 'erro'
@@ -2831,7 +3064,10 @@ function AplicarItem($item) {
             'trim' { return (AplicarTrim) }
             'prioridade' { return (AplicarPrioridade) }
             'edgeatalhos' { return (AplicarEdgeAtalhos) }
-            'correcoes' { return (AplicarCorrecoes) }
+            'assinaturas' { return (AplicarAssinaturas) }
+            'semsysmain' { return (AplicarSemSysmain) }
+            'planomaximo' { return (AplicarPlanoMaximo) }
+            'placarede' { return (AplicarPlacaRede) }
         }
     } catch { return (Resposta 'falha' $_.Exception.Message) }
     return (Resposta 'falha' 'tipo desconhecido')
@@ -2857,7 +3093,10 @@ function VoltarItem($item, [bool]$exato) {
             'trim' { return (VoltarTrim $exato) }
             'prioridade' { return (VoltarPrioridade $exato) }
             'edgeatalhos' { return (VoltarEdgeAtalhos $exato) }
-            'correcoes' { return (Resposta 'ja' 'isto só devolve o padrão do Windows, então não há o que desfazer') }
+            'assinaturas' { return (Resposta 'ja' 'fica ligado, porque esse já é o padrão do Windows') }
+            'semsysmain' { return (VoltarSemSysmain) }
+            'planomaximo' { return (VoltarPlanoMaximo $exato) }
+            'placarede' { return (VoltarPlacaRede $exato) }
         }
     } catch { return (Resposta 'falha' $_.Exception.Message) }
     return (Resposta 'falha' 'tipo desconhecido')
@@ -2900,7 +3139,6 @@ function AbrirRelatorio([string]$nome) {
     $memoria.Escolhas = $null
     $memoria.Tarefas = $null
     $memoria.Instalados = $null
-    $memoria.Provisionados = $null
     $estadoRun.Log = Join-Path $pasta ('relatorio-' + $nome + '-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.txt')
     Aviso ('Início: ' + (Get-Date).ToString('dd/MM/yyyy HH:mm') + ' | ' + $nomeWindows + ' ' + $versaoWindows + ' (build ' + $build + ')') 'Gray'
     if ($outraConta) { Aviso ('[ATENÇÃO] A conta aberta é ' + $outraConta + ', mas a permissão foi dada com a conta ' + $env:USERNAME + '. Avisos, menus e mouse mudam só nessa segunda conta. Entre no Windows com a conta de administrador e rode de novo.') 'Yellow' }
@@ -2925,6 +3163,10 @@ function GarantirPonto {
     try { Enable-ComputerRestore -Drive 'C:\' -ErrorAction Stop } catch { $erro = $_.Exception.Message }
     try { Checkpoint-Computer -Description 'Antes do 1-aplicar.bat' -RestorePointType MODIFY_SETTINGS -ErrorAction Stop -WarningAction SilentlyContinue } catch { $erro = $_.Exception.Message }
     $d = PontoRecente
+    if ($null -eq $d) {
+        try { [void](Invoke-CimMethod -Namespace 'root/default' -ClassName 'SystemRestore' -MethodName 'CreateRestorePoint' -Arguments @{ Description = 'Antes do 1-aplicar.bat'; RestorePointType = [uint32]12; EventType = [uint32]100 } -ErrorAction Stop) } catch { if (-not $erro) { $erro = $_.Exception.Message } }
+        $d = PontoRecente
+    }
     if ($null -ne $d) { Aviso '[PRONTO] Ponto criado.' 'Green'; return }
     Aviso ('[ATENÇÃO] O Windows não criou o ponto (' + $erro + '). Sigo assim mesmo: cada valor antigo fica guardado em ' + $pasta + '.') 'Yellow'
 }
@@ -2965,7 +3207,6 @@ function MostrarResultado($item, $r, [string]$verbo) {
         'ja' { Aviso ('      [JÁ ESTAVA ASSIM]' + $texto) 'DarkGreen' }
         'naoexiste' { Aviso ('      [NÃO EXISTE AQUI]' + $texto) 'DarkGray' }
         'pulou' { Aviso ('      [PULEI]' + $texto) 'Yellow'; $motivos[$item.Uid] = $r.Texto }
-        'mantido' { Aviso ('      [DEIXEI COMO VOCÊ ESCOLHEU]' + $texto) 'DarkCyan' }
         default { Aviso ('      [NÃO CONSEGUI]' + $texto) 'Red'; $motivos[$item.Uid] = $r.Texto }
     }
 }
@@ -2993,6 +3234,7 @@ function MostrarSeguranca {
     $tela = LerValorReg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System' 'EnableSmartScreen'
     $tela2 = LerValorReg 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer' 'SmartScreenEnabled'
     if (($tela.Existia -and [int]$tela.Valor -eq 0) -or ($tela2.Existia -and [string]$tela2.Valor -eq 'Off')) { Aviso 'SmartScreen: DESLIGADO' 'Red' } else { Aviso 'SmartScreen: ligado' 'Green' }
+    MostrarCriptografia
 }
 function Conferir($lista, $resultados) {
     Titulo 'Conferência'
@@ -3002,7 +3244,7 @@ function Conferir($lista, $resultados) {
     LerApps
     $n = 0
     foreach ($item in $lista) {
-        if ([string]$resultados[$item.Uid] -in @('naoexiste', 'pulou', 'mantido')) { continue }
+        if ([string]$resultados[$item.Uid] -in @('naoexiste', 'pulou')) { continue }
         $agora = EstadoDe $item
         if ($agora -in @('desligado', 'ausente', 'naoexiste')) {
             if ([string]$resultados[$item.Uid] -eq 'falha') { $resultados[$item.Uid] = 'ok'; $motivos.Remove($item.Uid) }
@@ -3031,15 +3273,15 @@ function Conferir($lista, $resultados) {
         } else { $resultados[$item.Uid] = 'ok'; $motivos.Remove($item.Uid); Aviso '      [PRONTO]' 'Green' }
     }
     if ($n -eq 0) { Aviso '[PRONTO] Tudo o que eu mudei continua no lugar.' 'Green' }
+    TestarServicosDesligados $lista
 }
 function Resumir($resultados, [string]$feito) {
-    $conta = @{ ok = 0; ja = 0; naoexiste = 0; mantido = 0; pulou = 0; falha = 0 }
+    $conta = @{ ok = 0; ja = 0; naoexiste = 0; pulou = 0; falha = 0 }
     foreach ($k in @($resultados.Keys)) { $conta[[string]$resultados[$k]] = [int]$conta[[string]$resultados[$k]] + 1 }
     Titulo 'Resumo'
     Aviso ($feito + ': ' + $conta.ok) 'Green'
     if ($conta.ja -gt 0) { Aviso ('Já estava assim: ' + $conta.ja) 'DarkGreen' }
     if ($conta.naoexiste -gt 0) { Aviso ('Não existe neste Windows: ' + $conta.naoexiste) 'DarkGray' }
-    if ($conta.mantido -gt 0) { Aviso ('Deixei como você escolheu no 2-desfazer.bat: ' + $conta.mantido) 'DarkCyan' }
     if ($conta.pulou -gt 0) { Aviso ('Pulei, com o motivo abaixo: ' + $conta.pulou) 'Yellow' }
     if ($conta.falha -gt 0) { Aviso ('Não consegui: ' + $conta.falha) 'Red' }
     foreach ($uid in @($resultados.Keys)) {
@@ -3056,11 +3298,18 @@ function ItensDe($uids) {
     foreach ($a in $abas) { foreach ($item in $itens) { if ($item.Aba -eq $a.Id -and @($uids) -contains $item.Uid) { [void]$r.Add($item) } } }
     return ,$r
 }
+function AvisarPares($lista) {
+    foreach ($par in @(@('desempenho:sysmain', 'servicos:sysmain'), @('desempenho:energia', 'desempenho:plano_maximo'))) {
+        $mudaram = @($lista | Where-Object { $par -contains [string]$_.Uid })
+        if ($mudaram.Count -gt 0) { foreach ($uid in $par) { [void](AvisarEstado $porUid[$uid]) } }
+    }
+}
 function FluxoAplicar($uids, [bool]$tudo) {
     AbrirRelatorio 'aplicar'
     AvisarPasso 'antes' 'fazendo'
     $lista = ItensDe $uids
     if ($tudo -or $lista.Count -gt 1) { GarantirPonto }
+    if ($tudo) { FazerCopias }
     ImportarAntigo
     AvisarPasso 'antes' 'feito'
     $resultados = [ordered]@{}
@@ -3076,17 +3325,15 @@ function FluxoAplicar($uids, [bool]$tudo) {
         foreach ($item in $daAba) {
             $n++
             ExplicarItem $n $lista.Count $item 'aplicar'
-            if ($tudo -and (EstaMantido $item)) { $r = Resposta 'mantido' 'para eu voltar a mexer, marque no 2-desfazer.bat e clique em APLICAR MARCADOS' }
-            else {
-                $r = AplicarItem $item
-                MarcarMantido $item $false
-            }
+            $r = AplicarItem $item
+            MarcarMantido $item $false
             MostrarResultado $item $r 'aplicar'
             $resultados[$item.Uid] = [string]$r.Codigo
             [void](SalvarGuardado)
             [void](AvisarEstado $item)
             Enviar @{ T = 'avanco' }
         }
+        if ($tudo -and $a.Id -eq 'edge') { DevolverArquivoDoEdge }
         AvisarPasso $a.Id (SituacaoDoPasso $daAba $resultados)
     }
     [void](SalvarXml (Escolhas) $arquivoEscolhas)
@@ -3094,8 +3341,9 @@ function FluxoAplicar($uids, [bool]$tudo) {
     AcertarGrupoLocal (ValoresDe $lista $resultados) $true $false
     $pendentes.Clear()
     Conferir $lista $resultados
-    foreach ($item in $lista) { if ([string]$resultados[$item.Uid] -ne 'mantido') { MarcarAplicado $item ([string]$resultados[$item.Uid] -in @('ok', 'ja')) } }
+    foreach ($item in $lista) { MarcarAplicado $item ([string]$resultados[$item.Uid] -in @('ok', 'ja')) }
     [void](SalvarGuardado)
+    AvisarPares $lista
     foreach ($a in $abas) {
         $daAba = @($lista | Where-Object { $_.Aba -eq $a.Id })
         if ($daAba.Count -gt 0) { AvisarPasso $a.Id (SituacaoDoPasso $daAba $resultados) }
@@ -3137,10 +3385,11 @@ function FluxoVoltar($uids) {
     AcertarGrupoLocal (ValoresDe $lista $resultados) $false $false
     FecharPendentes $lista $resultados
     foreach ($item in $lista) { [void](AvisarEstado $item) }
+    AvisarPares $lista
     [void](SalvarGuardado)
     [void](SalvarXml (Escolhas) $arquivoEscolhas)
     Resumir $resultados 'Voltei ao normal'
-    Aviso 'O 1-aplicar.bat não mexe mais no que você desfez aqui. Se mudar de ideia, marque e clique em APLICAR MARCADOS.' 'Gray'
+    Aviso 'Isto fica ligado até você abrir o 1-aplicar.bat de novo: ele desativa tudo outra vez.' 'Gray'
     Enviar @{ T = 'fim'; Reiniciar = [bool]$estadoRun.Reiniciar }
 }
 function VarrerRegistro {
@@ -3297,6 +3546,8 @@ function ExecutarDireto([string]$acao) {
         'desfazer-tudo' { FluxoDesfazer $true }
         'ligar-atualizacoes' { FluxoUpdate $true }
         'travar-atualizacoes' { FluxoUpdate $false }
+        'aplicar-itens' { FluxoAplicar @(([string]$env:OTIM_ITENS) -split ';;') $false }
+        'desfazer-itens' { FluxoVoltar @(([string]$env:OTIM_ITENS) -split ';;') }
         'ler' {
             $memoria.Tarefas = MapaTarefas
             LerApps
