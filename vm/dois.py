@@ -596,9 +596,40 @@ def explora2():
         t.desligar()
 
 
+def explora3():
+    t = preparar()
+    x = lambda f, l=900, a='explora3.ps1': t.script(a, f, l, nome=re.sub(r'[^a-z0-9]+', '_', f.lower())[:50], mostrar=80)
+    y = lambda f, l=900: x(f, l, 'explora2.ps1')
+    x('sozinhos')
+    if win == '10': x('onenote')
+    else:
+        w = 'Microsoft.WidgetsPlatformRuntime'
+        y('estado ' + w)
+        y('provisionar ' + w)
+        y("tirar 'MicrosoftWindows.Client.WebExperience,%s' conta" % w)
+        y('estado ' + w)
+        t.reiniciar(150)
+        y('estado ' + w)
+        t.vm.tecla_junto(['meta_l', 'w']); time.sleep(8); t.foto('win_w_sem_widgets'); t.vm.tecla('esc')
+        y("voltar 'MicrosoftWindows.Client.WebExperience,%s'" % w)
+        time.sleep(10); t.vm.tecla_junto(['meta_l', 'w']); time.sleep(12); t.foto('win_w_de_volta'); t.vm.tecla('esc')
+        y('desprovisionar ' + w)
+        y('estado ' + w)
+    x('temas')
+    t.reiniciar(100)
+    x('tema'); t.foto('antes_do_tema')
+    t.usuario('explorer.exe C:\\Windows\\Resources\\Themes\\dark.theme' if win == '11' else 'explorer.exe C:\\Windows\\Resources\\Themes\\Light.theme')
+    time.sleep(20); t.foto('tema_trocado'); x('tema')
+    t.usuario('explorer.exe ms-settings:colors'); time.sleep(8); t.foto('cores')
+    t.ps("Get-Process SystemSettings -ErrorAction SilentlyContinue | Stop-Process -Force")
+    x('winget', 1200)
+    t.desligar()
+
+
 PARTES = {'a': ('desempenho', 'fundo', 'inicio', 'propaganda'), 'b': ('avisos', 'telemetria', 'permissoes', 'servicos'), 'c': ('apps', 'edge', 'conta', 'barra'), 'd': ('sistema', 'seguranca')}
 FASES = {'explora': (explora, ['dois7/explora.ps1', 'arranque/testes/alvos.ps1', 'testes/quadros_d3d11.cs'])}
 FASES['janela'] = (janela, ARQ)
+FASES['explora3'] = (explora3, ['dois7/explora2.ps1', 'dois7/explora3.ps1', 'arranque/testes/alvos.ps1'])
 FASES['explora2'] = (explora2, ['dois7/explora2.ps1'])
 FASES['caminho'] = (caminho, ARQ + ['tratamentos/antigos/1-otimizar-tudo.bat', 'tratamentos/antigos/v6-1-aplicar.bat', 'tratamentos/antigos/v6-2-desfazer.bat'])
 FASES['atualizacao'] = (atualizacao, ARQ + ['testes/atualizar.ps1', 'dois7/loja.ps1'])

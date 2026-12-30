@@ -5,7 +5,7 @@ import re
 AQUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(AQUI + '/dois7/itens.json'))
 ITENS = {i['Uid']: i for i in CAT['itens']}
-TRAVA = re.compile(r'D:P\w*\(A;CI;KR;;;SY\)')
+def travado(sddl): return bool(re.search(r'D:P', sddl)) and '(A;CI;KR;;;SY)' in sddl and 'KA;;;' not in sddl
 BOM = 'ded574b5-45a0-4f42-8737-46345c09c238'
 EQUILIBRADO = '381b4222-f694-41f0-9685-ff5bb260df2e'
 PLANO_MAXIMO = None
@@ -70,7 +70,7 @@ def desligado(uid, e, win, versao, reiniciou=True):
             if d['inicio'] != 4: f.append('%s com inicio %s' % (x['Nome'], d['inicio']))
             if d['estado'] == 'Running' and reiniciou: f.append('%s rodando' % x['Nome'])
             if reiniciou and 'Running' in L(d.get('copias')): f.append('%s com cópia da conta rodando' % x['Nome'])
-            if not TRAVA.search(d['acesso']): f.append('%s sem trava: %s' % (x['Nome'], d['acesso'][:90]))
+            if not travado(d['acesso']): f.append('%s sem trava: %s' % (x['Nome'], d['acesso'][:90]))
             if 'ligar' in d and d['ligar'] != 1058: f.append('%s: tentativa de ligar deu %s (%s)' % (x['Nome'], d['ligar'], d.get('depois')))
             if 'mudar' in d and d['mudar'] != 5: f.append('%s: tentativa de tirar a trava deu %s' % (x['Nome'], d['mudar']))
         return f if n else None
@@ -91,7 +91,7 @@ def desligado(uid, e, win, versao, reiniciou=True):
     r = {
         'onedrive': lambda: ['OneDrive instalado'] if s['onedrive'] else [],
         'sysmain': lambda: ([] if sys['inicio'] == 2 and sys['estado'] == 'Running' else ['SysMain %s' % sys]) + ([] if s['compressao'] or not reiniciou else ['compressão desligada']),
-        'semsysmain': lambda: [] if sys['inicio'] == 4 and TRAVA.search(sys['acesso']) else ['SysMain ligado'],
+        'semsysmain': lambda: [] if sys['inicio'] == 4 and travado(sys['acesso']) else ['SysMain ligado'],
         'janela': lambda: [] if all(x in (achar_reg(e, 'HKCU\\Software\\Microsoft\\DirectX\\UserGpuPreferences|DirectXUserGlobalSettings') or '') for x in ('SwapEffectUpgradeEnable=1;', 'VRROptimizeEnable=1;')) else ['texto %s' % achar_reg(e, 'HKCU\\Software\\Microsoft\\DirectX\\UserGpuPreferences|DirectXUserGlobalSettings')],
         'energia': lambda: [] if s['modo'] == BOM and s['plano'] == EQUILIBRADO else ['modo %s plano %s' % (s['modo'], s['plano'])],
         'planomaximo': lambda: [] if s['plano'] not in (EQUILIBRADO, '8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c') else ['plano %s' % s['plano']],
@@ -141,7 +141,7 @@ def achatar(e):
     return r
 
 
-RUIDO = {('especiais', 'memoria_em_uso')}
+RUIDO = {('especiais', 'memoria_em_uso'), ('servicos', 'bits')}  # o proprio Windows troca o BITS entre Automatico e Manual
 
 
 def voltou(uid, e, original, win):
