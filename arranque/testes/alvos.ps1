@@ -1,6 +1,9 @@
 param([string]$Saida, [string]$Processos = 'Arranque')
 $ErrorActionPreference = 'SilentlyContinue'
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+if ($Processos -match 'explorer') {
+    try { [Windows.Automation.ClientSettings]::RegisterClientSideProviderAssembly([Reflection.AssemblyName]'UIAutomationClientSideProviders, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35') } catch { }
+}
 $raiz = [Windows.Automation.AutomationElement]::RootElement
 $lista = New-Object System.Collections.ArrayList
 $pids = @(Get-Process -Name ($Processos -split ',') | ForEach-Object Id)

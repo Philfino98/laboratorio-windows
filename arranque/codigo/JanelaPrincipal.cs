@@ -77,7 +77,8 @@ namespace Arranque
             Alvo a = i.Tipo == Tipo.Loja ? new Alvo() : Alvo.Resolver(i);
             bool navegador = i.Tipo == Tipo.Arquivo && Alvo.Navegador(a.Exe), some = i.Tipo == Tipo.Arquivo && !File.Exists(Environment.ExpandEnvironmentVariables(i.Caminho));
             nome.Text = i.Nome;
-            caminho.Text = (i.Tipo == Tipo.Loja ? "Aplicativo da Loja" : i.Caminho) + (i.Parametros.Length > 0 ? "  " + i.Parametros : "");
+            System.Text.RegularExpressions.Match site = System.Text.RegularExpressions.Regex.Match(navegador ? i.Parametros : "", "https?://[^\\s\"]+");
+            caminho.Text = site.Success ? site.Value : (i.Tipo == Tipo.Loja ? "Aplicativo da Loja" : i.Caminho) + (i.Parametros.Length > 0 ? "  " + i.Parametros : "");
             quando.Valor = (int)i.Quando;
             permissao.Valor = i.Admin ? 1 : 0;
             permissao.Enabled = i.Tipo == Tipo.Arquivo;

@@ -24,7 +24,7 @@ namespace Arranque
             Atual = this;
             fila.CreateControl();
             IntPtr h = fila.Handle;
-            Diario.Anotar("Arranque " + Lugar.Versao + " ligado" + (noArranque ? " junto com o Windows, " + Sessao.SegundosDesdeAEntrada().ToString("0.0") + " s depois da entrada" : "") + (Sessao.Elevado ? ", como administrador" : ", sem administrador"));
+            Diario.Anotar("Arranque " + Lugar.Versao + " ligado" + (noArranque ? " junto com o Windows, " + Sessao.SegundosDesdeAEntrada().ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + " s depois da entrada" : "") + (Sessao.Elevado ? ", como administrador" : ", sem administrador"));
             icone.Icon = new Icon(Icones.Programa, SystemInformation.SmallIconSize);
             icone.Text = "Arranque";
             icone.ContextMenuStrip = new ContextMenuStrip();
@@ -103,11 +103,14 @@ namespace Arranque
                     if (outros.Count > n) outros[n].TemJanela.WaitOne(5000);
                 }
                 Esperar(outros, 15000);
+                List<Execucao> todos = primeiros.Concat(outros).ToList();
+                for (int fim = Environment.TickCount + 12000; Environment.TickCount - fim < 0 && !todos.All(Vigia.Assentou);) Thread.Sleep(200);
                 Item frente = l.Where(i => i.Tela != Tela.Fundo).OrderBy(i => i.Quando == Quando.Maxima ? 0 : 1).FirstOrDefault();
                 if (frente != null && l.Count > 1)
                 {
                     Thread.Sleep(1500);
-                    if (Nativo.UltimaEntrada() == mexeu || Environment.TickCount - (int)Nativo.UltimaEntrada() > 4000) Vigia.Trazer(frente.Id);
+                    uint ultima = Nativo.UltimaEntrada();
+                    if (ultima == mexeu || ultima == Nativo.EntradaNossa || Environment.TickCount - (int)ultima > 4000) Vigia.Trazer(frente.Id);
                 }
                 for (int fim = Environment.TickCount + 180000; faltam.Count > 0 && Environment.TickCount - fim < 0;)
                 {

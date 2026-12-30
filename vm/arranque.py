@@ -177,7 +177,7 @@ class Teste:
         return o, p
 
     def tarefas(self):
-        return self.ps("Get-ScheduledTask -TaskPath '\\Arranque\\' -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.TaskName) $($_.State) $($_.Principal.GroupId) $($_.Principal.RunLevel) prioridade $($_.Settings.Priority)\" }")
+        return self.ps("Get-ScheduledTask -TaskPath '\\Arranque\\' -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.TaskName) $($_.State) $($_.Principal.GroupId) $($_.Principal.RunLevel) prioridade $($_.Settings.Priority) ligada $($_.Settings.Enabled)\" }")
 
 
 def programa(id, nome, caminho, parametros='', admin='nao', abrir='inicio', tela='janela', tipo='arquivo', pasta='', atalho=''):
@@ -313,6 +313,11 @@ def interface(t):
     return True
 
 
+def ligada(t):
+    a = re.search(r'Iniciar .*ligada (True|False)', t.tarefas())
+    return a.group(1) == 'True' if a else None
+
+
 def anotar_se(nome, l):
     anotar(nome, 'apareceu' if l else 'não apareceu', bool(l))
     return bool(l)
@@ -346,10 +351,11 @@ def arranque(t):
     c, o, e = vm.rodar(EXE, ['/instalar', '/silencioso'], 120)
     anotar('reinstalar por cima com a lista cheia', [c, o, e], c == 0)
     time.sleep(5)
-    anotar('tarefa de arranque ligada', t.tarefas(), 'Iniciar Ready' in t.tarefas())
+    anotar('tarefa de arranque ligada', t.tarefas(), ligada(t))
     anotar('atalho refeito', t.ps("Test-Path C:\\Users\\Public\\Desktop\\Manual.lnk"), 'True' in t.ps("Test-Path C:\\Users\\Public\\Desktop\\Manual.lnk"))
     t.desligar()
     t.ligar()
+    t.vm.mover(1000, 560)
     for i in range(14):
         t.foto('entrada_%02d' % i)
         time.sleep(2.5)
@@ -404,22 +410,35 @@ def bandeja(t):
     R['alvos_cheia'] = l
     l = t.alvos('explorer')
     R['alvos_explorer'] = [a for a in l if 'Tray' in (a['classe'] or '') or a['tipo'] in ('Button', 'ListItem')][:80]
-    a = t.achar('Show hidden icons|Notification Chevron|hidden icons', l)
-    anotar('botão da setinha', a, bool(a))
+    a = t.achar('(?i)hidden icons|Notification Chevron', l)
+    if a: vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2)
+    else:
+        vm.tecla_junto(['meta_l', 'b'])
+        time.sleep(1)
+        vm.tecla('ret')
+    time.sleep(2.5)
+    t.foto('setinha')
+    l = t.alvos('explorer')
+    R['alvos_setinha'] = [a for a in l if a['nome'] and a['tipo'] in ('Button', 'ListItem', 'Pane')][:80]
+    icones = [x['nome'] for x in l if re.search('Arranque|Fundo|Lote', x['nome'] or '')]
+    anotar('ícones na setinha', [a and a['nome'], icones], any('Fundo' in x for x in icones) and any('Arranque' in x for x in icones))
+    a = t.achar('^Fundo', l)
     if a:
         vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2)
-        time.sleep(2.5)
-        t.foto('setinha')
-        l = t.alvos('explorer')
-        icones = [x['nome'] for x in l if re.search('Arranque|Fundo|Lote', x['nome'] or '')]
-        anotar('ícones na setinha', icones, any('Fundo' in x for x in icones) and any('Arranque' in x for x in icones))
-        a = t.achar('^Fundo', l)
-        if a:
-            vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2)
-            time.sleep(3)
-            t.foto('fundo_mostrado')
-            s = t.sonda()
-            conferir(s, 'Fundo depois de clicar no ícone', 'janela', False, titulo='^Janela de Fundo')
+        time.sleep(3)
+        t.foto('fundo_mostrado')
+        conferir(t.sonda(), 'Fundo depois de clicar no ícone', 'janela', False, titulo='^Janela de Fundo')
+    vm.tecla_junto(['meta_l', 'b'])
+    time.sleep(1)
+    vm.tecla('ret')
+    time.sleep(2)
+    a = t.achar('^Arranque$', t.alvos('explorer'))
+    if a:
+        vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2, botao='right')
+        time.sleep(2)
+        t.foto('menu_do_arranque')
+        l = [x['nome'] for x in t.alvos()]
+        anotar('menu do Arranque na setinha', [x for x in l if x][-24:], 'Abrir o Arranque' in l and 'Sair' in l)
     vm.tecla('esc')
 
 
@@ -444,7 +463,7 @@ def desfazer(t):
     t.foto('tudo_desfeito')
     x = t.lista()
     anotar('desfazer tudo', x, '<programa ' not in x)
-    anotar('tarefa de arranque desligada', t.tarefas(), 'Iniciar Disabled' in t.tarefas())
+    anotar('tarefa de arranque desligada', t.tarefas(), ligada(t) is False)
     anotar('atalho apagado', t.ps("Test-Path C:\\Users\\Public\\Desktop\\Manual.lnk"), 'False' in t.ps("Test-Path C:\\Users\\Public\\Desktop\\Manual.lnk"))
     t.desligar()
     t.ligar()
@@ -482,7 +501,7 @@ def desinstalar(t):
         t.foto('lista_de_volta')
     x = t.lista()
     anotar('instalar de novo traz a lista', re.findall(r'nome="([^"]*)"', x), 'nome="ERP"' in x and 'nome="Portatil"' in x)
-    anotar('tarefa ligada de novo', t.tarefas(), 'Iniciar Ready' in t.tarefas())
+    anotar('tarefa ligada de novo', t.tarefas(), ligada(t))
     anotar('atalho de volta', t.ps("Test-Path C:\\Users\\Public\\Desktop\\ERP.lnk"), 'True' in t.ps("Test-Path C:\\Users\\Public\\Desktop\\ERP.lnk"))
     c, o, e = vm.rodar(EXE, ['/desinstalar', '/silencioso', '/apagar-lista'], 120)
     time.sleep(6)
@@ -566,6 +585,19 @@ def protecao(p):
     t.explorer()
     time.sleep(30)
     t.foto('depois')
+    for nome, corpo in (('quem1', '@whoami /all > C:\\lab\\quem1.txt 2>&1'), ('quem2', '@powershell -NoProfile -Command "Start-Process C:\\lab\\quem3.cmd -Verb RunAs"'), ('quem3', '@whoami /all > C:\\lab\\quem3.txt 2>&1')):
+        t.vm.gravar('C:\\lab\\%s.cmd' % nome, corpo + '\r\n@echo ok > C:\\lab\\%s.ok\r\n' % nome)
+    anotar('tarefa com privilégio alto', t.usuario('C:\\lab\\quem1.cmd', 'C:\\lab\\quem1.ok', 60, True))
+    anotar('conta da tarefa com privilégio alto', t.ps("Get-Content C:\\lab\\quem1.txt | Select-Object -First 9; Select-String -Path C:\\lab\\quem1.txt -Pattern 'Mandatory' | ForEach-Object Line"))
+    t.usuario('C:\\lab\\quem2.cmd')
+    time.sleep(9)
+    t.foto('pergunta_do_windows')
+    t.vm.tecla_junto(['alt', 'y'])
+    time.sleep(8)
+    t.foto('depois_da_pergunta')
+    anotar('conta depois de autorizar', t.ps("Get-Content C:\\lab\\quem3.txt -ErrorAction SilentlyContinue | Select-Object -First 9; Select-String -Path C:\\lab\\quem3.txt -Pattern 'Mandatory' -ErrorAction SilentlyContinue | ForEach-Object Line"))
+    anotar('usuário de cada programa', t.ps("Get-Process -Name Arranque,erp,notepad++,explorer -IncludeUserName -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.Name) $($_.Id) $($_.UserName)\" }"))
+    anotar('perfis', t.ps("Get-ChildItem C:\\Users -Force | ForEach-Object Name; Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System' | Format-List TypeOfAdminApprovalMode,ConsentPromptBehaviorEnhancedAdmin | Out-String"))
     d, g = t.diario('protecao')
     anotar('registro com a proteção', d[-3000:])
     anotar('programas de teste com a proteção', g)
@@ -584,13 +616,55 @@ def protecao(p):
     t.desligar()
 
 
+def escala(p):
+    t = Teste('escala', p)
+    t.ligar()
+    t.explorer()
+    time.sleep(15)
+    itens = lista_grande()
+    instalar_direto(t, [i.replace('abrir="inicio"', 'abrir="manual"').replace('abrir="maxima"', 'abrir="manual"') if 'ERP' not in i or 'nome="ERP"' not in i else i for i in itens])
+    for pontos, nome in ((120, '125'), (144, '150'), (96, '100')):
+        t.ps("$s=(New-Object Security.Principal.NTAccount 'lab').Translate([Security.Principal.SecurityIdentifier]).Value; $k=\"Registry::HKEY_USERS\\$s\\Control Panel\\Desktop\"; Set-ItemProperty $k LogPixels %d -Type DWord; Set-ItemProperty $k Win8DpiScaling 1 -Type DWord" % pontos)
+        t.desligar()
+        t.ligar()
+        t.vm.mover(1000, 560)
+        t.explorer()
+        time.sleep(45)
+        t.foto('entrada_' + nome)
+        t.abrir('"%s"' % EXE)
+        l = t.aguardar('Desfazer tudo', 60)
+        time.sleep(2)
+        t.foto('janela_' + nome)
+        anotar_se('janela com escala de %s%%' % nome, l)
+        conferir(t.sonda(), 'ERP com escala de %s%%' % nome, 'full', True, titulo='^Janela de ERP')
+        t.clicar('^Adicionar programa$', 7)
+        t.foto('adicionar_' + nome)
+        t.vm.tecla('esc')
+        time.sleep(1.5)
+        t.clicar('^Adicionar site$', 2)
+        t.foto('site_' + nome)
+        t.vm.tecla('esc')
+        time.sleep(1.5)
+        t.clicar('^Desfazer tudo$', 2)
+        t.foto('pergunta_' + nome)
+        t.vm.tecla('esc')
+        time.sleep(1.5)
+        t.abrir('"%s" /desinstalar' % EXE)
+        t.aguardar('^Desinstalar$', 40)
+        t.foto('desinstalar_' + nome)
+        t.vm.tecla('esc')
+    d, g = t.diario('escala')
+    anotar('registro com escalas', d[-3000:])
+    t.desligar()
+
+
 def principal():
     R['host'] = subprocess.run("lscpu | sed -n 's/^Model name: *//p'", shell=True, capture_output=True, text=True).stdout.strip()
     diz(R['host'])
     ferramentas()
     p = preparar()
-    if fases in ('tempo', 'protecao'):
-        try: (tempo if fases == 'tempo' else protecao)(p)
+    if fases in ('tempo', 'protecao', 'escala'):
+        try: {'tempo': tempo, 'protecao': protecao, 'escala': escala}[fases](p)
         except Exception as e:
             anotar(fases, '%s: %s' % (type(e).__name__, e), False)
             traceback.print_exc()

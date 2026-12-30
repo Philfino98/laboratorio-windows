@@ -171,6 +171,8 @@ namespace Arranque
         [DllImport("user32.dll")]
         public static extern bool IsHungAppWindow(IntPtr h);
         [DllImport("user32.dll")]
+        static extern IntPtr SendMessageTimeoutW(IntPtr h, uint m, IntPtr w, IntPtr l, uint opcoes, uint ms, out IntPtr r);
+        [DllImport("user32.dll")]
         public static extern IntPtr GetWindow(IntPtr h, uint c);
         [DllImport("user32.dll")]
         public static extern IntPtr GetAncestor(IntPtr h, uint f);
@@ -473,6 +475,13 @@ namespace Arranque
             i[1].u.ki.wVk = vk;
             i[1].u.ki.dwFlags = 2;
             SendInput(2, i, Marshal.SizeOf(typeof(INPUT)));
+            EntradaNossa = UltimaEntrada();
+        }
+
+        public static bool Responde(IntPtr h, uint ms)
+        {
+            IntPtr r;
+            return SendMessageTimeoutW(h, 0, IntPtr.Zero, IntPtr.Zero, 2, ms, out r) != IntPtr.Zero;
         }
 
         public static void TrazerParaFrente(IntPtr h)
@@ -481,7 +490,10 @@ namespace Arranque
             INPUT[] i = new INPUT[1];
             SendInput(1, i, Marshal.SizeOf(typeof(INPUT)));
             SetForegroundWindow(h);
+            EntradaNossa = UltimaEntrada();
         }
+
+        public static uint EntradaNossa;
 
         public static uint UltimaEntrada()
         {

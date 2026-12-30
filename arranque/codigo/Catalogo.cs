@@ -158,6 +158,7 @@ namespace Arranque
         static bool Serve(Oferta o)
         {
             if (o.Tipo == Tipo.Loja) return true;
+            if (string.Equals(o.Caminho, Lugar.Executavel, StringComparison.OrdinalIgnoreCase)) return false;
             string e = Path.GetExtension(o.Caminho).ToLowerInvariant();
             return e == ".exe" || e == ".bat" || e == ".cmd" || e == ".msc" || e == ".com";
         }
