@@ -1,14 +1,24 @@
 Abrindo a janela do programa...
 Deixe esta janela preta aberta ate o programa terminar.
-  Início: 30/12/2026 08:35 | Windows 11 26H2 (build 26300)
+  Início: 30/12/2026 09:31 | Windows 11 26H2 (build 26300)
   
   === Passo 9 de 14: Aplicativos ===
   Aplicativos que vêm com o Windows. Loja, Calculadora, Fotos, Paint e Bloco de Notas ficam.
   
-  1 de 1 - Vincular ao Celular
+  1 de 2 - Vincular ao Celular
         O que faço: Removo. Mensagens e avisos do celular no PC. Deixa um processo aberto o tempo todo.
           - pacote Microsoft.YourPhone: desinstalado. O Windows guarda uma cópia para ele poder voltar
           - pacote MicrosoftWindows.CrossDevice: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        [PRONTO]
+  
+  === Passo 11 de 14: Conta e nuvem ===
+  Ligação com a conta Microsoft, o OneDrive, o celular e a localização.
+  
+  2 de 2 - Continuar em outro aparelho e no celular
+        O que faço: O PC não se liga ao celular nem a outros PCs seus.
+        Atenção: O Compartilhar por Proximidade também para.
+          - EnableCdp: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\System)
+          - EnableMmx: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\System)
         [PRONTO]
   
   === Conferência ===
@@ -24,5 +34,5 @@ Deixe esta janela preta aberta ate o programa terminar.
   Disco C: sem criptografia, e o Windows não liga sozinho
   
   === Resumo ===
-  Mudei agora: 1
-  Relatório: C:\backup-jogos\relatorio-aplicar-20261230-083511.txt
+  Mudei agora: 2
+  Relatório: C:\backup-jogos\relatorio-aplicar-20261230-093123.txt

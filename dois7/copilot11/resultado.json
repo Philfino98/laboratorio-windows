@@ -1,7 +1,7 @@
 {
  "win": "11",
  "fase": "copilot",
- "inicio": "2026-12-30T08:09:04Z",
+ "inicio": "2026-12-30T09:07:29Z",
  "passos": [
   [
    "preparo",
@@ -14,7 +14,7 @@
    true
   ],
   [
-   "1-aplicar.bat levou 150 s",
+   "1-aplicar.bat levou 141 s",
    "nenhuma falha relatada",
    true
   ],
@@ -29,17 +29,17 @@
    true
   ],
   [
-   "voltar apps:copilot em 56 s",
+   "voltar apps:copilot em 52 s",
    "voltou",
    true
   ],
   [
-   "tirar apps:copilot de novo em 11 s, 90 s depois",
+   "tirar apps:copilot de novo em 14 s, 90 s depois",
    "fora",
    true
   ],
   [
-   "voltar apps:office em 44 s",
+   "voltar apps:office em 41 s",
    "voltou",
    true
   ],
@@ -49,7 +49,7 @@
    true
   ],
   [
-   "voltar apps:teams em 146 s",
+   "voltar apps:teams em 47 s",
    "voltou",
    true
   ],
@@ -69,7 +69,7 @@
    true
   ],
   [
-   "voltar apps:celular em 8 s",
+   "voltar apps:celular em 11 s",
    "voltou",
    true
   ],
@@ -84,39 +84,17 @@
    true
   ],
   [
-   "tirar fundo:widgets de novo em 11 s, 90 s depois",
+   "tirar fundo:widgets de novo em 23 s, 90 s depois",
    "fora",
    true
   ],
   [
-   "no fim: 165 itens desligados, 4 não existem neste Windows, 3 faltando",
-   [
-    [
-     "fundo:widgets_politica",
-     [
-      "HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh|AllowNewsAndInterests é None, devia ser DWord:0"
-     ]
-    ],
-    [
-     "propaganda:copilot",
-     [
-      "HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI|RemoveMicrosoftCopilotApp é None, devia ser DWord:1",
-      "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search|AllowCortana é None, devia ser DWord:0",
-      "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search|AllowCortanaAboveLock é None, devia ser DWord:0"
-     ]
-    ],
-    [
-     "conta:celular",
-     [
-      "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System|EnableCdp é None, devia ser DWord:0",
-      "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System|EnableMmx é None, devia ser DWord:0"
-     ]
-    ]
-   ],
-   false
+   "no fim: 168 itens desligados, 4 não existem neste Windows, 0 faltando",
+   "nenhum",
+   true
   ],
   [
-   "desfazer tudo em 290 s",
+   "desfazer tudo em 175 s",
    "sem falhas",
    null
   ],
@@ -143,34 +121,7 @@
    true
   ]
  ],
- "falhas": [
-  [
-   "no fim: 165 itens desligados, 4 não existem neste Windows, 3 faltando",
-   [
-    [
-     "fundo:widgets_politica",
-     [
-      "HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh|AllowNewsAndInterests é None, devia ser DWord:0"
-     ]
-    ],
-    [
-     "propaganda:copilot",
-     [
-      "HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI|RemoveMicrosoftCopilotApp é None, devia ser DWord:1",
-      "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search|AllowCortana é None, devia ser DWord:0",
-      "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search|AllowCortanaAboveLock é None, devia ser DWord:0"
-     ]
-    ],
-    [
-     "conta:celular",
-     [
-      "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System|EnableCdp é None, devia ser DWord:0",
-      "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System|EnableMmx é None, devia ser DWord:0"
-     ]
-    ]
-   ]
-  ]
- ],
+ "falhas": [],
  "host": "Intel(R) Xeon(R) 6975P-C",
  "nao_existem": {
   "depois do reinício 1": [
@@ -192,5 +143,5 @@
    "telemetria:nvidia"
   ]
  },
- "fim": "2026-12-30T08:50:27Z"
+ "fim": "2026-12-30T09:44:50Z"
 }
