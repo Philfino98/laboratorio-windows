@@ -1,7 +1,7 @@
 {
  "win": "10",
  "fase": "caminho",
- "inicio": "2026-12-30T07:38:02Z",
+ "inicio": "2026-12-30T08:31:05Z",
  "passos": [
   [
    "preparo",
@@ -25,9 +25,9 @@
   [
    "efeitos antes",
    {
-    "memoria_em_uso_mb": 2157,
-    "processos": 127,
-    "servicos_rodando": 86,
+    "memoria_em_uso_mb": 2173,
+    "processos": 126,
+    "servicos_rodando": 85,
     "fundo": {
      "MicrosoftEdgeUpdate": 1,
      "OneDrive": 1,
@@ -41,7 +41,7 @@
     "impressoras": 4,
     "hibernar": true,
     "windows_update": "achou 0",
-    "edge_aberto": 13,
+    "edge_aberto": 12,
     "edge_depois_de_fechar": 5,
     "explorador": {
      "extensoes": 1
@@ -50,7 +50,7 @@
    null
   ],
   [
-   "arquivo antigo (1-otimizar-tudo.bat) terminou em 120 s",
+   "arquivo antigo (1-otimizar-tudo.bat) terminou em 102 s",
    [
     "Tudo pronto: 241 opções desativadas ou ajustadas, nenhuma com problema."
    ],
@@ -107,7 +107,7 @@
    true
   ],
   [
-   "versão nova terminou em 46 s",
+   "versão nova terminou em 40 s",
    true,
    true
   ],
@@ -131,7 +131,7 @@
   [
    "efeitos depois_dos_tres",
    {
-    "memoria_em_uso_mb": 1396,
+    "memoria_em_uso_mb": 1401,
     "processos": 95,
     "servicos_rodando": 68,
     "fundo": {
@@ -153,56 +153,35 @@
    null
   ],
   [
-   "DESFAZER TUDO terminou em 702 s",
+   "DESFAZER TUDO terminou em 217 s",
    [
-    "Voltou ao que era antes: 139. Não consegui: 7. Veja a lista abaixo. Reinicie o PC quando terminar."
+    "Voltou ao que era antes: 146. Reinicie o PC quando terminar."
    ],
    true
   ],
   [
    "reiniciou ao fechar",
    "",
-   true
+   false
   ],
   [
    "programas que abriram com o Windows depois de desfazer tudo",
-   [
-    "Discord",
-    "EpicGamesLauncher",
-    "MeuPrograma",
-    "ProgramaDe32",
-    "RtkAudUService",
-    "Steam",
-    "conta",
-    "todos"
-   ],
+   [],
    null
   ],
   [
-   "depois de desfazer tudo e reiniciar: 168 itens iguais ao Windows de antes",
+   "depois de desfazer tudo e reiniciar: 172 itens iguais ao Windows de antes",
    [
+    [
+     "desempenho:gravacao",
+     [
+      "hkcu\\system\\gameconfigstore|gamedvr_enabled: agora DWord:0, antes de tudo DWord:1"
+     ]
+    ],
     [
      "apps:outlook",
      [
       "microsoft.windowscommunicationsapps: agora False, antes de tudo True"
-     ]
-    ],
-    [
-     "apps:office",
-     [
-      "microsoft.microsoftofficehub: agora False, antes de tudo True"
-     ]
-    ],
-    [
-     "apps:celular",
-     [
-      "microsoft.yourphone: agora False, antes de tudo True"
-     ]
-    ],
-    [
-     "apps:noticias",
-     [
-      "microsoft.bingweather: agora False, antes de tudo True"
      ]
     ],
     [
@@ -214,26 +193,19 @@
     [
      "apps:ajuda",
      [
-      "microsoft.getstarted: agora False, antes de tudo True",
-      "microsoft.gethelp: agora False, antes de tudo True"
-     ]
-    ],
-    [
-     "apps:comentarios",
-     [
-      "microsoft.windowsfeedbackhub: agora False, antes de tudo True"
+      "microsoft.getstarted: agora False, antes de tudo True"
      ]
     ],
     [
      "apps:antigos",
      [
-      "microsoft.people: agora False, antes de tudo True",
-      "microsoft.mixedreality.portal: agora False, antes de tudo True",
-      "microsoft.skypeapp: agora False, antes de tudo True",
       "microsoft.549981c3f5f10: agora False, antes de tudo True",
       "microsoft.wallet: agora False, antes de tudo True",
-      "microsoft.windowsmaps: agora False, antes de tudo True",
-      "microsoft.office.onenote: agora False, antes de tudo True"
+      "microsoft.skypeapp: agora False, antes de tudo True",
+      "microsoft.mixedreality.portal: agora False, antes de tudo True",
+      "microsoft.people: agora False, antes de tudo True",
+      "microsoft.office.onenote: agora False, antes de tudo True",
+      "microsoft.windowsmaps: agora False, antes de tudo True"
      ]
     ],
     [
@@ -243,15 +215,8 @@
      ]
     ],
     [
-     "apps:gravador",
-     [
-      "microsoft.windowssoundrecorder: agora False, antes de tudo True"
-     ]
-    ],
-    [
      "apps:midia",
      [
-      "microsoft.zunemusic: agora False, antes de tudo True",
       "microsoft.zunevideo: agora False, antes de tudo True"
      ]
     ]
@@ -261,13 +226,9 @@
   [
    "diferenças em relação ao começo",
    [
-    "inicio loja Microsoft.MicrosoftOfficeHub_8wekyb3d8bbwe WebViewHostStartupId: estado 2 -> None",
     "pacotes microsoft.549981c3f5f10: True -> False",
-    "pacotes microsoft.bingweather: True -> False",
-    "pacotes microsoft.gethelp: True -> False",
     "pacotes microsoft.getstarted: True -> False",
     "pacotes microsoft.microsoft3dviewer: True -> False",
-    "pacotes microsoft.microsoftofficehub: True -> False",
     "pacotes microsoft.microsoftsolitairecollection: True -> False",
     "pacotes microsoft.mixedreality.portal: True -> False",
     "pacotes microsoft.office.onenote: True -> False",
@@ -275,12 +236,9 @@
     "pacotes microsoft.skypeapp: True -> False",
     "pacotes microsoft.wallet: True -> False",
     "pacotes microsoft.windowscommunicationsapps: True -> False",
-    "pacotes microsoft.windowsfeedbackhub: True -> False",
     "pacotes microsoft.windowsmaps: True -> False",
-    "pacotes microsoft.windowssoundrecorder: True -> False",
-    "pacotes microsoft.yourphone: True -> False",
-    "pacotes microsoft.zunemusic: True -> False",
-    "pacotes microsoft.zunevideo: True -> False"
+    "pacotes microsoft.zunevideo: True -> False",
+    "registro hkcu\\system\\gameconfigstore|gamedvr_enabled: DWord:1 -> DWord:0"
    ],
    null
   ],
@@ -291,38 +249,28 @@
   ],
   [
    "falhas nos relatórios",
-   [
-    "[NÃO CONSEGUI] Este Windows não tem o winget, que eu uso para instalar. Abra a Microsoft Store, procure o aplicativo e clique em Instalar."
-   ],
-   false
+   "nenhuma",
+   true
   ]
  ],
  "falhas": [
   [
-   "depois de desfazer tudo e reiniciar: 168 itens iguais ao Windows de antes",
+   "reiniciou ao fechar",
+   ""
+  ],
+  [
+   "depois de desfazer tudo e reiniciar: 172 itens iguais ao Windows de antes",
    [
+    [
+     "desempenho:gravacao",
+     [
+      "hkcu\\system\\gameconfigstore|gamedvr_enabled: agora DWord:0, antes de tudo DWord:1"
+     ]
+    ],
     [
      "apps:outlook",
      [
       "microsoft.windowscommunicationsapps: agora False, antes de tudo True"
-     ]
-    ],
-    [
-     "apps:office",
-     [
-      "microsoft.microsoftofficehub: agora False, antes de tudo True"
-     ]
-    ],
-    [
-     "apps:celular",
-     [
-      "microsoft.yourphone: agora False, antes de tudo True"
-     ]
-    ],
-    [
-     "apps:noticias",
-     [
-      "microsoft.bingweather: agora False, antes de tudo True"
      ]
     ],
     [
@@ -334,26 +282,19 @@
     [
      "apps:ajuda",
      [
-      "microsoft.getstarted: agora False, antes de tudo True",
-      "microsoft.gethelp: agora False, antes de tudo True"
-     ]
-    ],
-    [
-     "apps:comentarios",
-     [
-      "microsoft.windowsfeedbackhub: agora False, antes de tudo True"
+      "microsoft.getstarted: agora False, antes de tudo True"
      ]
     ],
     [
      "apps:antigos",
      [
-      "microsoft.people: agora False, antes de tudo True",
-      "microsoft.mixedreality.portal: agora False, antes de tudo True",
-      "microsoft.skypeapp: agora False, antes de tudo True",
       "microsoft.549981c3f5f10: agora False, antes de tudo True",
       "microsoft.wallet: agora False, antes de tudo True",
-      "microsoft.windowsmaps: agora False, antes de tudo True",
-      "microsoft.office.onenote: agora False, antes de tudo True"
+      "microsoft.skypeapp: agora False, antes de tudo True",
+      "microsoft.mixedreality.portal: agora False, antes de tudo True",
+      "microsoft.people: agora False, antes de tudo True",
+      "microsoft.office.onenote: agora False, antes de tudo True",
+      "microsoft.windowsmaps: agora False, antes de tudo True"
      ]
     ],
     [
@@ -363,33 +304,20 @@
      ]
     ],
     [
-     "apps:gravador",
-     [
-      "microsoft.windowssoundrecorder: agora False, antes de tudo True"
-     ]
-    ],
-    [
      "apps:midia",
      [
-      "microsoft.zunemusic: agora False, antes de tudo True",
       "microsoft.zunevideo: agora False, antes de tudo True"
      ]
     ]
    ]
-  ],
-  [
-   "falhas nos relatórios",
-   [
-    "[NÃO CONSEGUI] Este Windows não tem o winget, que eu uso para instalar. Abra a Microsoft Store, procure o aplicativo e clique em Instalar."
-   ]
   ]
  ],
- "host": "INTEL(R) XEON(R) PLATINUM 8573C",
+ "host": "Intel(R) Xeon(R) 6973P-C",
  "efeitos": {
   "antes": {
-   "memoria_em_uso_mb": 2157,
-   "processos": 127,
-   "servicos_rodando": 86,
+   "memoria_em_uso_mb": 2173,
+   "processos": 126,
+   "servicos_rodando": 85,
    "fundo": {
     "MicrosoftEdgeUpdate": 1,
     "OneDrive": 1,
@@ -403,7 +331,7 @@
    "impressoras": 4,
    "hibernar": true,
    "windows_update": "achou 0",
-   "edge_aberto": 13,
+   "edge_aberto": 12,
    "edge_depois_de_fechar": 5,
    "no_menu_iniciar": [
     "3D Viewer",
@@ -492,7 +420,7 @@
    }
   },
   "depois_dos_tres": {
-   "memoria_em_uso_mb": 1396,
+   "memoria_em_uso_mb": 1401,
    "processos": 95,
    "servicos_rodando": 68,
    "fundo": {
@@ -590,5 +518,5 @@
    "barra:fixados"
   ]
  },
- "fim": "2026-12-30T08:15:26Z"
+ "fim": "2026-12-30T09:12:12Z"
 }
