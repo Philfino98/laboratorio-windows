@@ -1,0 +1,196 @@
+{
+ "win": "11",
+ "fase": "copilot",
+ "inicio": "2026-12-30T08:09:04Z",
+ "passos": [
+  [
+   "preparo",
+   "10\r\n26H2 26300.9457",
+   null
+  ],
+  [
+   "programa Copilot instalado antes",
+   true,
+   true
+  ],
+  [
+   "1-aplicar.bat levou 150 s",
+   "nenhuma falha relatada",
+   true
+  ],
+  [
+   "depois do reinício 1: 168 itens desligados, 4 não existem neste Windows, 0 faltando",
+   "nenhum",
+   true
+  ],
+  [
+   "depois do reinício 2: 168 itens desligados, 4 não existem neste Windows, 0 faltando",
+   "nenhum",
+   true
+  ],
+  [
+   "voltar apps:copilot em 56 s",
+   "voltou",
+   true
+  ],
+  [
+   "tirar apps:copilot de novo em 11 s, 90 s depois",
+   "fora",
+   true
+  ],
+  [
+   "voltar apps:office em 44 s",
+   "voltou",
+   true
+  ],
+  [
+   "tirar apps:office de novo em 11 s, 90 s depois",
+   "fora",
+   true
+  ],
+  [
+   "voltar apps:teams em 146 s",
+   "voltou",
+   true
+  ],
+  [
+   "tirar apps:teams de novo em 14 s, 90 s depois",
+   "fora",
+   true
+  ],
+  [
+   "voltar apps:outlook em 8 s",
+   "voltou",
+   true
+  ],
+  [
+   "tirar apps:outlook de novo em 11 s, 90 s depois",
+   "fora",
+   true
+  ],
+  [
+   "voltar apps:celular em 8 s",
+   "voltou",
+   true
+  ],
+  [
+   "tirar apps:celular de novo em 11 s, 90 s depois",
+   "fora",
+   true
+  ],
+  [
+   "voltar fundo:widgets em 20 s",
+   "voltou",
+   true
+  ],
+  [
+   "tirar fundo:widgets de novo em 11 s, 90 s depois",
+   "fora",
+   true
+  ],
+  [
+   "no fim: 165 itens desligados, 4 não existem neste Windows, 3 faltando",
+   [
+    [
+     "fundo:widgets_politica",
+     [
+      "HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh|AllowNewsAndInterests é None, devia ser DWord:0"
+     ]
+    ],
+    [
+     "propaganda:copilot",
+     [
+      "HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI|RemoveMicrosoftCopilotApp é None, devia ser DWord:1",
+      "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search|AllowCortana é None, devia ser DWord:0",
+      "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search|AllowCortanaAboveLock é None, devia ser DWord:0"
+     ]
+    ],
+    [
+     "conta:celular",
+     [
+      "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System|EnableCdp é None, devia ser DWord:0",
+      "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System|EnableMmx é None, devia ser DWord:0"
+     ]
+    ]
+   ],
+   false
+  ],
+  [
+   "desfazer tudo em 290 s",
+   "sem falhas",
+   null
+  ],
+  [
+   "depois de desfazer tudo e reiniciar: 172 itens iguais ao Windows de antes",
+   "todos",
+   true
+  ],
+  [
+   "diferenças em relação ao começo",
+   [
+    "inicio loja MSTeams_8wekyb3d8bbwe TeamsTfwStartupTask: None -> estado 2"
+   ],
+   null
+  ],
+  [
+   "erros internos do programa",
+   "nenhum",
+   true
+  ],
+  [
+   "falhas nos relatórios",
+   "nenhuma",
+   true
+  ]
+ ],
+ "falhas": [
+  [
+   "no fim: 165 itens desligados, 4 não existem neste Windows, 3 faltando",
+   [
+    [
+     "fundo:widgets_politica",
+     [
+      "HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh|AllowNewsAndInterests é None, devia ser DWord:0"
+     ]
+    ],
+    [
+     "propaganda:copilot",
+     [
+      "HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI|RemoveMicrosoftCopilotApp é None, devia ser DWord:1",
+      "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search|AllowCortana é None, devia ser DWord:0",
+      "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search|AllowCortanaAboveLock é None, devia ser DWord:0"
+     ]
+    ],
+    [
+     "conta:celular",
+     [
+      "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System|EnableCdp é None, devia ser DWord:0",
+      "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System|EnableMmx é None, devia ser DWord:0"
+     ]
+    ]
+   ]
+  ]
+ ],
+ "host": "Intel(R) Xeon(R) 6975P-C",
+ "nao_existem": {
+  "depois do reinício 1": [
+   "desempenho:mmcss",
+   "fundo:noticias",
+   "propaganda:reuniao",
+   "telemetria:nvidia"
+  ],
+  "depois do reinício 2": [
+   "desempenho:mmcss",
+   "fundo:noticias",
+   "propaganda:reuniao",
+   "telemetria:nvidia"
+  ],
+  "no fim": [
+   "desempenho:mmcss",
+   "fundo:noticias",
+   "propaganda:reuniao",
+   "telemetria:nvidia"
+  ]
+ },
+ "fim": "2026-12-30T08:50:27Z"
+}
