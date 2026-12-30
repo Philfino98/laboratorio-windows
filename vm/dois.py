@@ -618,10 +618,15 @@ def reiniciar_pela_tela(t, limite=3600):
 def religar_vendo(t):
     s, preso = desligar_vendo(t, 1800)
     anotar('desligou em %.0f s' % s, 'PRESO, tive que cortar' if preso else 'sozinho', not preso)
-    s = ligar_vendo(t, 2700)
-    anotar('ligou', s and 'em %.0f s' % s, bool(s))
-    if not s: raise TimeoutError('não ligou depois da atualização')
-    t.explorer(1800); time.sleep(240)
+    for vez in range(3):
+        s = ligar_vendo(t, 2700)
+        anotar('ligou', s and 'em %.0f s' % s, bool(s))
+        if not s: raise TimeoutError('não ligou depois da atualização')
+        fim = time.time() + 600
+        while time.time() < fim and t.vm.vivo(): time.sleep(2)
+        if t.vm.vivo(): break
+        anotar('o Windows desligou sozinho ao terminar a atualização', 'é o Atualizar e desligar do próprio Windows 11, acontece também sem os meus arquivos; liguei de novo')
+    t.explorer(1800); time.sleep(30)
 
 
 def atualizacao():
