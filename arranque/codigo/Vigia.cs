@@ -229,7 +229,7 @@ namespace Arranque
                         Nativo.ShowWindowAsync(j.H, Nativo.SW_SHOW);
                     }
                     if (item.Tela != Tela.Full && j.SemBorda) Repor(j);
-                    else if (item.Tela != Tela.Full && Alvo.Navegador(e.Exe) && Cobre(j.H)) MandarF11(j.H, false);
+                    else if (item.Tela != Tela.Full && UsaF11(e, j.H) && Cobre(j.H)) MandarF11(j.H, false);
                     j.Pronta = j.Certa = false;
                     j.Tentativas = j.Apertou = 0;
                     j.Desde = Environment.TickCount;
@@ -548,7 +548,7 @@ namespace Arranque
             j.Tentativas++;
             if (t == Tela.Cheia) Nativo.ShowWindowAsync(j.H, Nativo.SW_SHOWMAXIMIZED);
             else if (t == Tela.Janela) Nativo.ShowWindowAsync(j.H, Nativo.SW_RESTORE);
-            else if (Alvo.Navegador(e.Exe) && j.Tentativas <= 3)
+            else if (UsaF11(e, j.H) && j.Tentativas <= 3)
             {
                 if (idade < 700 || !Nativo.Responde(j.H, 200)) { j.Tentativas--; j.Proxima = agora + 300; return; }
                 Diario.Anotar(e.Item.Nome + ": F11 na janela" + (j.Tentativas > 1 ? ", pelo teclado" : ""));
@@ -559,6 +559,11 @@ namespace Arranque
             }
             else TirarBorda(j);
             j.Proxima = agora + 700;
+        }
+
+        static bool UsaF11(Execucao e, IntPtr h)
+        {
+            return Alvo.Navegador(e.Exe) || Nativo.Classe(h) == "ConsoleWindowClass";
         }
 
         static bool Cobre(IntPtr h)

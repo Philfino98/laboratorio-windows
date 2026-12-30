@@ -12,7 +12,7 @@ namespace Arranque
 {
     class Alvo
     {
-        public string Exe = "", Parametros = "", Pasta = "", Icone = "", Erro = "";
+        public string Exe = "", Parametros = "", Pasta = "", Icone = "", Erro = "", Titulo;
         public bool Preta;
 
         static readonly string[] navegadores = { "chrome", "msedge", "firefox", "brave", "opera", "vivaldi", "chromium", "iexplore", "librewolf", "waterfox", "tor" };
@@ -157,6 +157,7 @@ namespace Arranque
             string pasta = Directory.Exists(a.Pasta) ? a.Pasta : Path.GetDirectoryName(a.Exe);
             short mostrar = (short)(i.Tela == Tela.Cheia ? Nativo.SW_SHOWMAXIMIZED : i.Tela == Tela.Fundo ? a.Preta ? Nativo.SW_HIDE : Nativo.SW_SHOWMINNOACTIVE : Nativo.SW_SHOWNORMAL);
             r.Preta = a.Preta;
+            if (a.Preta) a.Titulo = i.Nome;
             string janela = Path.Combine(Environment.SystemDirectory, "conhost.exe");
             if (a.Preta && i.Tela != Tela.Fundo && File.Exists(janela))
             {
@@ -186,9 +187,10 @@ namespace Arranque
             return new StringBuilder(("\"" + a.Exe + "\" " + a.Parametros).Trim(), 32768);
         }
 
-        static Nativo.STARTUPINFO Partida(short mostrar)
+        static Nativo.STARTUPINFO Partida(short mostrar, string titulo)
         {
             Nativo.STARTUPINFO s = new Nativo.STARTUPINFO();
+            s.lpTitle = titulo;
             s.cb = Marshal.SizeOf(typeof(Nativo.STARTUPINFO));
             s.dwFlags = 1;
             s.wShowWindow = mostrar;
@@ -197,7 +199,7 @@ namespace Arranque
 
         static int Direto(Alvo a, string pasta, short mostrar, uint prioridade, Aberto r)
         {
-            Nativo.STARTUPINFO s = Partida(mostrar);
+            Nativo.STARTUPINFO s = Partida(mostrar, a.Titulo);
             Nativo.PROCESS_INFORMATION p;
             if (!Nativo.CreateProcessW(a.Exe, Linha(a), IntPtr.Zero, IntPtr.Zero, false, prioridade | Nativo.CREATE_NEW_CONSOLE, IntPtr.Zero, pasta, ref s, out p)) return Marshal.GetLastWin32Error();
             Nativo.CloseHandle(p.hThread);
@@ -214,7 +216,7 @@ namespace Arranque
             try
             {
                 if (!Nativo.CreateEnvironmentBlock(out env, t, false)) env = IntPtr.Zero;
-                Nativo.STARTUPINFO s = Partida(mostrar);
+                Nativo.STARTUPINFO s = Partida(mostrar, a.Titulo);
                 s.lpDesktop = "winsta0\\default";
                 Nativo.PROCESS_INFORMATION p;
                 if (!Nativo.CreateProcessWithTokenW(t, 0, a.Exe, Linha(a), prioridade | Nativo.CREATE_NEW_CONSOLE | (env == IntPtr.Zero ? 0 : Nativo.CREATE_UNICODE_ENVIRONMENT), env, pasta, ref s, out p)) return Marshal.GetLastWin32Error();
