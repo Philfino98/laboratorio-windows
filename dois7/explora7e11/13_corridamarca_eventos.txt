@@ -1,0 +1,65 @@
+--- Microsoft-Windows-AppXDeploymentServer/Operational
+11:19:30 607 Deployment ProvisionPackageOperation operation on package Microsoft.WidgetsPlatformRuntime_1.6.19.0_neutral_~_8wekyb3d8bbwe has been de-queued and is running for user SID S-1-5-21-2366018703-1912249886-1266370145-1000.
+11:19:30 855 Finished resolving action lists. DeploymentRequest action lists: addPackageList: Microsoft.WidgetsPlatformRuntime_1.6.19.0_neutral_~_8wekyb3d8bbwe Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe.
+11:19:30 617 Successfully updated the status for package Microsoft.WidgetsPlatformRuntime_1.6.19.0_neutral_~_8wekyb3d8bbwe and user S-1-5-21-2366018703-1912249886-1266370145-1000 (Clear=0x10000C00, Set=0x0).
+11:19:30 617 Successfully updated the status for package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe and user S-1-5-21-2366018703-1912249886-1266370145-1000 (Clear=0x10000C00, Set=0x0).
+11:19:30 400 Deployment ProvisionPackageOperation operation with target volume C: on Package Microsoft.WidgetsPlatformRuntime_1.6.19.0_neutral_~_8wekyb3d8bbwe from: finished successfully.
+11:19:30 478 Deployment ProvisionPackageOperation operation with target volume C: on Package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe from: finished successfully.
+11:19:30 603 Started deployment Remove operation on a package with main parameter Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe and Options 0 and 0. See http://go.microsoft.com/fwlink/?LinkId=235160 for help diagnosing app deployment issues.
+11:19:30 10002 Creating Resiliency File C:\ProgramData\Microsoft\Windows\AppRepository\e203bae4-b942-483f-9300-50d35605c9a3_S-1-5-21-2366018703-1912249886-1266370145-1000_4.rslc for Remove Operation on Package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe.
+11:19:30 607 Deployment Remove operation on package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe has been de-queued and is running for user SID S-1-5-21-2366018703-1912249886-1266370145-1000.
+11:19:30 855 Finished resolving action lists. DeploymentRequest action lists: removePackageList: Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe Microsoft.WidgetsPlatformRuntime_1.6.19.0_neutral_~_8wekyb3d8bbwe.
+11:19:30 617 Successfully updated the status for package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe and user S-1-5-21-2366018703-1912249886-1266370145-1000 (Clear=0x0, Set=0x20).
+11:19:31 617 Successfully updated the status for package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe and user S-1-5-21-2366018703-1912249886-1266370145-1000 (Clear=0xFFFFFFFF, Set=0x0).
+11:19:31 681 Adding Staged entry for package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe for System.
+11:19:31 681 Adding Staged entry for package Microsoft.WidgetsPlatformRuntime_1.6.19.0_neutral_~_8wekyb3d8bbwe for System.
+11:19:32 821 During-logon registration of package Microsoft.WidgetsPlatformRuntime_1.6.19.0_neutral_~_8wekyb3d8bbwe for user S-1-5-21-2366018703-1912249886-1266370145-1000 finished with result: 0x0; updating registry...
+11:19:32 822 Updating registry for package Microsoft.WidgetsPlatformRuntime_1.6.19.0_neutral_~_8wekyb3d8bbwe completed with result: 0x0.
+11:19:32 617 Successfully updated the status for package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe and user S-1-5-21-2366018703-1912249886-1266370145-1000 (Clear=0x20, Set=0x0).
+11:19:32 400 Deployment Remove operation with target volume C: on Package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe from: (Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe) finished successfully.
+11:19:58 603 Started deployment Add operation on a package with main parameter Microsoft.WidgetsPlatformRuntime_8wekyb3d8bbwe.msixbundle and Options 0 and 0. See http://go.microsoft.com/fwlink/?LinkId=235160 for help diagnosing app deployment issues.
+11:19:58 10002 Creating Resiliency File C:\ProgramData\Microsoft\Windows\AppRepository\5a24bf65-8132-4aea-958e-8ae397c8af32_S-1-5-21-2366018703-1912249886-1266370145-1000_1.rslc for Add Operation on Package Microsoft.WidgetsPlatformRuntime_1.6.19.0_neutral_~_8wekyb3d8bbwe.
+11:19:58 607 Deployment Add operation on package Microsoft.WidgetsPlatformRuntime_1.6.19.0_neutral_~_8wekyb3d8bbwe has been de-queued and is running for user SID S-1-5-21-2366018703-1912249886-1266370145-1000.
+11:19:58 854 Successfully added the following uri(s) to be processed: file:///C:/WINDOWS/InboxApps/Microsoft.WidgetsPlatformRuntime_8wekyb3d8bbwe.msixbundle file:///C:/WINDOWS/InboxApps/Microsoft.WidgetsPlatformRuntime_8wekyb3d8bbwe.msixbundle\WidgetsPlatformRuntime-x64.msix.
+11:19:59 855 Finished resolving action lists. DeploymentRequest action lists: addPackageList: Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe Microsoft.WidgetsPlatformRuntime_1.6.19.0_neutral_~_8wekyb3d8bbwe.
+11:19:59 617 Successfully updated the status for package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe and user S-1-5-21-2366018703-1912249886-1266370145-1000 (Clear=0x0, Set=0x20).
+11:19:59 617 Successfully updated the status for package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe and user S-1-5-21-2366018703-1912249886-1266370145-1000 (Clear=0x0, Set=0x20).
+11:19:59 5507 Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe : C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe\microsoft.system.package.metadata\S-1-5-21-2366018703-1912249886-1266370145-1000-MergedResources-*.pri : No user-specific merged files found
+11:19:59 5507 Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe : C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe\microsoft.system.package.metadata\Resources.????????.pri : No shared merged files found
+11:19:59 5507 Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe : C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe\microsoft.system.package.metadata\S-1-5-21-2366018703-1912249886-1266370145-1000-MergedResources-*.pri : No user-specific merged files found
+11:19:59 5507 Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe : C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe\microsoft.system.package.metadata\Resources.????????.pri : No shared merged files found
+11:19:59 813 Successfully updated all user store with package Microsoft.WidgetsPlatformRuntime_1.6.19.0_neutral_~_8wekyb3d8bbwe.
+11:20:00 617 Successfully updated the status for package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe and user S-1-5-21-2366018703-1912249886-1266370145-1000 (Clear=0x20, Set=0x0).
+11:20:00 617 Successfully updated the status for package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe and user S-1-5-21-2366018703-1912249886-1266370145-1000 (Clear=0x20, Set=0x0).
+11:20:00 617 Successfully updated the status for package Microsoft.WidgetsPlatformRuntime_1.6.19.0_neutral_~_8wekyb3d8bbwe and user S-1-5-21-2366018703-1912249886-1266370145-1000 (Clear=0x20, Set=0x0).
+11:20:00 617 Successfully updated the status for package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe and user S-1-5-21-2366018703-1912249886-1266370145-1000 (Clear=0x10000C00, Set=0x0).
+11:20:00 617 Successfully updated the status for package Microsoft.WidgetsPlatformRuntime_1.6.19.0_neutral_~_8wekyb3d8bbwe and user S-1-5-21-2366018703-1912249886-1266370145-1000 (Clear=0x10000C00, Set=0x0).
+11:20:00 728 error 0x80070015: Unable to notify pre-launch service for app Microsoft.WidgetsPlatformRuntime_8wekyb3d8bbwe!App install/uninstall.
+11:20:00 400 Deployment Add operation with target volume C: on Package Microsoft.WidgetsPlatformRuntime_1.6.19.0_neutral_~_8wekyb3d8bbwe from: (Microsoft.WidgetsPlatformRuntime_8wekyb3d8bbwe.msixbundle) finished successfully.
+11:20:00 478 Deployment Add operation with target volume C: on Package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe from: (Microsoft.WidgetsPlatformRuntime_8wekyb3d8bbwe.msixbundle) finished successfully.
+11:20:00 613 Performance summary of Deployment Add operation on Package Microsoft.WidgetsPlatformRuntime_1.6.19.0_neutral_~_8wekyb3d8bbwe: Overall time: 1750 ms (Active time: 1734 ms) Enqueue cost: 140 ms Dequeue delay: 16 ms Bundle processing cost: 234 ms Indexing cost: 47 ms Resolve dependency cost: 31 ms Check approval cost: 0 ms Gap: 16 ms Evaluation cost: 16 ms Hardlinking evaluation cost: 0 ms Stage required cost: 15 ms Flu
+11:23:18 8100 Starting validation and setting the Trust Label on package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe with flags 0x103.
+11:23:18 8106 Package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe has Trust Label already. Flags: 0x103
+11:23:18 8101 Finished validation and setting the Trust Label on package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe with flags 0x103.
+11:23:18 8100 Starting validation and setting the Trust Label on package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe with flags 0x103.
+11:23:18 8106 Package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe has Trust Label already. Flags: 0x103
+11:23:18 8101 Finished validation and setting the Trust Label on package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe with flags 0x103.
+11:23:22 8100 Starting validation and setting the Trust Label on package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe with flags 0x103.
+11:23:22 8106 Package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe has Trust Label already. Flags: 0x103
+11:23:22 8101 Finished validation and setting the Trust Label on package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe with flags 0x103.
+11:25:28 8100 Starting validation and setting the Trust Label on package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe with flags 0x103.
+11:25:28 8106 Package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe has Trust Label already. Flags: 0x103
+11:25:28 8101 Finished validation and setting the Trust Label on package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe with flags 0x103.
+11:25:28 8100 Starting validation and setting the Trust Label on package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe with flags 0x103.
+11:25:28 8106 Package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe has Trust Label already. Flags: 0x103
+11:25:28 8101 Finished validation and setting the Trust Label on package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe with flags 0x103.
+11:25:28 8100 Starting validation and setting the Trust Label on package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe with flags 0x103.
+11:25:28 8106 Package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe has Trust Label already. Flags: 0x103
+11:25:28 8101 Finished validation and setting the Trust Label on package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe with flags 0x103.
+11:25:29 8100 Starting validation and setting the Trust Label on package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe with flags 0x103.
+11:25:29 8106 Package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe has Trust Label already. Flags: 0x103
+11:25:29 8101 Finished validation and setting the Trust Label on package Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe with flags 0x103.
+--- Microsoft-Windows-AppReadiness/Admin
+--- Microsoft-Windows-AppReadiness/Operational
+--- Microsoft-Windows-AppXDeployment/Operational
+FIM eventos 11:26:19
