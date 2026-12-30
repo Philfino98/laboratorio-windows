@@ -1,0 +1,53 @@
+{
+ "win": "11",
+ "fase": "atualiza_sem_seguranca",
+ "inicio": "2026-12-30T12:24:42Z",
+ "passos": [
+  [
+   "preparo",
+   "15\r\n26H2 26300.9457",
+   null
+  ],
+  [
+   "1-aplicar.bat aplicou em 161 s",
+   true,
+   true
+  ],
+  [
+   "desfiz 6 itens novos em 8 s",
+   [
+    "seguranca:procura",
+    "seguranca:avisos_update",
+    "seguranca:driver_novo",
+    "seguranca:banda",
+    "seguranca:loja_automatica",
+    "seguranca:bios"
+   ],
+   true
+  ],
+  [
+   "instalou",
+   [
+    "INSTALOU | 2 | 0x00000000 | Windows Malicious Software Removal Tool x64 - v5.148 (KB890830)",
+    "INSTALOU | 2 | 0x00000000 | Update for Windows Security platform - KB5007651 (Version 10.0.29700.1004) - Current Channel",
+    "INSTALOU | 2 | 0x00000000 | 2026-12 .NET Framework Security Update (KB5137299)",
+    "INSTALOU | 2 | 0x00000000 | 2026-12 Security Update (KB5143579) (26300.10251)",
+    "REINICIAR | True",
+    "VERSAO | 26H2 26300.9457"
+   ],
+   null
+  ],
+  [
+   "sem_seguranca: desligou depois da atualização em 148 s",
+   "sozinho",
+   true
+  ],
+  [
+   "sem_seguranca: ligou",
+   "20 s",
+   true
+  ]
+ ],
+ "falhas": [],
+ "host": "Intel(R) Xeon(R) 6975P-C"
+}
