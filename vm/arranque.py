@@ -438,13 +438,15 @@ def bandeja(t):
         time.sleep(3)
         t.foto('fundo_mostrado')
         conferir(t.sonda(), 'Fundo depois de clicar no ícone', 'janela', False, titulo='^Janela de Fundo')
-    vm.tecla_junto(['meta_l', 'b'])
-    time.sleep(1)
-    vm.tecla('ret')
-    time.sleep(2)
-    l = t.alvos('explorer')
-    grade = t.achar('^Overflow Notification Area', l)
-    a = casa(3) if grade else t.achar('^Arranque$', l)
+    for vez in range(3):
+        l = t.alvos('explorer')
+        grade = t.achar('^Overflow Notification Area', l)
+        a = casa(3) if grade else t.achar('^Arranque$', l)
+        if a: break
+        vm.tecla_junto(['meta_l', 'b'])
+        time.sleep(1)
+        vm.tecla('ret')
+        time.sleep(2)
     if a:
         vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2, botao='right')
         time.sleep(2)

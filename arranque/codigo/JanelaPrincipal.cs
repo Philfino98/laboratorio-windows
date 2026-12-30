@@ -23,6 +23,8 @@ namespace Arranque
 
         public bool Marcado { get { return marcador.Checked; } }
 
+        bool semAtalho;
+
         public Cartao(Item i, JanelaPrincipal dona, ToolTip dica)
         {
             Id = i.Id;
@@ -84,7 +86,7 @@ namespace Arranque
             permissao.Enabled = i.Tipo == Tipo.Arquivo;
             tela.Valor = (int)i.Tela;
             resumo.Text = i.Resumo;
-            atalho.Visible = i.Atalho.Length == 0 && i.Quando == Quando.Manual;
+            atalho.Visible = semAtalho = i.Atalho.Length == 0 && i.Quando == Quando.Manual;
             abrir.Text = s == Situacao.Aberto || s == Situacao.Escondido ? "Mostrar" : "Abrir agora";
             abrir.AccessibleName = abrir.Text + " " + i.Nome;
             estado.ForeColor = s == Situacao.Falhou ? Cores.Perigo : Cores.Marca;
@@ -123,7 +125,7 @@ namespace Arranque
             legendas[2].SetBounds(m, y, c - m, tela.Height);
             tela.Location = new Point(c, y);
             y += tela.Height + Medida.E(10);
-            int fim = atalho.Visible ? l - m - atalho.Width : l - m;
+            int fim = semAtalho ? l - m - atalho.Width : l - m;
             atalho.Location = new Point(fim, y);
             resumo.SetBounds(m, y, fim - m - Medida.E(8), Medida.E(20));
             aviso.SetBounds(m + Medida.E(20), y + Medida.E(22), l - 2 * m - Medida.E(20), Medida.E(20));

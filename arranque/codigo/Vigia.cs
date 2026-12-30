@@ -13,6 +13,7 @@ namespace Arranque
     class JanelaVigiada
     {
         public IntPtr H;
+        public string Titulo = "";
         public int Desde, Tentativas, Proxima, Apertou;
         public long Estilo, Extra;
         public Nativo.RECT Antes, Tomada;
@@ -233,6 +234,7 @@ namespace Arranque
                     if (item.Tela != Tela.Full && j.SemBorda) Repor(j);
                     else if (item.Tela != Tela.Full && UsaF11(e, j.H) && Cobre(j.H)) MandarF11(j.H, false);
                     j.Pronta = j.Certa = false;
+                    j.Titulo = null;
                     j.Tentativas = j.Apertou = 0;
                     j.Desde = Environment.TickCount;
                     j.Proxima = Environment.TickCount;
@@ -379,7 +381,8 @@ namespace Arranque
                     e.Pids.Add(pid);
                     if (e.PrimeiraJanela == 0) e.PrimeiraJanela = Environment.TickCount;
                 }
-                Diario.Anotar(e.Item.Nome + ": janela \"" + Nativo.Titulo(h) + "\" (" + Nativo.Classe(h) + ") em " + (Environment.TickCount - e.Comecou) + " ms");
+                j.Titulo = Nativo.Titulo(h);
+                Diario.Anotar(e.Item.Nome + ": janela \"" + j.Titulo + "\" (" + Nativo.Classe(h) + ") em " + (Environment.TickCount - e.Comecou) + " ms");
                 Cuidar(e, j);
                 e.TemJanela.Set();
                 Avisar(e);
@@ -570,7 +573,8 @@ namespace Arranque
             else if (t == Tela.Janela) Nativo.ShowWindowAsync(j.H, Nativo.SW_RESTORE);
             else if (UsaF11(e, j.H) && j.Tentativas <= 3)
             {
-                if (idade < 700 || !Nativo.Responde(j.H, 200)) { j.Tentativas--; j.Proxima = agora + 300; return; }
+                bool lendo = j.Apertou == 0 && Alvo.Navegador(e.Exe) && idade < 2500 && Nativo.Titulo(j.H) == j.Titulo;
+                if (idade < 700 || lendo || !Nativo.Responde(j.H, 200)) { j.Tentativas--; j.Proxima = agora + 250; return; }
                 Diario.Anotar(e.Item.Nome + ": F11 na janela" + (j.Tentativas > 1 ? ", pelo teclado" : ""));
                 MandarF11(j.H, j.Tentativas > 1);
                 j.Apertou = Environment.TickCount;

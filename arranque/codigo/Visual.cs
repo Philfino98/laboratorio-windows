@@ -388,7 +388,7 @@ namespace Arranque
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.CenterParent;
             BackColor = Cores.Cartao;
-            ClientSize = new Size(Medida.E(largura), Medida.E(altura));
+            ClientSize = new Size(Medida.E(largura), Math.Min(Medida.E(altura), Screen.FromPoint(Control.MousePosition).WorkingArea.Height - Medida.E(60)));
         }
 
         protected void Rodape(Botao principal, Botao cancelar)
