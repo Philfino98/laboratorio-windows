@@ -1,0 +1,47 @@
+comando Get-AppPackageAutoUpdateSettings
+comando Get-MsixPackageAutoUpdateSettings
+comando Remove-AppPackageAutoUpdateSettings
+comando Remove-MsixPackageAutoUpdateSettings
+comando Set-AppPackageAutoUpdateSettings
+comando Set-MsixPackageAutoUpdateSettings
+comando Get-AppxPackageAutoUpdateSettings
+comando Remove-AppxPackageAutoUpdateSettings
+comando Set-AppxPackageAutoUpdateSettings
+AppxAllUserStore\Applications\MSTeams_1.0.0.0_x64__8wekyb3d8bbwe : Path=Path, Regions=Regions
+AppxAllUserStore\S-1-5-21-2366018703-1912249886-1266370145-1000\MSTeams_1.0.0.0_x64__8wekyb3d8bbwe : Path=Path, Regions=Regions, LastReturnValue=LastReturnValue, NumberOfAttempts=NumberOfAttempts
+PackageState\S-1-5-21-2366018703-1912249886-1266370145-1000\MSTeams_8wekyb3d8bbwe : WnfStateName=WnfStateName
+pasta C:\Program Files\WindowsApps\MSTeams_1.0.0.0_x64__8wekyb3d8bbwe
+1056768 \sqlite3.dll
+678912 \boost_log_setup-vc142-mt-x64-1_82.dll
+567328 \msvcp140.dll
+534528 \libcurl.dll
+504832 \ms-teams.exe
+467968 \boost_log-vc142-mt-x64-1_82.dll
+227328 \boost_regex-vc142-mt-x64-1_82.dll
+191344 \NOTICE.txt
+185240 \Microsoft.WindowsAppRuntime.Bootstrap.dll
+141446 \AssetsTfw\SplashScreen.scale-400_altform-colorful_theme-dark.png
+141446 \AssetsTfw\SplashScreen.scale-400.png
+141445 \AssetsTfw\SplashScreen.scale-400_altform-colorful_theme-light.png
+129536 \boost_filesystem-vc142-mt-x64-1_82.dll
+127891 \AssetsTfw\LargeTile.scale-400_altform-colorful_theme-light.png
+127890 \AssetsTfw\LargeTile.scale-400.png
+98336 \vcruntime140.dll
+87552 \zlib1.dll
+79785 \Assets\contrast-standard\theme-light\BootstrapperStart.png
+79785 \Assets\TeamsApp.png
+78848 \boost_thread-vc142-mt-x64-1_82.dll
+77813 \Assets\contrast-standard\theme-dark\BootstrapperStart.png
+59119 \Assets\contrast-standard\theme-light\BootstrapperError.png
+59119 \Assets\ErrorIcon.png
+57931 \AssetsTfw\Wide310x150Logo.scale-400.png
+57923 \AssetsTfw\Wide310x150Logo.scale-400_altform-colorful_theme-light.png
+=== MsixAppInstallerData.xml
+<?xml version="1.0" encoding="utf-8"?> <AppInstallerUX xmlns="http://schemas.microsoft.com/msix/appinstallerux" xmlns:ux="http://schemas.microsoft.com/msix/appinstallerux" xmlns:ux2="http://schemas.microsoft.com/msix/appinstallerux/2" IgnorableNamespaces="ux ux2" Version="1.0.0"> <UX AccentColor="#6264A7" FontFamily="Segoe UI" AllowUserInteraction="false" BackgroundColor="#F3F3F3" AppNameInTitle="true" HyperLinkFontSize="12"> <Icon HorizontalAlignment="center" Logo="Images\TeamsForWorkNewAppList.targetsize-96.png" TopMargin="70"/> <Buttons HorizontalAlignment="center" Text="Teams" IsSecondaryButtonAccent="false"/> <LaunchWhenReady HorizontalAlignment="center"/> <AppInformation Mode="flyout" /> <HyperLinks TopMargin="30"> <HyperLink Text="Terms &amp; conditions" Url="https://support.microsoft.com/" HorizontalAlignment="center"/> </HyperLinks> </UX> </AppInstallerUX>
+=== AppxBlockMap.xml
+<?xml version="1.0" encoding="UTF-8" standalone="no"?> <BlockMap xmlns="http://schemas.microsoft.com/appx/2010/blockmap" HashMethod="http://www.w3.org/2001/04/xmlenc#sha256"><File Name="Msix.AppInstaller.Data\MsixAppInstallerData.xml" Size="916" LfhSize="77"><Block Hash="WSwlz5Z8piOqv6rR+f6NXSwDhTxbRo74wzjW59Wu6YA=" Size="464"/></File><File Name="boost_atomic-vc142-mt-x64-1_82.dll" Size="18432" LfhSize="64"><Block Hash="fErMn7D7OHZ6SQRcL+/W2HxvX7mvIhLNR4LUvOqqE1I=" Size="8651"/></File><File Name="App.xbf" Size="759" LfhSize="37"><Block Hash="ebJjBiQw7oX5SQXrYM7RPb3sKo0ihHU19XRAkVAx+To=" Size="354"/></File><File Name="boost_thread-vc142-mt-x64-1_82.dll" Size="78848" LfhSize="64"><Block Hash="VztX05aEZc7hlrs9LQ/XaZh/WQo7Rt5f8xgijtsIQEQ=" Size="28921"/><Block Hash="oq3JfR6kt/YxN4CerCGUE9zYKcWaULaSQnWO9QE6jzA=" Size="5117"/></File><File Name="boost_filesystem-vc142-mt-x64-1_82.dll" Size="129536" LfhSize="68"><Block Hash="6Da4CKqmnGtr7zXXQ3y5Mwgqo1On1jqRdF1U38lBA+I=" Size="32647"/><Block Hash="U8lVHcahCf0RAEiSwTnhsDxBeYRUhFoHRWI77el6UsI=" Size="26334"/></File><File Name="boost_log-vc142-mt-x64-1_82.dll" Size="467968" LfhSize="61"><Block Hash="pWTRqQoSM12FhpD5dfmq3Xz7uZcXPyOVVWMjdkXrdqE=" Size="28301"/><Block Hash="lJT1jmTkSOf143/MtFJXOAROAD3UGUVL3uolozBQBdU=" Size="25236"/><Block Hash="e0hv7ZPyNQhRwWWJPJdz2aHmPKoy4jScx5tf1NcuED8=" Size="33385"/><Block Hash="rVMmPsC4rgIaPLeHp3A6SOTp4vOjPSNU7wnfRVlN3Rw=" Size="28057"/><Block Hash="mIaw9e5TLc1gywRHVoZbCOKAl5M7RDw7Ejt8J/cBNSY=" Size="20040"/><Block Hash="pBmjKNAjP7IYY8Ys9/CR5ZY0r4OvoaAV8fqnepWr+jc=" Size="20473"/><Block Hash="eqBic8RRQIOD3MT4Y+CbGz3UR2yM6OAQ724vGXIhxOw=" Size="15215"/><Block Hash="tMB3XTohOUU5fe7cEJd3Ff4oZ3B6Q57ZBWesSgMyO7E=" Size="4323"/></File><File Name="boost_log_setup-vc142-mt-x64-1_82.dll" Size="678912" LfhSize="67"><Block Hash="PV3TCmYQTImkJue6ICGk1XvvWce1x0KQfoK+Q3ionGc=" Size="22148"/><Block Hash="7/1pp1CeHXWFFcn1zMu/JSbkpSlfaR1r2gccS+cL1lg=" Size="23392"/><Block Hash="5P/8OLjX7WwkVgnQKk3RUh5rjNlQSRPILI5LvVHiZSY=" Size="28178"/><Block Hash="05tsKTp/+KgFIl1pisuEe23JALn4WiY5fWGZwKSfXLw=" Size="18833"/><Block Hash="K3rMNwy9nsq+6KDYMJuGh0ndgIbWLTbWovdIJw8aGxU=" Size="28771"/><Block Hash="YkqEL/JTzBTExbRoSNTOZFSwiMgqIYogUhvL3iyfSdY=" Size="27234"/><Block Hash="KrLVJ6N43KdCSLxVsy2Hz06kX2s35XjlARXCbJb08Mw=" Size="26557"/><Block Hash="RDFXRn063QJolM9MvdTlrQgyO2jIoIOaVCWWA7CZW9w=" Size="27480"/><Block Hash="Gfuf3ODiAZoSA0GgkGRdxrp6XBFg5L0g15vLv2+hxaI=" Size="25696"/><Block Hash="ukM5i76kfhvxP84I2uv
+=== AppxManifest.xml
+<?xml version="1.0" encoding="utf-8"?> <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities" IgnorableNamespaces="uap rescap build" xmlns:build="http://schemas.microsoft.com/developer/appx/2015/build"> <!-- THIS PACKAGE MANIFEST FILE IS GENERATED BY THE BUILD PROCESS. Changes to this file will be lost when it is regenerated. To correct errors in this file, edit the source .appxmanifest file. For more information on package manifest files, see http://go.microsoft.com/fwlink/?LinkID=241727 --> <Identity Name="MSTeams" Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" Version="1.0.0.0" ProcessorArchitecture="x64" /> <Properties> <DisplayName>Microsoft Teams</DisplayName> <PublisherDisplayName>Microsoft Corporation</PublisherDisplayName> <Logo>AssetsTfw\TeamsForLifeStoreLogo.png</Logo> </Properties> <Dependencies> <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.22621.0" MaxVersionTested="10.0.22621.0" /> <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.22621.0" /> <PackageDependency Name="Microsoft.WindowsAppRuntime.1.3" MinVersion="3000.851.1712.0" Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" /> <PackageDependency Name="Microsoft.VCLibs.140.00" MinVersion="14.0.30704.0" Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" /> <PackageDependency Name="Microsoft.VCLibs.140.00.UWPDesktop" MinVersion="14.0.30704.0" Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" /> </Dependencies> <Resources> <Resource Language="AR-SA" /> <Resource Language="AZ-LATN-AZ" /> <Resource Language="BG-BG" /> <Resource Language="CA-ES" /> <Resource Language="CA-ES-VALENCIA" /> <Resource Language="CS-CZ" /> <Resource Language="CY-GB" /> <Resource Language="DA-DK" /> <Resource Language="DE-DE" /> <Resource Language="EL-GR" /> <Resource Language="EN-GB" /> <Resource Language="EN-US" /> <Resource Language="ES-ES" /> <Resource Language="ES-MX" /> <Resource Language="ET-EE" /> <Resource Language="EU-ES" /> <Resource Language="FI-FI" /> <Resource Language="FIL-PH" /> <Resource Language="FR-CA" /> <Resource L
+=== configuration.json
+{}
+FIM agenda

@@ -1,0 +1,69 @@
+--- Microsoft-Windows-AppXDeploymentServer/Operational
+00:37:30 603 Started deployment Remove operation on a package with main parameter MSTeams_1.0.0.0_x64__8wekyb3d8bbwe and Options 0 and RemoveForUserProfileDeletion. See http://go.microsoft.com/fwlink/?LinkId=235160 for help diagnosing app deployment issues.
+00:37:30 10002 Creating Resiliency File C:\ProgramData\Microsoft\Windows\AppRepository\f0437f03-d2ce-4da3-ae13-e023edd6e44a_S-1-5-21-2366018703-1912249886-1266370145-1000_168.rslc for Remove Operation on Package MSTeams_1.0.0.0_x64__8wekyb3d8bbwe.
+00:37:33 607 Deployment Remove operation on package MSTeams_1.0.0.0_x64__8wekyb3d8bbwe has been de-queued and is running for user SID S-1-5-21-2366018703-1912249886-1266370145-1001.
+00:37:33 855 Finished resolving action lists. DeploymentRequest action lists: removePackageList: MSTeams_1.0.0.0_x64__8wekyb3d8bbwe.
+00:37:33 5507 NULL : C:\Program Files\WindowsApps\MSTeams_1.0.0.0_x64__8wekyb3d8bbwe\microsoft.system.package.metadata\S-1-5-21-2366018703-1912249886-1266370145-1001-MergedResources-*.pri : No user-specific merged files found
+00:37:33 5507 NULL : C:\Program Files\WindowsApps\MSTeams_1.0.0.0_x64__8wekyb3d8bbwe\microsoft.system.package.metadata\Resources.????????.pri : No shared merged files found
+00:37:33 400 Deployment Remove operation with target volume C: on Package MSTeams_1.0.0.0_x64__8wekyb3d8bbwe from: (MSTeams_1.0.0.0_x64__8wekyb3d8bbwe) finished successfully.
+07:52:18 10002 Creating Resiliency File C:\ProgramData\Microsoft\Windows\AppRepository\356ceaa5-20ec-4fe1-9dec-e6fe30b83c0f_S-1-5-18_1.rslc for Stage Operation on Package MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe.
+07:52:18 607 Deployment Stage operation on package MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe has been de-queued and is running for user SID S-1-5-18.
+07:52:18 574 Preferred package version for package family is changing. Current preferred version is: MSTeams_1.0.0.0_x64__8wekyb3d8bbwe. New preferred version will be: MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe.
+07:52:18 477 Hard linking file configuration.json to \\?\C:\Program Files\WindowsApps\MSTeams_1.0.0.0_x64__8wekyb3d8bbwe\configuration.json failed with HRESULT 0x80073CFC.
+07:53:21 603 Started deployment Remove operation on a package with main parameter MSTeams_1.0.0.0_x64__8wekyb3d8bbwe and Options RemoveForAllUsers and 0. See http://go.microsoft.com/fwlink/?LinkId=235160 for help diagnosing app deployment issues.
+07:53:21 10002 Creating Resiliency File C:\ProgramData\Microsoft\Windows\AppRepository\356ceaa5-20ec-4fe1-9dec-e6fe30b83c0f_S-1-5-21-2366018703-1912249886-1266370145-1000_7.rslc for Remove Operation on Package MSTeams_1.0.0.0_x64__8wekyb3d8bbwe.
+07:54:00 617 Successfully updated the status for package MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe and user S-1-5-18 (Clear=0x10000C00, Set=0x0).
+07:54:00 400 Deployment Stage operation with target volume C: on Package MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe from: (?linkid=2261411) finished successfully.
+07:54:00 613 Performance summary of Deployment Stage operation on Package MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe: Overall time: 107687 ms (Active time: 107671 ms) Enqueue cost: 5718 ms Dequeue delay: 16 ms Bundle processing cost: 0 ms Indexing cost: 188 ms Resolve dependency cost: 0 ms Check approval cost: 15 ms Evaluation cost: 203 ms Hardlinking evaluation cost: 31 ms Stage required cost: 100422 ms Flushing and closing
+07:54:00 603 Started deployment ProvisionPackageOperation operation on a package with main parameter MSTeams_8wekyb3d8bbwe and Options 0 and 0. See http://go.microsoft.com/fwlink/?LinkId=235160 for help diagnosing app deployment issues.
+07:54:00 607 Deployment Remove operation on package MSTeams_1.0.0.0_x64__8wekyb3d8bbwe has been de-queued and is running for user SID S-1-5-21-2366018703-1912249886-1266370145-1000.
+07:54:00 855 Finished resolving action lists. DeploymentRequest action lists: removePackageList: MSTeams_1.0.0.0_x64__8wekyb3d8bbwe destagePackageList: MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe.
+07:54:00 617 Successfully updated the status for package MSTeams_1.0.0.0_x64__8wekyb3d8bbwe and user S-1-5-21-2366018703-1912249886-1266370145-1000 (Clear=0x0, Set=0x20).
+07:54:00 617 Successfully updated the status for package MSTeams_1.0.0.0_x64__8wekyb3d8bbwe and user S-1-5-21-2366018703-1912249886-1266370145-1000 (Clear=0xFFFFFFFF, Set=0x0).
+07:54:01 400 Deployment Remove operation with target volume C: on Package MSTeams_1.0.0.0_x64__8wekyb3d8bbwe from: (MSTeams_1.0.0.0_x64__8wekyb3d8bbwe) finished successfully.
+07:54:01 472 Moving package folder \\?\C:\Program Files\WindowsApps\MSTeams_1.0.0.0_x64__8wekyb3d8bbwe to \\?\C:\Program Files\WindowsApps\Deleted\MSTeams_1.0.0.0_x64__8wekyb3d8bbwe9fbe1a18-7e30-4285-9a5c-439b2f6d8cfe. Result: 0x0.
+07:54:01 472 Moving package folder \\?\C:\Program Files\WindowsApps\MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe to \\?\C:\Program Files\WindowsApps\Deleted\MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe9ee7fc03-a233-456c-b9a6-9de716e5333a. Result: 0x0.
+07:54:01 10002 Creating Resiliency File C:\ProgramData\Microsoft\Windows\AppRepository\356ceaa5-20ec-4fe1-9dec-e6fe30b83c0f_S-1-5-18_8.rslc for ProvisionPackageOperation Operation on Package MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe.
+07:54:01 607 Deployment ProvisionPackageOperation operation on package MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe has been de-queued and is running for user SID S-1-5-18.
+07:54:01 627 Windows cannot remove MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe because the current user does not have that package installed. Use Get-AppxPackage to see the list of packages installed.
+07:54:01 400 Deployment ProvisionPackageOperation operation with target volume C: on Package MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe from: finished successfully.
+08:02:08 10002 Creating Resiliency File C:\ProgramData\Microsoft\Windows\AppRepository\ce9bd3b9-5c40-4869-b7a8-df93e4adce1d_S-1-5-21-2366018703-1912249886-1266370145-1000_19.rslc for Add Operation on Package MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe.
+08:02:08 607 Deployment Add operation on package MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe has been de-queued and is running for user SID S-1-5-21-2366018703-1912249886-1266370145-1000.
+08:02:08 574 Preferred package version for package family is changing. Current preferred version is: NULL. New preferred version will be: MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe.
+08:02:08 855 Finished resolving action lists. DeploymentRequest action lists: addPackageList: MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe.
+08:03:58 617 Successfully updated the status for package MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe and user S-1-5-21-2366018703-1912249886-1266370145-1000 (Clear=0x0, Set=0x20).
+08:03:58 617 Successfully updated the status for package MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe and user S-1-5-21-2366018703-1912249886-1266370145-1000 (Clear=0x0, Set=0x20).
+08:03:58 5507 MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe : C:\Program Files\WindowsApps\MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe\microsoft.system.package.metadata\S-1-5-21-2366018703-1912249886-1266370145-1000-MergedResources-*.pri : No user-specific merged files found
+08:03:58 5507 MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe : C:\Program Files\WindowsApps\MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe\microsoft.system.package.metadata\Resources.????????.pri : No shared merged files found
+08:03:58 5507 MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe : C:\Program Files\WindowsApps\MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe\microsoft.system.package.metadata\S-1-5-21-2366018703-1912249886-1266370145-1000-MergedResources-*.pri : No user-specific merged files found
+08:03:58 5507 MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe : C:\Program Files\WindowsApps\MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe\microsoft.system.package.metadata\Resources.????????.pri : No shared merged files found
+08:03:58 617 Successfully updated the status for package MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe and user S-1-5-21-2366018703-1912249886-1266370145-1000 (Clear=0x20, Set=0x0).
+08:03:58 617 Successfully updated the status for package MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe and user S-1-5-21-2366018703-1912249886-1266370145-1000 (Clear=0x20, Set=0x0).
+08:03:59 617 Successfully updated the status for package MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe and user S-1-5-21-2366018703-1912249886-1266370145-1000 (Clear=0x10000C00, Set=0x0).
+08:03:59 400 Deployment Add operation with target volume C: on Package MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe from: (?linkid=2196106) finished successfully.
+08:03:59 613 Performance summary of Deployment Add operation on Package MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe: Overall time: 116469 ms (Active time: 116453 ms) Enqueue cost: 5797 ms Dequeue delay: 16 ms Bundle processing cost: 0 ms Indexing cost: 187 ms Resolve dependency cost: 16 ms Check approval cost: 0 ms Evaluation cost: 218 ms Hardlinking evaluation cost: 15 ms Stage required cost: 109204 ms Flushing and closing f
+08:04:07 8100 Starting validation and setting the Trust Label on package MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe with flags 0x122.
+08:04:07 8101 Finished validation and setting the Trust Label on package MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe with flags 0x122.
+--- Microsoft-Windows-AppReadiness/Admin
+00:21:07 240 Task 'install::MSTeams_8wekyb3d8bbwe' is added for S-1-5-21-2366018703-1912249886-1266370145-1000, tasks: 48
+00:37:17 241 Task 'install::MSTeams_8wekyb3d8bbwe' is removed for S-1-5-21-2366018703-1912249886-1266370145-1000, tasks: 32
+00:37:17 213 'MSTeams_8wekyb3d8bbwe' install succeeded for S-1-5-21-2366018703-1912249886-1266370145-1000. (2.034122 seconds)
+--- Microsoft-Windows-AppReadiness/Operational
+--- Microsoft-Windows-Store/Operational
+chaves:
+strator\UScheduler_Oobe : 
+strator\UScheduler_Oobe\CrossDeviceUpdate : cmdLine, startArg, updaterClientMetadata, updaterPriority
+strator\UScheduler_Oobe\DevHomeUpdate : cmdLine, startArg, updaterClientMetadata, updaterPriority
+strator\UScheduler_Oobe\EdgeUpdate : cmdLine, startArg, updaterClientMetadata, updaterPriority
+strator\UScheduler_Oobe\IA : cmdLine, startArg, updaterClientMetadata, updaterPriority
+strator\UScheduler_Oobe\LXP : allowedToReRun, cmdLine, startArg, updaterClientMetadata, updaterPriority
+strator\UScheduler_Oobe\OutlookUpdate : cmdLine, startArg, updaterClientMetadata, updaterPriority
+strator\UScheduler_Oobe\TFLUpdate : cmdLine, startArg, updaterClientMetadata, updaterPriority
+strator\USOShared : 
+strator\USOShared\EtwSessionsToDump : DataMigrationFramework, DeploymentServer, NotificationUx, NotificationUxBroker, ProvisionDevice, UpdateSessionOrchestration, UpdateUx, UsoCoreWorker
+strator\USOShared\RegPathsInHKCUToDump : Software\Microsoft\WindowsSelfhost
+strator\USOShared\RegPathsInHKLMToDump : Software\Microsoft\Windows\CurrentVersion\DataMigrationFramework, Software\Microsoft\Windows\CurrentVersion\DeviceUpdate, Software\Microsoft\Windows\CurrentVersion\Store, Software\Microsoft\Windows\CurrentVersion\WindowsUpdate, Software\Microsoft\WindowsSelfhost, Software\Microsoft\WindowsUpdate, Software\Policies\Microsoft\Windows\WindowsUpdate, System\ControlSet001\Control\WMI\Autologger\DeviceUpdate
+strator\USOShared\ScheduleTimeDump : EdgeUpdate\LastComplete, TFLUpdate\LastComplete, Microsoft_WindowsStore\LastComplete, MS_AutoSuperRes\LastComplete, CrossDeviceUpdate\LastComplete, DevHomeUpdate\LastComplete, OutlookUpdate\LastComplete, IA\LastComplete
+strator\USOShared\StaticFilePathsToDump : [EFIESP]\cbs_pbr.log, [EFIESP]\EFI\Microsoft\logs\DiagnosticLog.cab, [EFIESP]\EFI\Microsoft\logs\DiagnosticLogSprayed.cab, [EFIESP]\ResetLog.txt, [SERVICING_METADATA]\SharedData\DuShared\ResetLog.txt, [SERVICING_METADATA]\SharedData\DuShared\UpdateHistory.xml, C:\Windows\Logs\CBS\*, C:\Windows\imageupdate\FeatureManifest\OEM\*.xml
+tarefas:
+FIM eventos
