@@ -53,6 +53,17 @@ switch ($Fase) {
         Get-ChildItem 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore' | ForEach-Object { "$($_.PSChildName): $(@(Get-ChildItem $_.PSPath).Count)" }
         Get-WinEvent -LogName 'Microsoft-Windows-AppXDeploymentServer/Operational' -MaxEvents 400 | Where-Object { $_.Message -match $Pacote -and $_.Id -in 400, 401, 404, 603, 607, 613, 639, 649, 658, 761, 762, 819, 822, 854, 855, 5505 } | Select-Object -First 22 | ForEach-Object { "$($_.TimeCreated.ToString('HH:mm:ss')) $($_.Id) $(($_.Message -replace '\s+', ' ').Substring(0, [Math]::Min(330, ($_.Message -replace '\s+', ' ').Length)))" }
     }
+    'agenda' {
+        Get-Command *AutoUpdateSettings* | ForEach-Object { "comando $($_.Name)" }
+        foreach ($p in @(Get-AppxPackage -AllUsers | Where-Object { -not $_.IsFramework })) { $x = $null; try { $x = Get-AppxPackageAutoUpdateSettings -PackageFamilyName $p.PackageFamilyName -ErrorAction Stop } catch { continue }; if ($x) { "$($p.Name): $(($x | Format-List * | Out-String) -replace '\s+', ' ')" } }
+        $k = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx'
+        Get-ChildItem $k -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -match 'MSTeams|AutoUpdate' } | ForEach-Object { "$($_.Name.Substring(66)) : $(@($_.GetValueNames() | ForEach-Object { "$_=$($n = $_; $n)" }) -join ', ')" } | Select-Object -First 40
+        $p = Get-AppxPackage -AllUsers -Name MSTeams | Select-Object -First 1
+        "pasta $($p.InstallLocation)"; Get-ChildItem $p.InstallLocation -Recurse -File | Sort-Object Length -Descending | Select-Object -First 25 | ForEach-Object { "$($_.Length) $($_.FullName.Substring($p.InstallLocation.Length))" }
+        foreach ($f in @(Get-ChildItem $p.InstallLocation -Recurse -File -Include *.json, *.appinstaller, *.xml | Where-Object Length -lt 60000)) { "=== $($f.Name)"; ([IO.File]::ReadAllText($f.FullName) -replace '\s+', ' ').Substring(0, [Math]::Min(2500, ([IO.File]::ReadAllText($f.FullName) -replace '\s+', ' ').Length)) }
+        Get-ScheduledTask | Where-Object { "$($_.TaskName) $($_.Actions.Execute) $($_.Actions.Arguments)" -match 'Teams' } | ForEach-Object { "$($_.TaskPath)$($_.TaskName)" }
+    }
+    'semagenda' { try { Remove-AppxPackageAutoUpdateSettings -PackageFamilyName "${Pacote}_8wekyb3d8bbwe" -ErrorAction Stop; 'tirei a agenda de atualizacao' } catch { "agenda: $_" } }
     'eventos' {
         foreach ($log in 'Microsoft-Windows-AppXDeploymentServer/Operational', 'Microsoft-Windows-AppReadiness/Admin', 'Microsoft-Windows-AppReadiness/Operational', 'Microsoft-Windows-Store/Operational') {
             "--- $log"

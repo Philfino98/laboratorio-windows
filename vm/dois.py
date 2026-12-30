@@ -578,14 +578,16 @@ def atualizacao():
     t.desligar()
 
 
+def novo_teste(nome):
+    t = Teste(nome)
+    t.ligar(); t.explorer(); time.sleep(5)
+    t.ps("$d=(Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=5'|Where-Object VolumeName -like 'FERR*'|Select-Object -First 1).DeviceID; New-Item -ItemType Directory -Force C:\\lab|Out-Null; icacls C:\\lab /grant 'Everyone:(OI)(CI)F' | Out-Null; "
+         "Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::ExtractToDirectory(\"$d\\f.zip\",'C:\\trat')", 600)
+    return t
+
+
 def explora2():
     """Teams volta sozinho? E como guardar uma copia do motor dos Widgets, que nao vem guardado."""
-    def novo_teste(nome):
-        t = Teste(nome)
-        t.ligar(); t.explorer(); time.sleep(5)
-        t.ps("$d=(Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=5'|Where-Object VolumeName -like 'FERR*'|Select-Object -First 1).DeviceID; New-Item -ItemType Directory -Force C:\\lab|Out-Null; icacls C:\\lab /grant 'Everyone:(OI)(CI)F' | Out-Null; "
-             "Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::ExtractToDirectory(\"$d\\f.zip\",'C:\\trat')", 600)
-        return t
     x = lambda t, f, l=900: t.script('explora2.ps1', f, l, nome=re.sub(r'[^a-z0-9]+', '_', f.lower())[:50], mostrar=60)
     for modo in ('conta', 'chave', 'tudo'):
         t = novo_teste(modo)
@@ -669,11 +671,43 @@ def office():
         c.desligar()
 
 
+def explora4():
+    """Quem traz o Teams de volta, e se ele volta pela Loja quando a pessoa pede."""
+    x = lambda t, f, l=900: t.script('explora2.ps1', f, l, nome=re.sub(r'[^a-z0-9]+', '_', f.lower())[:50], mostrar=30)
+    t = novo_teste('livre')
+    x(t, 'agenda')
+    x(t, 'tirar MSTeams conta')
+    for _ in range(9):
+        time.sleep(45)
+        if 'Installed' in x(t, 'estado MSTeams'): break
+    x(t, 'eventos MSTeams'); x(t, 'agenda')
+    t.desligar()
+    t = novo_teste('sem_agenda')
+    x(t, 'semagenda MSTeams'); x(t, 'tirar MSTeams conta')
+    for _ in range(7): time.sleep(60); x(t, 'estado MSTeams')
+    t.desligar()
+    t = novo_teste('programa')
+    time.sleep(120)
+    t.bat('1-aplicar.bat', 'aplicar', nome='aplicar')
+    for _ in range(3): time.sleep(50); x(t, 'estado MSTeams')
+    t.reiniciar(120)
+    x(t, 'estado MSTeams')
+    ok, o, s = t.bat('2-desfazer.bat', 'desfazer-itens', ['apps:teams'], 1800, nome='voltar_teams')
+    anotar('voltar o Teams em %.0f s' % s, [l.strip()[:300] for l in o.split('\n') if l.strip()][-14:])
+    for _ in range(8): x(t, 'estado MSTeams'); time.sleep(60)
+    x(t, 'eventos MSTeams')
+    t.foto('teams')
+    ok, o, s = t.bat('2-desfazer.bat', 'aplicar-itens', ['apps:teams'], 1800, nome='tirar_teams')
+    x(t, 'estado MSTeams')
+    t.desligar()
+
+
 PARTES = {'a': ('desempenho', 'fundo', 'inicio', 'propaganda'), 'b': ('avisos', 'telemetria', 'permissoes', 'servicos'), 'c': ('apps', 'edge', 'conta', 'barra'), 'd': ('sistema', 'seguranca')}
 FASES = {'explora': (explora, ['dois7/explora.ps1', 'arranque/testes/alvos.ps1', 'testes/quadros_d3d11.cs'])}
 FASES['janela'] = (janela, ARQ)
 FASES['explora3'] = (explora3, ['dois7/explora2.ps1', 'dois7/explora3.ps1', 'arranque/testes/alvos.ps1'])
 FASES['office'] = (office, ['dois7/explora2.ps1', 'testes/atualizar.ps1'])
+FASES['explora4'] = (explora4, ['dois7/explora2.ps1', 'tratamentos/1-aplicar.bat', 'tratamentos/2-desfazer.bat'])
 FASES['explora2'] = (explora2, ['dois7/explora2.ps1'])
 FASES['caminho'] = (caminho, ARQ + ['tratamentos/antigos/1-otimizar-tudo.bat', 'tratamentos/antigos/v6-1-aplicar.bat', 'tratamentos/antigos/v6-2-desfazer.bat'])
 FASES['atualizacao'] = (atualizacao, ARQ + ['testes/atualizar.ps1', 'dois7/loja.ps1'])
