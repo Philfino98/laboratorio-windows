@@ -147,6 +147,7 @@ namespace Arranque
             e.Preparando = false;
             Diario.Anotar((noArranque ? "Arranque: " : "Pedido: ") + item.Nome + (e.Erro.Length > 0 ? " não abriu: " + e.Erro : " aberto, processo " + e.Raiz + (e.ComoAdmin ? ", administrador" : ", normal") + (prioridade ? ", prioridade alta" : "")));
             if (e.Erro.Length > 0) e.TemJanela.Set();
+            else Nativo.PermitirFrente(a.Pid);
             Avisar(e);
             NaFila(Volta);
             return e;
@@ -232,7 +233,6 @@ namespace Arranque
                         Nativo.ShowWindowAsync(j.H, Nativo.SW_SHOW);
                     }
                     if (item.Tela != Tela.Full && j.SemBorda) Repor(j);
-                    else if (item.Tela != Tela.Full && UsaF11(e, j.H) && Cobre(j.H)) MandarF11(j.H, false);
                     j.Pronta = j.Certa = false;
                     j.Tentativas = j.Apertou = 0;
                     j.Desde = Environment.TickCount;
@@ -420,7 +420,7 @@ namespace Arranque
                 if (!Pertence(e, h, pid, ref pais)) continue;
                 JanelaVigiada j = new JanelaVigiada();
                 j.H = h;
-                j.Desde = Environment.TickCount;
+                j.Nasceu = j.Desde = Environment.TickCount;
                 j.Pronta = j.Oculta = true;
                 lock (trava)
                 {
@@ -518,7 +518,7 @@ namespace Arranque
                 if (!minha || De(h) != null || !(serveOutra || Tem(Nativo.Titulo(h), e.Documento))) continue;
                 JanelaVigiada j = new JanelaVigiada();
                 j.H = h;
-                j.Desde = j.Proxima = Environment.TickCount;
+                j.Nasceu = j.Desde = j.Proxima = Environment.TickCount;
                 lock (trava)
                 {
                     e.Janelas[h] = j;
@@ -564,33 +564,34 @@ namespace Arranque
                 return;
             }
             if (Nativo.IsIconic(j.H) && j.Tentativas == 0 && idade < 1500) { j.Proxima = agora + 250; return; }
-            if (!Ajustavel(j.H) && !j.SemBorda)
+            bool sair = t != Tela.Full && UsaF11(e, j.H) && Cobre(j.H);
+            if (!sair && !Ajustavel(j.H) && !j.SemBorda)
             {
                 j.Pronta = idade > 8000 || Cobre(j.H);
                 j.Certa = true;
                 j.Proxima = agora + 500;
                 return;
             }
-            bool certo = t == Tela.Cheia ? Nativo.IsZoomed(j.H) : t == Tela.Janela ? !Nativo.IsZoomed(j.H) : Cobre(j.H);
-            if (certo && !j.Certa && j.Apertou != 0) Diario.Anotar(e.Item.Nome + ": tela inteira " + (agora - j.Apertou) + " ms depois do F11");
+            bool certo = !sair && (t == Tela.Cheia ? Nativo.IsZoomed(j.H) : t == Tela.Janela ? !Nativo.IsZoomed(j.H) : Cobre(j.H));
+            if (certo && !j.Certa && j.Apertou != 0) Diario.Anotar(e.Item.Nome + (t == Tela.Full ? ": tela inteira " : ": saiu da tela inteira ") + (agora - j.Apertou) + " ms depois do F11");
             j.Certa = certo;
             if (certo && idade > 6000 && (j.Apertou == 0 || agora - j.Apertou > 6000)) { j.Pronta = true; return; }
             if (certo) { j.Proxima = agora + 700; return; }
-            if (j.Apertou != 0 && agora - j.Apertou < 5000) { j.Proxima = agora + 250; return; }
+            if (j.Apertou != 0 && agora - j.Apertou < 5000 && (sair || t == Tela.Full)) { j.Proxima = agora + 250; return; }
             if (j.Tentativas >= 5) { j.Pronta = true; Diario.Anotar(e.Item.Nome + ": a janela não aceitou a tela escolhida"); return; }
             j.Tentativas++;
-            if (t == Tela.Cheia) Nativo.ShowWindowAsync(j.H, Nativo.SW_SHOWMAXIMIZED);
-            else if (t == Tela.Janela) Nativo.ShowWindowAsync(j.H, Nativo.SW_RESTORE);
-            else if (UsaF11(e, j.H) && j.Tentativas <= 3)
+            if (sair || (t == Tela.Full && UsaF11(e, j.H) && j.Tentativas <= 3))
             {
-                if (idade < 700 || !Nativo.Responde(j.H, 200)) { j.Tentativas--; j.Proxima = agora + 250; return; }
+                if (agora - j.Nasceu < 700 || !Nativo.Responde(j.H, 200)) { j.Tentativas--; j.Proxima = agora + 250; return; }
                 bool peloTeclado = j.Tentativas > 1 || (Alvo.Navegador(e.Exe) && Nativo.GetForegroundWindow() != j.H);
                 Diario.Anotar(e.Item.Nome + ": F11 na janela" + (peloTeclado ? ", pelo teclado" : ""));
                 MandarF11(j.H, peloTeclado);
-                j.Apertou = Environment.TickCount;
-                j.Proxima = agora + 250;
+                j.Apertou = agora;
+                j.Proxima = Environment.TickCount + 100;
                 return;
             }
+            if (t == Tela.Cheia) Nativo.ShowWindowAsync(j.H, Nativo.SW_SHOWMAXIMIZED);
+            else if (t == Tela.Janela) Nativo.ShowWindowAsync(j.H, Nativo.SW_RESTORE);
             else TirarBorda(j);
             j.Proxima = agora + 700;
         }
@@ -622,9 +623,17 @@ namespace Arranque
         {
             if (peloTeclado)
             {
+                IntPtr antes = Nativo.GetForegroundWindow();
+                bool cobria = Cobre(h);
                 Nativo.TrazerParaFrente(h);
                 Thread.Sleep(80);
-                if (Nativo.GetForegroundWindow() == h) { Nativo.Tecla(0x7A); return; }
+                if (Nativo.GetForegroundWindow() == h)
+                {
+                    Nativo.Tecla(0x7A);
+                    for (int i = 0; i < 30 && Cobre(h) == cobria; i++) Thread.Sleep(50);
+                    if (antes != h) Nativo.TrazerParaFrente(antes);
+                    return;
+                }
             }
             Nativo.PostMessageW(h, Nativo.WM_KEYDOWN, new IntPtr(0x7A), new IntPtr(0x00570001));
             Nativo.PostMessageW(h, Nativo.WM_KEYUP, new IntPtr(0x7A), new IntPtr(unchecked((int)0xC0570001)));

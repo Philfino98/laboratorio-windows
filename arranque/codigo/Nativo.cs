@@ -514,6 +514,14 @@ namespace Arranque
 
         public static uint EntradaNossa;
 
+        public static void PermitirFrente(int pid)
+        {
+            INPUT[] i = new INPUT[1];
+            SendInput(1, i, Marshal.SizeOf(typeof(INPUT)));
+            AllowSetForegroundWindow(pid == 0 ? -1 : pid);
+            EntradaNossa = UltimaEntrada();
+        }
+
         public static uint UltimaEntrada()
         {
             LASTINPUTINFO i = new LASTINPUTINFO();

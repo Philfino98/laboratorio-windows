@@ -728,6 +728,15 @@ def preta(p):
     t.cartao('Lote 1', 'Mostrar', 4)
     t.foto('lote_mostrado')
     conferir(t.sonda(), 'Lote 1 depois de Mostrar', 'janela', False, titulo='Lote 1')
+    t.abrir('"%s"' % EXE)
+    time.sleep(4)
+    t.cartao('Lote 1', 'Full screen', 5)
+    conferir(t.sonda(), 'Lote 1 mudado para full screen', 'full', False, titulo='Lote 1')
+    t.abrir('"%s"' % EXE)
+    time.sleep(4)
+    t.foto('lote_full')
+    t.cartao('Lote 1', 'Janela', 5)
+    conferir(t.sonda(), 'Lote 1 de volta para janela', 'janela', False, titulo='Lote 1')
     t.desligar()
 
 
@@ -846,6 +855,12 @@ def navegadores(p):
     t.ps("$k='HKLM:\\SOFTWARE\\Policies\\Google\\Chrome'; New-Item $k -Force | Out-Null; 'DefaultBrowserSettingEnabled','PromotionalTabsEnabled','BrowserSignin','PrivacySandboxPromptEnabled' | ForEach-Object { Set-ItemProperty $k $_ 0 -Type DWord }; New-Item -ItemType Directory -Force 'C:\\Program Files\\Mozilla Firefox\\distribution' | Out-Null; '{\"policies\":{\"OverrideFirstRunPage\":\"\",\"OverridePostUpdatePage\":\"\",\"SkipTermsOfUse\":true,\"DontCheckDefaultBrowser\":true}}' | Set-Content 'C:\\Program Files\\Mozilla Firefox\\distribution\\policies.json' -Encoding ASCII; 'produto;valor','caneta;2','papel;30' | Set-Content C:\\lab\\dados.csv,C:\\lab\\metas.csv -Encoding ASCII")
     vm.gravar('C:\\lab\\planilha.cmd', '@"%s" --headless --convert-to xlsx --outdir C:\\lab C:\\lab\\dados.csv C:\\lab\\metas.csv > C:\\lab\\planilha.log 2>&1\r\n@echo ok > C:\\lab\\planilha.ok\r\n' % SOFFICE)
     t.usuario('C:\\lab\\planilha.cmd', 'C:\\lab\\planilha.ok', 180)
+    xcu = ''.join('<item oor:path="%s"><prop oor:name="%s" oor:op="fuse"><value>%s</value></prop></item>' % x for x in (('/org.openoffice.Office.Common/Misc', 'FirstRun', 'false'), ('/org.openoffice.Office.Common/Misc', 'ShowTipOfTheDay', 'false'), ('/org.openoffice.Setup/Product', 'ooSetupLastVersion', '26.8'), ('/org.openoffice.Office.Recovery/RecoveryInfo', 'Enabled', 'false'), ('/org.openoffice.Office.Recovery/AutoSave', 'Enabled', 'false')))
+    t.ps("$f=Get-ChildItem C:\\Users\\lab\\AppData\\Roaming\\LibreOffice -Recurse -Filter registrymodifications.xcu | Select-Object -First 1; $c=[IO.File]::ReadAllText($f.FullName); [IO.File]::WriteAllText($f.FullName, $c.Replace('</oor:items>', '%s</oor:items>'))" % xcu)
+    t.abrir('"%s" --calc' % SOFFICE)
+    time.sleep(35)
+    t.foto('libreoffice_primeira_vez')
+    t.ps("taskkill /im soffice.bin; Start-Sleep 6; taskkill /im soffice.bin; Start-Sleep 4; Get-Process soffice* | Stop-Process -Force")
     anotar('planilha criada', t.ps("Test-Path C:\\lab\\dados.xlsx,C:\\lab\\metas.xlsx; cmd /c assoc .xlsx"))
     instalar_direto(t, [
         programa('n0000001', 'Chrome', CHROME, '--new-window "https://example.com/"', 'nao', 'maxima', 'full'),
@@ -854,6 +869,7 @@ def navegadores(p):
         programa('n0000004', 'Metas', r'C:\lab\metas.xlsx', '', 'nao', 'inicio', 'janela'),
         programa('n0000005', 'Sistema', CHROME, '--app="https://example.net/"', 'nao', 'inicio', 'janela')])
     for vez in ('primeira', 'segunda'):
+        t.ps("taskkill /im soffice.bin; Start-Sleep 6")
         t.desligar()
         vm = t.ligar()
         vm.mover(1000, 560)
