@@ -1,0 +1,1562 @@
+{
+ "win": "11",
+ "inicio": "2026-12-30T01:02:15Z",
+ "passos": [
+  [
+   "preparo",
+   "241\r\nmsi 0\r\nversao 10.0.26300.0\r\nEnableLUA                  : 1\r\nConsentPromptBehaviorAdmin : 5\r\nPromptOnSecureDesktop      : 1\r\nTypeOfAdminApprovalMode    : 1\r\nen-US",
+   null
+  ],
+  [
+   "defender",
+   "RealTimeProtectionEnabled : True\r\nAntivirusSignatureVersion : 1.437.1.0",
+   null
+  ],
+  [
+   "instalar Chrome, Firefox e LibreOffice",
+   true,
+   null
+  ],
+  [
+   "saída do winget",
+   "Successfully installed\r\n                                                                                                                        \r\nSuccessfully installed\r\n                                                                                                                        \r\nSuccessfully installed",
+   null
+  ],
+  [
+   "programas instalados",
+   "True 159.0.8154.113 C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\r\nTrue 162.0.2 C:\\Program Files\\Mozilla Firefox\\firefox.exe\r\nTrue 26.8.4.1 C:\\Program Files\\LibreOffice\\program\\soffice.exe",
+   true
+  ],
+  [
+   "planilha criada",
+   "True\r\n.xlsx=LibreOffice.Xlsx",
+   null
+  ],
+  [
+   "instalar",
+   [
+    0,
+    "",
+    ""
+   ],
+   true
+  ],
+  [
+   "primeira: Chrome: tela full",
+   {
+    "titulo": "Example Domain - Google Chrome",
+    "classe": "Chrome_WidgetWin_1",
+    "maximizada": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     1280,
+     799
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ],
+    "frente": 0
+   },
+   false
+  ],
+  [
+   "primeira: Chrome: administrador não",
+   {
+    "elevado": 0,
+    "exe": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "prioridade": 32
+   },
+   true
+  ],
+  [
+   "primeira: Firefox: tela full",
+   {
+    "titulo": "Example Domain — Mozilla Firefox",
+    "classe": "MozillaWindowClass",
+    "maximizada": 1,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ],
+    "frente": 0
+   },
+   true
+  ],
+  [
+   "primeira: Firefox: administrador não",
+   {
+    "elevado": 0,
+    "exe": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",
+    "prioridade": 32
+   },
+   true
+  ],
+  [
+   "primeira: Planilha na tela",
+   "sem janela visível: []",
+   false
+  ],
+  [
+   "primeira: Calc: tela janela",
+   {
+    "titulo": "Untitled 1 — LibreOffice Calc",
+    "classe": "SALFRAME",
+    "maximizada": 1,
+    "moldura": 1,
+    "area": [
+     -8,
+     -8,
+     1288,
+     760
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ],
+    "frente": 0
+   },
+   false
+  ],
+  [
+   "primeira: Calc: administrador não",
+   {
+    "elevado": 0,
+    "exe": "C:\\Program Files\\LibreOffice\\program\\soffice.bin",
+    "prioridade": 32
+   },
+   true
+  ],
+  [
+   "primeira: site em janela própria: tela janela",
+   {
+    "titulo": "Example Domain",
+    "classe": "Chrome_WidgetWin_1",
+    "maximizada": 0,
+    "moldura": 1,
+    "area": [
+     10,
+     10,
+     1060,
+     742
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ],
+    "frente": 0
+   },
+   true
+  ],
+  [
+   "primeira: site em janela própria: administrador não",
+   {
+    "elevado": 0,
+    "exe": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "prioridade": 32
+   },
+   true
+  ],
+  [
+   "primeira: quem ficou na frente",
+   [
+    "",
+    "C:\\trat\\bin\\sonda.exe",
+    "Example Domain - Google Chrome",
+    "Example Domain",
+    "Welcome to LibreOffice!",
+    "Untitled 1 — LibreOffice Calc",
+    "",
+    "Example Domain — Mozilla Firefox"
+   ],
+   null
+  ],
+  [
+   "primeira: registro",
+   "30/12/2026 01:10:28.420  Instalado, versão 1.0.0, com 5 programa(s) na lista\r\n30/12/2026 01:10:28.617  Arranque 1.0.0 ligado, como administrador\r\n30/12/2026 01:10:58.342  Arranque 1.0.0 ligado junto com o Windows, 3.8 s depois da entrada, como administrador\r\n30/12/2026 01:10:59.839  Arranque: Chrome aberto, processo 5668, normal, prioridade alta\r\n30/12/2026 01:11:13.989  Chrome: janela \"Untitled - Google Chrome\" (Chrome_WidgetWin_1) em 15437 ms\r\n30/12/2026 01:11:14.183  Arranque: Firefox aberto, processo 8672, normal\r\n30/12/2026 01:11:15.046  Chrome: F11 na janela\r\n30/12/2026 01:11:15.312  Chrome: tela inteira 265 ms depois do F11\r\n30/12/2026 01:11:18.845  Firefox: janela \"Mozilla Firefox\" (MozillaWindowClass) em 4859 ms\r\n30/12/2026 01:11:19.081  Arranque: Planilha aberto, processo 9964, normal\r\n30/12/2026 01:11:20.155  Firefox: F11 na janela\r\n30/12/2026 01:11:21.394  Firefox: tela inteira 1234 ms depois do F11\r\n30/12/2026 01:11:24.346  Arranque: Calc aberto, processo 8504, normal\r\n30/12/2026 01:11:27.556  Planilha: janela \"\" (SALFRAME) em 8703 ms\r\n30/12/2026 01:11:28.496  Planilha: janela \"\" (SALFRAME) em 9641 ms\r\n30/12/2026 01:11:29.407  Arranque: Sistema aberto, processo 11140, normal\r\n30/12/2026 01:11:29.620  Sistema: janela \"example.net_/\" (Chrome_WidgetWin_1) em 235 ms\r\n30/12/2026 01:11:32.480  Planilha: a janela não aceitou a tela escolhida\r\n30/12/2026 01:11:34.019  Chrome: já carregou, volta à prioridade normal\r\n30/12/2026 01:11:45.972  Arranque completo",
+   null
+  ],
+  [
+   "segunda: Chrome: tela full",
+   {
+    "titulo": "Example Domain - Google Chrome",
+    "classe": "Chrome_WidgetWin_1",
+    "maximizada": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     1280,
+     799
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ],
+    "frente": 0
+   },
+   false
+  ],
+  [
+   "segunda: Chrome: administrador não",
+   {
+    "elevado": 0,
+    "exe": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "prioridade": 32
+   },
+   true
+  ],
+  [
+   "segunda: Firefox: tela full",
+   {
+    "titulo": "Example Domain — Mozilla Firefox",
+    "classe": "MozillaWindowClass",
+    "maximizada": 1,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ],
+    "frente": 0
+   },
+   true
+  ],
+  [
+   "segunda: Firefox: administrador não",
+   {
+    "elevado": 0,
+    "exe": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",
+    "prioridade": 32
+   },
+   true
+  ],
+  [
+   "segunda: Planilha: tela cheia",
+   {
+    "titulo": "dados.xlsx — LibreOffice Calc",
+    "classe": "SALFRAME",
+    "maximizada": 0,
+    "moldura": 1,
+    "area": [
+     52,
+     52,
+     1012,
+     595
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ],
+    "frente": 0
+   },
+   false
+  ],
+  [
+   "segunda: Planilha: administrador não",
+   {
+    "elevado": 0,
+    "exe": "C:\\Program Files\\LibreOffice\\program\\soffice.bin",
+    "prioridade": 32
+   },
+   true
+  ],
+  [
+   "segunda: Calc na tela",
+   "sem janela visível: []",
+   false
+  ],
+  [
+   "segunda: site em janela própria: tela janela",
+   {
+    "titulo": "Example Domain",
+    "classe": "Chrome_WidgetWin_1",
+    "maximizada": 0,
+    "moldura": 1,
+    "area": [
+     10,
+     10,
+     1060,
+     742
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ],
+    "frente": 0
+   },
+   true
+  ],
+  [
+   "segunda: site em janela própria: administrador não",
+   {
+    "elevado": 0,
+    "exe": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "prioridade": 32
+   },
+   true
+  ],
+  [
+   "segunda: quem ficou na frente",
+   [
+    "",
+    "C:\\trat\\bin\\sonda.exe",
+    "Example Domain - Google Chrome",
+    "Tip of the Day: 1/224",
+    "dados.xlsx — LibreOffice Calc",
+    "Example Domain — Mozilla Firefox",
+    "Example Domain",
+    "Program Manager"
+   ],
+   null
+  ],
+  [
+   "segunda: registro",
+   "30/12/2026 01:10:28.420  Instalado, versão 1.0.0, com 5 programa(s) na lista\r\n30/12/2026 01:10:28.617  Arranque 1.0.0 ligado, como administrador\r\n30/12/2026 01:10:58.342  Arranque 1.0.0 ligado junto com o Windows, 3.8 s depois da entrada, como administrador\r\n30/12/2026 01:10:59.839  Arranque: Chrome aberto, processo 5668, normal, prioridade alta\r\n30/12/2026 01:11:13.989  Chrome: janela \"Untitled - Google Chrome\" (Chrome_WidgetWin_1) em 15437 ms\r\n30/12/2026 01:11:14.183  Arranque: Firefox aberto, processo 8672, normal\r\n30/12/2026 01:11:15.046  Chrome: F11 na janela\r\n30/12/2026 01:11:15.312  Chrome: tela inteira 265 ms depois do F11\r\n30/12/2026 01:11:18.845  Firefox: janela \"Mozilla Firefox\" (MozillaWindowClass) em 4859 ms\r\n30/12/2026 01:11:19.081  Arranque: Planilha aberto, processo 9964, normal\r\n30/12/2026 01:11:20.155  Firefox: F11 na janela\r\n30/12/2026 01:11:21.394  Firefox: tela inteira 1234 ms depois do F11\r\n30/12/2026 01:11:24.346  Arranque: Calc aberto, processo 8504, normal\r\n30/12/2026 01:11:27.556  Planilha: janela \"\" (SALFRAME) em 8703 ms\r\n30/12/2026 01:11:28.496  Planilha: janela \"\" (SALFRAME) em 9641 ms\r\n30/12/2026 01:11:29.407  Arranque: Sistema aberto, processo 11140, normal\r\n30/12/2026 01:11:29.620  Sistema: janela \"example.net_/\" (Chrome_WidgetWin_1) em 235 ms\r\n30/12/2026 01:11:32.480  Planilha: a janela não aceitou a tela escolhida\r\n30/12/2026 01:11:34.019  Chrome: já carregou, volta à prioridade normal\r\n30/12/2026 01:11:45.972  Arranque completo\r\n30/12/2026 01:13:09.515  Arranque 1.0.0 ligado junto com o Windows, 4.5 s depois da entrada, como administrador\r\n30/12/2026 01:13:10.321  Arranque: Chrome aberto, processo 5896, normal, prioridade alta\r\n30/12/2026 01:13:12.661  Chrome: janela \"Untitled - Google Chrome\" (Chrome_WidgetWin_1) em 2485 ms\r\n30/12/2026 01:13:13.041  Arranque: Firefox aberto, processo 6460, normal\r\n30/12/2026 01:13:13.687  Chrome: F11 na janela\r\n30/12/2026 01:13:13.927  Chrome: tela inteira 78 ms depois do F11\r\n30/12/2026 01:13:19.391  Arranque: Planilha aberto, processo 8264, normal\r\n30/12/2026 01:13:24.451  Arranque: Calc aberto, processo 4240, normal\r\n30/12/2026 01:13:25.546  Firefox: janela \"Mozilla Firefox\" (MozillaWindowClass) em 12782 ms\r\n30/12/2026 01:13:26.557  Firefox: F11 na janela\r\n30/12/2026 01:13:26.817  Firefox: tela inteira 250 ms depois do F11\r\n30/12/2026 01:13:29.487  Arranque: Sistema aberto, processo 10412, normal\r\n30/12/2026 01:13:29.760  Sistema: janela \"example.net_/\" (Chrome_WidgetWin_1) em 297 ms\r\n30/12/2026 01:13:32.868  Chrome: já carregou, volta à prioridade normal\r\n30/12/2026 01:13:34.013  Calc: janela \"\" (SALFRAME) em 9593 ms\r\n30/12/2026 01:13:39.992  Arranque completo",
+   null
+  ],
+  [
+   "Chrome mudado para janela: tela janela",
+   {
+    "titulo": "Example Domain - Google Chrome",
+    "classe": "Chrome_WidgetWin_1",
+    "maximizada": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     1280,
+     799
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ],
+    "frente": 0
+   },
+   true
+  ],
+  [
+   "Chrome mudado para janela: administrador não",
+   {
+    "elevado": 0,
+    "exe": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "prioridade": 32
+   },
+   true
+  ],
+  [
+   "Chrome de volta para full screen: tela full",
+   {
+    "titulo": "Example Domain - Google Chrome",
+    "classe": "Chrome_WidgetWin_1",
+    "maximizada": 0,
+    "moldura": 1,
+    "area": [
+     10,
+     0,
+     1060,
+     752
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ],
+    "frente": 0
+   },
+   false
+  ],
+  [
+   "Chrome de volta para full screen: administrador não",
+   {
+    "elevado": 0,
+    "exe": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "prioridade": 32
+   },
+   true
+  ],
+  [
+   "registro no fim",
+   "30/12/2026 01:10:28.420  Instalado, versão 1.0.0, com 5 programa(s) na lista\r\n30/12/2026 01:10:28.617  Arranque 1.0.0 ligado, como administrador\r\n30/12/2026 01:10:58.342  Arranque 1.0.0 ligado junto com o Windows, 3.8 s depois da entrada, como administrador\r\n30/12/2026 01:10:59.839  Arranque: Chrome aberto, processo 5668, normal, prioridade alta\r\n30/12/2026 01:11:13.989  Chrome: janela \"Untitled - Google Chrome\" (Chrome_WidgetWin_1) em 15437 ms\r\n30/12/2026 01:11:14.183  Arranque: Firefox aberto, processo 8672, normal\r\n30/12/2026 01:11:15.046  Chrome: F11 na janela\r\n30/12/2026 01:11:15.312  Chrome: tela inteira 265 ms depois do F11\r\n30/12/2026 01:11:18.845  Firefox: janela \"Mozilla Firefox\" (MozillaWindowClass) em 4859 ms\r\n30/12/2026 01:11:19.081  Arranque: Planilha aberto, processo 9964, normal\r\n30/12/2026 01:11:20.155  Firefox: F11 na janela\r\n30/12/2026 01:11:21.394  Firefox: tela inteira 1234 ms depois do F11\r\n30/12/2026 01:11:24.346  Arranque: Calc aberto, processo 8504, normal\r\n30/12/2026 01:11:27.556  Planilha: janela \"\" (SALFRAME) em 8703 ms\r\n30/12/2026 01:11:28.496  Planilha: janela \"\" (SALFRAME) em 9641 ms\r\n30/12/2026 01:11:29.407  Arranque: Sistema aberto, processo 11140, normal\r\n30/12/2026 01:11:29.620  Sistema: janela \"example.net_/\" (Chrome_WidgetWin_1) em 235 ms\r\n30/12/2026 01:11:32.480  Planilha: a janela não aceitou a tela escolhida\r\n30/12/2026 01:11:34.019  Chrome: já carregou, volta à prioridade normal\r\n30/12/2026 01:11:45.972  Arranque completo\r\n30/12/2026 01:13:09.515  Arranque 1.0.0 ligado junto com o Windows, 4.5 s depois da entrada, como administrador\r\n30/12/2026 01:13:10.321  Arranque: Chrome aberto, processo 5896, normal, prioridade alta\r\n30/12/2026 01:13:12.661  Chrome: janela \"Untitled - Google Chrome\" (Chrome_WidgetWin_1) em 2485 ms\r\n30/12/2026 01:13:13.041  Arranque: Firefox aberto, processo 6460, normal\r\n30/12/2026 01:13:13.687  Chrome: F11 na janela\r\n30/12/2026 01:13:13.927  Chrome: tela inteira 78 ms depois do F11\r\n30/12/2026 01:13:19.391  Arranque: Planilha aberto, processo 8264, normal\r\n30/12/2026 01:13:24.451  Arranque: Calc aberto, processo 4240, normal\r\n30/12/2026 01:13:25.546  Firefox: janela \"Mozilla Firefox\" (MozillaWindowClass) em 12782 ms\r\n30/12/2026 01:13:26.557  Firefox: F11 na janela\r\n30/12/2026 01:13:26.817  Firefox: tela inteira 250 ms depois do F11\r\n30/12/2026 01:13:29.487  Arranque: Sistema aberto, processo 10412, normal\r\n30/12/2026 01:13:29.760  Sistema: janela \"example.net_/\" (Chrome_WidgetWin_1) em 297 ms\r\n30/12/2026 01:13:32.868  Chrome: já carregou, volta à prioridade normal\r\n30/12/2026 01:13:34.013  Calc: janela \"\" (SALFRAME) em 9593 ms\r\n30/12/2026 01:13:39.992  Arranque completo\r\n30/12/2026 01:15:49.799  Chrome: F11 na janela\r\n30/12/2026 01:15:54.819  Chrome: F11 na janela, pelo teclado\r\n30/12/2026 01:16:00.093  Chrome: F11 na janela, pelo teclado\r\n30/12/2026 01:16:00.330  Chrome: tela inteira 140 ms depois do F11",
+   null
+  ]
+ ],
+ "falhas": [
+  [
+   "primeira: Chrome: tela full",
+   {
+    "titulo": "Example Domain - Google Chrome",
+    "classe": "Chrome_WidgetWin_1",
+    "maximizada": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     1280,
+     799
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ],
+    "frente": 0
+   }
+  ],
+  [
+   "primeira: Planilha na tela",
+   "sem janela visível: []"
+  ],
+  [
+   "primeira: Calc: tela janela",
+   {
+    "titulo": "Untitled 1 — LibreOffice Calc",
+    "classe": "SALFRAME",
+    "maximizada": 1,
+    "moldura": 1,
+    "area": [
+     -8,
+     -8,
+     1288,
+     760
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ],
+    "frente": 0
+   }
+  ],
+  [
+   "segunda: Chrome: tela full",
+   {
+    "titulo": "Example Domain - Google Chrome",
+    "classe": "Chrome_WidgetWin_1",
+    "maximizada": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     1280,
+     799
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ],
+    "frente": 0
+   }
+  ],
+  [
+   "segunda: Planilha: tela cheia",
+   {
+    "titulo": "dados.xlsx — LibreOffice Calc",
+    "classe": "SALFRAME",
+    "maximizada": 0,
+    "moldura": 1,
+    "area": [
+     52,
+     52,
+     1012,
+     595
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ],
+    "frente": 0
+   }
+  ],
+  [
+   "segunda: Calc na tela",
+   "sem janela visível: []"
+  ],
+  [
+   "Chrome de volta para full screen: tela full",
+   {
+    "titulo": "Example Domain - Google Chrome",
+    "classe": "Chrome_WidgetWin_1",
+    "maximizada": 0,
+    "moldura": 1,
+    "area": [
+     10,
+     0,
+     1060,
+     752
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ],
+    "frente": 0
+   }
+  ]
+ ],
+ "host": "AMD EPYC 7763 64-Core Processor",
+ "sonda_primeira": [
+  {
+   "titulo": "",
+   "classe": "Shell_TrayWnd",
+   "pid": 5536,
+   "exe": "C:\\Windows\\explorer.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 0,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    752,
+    1280,
+    800
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "C:\\trat\\bin\\sonda.exe",
+   "classe": "ConsoleWindowClass",
+   "pid": 10412,
+   "exe": "C:\\trat\\bin\\sonda.exe",
+   "elevado": 1,
+   "prioridade": 16384,
+   "visivel": 1,
+   "camuflada": 0,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 1,
+   "moldura": 1,
+   "area": [
+    52,
+    52,
+    1045,
+    571
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "Example Domain - Google Chrome",
+   "classe": "Chrome_WidgetWin_1",
+   "pid": 5668,
+   "exe": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 0,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    1280,
+    799
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "Example Domain",
+   "classe": "Chrome_WidgetWin_1",
+   "pid": 5668,
+   "exe": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 0,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 1,
+   "area": [
+    10,
+    10,
+    1060,
+    742
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "Welcome to LibreOffice!",
+   "classe": "SALSUBFRAME",
+   "pid": 10236,
+   "exe": "C:\\Program Files\\LibreOffice\\program\\soffice.bin",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 0,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 1,
+   "area": [
+    358,
+    183,
+    922,
+    569
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "Untitled 1 — LibreOffice Calc",
+   "classe": "SALFRAME",
+   "pid": 10236,
+   "exe": "C:\\Program Files\\LibreOffice\\program\\soffice.bin",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 0,
+   "maximizada": 1,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 1,
+   "area": [
+    -8,
+    -8,
+    1288,
+    760
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "",
+   "classe": "SALFRAME",
+   "pid": 10236,
+   "exe": "C:\\Program Files\\LibreOffice\\program\\soffice.bin",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 0,
+   "maximizada": 1,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 1,
+   "area": [
+    -8,
+    -8,
+    1288,
+    760
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "Example Domain — Mozilla Firefox",
+   "classe": "MozillaWindowClass",
+   "pid": 8764,
+   "exe": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 0,
+   "maximizada": 1,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "",
+   "classe": "DummyDWMListenerWindow",
+   "pid": 5536,
+   "exe": "C:\\Windows\\explorer.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 1,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "",
+   "classe": "EdgeUiInputTopWndClass",
+   "pid": 5536,
+   "exe": "C:\\Windows\\explorer.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 1,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    15,
+    0,
+    1280,
+    4
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "",
+   "classe": "DummyDWMListenerWindow",
+   "pid": 5536,
+   "exe": "C:\\Windows\\explorer.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 1,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "",
+   "classe": "DummyDWMListenerWindow",
+   "pid": 5536,
+   "exe": "C:\\Windows\\explorer.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 1,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "",
+   "classe": "DummyDWMListenerWindow",
+   "pid": 5536,
+   "exe": "C:\\Windows\\explorer.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 1,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "",
+   "classe": "DummyDWMListenerWindow",
+   "pid": 5536,
+   "exe": "C:\\Windows\\explorer.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 1,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "Program Manager",
+   "classe": "Progman",
+   "pid": 5536,
+   "exe": "C:\\Windows\\explorer.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 0,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  }
+ ],
+ "sonda_segunda": [
+  {
+   "titulo": "",
+   "classe": "Shell_TrayWnd",
+   "pid": 5324,
+   "exe": "C:\\Windows\\explorer.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 0,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    752,
+    1280,
+    800
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "C:\\trat\\bin\\sonda.exe",
+   "classe": "ConsoleWindowClass",
+   "pid": 1096,
+   "exe": "C:\\trat\\bin\\sonda.exe",
+   "elevado": 1,
+   "prioridade": 16384,
+   "visivel": 1,
+   "camuflada": 0,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 1,
+   "moldura": 1,
+   "area": [
+    26,
+    26,
+    1019,
+    545
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "Example Domain - Google Chrome",
+   "classe": "Chrome_WidgetWin_1",
+   "pid": 5896,
+   "exe": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 0,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    1280,
+    799
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "Tip of the Day: 1/224",
+   "classe": "SALSUBFRAME",
+   "pid": 6804,
+   "exe": "C:\\Program Files\\LibreOffice\\program\\soffice.bin",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 0,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 1,
+   "area": [
+    281,
+    195,
+    782,
+    452
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "dados.xlsx — LibreOffice Calc",
+   "classe": "SALFRAME",
+   "pid": 6804,
+   "exe": "C:\\Program Files\\LibreOffice\\program\\soffice.bin",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 0,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 1,
+   "area": [
+    52,
+    52,
+    1012,
+    595
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "Example Domain — Mozilla Firefox",
+   "classe": "MozillaWindowClass",
+   "pid": 4352,
+   "exe": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 0,
+   "maximizada": 1,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "Example Domain",
+   "classe": "Chrome_WidgetWin_1",
+   "pid": 5896,
+   "exe": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 0,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 1,
+   "area": [
+    10,
+    10,
+    1060,
+    742
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "",
+   "classe": "DummyDWMListenerWindow",
+   "pid": 5324,
+   "exe": "C:\\Windows\\explorer.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 1,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "",
+   "classe": "EdgeUiInputTopWndClass",
+   "pid": 5324,
+   "exe": "C:\\Windows\\explorer.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 1,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    15,
+    0,
+    1280,
+    4
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "",
+   "classe": "DummyDWMListenerWindow",
+   "pid": 5324,
+   "exe": "C:\\Windows\\explorer.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 1,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "",
+   "classe": "DummyDWMListenerWindow",
+   "pid": 5324,
+   "exe": "C:\\Windows\\explorer.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 1,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "",
+   "classe": "DummyDWMListenerWindow",
+   "pid": 5324,
+   "exe": "C:\\Windows\\explorer.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 1,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "",
+   "classe": "DummyDWMListenerWindow",
+   "pid": 5324,
+   "exe": "C:\\Windows\\explorer.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 1,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "Program Manager",
+   "classe": "Progman",
+   "pid": 5324,
+   "exe": "C:\\Windows\\explorer.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 0,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  }
+ ],
+ "fim": "2026-12-30T01:16:30Z"
+}
