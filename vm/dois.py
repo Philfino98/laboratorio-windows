@@ -116,7 +116,7 @@ def explora():
 
 
 
-ARQ = ['dois7/prova.ps1', 'dois7/acoes.json', 'dois7/itens.json', 'dois7/efeitos.ps1', 'dois7/aviso.ps1', 'arranque/testes/alvos.ps1', 'testes/quadros_d3d11.cs', 'tratamentos/1-aplicar.bat', 'tratamentos/2-desfazer.bat']
+ARQ = ['dois7/prova.ps1', 'dois7/explora7.ps1', 'dois7/acoes.json', 'dois7/itens.json', 'dois7/efeitos.ps1', 'dois7/aviso.ps1', 'arranque/testes/alvos.ps1', 'testes/quadros_d3d11.cs', 'tratamentos/1-aplicar.bat', 'tratamentos/2-desfazer.bat']
 VERSAO = ('Windows ' + win, {'11': '26H2', '10': '22H2'}[win])
 PLANTADOS = [('Steam', 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'), ('Discord', 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'), ('MeuPrograma', 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'),
              ('EpicGamesLauncher', 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'), ('ProgramaDe32', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Run'), ('RtkAudUService', 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run')]
@@ -149,6 +149,7 @@ def tudo_desligado(t, e, uids, quando, reiniciou=True):
         elif f: faltam.append([u, f])
         else: sim += 1
     anotar('%s: %d itens desligados, %d não existem neste Windows, %d faltando' % (quando, sim, len(nao), len(faltam)), faltam or 'nenhum', not faltam)
+    if any(u.startswith('fundo:widgets') for u, f in faltam): t.script('explora7.ps1', 'eventos', 300, nome='eventos_widgets', mostrar=5)
     R.setdefault('nao_existem', {})[quando] = nao
     return faltam
 
@@ -808,22 +809,30 @@ def explora6():
 
 
 def explora7(casos):
-    """Windows 11: o motor dos Widgets volta depois de reiniciar em algumas vezes. Qual jeito de tirar deixa ele fora?"""
+    """Windows 11: o motor dos Widgets voltou sozinho em um de uns trinta testes. Tiro, reinicio varias vezes, trago de volta sem internet e tiro de novo."""
     x = lambda t, f, l=600: t.script('explora7.ps1', f, l, nome=f, mostrar=30)
     for caso in casos:
         t = novo_teste(caso.replace('+', '_'))
         time.sleep(100)
-        x(t, 'mostrar'); x(t, 'tipos')
+        x(t, 'mostrar'); x(t, 'inbox')
+        s0 = t.prova('original')
         if caso.startswith('bat'): t.bat('1-aplicar.bat', 'aplicar', nome='aplicar'); x(t, 'mostrar')
         else: x(t, caso)
-        for vez in (1, 2):
+        for vez in (1, 2, 3):
             t.reiniciar(170)
             o = x(t, 'mostrar')
-            anotar('%s: instalado para a conta depois do reinício %d' % (caso, vez), [l[:200] for l in o.split('\n') if l.startswith('PACOTE')], '=Installed' not in o)
+            anotar('%s: fora depois do reinício %d' % (caso, vez), [l[:200] for l in o.split('\n') if l.startswith('PACOTE')] or 'fora', '=Installed' not in o)
         x(t, 'eventos')
-        if caso.startswith('corrida'):
-            o = x(t, 'volta')
-            anotar(caso + ': volta quando a pessoa pede', [l[:200] for l in o.split('\n') if l.startswith('PACOTE')], '=Installed' in o)
+        if caso.startswith('bat'):
+            x(t, 'semrede')
+            ok, o, s = t.bat('2-desfazer.bat', 'desfazer-itens', ['fundo:widgets'], 900, nome='voltar')
+            e = t.prova('voltou'); f = julga.voltou('fundo:widgets', e, s0, win, False)
+            anotar('%s: Widgets de volta sem internet em %.0f s' % (caso, s), f or 'voltou', not f)
+            x(t, 'comrede')
+            ok, o, s = t.bat('2-desfazer.bat', 'aplicar-itens', ['fundo:widgets'], 900, nome='tirar')
+            t.reiniciar(170)
+            o = x(t, 'mostrar')
+            anotar('%s: fora depois de tirar de novo e reiniciar' % caso, [l[:200] for l in o.split('\n') if l.startswith('PACOTE')] or 'fora', '=Installed' not in o)
         t.desligar()
 
 
@@ -879,7 +888,7 @@ FASES['copilot'] = (copilot, ARQ + ['dois7/explora5.ps1'])
 FASES['explora3'] = (explora3, ['dois7/explora2.ps1', 'dois7/explora3.ps1', 'arranque/testes/alvos.ps1'])
 FASES['office'] = (office, ['dois7/explora2.ps1', 'testes/atualizar.ps1'])
 FASES['explora4'] = (explora4, ['dois7/explora2.ps1', 'tratamentos/1-aplicar.bat', 'tratamentos/2-desfazer.bat'])
-for _n, _c in (('a', ('conta', 'sid', 'sidmarca')), ('b', ('bat1', 'bat2', 'bat3')), ('c', ('bat4', 'bat5', 'bat6')), ('d', ('bat7', 'bat8', 'bat9')), ('e', ('corrida', 'corridamarca'))): FASES['explora7' + _n] = ((lambda c: lambda: explora7(c))(_c), ['dois7/explora7.ps1', 'tratamentos/1-aplicar.bat', 'tratamentos/2-desfazer.bat'])
+for _n, _c in (('a', ('bat1', 'bat2')), ('b', ('bat3', 'bat4')), ('c', ('bat5', 'bat6'))): FASES['explora7' + _n] = ((lambda c: lambda: explora7(c))(_c), ARQ)
 FASES['explora6'] = (explora6, ['dois7/explora2.ps1', 'tratamentos/1-aplicar.bat', 'tratamentos/2-desfazer.bat'])
 FASES['explora5'] = (explora5, ['dois7/explora2.ps1', 'dois7/explora5.ps1'])
 FASES['explora2'] = (explora2, ['dois7/explora2.ps1'])

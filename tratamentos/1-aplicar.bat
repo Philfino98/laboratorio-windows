@@ -313,7 +313,6 @@ $chavesCopia = @('HKLM\SOFTWARE\Policies', 'HKCU\SOFTWARE\Policies', 'HKLM\SOFTW
 $protegidos = @('bthserv', 'BthAvctpSvc', 'BTAGService', 'BthHFSrv', 'BluetoothUserService*', 'DeviceAssociationService', 'DeviceAssociationBrokerSvc*', 'DevicePickerUserSvc*', 'DevicesFlowUserSvc*', 'RmSvc', 'Audiosrv', 'AudioEndpointBuilder', 'XblAuthManager', 'XblGameSave', 'XboxNetApiSvc', 'XboxGipSvc', 'GamingServices', 'GamingServicesNet', 'InstallService', 'ClipSVC', 'AppXSvc', 'LicenseManager', 'wlidsvc', 'TokenBroker', 'iphlpsvc', 'Dhcp', 'Dnscache', 'NlaSvc', 'netprofm', 'nsi', 'WlanSvc', 'Wcmsvc', 'CaptureService*', 'mpssvc', 'BFE', 'WinDefend', 'SecurityHealthService', 'wscsvc', 'BITS', 'DoSvc', 'W32Time', 'tzautoupdate', 'Schedule', 'EventLog', 'Winmgmt', 'CryptSvc', 'StateRepository', 'RpcSs')
 $appsProtegidos = @('Microsoft.WindowsStore*', 'Microsoft.StorePurchaseApp*', 'Microsoft.DesktopAppInstaller*', 'Microsoft.SecHealthUI*', 'Microsoft.Windows.SecHealthUI*', 'Microsoft.UI.Xaml*', 'Microsoft.VCLibs*', 'Microsoft.NET.Native*', 'Microsoft.Services.Store*', 'Microsoft.WindowsAppRuntime*', 'Microsoft.WinAppRuntime*', 'MicrosoftWindows.Client.*', 'Microsoft.Windows.ShellExperienceHost*', 'Microsoft.Windows.StartMenuExperienceHost*', 'Microsoft.Windows.Search*', 'Microsoft.AAD.BrokerPlugin*', 'Microsoft.AccountsControl*', 'Microsoft.Windows.CloudExperienceHost*', 'Microsoft.LockApp*', 'Microsoft.XboxIdentityProvider*', 'Microsoft.XboxGameCallableUI*', 'Microsoft.GamingServices*', 'Microsoft.Windows.Photos*', 'Microsoft.Windows.Peop*', 'Microsoft.HEIFImageExtension*', 'Microsoft.HEVCVideoExtension*', 'Microsoft.VP9VideoExtensions*', 'Microsoft.WebpImageExtension*', 'Microsoft.RawImageExtension*', 'Microsoft.AV1VideoExtension*', 'Microsoft.MPEG2VideoExtension*', 'Microsoft.WebMediaExtensions*', 'Microsoft.AVCEncoderVideoExtension*', 'Microsoft.WindowsNotepad*', 'Microsoft.Paint*', 'Microsoft.MSPaint*', 'Microsoft.ScreenSketch*', 'Microsoft.WindowsCalculator*', 'Microsoft.WindowsTerminal*', 'Microsoft.MicrosoftEdge*', 'Microsoft.MicrosoftEdgeDevToolsClient*', 'Microsoft.AsyncTextService*', 'Microsoft.BioEnrollment*', 'Microsoft.CredDialogHost*', 'Microsoft.ECApp*', 'Microsoft.Win32WebViewHost*', 'Microsoft.Windows.NarratorQuickStart*', 'Microsoft.Windows.ParentalControls*', 'Microsoft.Windows.PeopleExperienceHost*', 'Microsoft.Windows.PinningConfirmationDialog*', 'Microsoft.Windows.XGpuEjectDialog*', 'Microsoft.XboxGameOverlay*', 'NcsiUwpApp*', 'Microsoft.Windows.AppResolverUX*', 'Microsoft.Windows.CapturePicker*', 'Microsoft.Windows.ContentDeliveryManager*', 'windows.immersivecontrolpanel*', 'c5e2524a-ea46-4f67-841f-6a9465d9d515*', 'E2A4F912-2574-4A75-9BB0-0D023378592B*', 'F46D4000-FD22-4DB4-AC8E-4E1DDDE828FE*')
 $appsLiberados = @('MicrosoftWindows.Client.WebExperience', 'Microsoft.WidgetsPlatformRuntime', 'Microsoft.XboxGameOverlay')
-$guardarAntes = @('Microsoft.WidgetsPlatformRuntime')
 $pacoteDoCopilot = 'Microsoft.MicrosoftOfficeHub'
 $linksDaGameBar = @('ms-gamebar', 'ms-gamebarservices', 'ms-gamingoverlay')
 $arquivoGuardado = Join-Path $pasta 'estado-original.xml'
@@ -2541,37 +2540,6 @@ function TirarPacote($p) {
     if (-not $ultimo) { $ultimo = 'continua instalado' }
     return $ultimo
 }
-function MudarGuarda([string]$familia, [bool]$guardar) {
-    try {
-        Add-Type -AssemblyName System.Runtime.WindowsRuntime -ErrorAction Stop
-        [void][Windows.Management.Deployment.PackageManager, Windows.Management.Deployment, ContentType = WindowsRuntime]
-        $gerente = New-Object Windows.Management.Deployment.PackageManager
-        $pedido = $null
-        if ($guardar) { $pedido = $gerente.ProvisionPackageForAllUsersAsync($familia) } else { $pedido = $gerente.DeprovisionPackageForAllUsersAsync($familia) }
-        $molde = [System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperationWithProgress`2' } | Select-Object -First 1
-        $tarefa = $molde.MakeGenericMethod([Windows.Management.Deployment.DeploymentResult], [Windows.Management.Deployment.DeploymentProgress]).Invoke($null, @($pedido))
-        if (-not $tarefa.Wait(120000)) { return 'o Windows demorou demais' }
-        return ''
-    } catch { return $_.Exception.Message }
-}
-function PedirCopia([string]$pac, $familias) {
-    if ($guardarAntes -notcontains $pac) { return }
-    foreach ($familia in $familias) {
-        $erro = MudarGuarda $familia $true
-        if ($erro) { Detalhe ('o Windows não guardou uma cópia de ' + $pac + ': ' + $erro); continue }
-        $extras = Guardado 'extras'
-        if (-not $extras.ContainsKey('guardas')) { $extras['guardas'] = @{} }
-        $extras['guardas'][$familia] = $true
-    }
-}
-function DispensarCopia([string]$pac) {
-    $extras = Guardado 'extras'
-    if (-not $extras.ContainsKey('guardas')) { return }
-    foreach ($familia in @($extras['guardas'].Keys)) {
-        if ([string]$familia -notlike ($pac + '_*')) { continue }
-        if (-not (MudarGuarda ([string]$familia) $false)) { $extras['guardas'].Remove($familia) }
-    }
-}
 function AtualizaSozinho($p) {
     if ([string]$p.Name -eq 'MSTeams') { return $true }
     try { return ([System.IO.File]::ReadAllText((Join-Path ([string]$p.InstallLocation) 'AppxManifest.xml')) -match '<\w+:AutoUpdate\b') } catch { return $false }
@@ -2737,10 +2705,9 @@ function AplicarApp($item) {
             $erro = TirarDeVez $pac
             if ($erro) { [void]$falhas.Add($pac + ': ' + $erro); continue }
             foreach ($f in $familias) { ImpedirVolta $f }
-            Detalhe ('pacote ' + $pac + ': desinstalado sem deixar cópia, porque ele se atualiza sozinho e voltaria. Se você quiser de volta, baixo da Loja')
+            Detalhe ('pacote ' + $pac + ': desinstalado sem deixar cópia, porque ele se atualiza sozinho e voltaria. Se você quiser de volta, baixo da Microsoft')
             continue
         }
-        PedirCopia $pac $familias
         foreach ($p in $instalados) {
             if (@(PacotesInstalados $pac).Count -eq 0) { break }
             if ($p.NonRemovable -eq $true) { [void]$falhas.Add($pac + ': faz parte do Windows e não sai'); continue }
@@ -2845,7 +2812,7 @@ function AtualizarWinget {
     }
     return (BaixarWinget)
 }
-function InstalarDoSite([string]$endereco) {
+function InstalarArquivo([string]$endereco) {
     try { Add-AppxPackage -Path $endereco -ErrorAction Stop; return '' } catch { return ([string]$_.Exception.Message -replace '\s+', ' ') }
 }
 function InstalarPelaLoja([string]$codigoLoja) {
@@ -2916,8 +2883,16 @@ function VoltarPacote([string]$pac) {
         $manifesto = Join-Path $p.InstallLocation 'AppxManifest.xml'
         $erro = RegistrarCopia $manifesto
         if ($erro -match 'appPrinter|800706D9' -and (ServicoExiste 'Spooler') -and (ModoAtual 'Spooler') -eq 'disabled') { $erro = RegistrarComImpressao $manifesto }
-        if (@(PacotesInstalados $pac).Count -gt 0) { DispensarCopia $pac; return $true }
+        if (@(PacotesInstalados $pac).Count -gt 0) { return $true }
         if ($erro) { Detalhe ('a cópia de ' + $pac + ' não abriu: ' + $erro) }
+    }
+    return $false
+}
+function VoltarDoWindows([string]$pac) {
+    foreach ($arquivo in @(Get-ChildItem -LiteralPath (Join-Path $env:SystemRoot 'InboxApps') -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -like ($pac + '_*') -and $_.Extension -in @('.msix', '.msixbundle', '.appx', '.appxbundle') })) {
+        $erro = InstalarArquivo $arquivo.FullName
+        if (@(PacotesInstalados $pac).Count -gt 0) { return $true }
+        if ($erro) { Detalhe ('o instalador de ' + $pac + ' que vem no Windows não abriu: ' + $erro) }
     }
     return $false
 }
@@ -2960,11 +2935,12 @@ function VoltarApp($item, [bool]$exato) {
         $eraMeu = (@($familias | Where-Object { $_ -like ($pac + '_*') }).Count -gt 0)
         if (-not $eraMeu -and ($exato -or $familias.Count -gt 0 -or $comPrograma)) { continue }
         if (VoltarPacote $pac) { $mudou = $true; Detalhe ('pacote ' + $pac + ': de volta, da cópia guardada pelo Windows'); continue }
+        if (VoltarDoWindows $pac) { $mudou = $true; Detalhe ('pacote ' + $pac + ': de volta, do instalador que vem no Windows'); continue }
         $l = @($item.Loja | Where-Object { $null -ne $_ -and [string]$_.Pacote -eq $pac }) | Select-Object -First 1
         if ($null -eq $l) { continue }
         $erro = ''
         foreach ($codigo in @(([string]$l.Codigo) -split '\|')) {
-            if ($codigo -like 'https://*') { Detalhe ('baixando ' + $pac + ' do site da Microsoft, pode demorar...'); $erro = InstalarDoSite $codigo }
+            if ($codigo -like 'https://*') { Detalhe ('baixando ' + $pac + ' do site da Microsoft, pode demorar...'); $erro = InstalarArquivo $codigo }
             else { LiberarLoja; Detalhe ('baixando ' + $pac + ' da Loja, pode demorar...'); $erro = InstalarPelaLoja $codigo }
             if (-not $erro) { EsperarPacote $pac 120 }
             if (@(PacotesInstalados $pac).Count -gt 0) { break }

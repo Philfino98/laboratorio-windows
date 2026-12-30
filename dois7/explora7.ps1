@@ -19,6 +19,9 @@ function Provisionar {
 }
 switch ($Fase) {
     'mostrar' { Mostrar }
+    'inbox' { Get-ChildItem C:\Windows\InboxApps -File -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Length) $($_.Name)" } }
+    'semrede' { Get-NetAdapter | Disable-NetAdapter -Confirm:$false; Start-Sleep 4; Get-NetAdapter | ForEach-Object { "$($_.Name) $($_.Status)" } }
+    'comrede' { Get-NetAdapter | Enable-NetAdapter -Confirm:$false; Start-Sleep 4; Get-NetAdapter | ForEach-Object { "$($_.Name) $($_.Status)" } }
     'conta' { Provisionar; foreach ($p in @(Get-AppxPackage -Name $Pacote)) { try { Remove-AppxPackage -Package $p.PackageFullName -ErrorAction Stop; 'TIREI pela conta' } catch { "ERRO conta: $_" } }; Mostrar }
     'sid' { Provisionar; foreach ($p in @(Get-AppxPackage -AllUsers -Name $Pacote)) { try { Remove-AppxPackage -Package $p.PackageFullName -User $sid -ErrorAction Stop; 'TIREI pelo SID' } catch { "ERRO sid: $_" } }; Mostrar }
     'sidmarca' {
