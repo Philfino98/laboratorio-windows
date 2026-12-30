@@ -1,7 +1,7 @@
 {
  "win": "10",
  "fase": "caminho",
- "inicio": "2026-12-30T06:48:20Z",
+ "inicio": "2026-12-30T07:38:02Z",
  "passos": [
   [
    "preparo",
@@ -25,9 +25,9 @@
   [
    "efeitos antes",
    {
-    "memoria_em_uso_mb": 2171,
+    "memoria_em_uso_mb": 2157,
     "processos": 127,
-    "servicos_rodando": 85,
+    "servicos_rodando": 86,
     "fundo": {
      "MicrosoftEdgeUpdate": 1,
      "OneDrive": 1,
@@ -50,7 +50,7 @@
    null
   ],
   [
-   "arquivo antigo (1-otimizar-tudo.bat) terminou em 126 s",
+   "arquivo antigo (1-otimizar-tudo.bat) terminou em 120 s",
    [
     "Tudo pronto: 241 opções desativadas ou ajustadas, nenhuma com problema."
    ],
@@ -107,7 +107,7 @@
    true
   ],
   [
-   "versão nova terminou em 51 s",
+   "versão nova terminou em 46 s",
    true,
    true
   ],
@@ -131,7 +131,7 @@
   [
    "efeitos depois_dos_tres",
    {
-    "memoria_em_uso_mb": 1400,
+    "memoria_em_uso_mb": 1396,
     "processos": 95,
     "servicos_rodando": 68,
     "fundo": {
@@ -153,23 +153,243 @@
    null
   ],
   [
-   "erro no teste",
-   "TimeoutError: sem resposta em /home/runner/work/_temp/trab/preparo/qga.sock",
+   "DESFAZER TUDO terminou em 702 s",
+   [
+    "Voltou ao que era antes: 139. Não consegui: 7. Veja a lista abaixo. Reinicie o PC quando terminar."
+   ],
+   true
+  ],
+  [
+   "reiniciou ao fechar",
+   "",
+   true
+  ],
+  [
+   "programas que abriram com o Windows depois de desfazer tudo",
+   [
+    "Discord",
+    "EpicGamesLauncher",
+    "MeuPrograma",
+    "ProgramaDe32",
+    "RtkAudUService",
+    "Steam",
+    "conta",
+    "todos"
+   ],
+   null
+  ],
+  [
+   "depois de desfazer tudo e reiniciar: 168 itens iguais ao Windows de antes",
+   [
+    [
+     "apps:outlook",
+     [
+      "microsoft.windowscommunicationsapps: agora False, antes de tudo True"
+     ]
+    ],
+    [
+     "apps:office",
+     [
+      "microsoft.microsoftofficehub: agora False, antes de tudo True"
+     ]
+    ],
+    [
+     "apps:celular",
+     [
+      "microsoft.yourphone: agora False, antes de tudo True"
+     ]
+    ],
+    [
+     "apps:noticias",
+     [
+      "microsoft.bingweather: agora False, antes de tudo True"
+     ]
+    ],
+    [
+     "apps:paciencia",
+     [
+      "microsoft.microsoftsolitairecollection: agora False, antes de tudo True"
+     ]
+    ],
+    [
+     "apps:ajuda",
+     [
+      "microsoft.getstarted: agora False, antes de tudo True",
+      "microsoft.gethelp: agora False, antes de tudo True"
+     ]
+    ],
+    [
+     "apps:comentarios",
+     [
+      "microsoft.windowsfeedbackhub: agora False, antes de tudo True"
+     ]
+    ],
+    [
+     "apps:antigos",
+     [
+      "microsoft.people: agora False, antes de tudo True",
+      "microsoft.mixedreality.portal: agora False, antes de tudo True",
+      "microsoft.skypeapp: agora False, antes de tudo True",
+      "microsoft.549981c3f5f10: agora False, antes de tudo True",
+      "microsoft.wallet: agora False, antes de tudo True",
+      "microsoft.windowsmaps: agora False, antes de tudo True",
+      "microsoft.office.onenote: agora False, antes de tudo True"
+     ]
+    ],
+    [
+     "apps:3d",
+     [
+      "microsoft.microsoft3dviewer: agora False, antes de tudo True"
+     ]
+    ],
+    [
+     "apps:gravador",
+     [
+      "microsoft.windowssoundrecorder: agora False, antes de tudo True"
+     ]
+    ],
+    [
+     "apps:midia",
+     [
+      "microsoft.zunemusic: agora False, antes de tudo True",
+      "microsoft.zunevideo: agora False, antes de tudo True"
+     ]
+    ]
+   ],
+   false
+  ],
+  [
+   "diferenças em relação ao começo",
+   [
+    "inicio loja Microsoft.MicrosoftOfficeHub_8wekyb3d8bbwe WebViewHostStartupId: estado 2 -> None",
+    "pacotes microsoft.549981c3f5f10: True -> False",
+    "pacotes microsoft.bingweather: True -> False",
+    "pacotes microsoft.gethelp: True -> False",
+    "pacotes microsoft.getstarted: True -> False",
+    "pacotes microsoft.microsoft3dviewer: True -> False",
+    "pacotes microsoft.microsoftofficehub: True -> False",
+    "pacotes microsoft.microsoftsolitairecollection: True -> False",
+    "pacotes microsoft.mixedreality.portal: True -> False",
+    "pacotes microsoft.office.onenote: True -> False",
+    "pacotes microsoft.people: True -> False",
+    "pacotes microsoft.skypeapp: True -> False",
+    "pacotes microsoft.wallet: True -> False",
+    "pacotes microsoft.windowscommunicationsapps: True -> False",
+    "pacotes microsoft.windowsfeedbackhub: True -> False",
+    "pacotes microsoft.windowsmaps: True -> False",
+    "pacotes microsoft.windowssoundrecorder: True -> False",
+    "pacotes microsoft.yourphone: True -> False",
+    "pacotes microsoft.zunemusic: True -> False",
+    "pacotes microsoft.zunevideo: True -> False"
+   ],
+   null
+  ],
+  [
+   "erros internos do programa",
+   "nenhum",
+   true
+  ],
+  [
+   "falhas nos relatórios",
+   [
+    "[NÃO CONSEGUI] Este Windows não tem o winget, que eu uso para instalar. Abra a Microsoft Store, procure o aplicativo e clique em Instalar."
+   ],
    false
   ]
  ],
  "falhas": [
   [
-   "erro no teste",
-   "TimeoutError: sem resposta em /home/runner/work/_temp/trab/preparo/qga.sock"
+   "depois de desfazer tudo e reiniciar: 168 itens iguais ao Windows de antes",
+   [
+    [
+     "apps:outlook",
+     [
+      "microsoft.windowscommunicationsapps: agora False, antes de tudo True"
+     ]
+    ],
+    [
+     "apps:office",
+     [
+      "microsoft.microsoftofficehub: agora False, antes de tudo True"
+     ]
+    ],
+    [
+     "apps:celular",
+     [
+      "microsoft.yourphone: agora False, antes de tudo True"
+     ]
+    ],
+    [
+     "apps:noticias",
+     [
+      "microsoft.bingweather: agora False, antes de tudo True"
+     ]
+    ],
+    [
+     "apps:paciencia",
+     [
+      "microsoft.microsoftsolitairecollection: agora False, antes de tudo True"
+     ]
+    ],
+    [
+     "apps:ajuda",
+     [
+      "microsoft.getstarted: agora False, antes de tudo True",
+      "microsoft.gethelp: agora False, antes de tudo True"
+     ]
+    ],
+    [
+     "apps:comentarios",
+     [
+      "microsoft.windowsfeedbackhub: agora False, antes de tudo True"
+     ]
+    ],
+    [
+     "apps:antigos",
+     [
+      "microsoft.people: agora False, antes de tudo True",
+      "microsoft.mixedreality.portal: agora False, antes de tudo True",
+      "microsoft.skypeapp: agora False, antes de tudo True",
+      "microsoft.549981c3f5f10: agora False, antes de tudo True",
+      "microsoft.wallet: agora False, antes de tudo True",
+      "microsoft.windowsmaps: agora False, antes de tudo True",
+      "microsoft.office.onenote: agora False, antes de tudo True"
+     ]
+    ],
+    [
+     "apps:3d",
+     [
+      "microsoft.microsoft3dviewer: agora False, antes de tudo True"
+     ]
+    ],
+    [
+     "apps:gravador",
+     [
+      "microsoft.windowssoundrecorder: agora False, antes de tudo True"
+     ]
+    ],
+    [
+     "apps:midia",
+     [
+      "microsoft.zunemusic: agora False, antes de tudo True",
+      "microsoft.zunevideo: agora False, antes de tudo True"
+     ]
+    ]
+   ]
+  ],
+  [
+   "falhas nos relatórios",
+   [
+    "[NÃO CONSEGUI] Este Windows não tem o winget, que eu uso para instalar. Abra a Microsoft Store, procure o aplicativo e clique em Instalar."
+   ]
   ]
  ],
- "host": "AMD EPYC 7763 64-Core Processor",
+ "host": "INTEL(R) XEON(R) PLATINUM 8573C",
  "efeitos": {
   "antes": {
-   "memoria_em_uso_mb": 2171,
+   "memoria_em_uso_mb": 2157,
    "processos": 127,
-   "servicos_rodando": 85,
+   "servicos_rodando": 86,
    "fundo": {
     "MicrosoftEdgeUpdate": 1,
     "OneDrive": 1,
@@ -272,7 +492,7 @@
    }
   },
   "depois_dos_tres": {
-   "memoria_em_uso_mb": 1400,
+   "memoria_em_uso_mb": 1396,
    "processos": 95,
    "servicos_rodando": 68,
    "fundo": {
@@ -370,5 +590,5 @@
    "barra:fixados"
   ]
  },
- "fim": "2026-12-30T07:18:42Z"
+ "fim": "2026-12-30T08:15:26Z"
 }
