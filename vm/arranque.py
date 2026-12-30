@@ -1,0 +1,507 @@
+import base64
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import traceback
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lab import VM, copiar, derivar
+
+win, base, trab, saida, fases = sys.argv[1:6]
+raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.makedirs(saida, exist_ok=True)
+os.makedirs(trab, exist_ok=True)
+t0 = time.time()
+R = {'win': win, 'inicio': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'passos': [], 'falhas': []}
+EXE = r'C:\Program Files\Arranque\Arranque.exe'
+conta = [0]
+
+
+def diz(t):
+    print('[%6.0fs] %s' % (time.time() - t0, t), flush=True)
+
+
+def salvar():
+    json.dump(R, open(saida + '/resultado.json', 'w'), indent=1, ensure_ascii=False)
+
+
+def anotar(nome, valor, certo=None):
+    R['passos'].append([nome, valor, certo])
+    if certo is False: R['falhas'].append([nome, valor])
+    diz('%s %s: %s' % ({True: 'OK   ', False: 'FALHA', None: '     '}[certo], nome, str(valor)[:700]))
+    salvar()
+
+
+class Teste:
+    def __init__(self, nome, origem=None):
+        self.nome = nome
+        self.disco, self.vars, self.pasta = '%s/%s.qcow2' % (trab, nome), '%s/%s.fd' % (trab, nome), '%s/%s' % (trab, nome)
+        derivar(origem.disco if origem else base + '/base.qcow2', self.disco)
+        copiar(origem.vars if origem else base + '/vars.fd', self.vars)
+        self.cpu = None
+        self.vm = None
+
+    def ligar(self, limite=420):
+        for vez in range(4):
+            self.vm = VM(self.disco, self.vars, self.pasta, [trab + '/ferr.iso'], rede='on', cpu=self.cpu)
+            self.vm.ligar()
+            try:
+                self.vm.agente(limite)
+                return self.vm
+            except TimeoutError:
+                diz('%s: parou antes de entrar no Windows; ligando de novo' % self.nome)
+                self.vm.matar()
+                if 'AMD' in R['host']: self.cpu = 'EPYC-Milan'
+        raise TimeoutError('a máquina não passou da inicialização')
+
+    def desligar(self):
+        s, forcado = self.vm.desligar(600)
+        diz('desligou em %.0f s%s' % (s, ' (forçado)' if forcado else ''))
+
+    def ps(self, codigo, limite=120):
+        c, o, e = self.vm.ps(codigo, limite)
+        if e.strip(): diz('   stderr: ' + e.strip()[:400])
+        return o.strip()
+
+    def explorer(self, limite=240):
+        fim = time.time() + limite
+        while time.time() < fim:
+            try:
+                o = self.vm.ps("@(Get-Process explorer -ErrorAction SilentlyContinue).Count", 60)[1].strip()
+                if o and int(o) > 0: return True
+            except (TimeoutError, ConnectionError, OSError, ValueError):
+                try: self.vm.agente(120)
+                except Exception: pass
+            time.sleep(2)
+        return False
+
+    def usuario(self, comando, marca=None, limite=120, elevado=False):
+        cod = ("$m='%s'; if($m){Remove-Item $m -Force -ErrorAction SilentlyContinue}; schtasks /delete /tn LAB_T /f 2>$null | Out-Null; "
+               "schtasks /create /tn LAB_T /tr '%s' /sc once /st 00:00 /sd 01/01/2030 /ru lab /it /rl %s /f | Out-Null; schtasks /run /tn LAB_T") % (marca or '', comando.replace("'", "''"), 'highest' if elevado else 'limited')
+        o = self.ps(cod, 90)
+        if 'SUCCESS' not in o: diz('   tarefa: ' + o[:300])
+        if not marca: return True
+        fim = time.time() + limite
+        while time.time() < fim:
+            time.sleep(1.5)
+            if 'True' in self.vm.ps("Test-Path '%s'" % marca, 60)[1]:
+                time.sleep(0.5)
+                return True
+        return False
+
+    def foto(self, nome):
+        conta[0] += 1
+        self.vm.foto('f')
+        subprocess.run(['convert', self.pasta + '/f.png', '-quality', '82', '%s/%02d_%s_%s.jpg' % (saida, conta[0], self.nome, nome)])
+
+    def alvos(self, processos='Arranque'):
+        if not self.usuario('powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\\trat\\alvos.ps1 C:\\lab\\alvos.json %s' % processos, 'C:\\lab\\alvos.json', 90, True): return []
+        try:
+            x = json.loads(self.vm.ler('C:\\lab\\alvos.json').decode('utf-8-sig', 'replace'))
+            return x if isinstance(x, list) else [x]
+        except Exception as e:
+            diz('   alvos: %s' % e)
+            return []
+
+    def achar(self, padrao, l=None, depois=None):
+        l = self.alvos() if l is None else l
+        n = 0
+        if depois:
+            n = next((i for i, a in enumerate(l) if re.search(depois, a.get('nome') or '')), 0)
+        for a in l[n:]:
+            if re.search(padrao, a.get('nome') or '') and a['w'] > 0 and a['h'] > 0 and not a.get('fora'): return a
+
+    def clicar(self, padrao, espera=1.5, l=None, depois=None):
+        a = self.achar(padrao, l, depois)
+        if not a:
+            anotar('clicar em ' + padrao, 'não achei', False)
+            return False
+        self.vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2)
+        time.sleep(espera)
+        return True
+
+    def aguardar(self, padrao, limite=60, processos='Arranque'):
+        fim = time.time() + limite
+        while time.time() < fim:
+            l = self.alvos(processos)
+            a = self.achar(padrao, l)
+            if a: return l
+            time.sleep(1)
+        return None
+
+    def escrever(self, texto):
+        mapa = {' ': 'spc', '.': 'dot', '-': 'minus', '/': 'slash', ':': ('shift', 'semicolon')}
+        for c in texto:
+            k = mapa.get(c, c.lower())
+            if isinstance(k, tuple): self.vm.tecla_junto(list(k))
+            elif c.isupper(): self.vm.tecla_junto(['shift', k])
+            else: self.vm.tecla(k)
+            time.sleep(0.06)
+
+    def sonda(self):
+        if not self.usuario('C:\\trat\\bin\\sonda.exe C:\\lab\\sonda.json', 'C:\\lab\\sonda.json', 60, True): return {'janelas': [], 'arranque': []}
+        return json.loads(self.vm.ler('C:\\lab\\sonda.json').decode('utf-8-sig', 'replace'))
+
+    def lista(self):
+        return self.ps("if(Test-Path C:\\ProgramData\\Arranque\\programas.xml){Get-Content C:\\ProgramData\\Arranque\\programas.xml -Raw -Encoding UTF8}else{'sem lista'}")
+
+    def diario(self, nome):
+        o = self.ps("Get-Content C:\\ProgramData\\Arranque\\registro.txt -Raw -Encoding UTF8")
+        open('%s/%s_registro.txt' % (saida, nome), 'w').write(o)
+        p = self.ps("Get-Content C:\\lab\\programas.log -Raw -Encoding UTF8")
+        open('%s/%s_programas.txt' % (saida, nome), 'w').write(p)
+        return o, p
+
+    def tarefas(self):
+        return self.ps("Get-ScheduledTask -TaskPath '\\Arranque\\' -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.TaskName) $($_.State) $($_.Principal.GroupId) $($_.Principal.RunLevel) prioridade $($_.Settings.Priority)\" }")
+
+
+def programa(id, nome, caminho, parametros='', admin='nao', abrir='inicio', tela='janela', tipo='arquivo', pasta='', atalho=''):
+    e = lambda s: s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
+    return '<programa id="%s" nome="%s" tipo="%s" caminho="%s" parametros="%s" pasta="%s" admin="%s" abrir="%s" tela="%s" atalho="%s" />' % tuple(e(x) for x in (id, nome, tipo, caminho, parametros, pasta, admin, abrir, tela, atalho))
+
+
+def gravar_lista(t, itens):
+    t.vm.gravar('C:\\ProgramData\\Arranque\\programas.xml', '\ufeff<?xml version="1.0" encoding="utf-8"?>\n<arranque versao="1">\n' + '\n'.join(itens) + '\n</arranque>')
+
+
+def janela_de(s, titulo=None, exe=None):
+    for j in s['janelas']:
+        if titulo and not re.search(titulo, j['titulo']): continue
+        if exe and not j['exe'].lower().endswith(exe.lower()): continue
+        if j['classe'] in ('IME', 'MSCTFIME UI', 'tooltips_class32') or (not titulo and not j['visivel'] and j['area'][2] - j['area'][0] < 50): continue
+        yield j
+
+
+def cobre(j):
+    return j['area'] == j['tela'] and not j['moldura']
+
+
+def conferir(s, nome, modo, admin, titulo=None, exe=None):
+    l = list(janela_de(s, titulo, exe))
+    vis = [j for j in l if j['visivel'] and not j['camuflada']]
+    if modo == 'fundo':
+        anotar('%s em segundo plano' % nome, [[j['titulo'], j['visivel']] for j in l], bool(l) and not vis)
+    elif not vis:
+        anotar('%s na tela' % nome, 'sem janela visível: %s' % [[j['titulo'], j['classe'], j['visivel'], j['camuflada']] for j in l][:6], False)
+        return
+    else:
+        j = vis[0]
+        certo = {'cheia': j['maximizada'] == 1, 'full': cobre(j), 'janela': not j['maximizada'] and not cobre(j), 'qualquer': True}[modo]
+        anotar('%s: tela %s' % (nome, modo), {k: j[k] for k in ('titulo', 'classe', 'maximizada', 'moldura', 'area', 'tela', 'trabalho', 'frente')}, certo)
+    if admin is not None and l:
+        j = (vis or l)[0]
+        anotar('%s: administrador %s' % (nome, 'sim' if admin else 'não'), {'elevado': j['elevado'], 'exe': j['exe'], 'prioridade': j['prioridade']}, j['elevado'] == (1 if admin else 0))
+
+
+def ferramentas():
+    p = trab + '/ferr'
+    os.makedirs(p + '/bin', exist_ok=True)
+    sh = lambda c: subprocess.run(c, shell=True, check=True)
+    t = raiz + '/arranque/testes'
+    sh('mcs -langversion:5 -target:winexe -platform:x64 -r:System.Windows.Forms.dll -r:System.Drawing.dll -out:%s/bin/erp.exe %s/erp.cs' % (p, t))
+    sh('mcs -langversion:5 -target:exe -platform:x64 -out:%s/bin/sonda.exe %s/sonda.cs' % (p, t))
+    sh('cp %s/alvos.ps1 %s/' % (t, p))
+    sh('cp %s/arranque/Arranque.exe %s/bin/' % (raiz, p))
+    sh('cp -r %s/arranque/codigo %s/codigo' % (raiz, p))
+    sh('curl -sSfL --retry 4 -o %s/bin/7z.msi https://github.com/ip7z/7zip/releases/download/25.01/7z2501-x64.msi' % p)
+    sh('curl -sSfL --retry 4 -o /tmp/npp.zip https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.8.8/npp.8.8.8.portable.x64.zip && mkdir -p %s/npp && cd %s/npp && unzip -q /tmp/npp.zip' % (p, p))
+    sh('cd %s && rm -f ../ferrz/f.zip && mkdir -p ../ferrz && zip -q -r -1 ../ferrz/f.zip .' % p)
+    sh('xorriso -as mkisofs -quiet -J -R -iso-level 3 -V FERR -o %s/ferr.iso %s/ferrz' % (trab, trab))
+
+
+def preparar():
+    t = Teste('preparo')
+    t.ligar()
+    t.explorer()
+    time.sleep(20)
+    o = t.ps("$d=(Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=5'|Where-Object VolumeName -like 'FERR*'|Select-Object -First 1).DeviceID; New-Item -ItemType Directory -Force C:\\lab|Out-Null; icacls C:\\lab /grant 'Everyone:(OI)(CI)F' | Out-Null; "
+             "Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::ExtractToDirectory(\"$d\\f.zip\",'C:\\trat'); (Get-ChildItem C:\\trat -Recurse -File).Count; "
+             "$p=Start-Process msiexec.exe '/i C:\\trat\\bin\\7z.msi /qn /norestart' -PassThru -Wait; \"msi $($p.ExitCode)\"; "
+             "New-Item -ItemType Directory -Force 'C:\\Program Files\\ERP Teste','C:\\Portateis' | Out-Null; Copy-Item C:\\trat\\bin\\erp.exe 'C:\\Program Files\\ERP Teste\\erp.exe'; Move-Item C:\\trat\\npp C:\\Portateis\\npp; "
+             "New-Item -ItemType Directory -Force C:\\compartilhada\\erp | Out-Null; Copy-Item C:\\trat\\bin\\erp.exe C:\\compartilhada\\erp\\erp.exe; New-SmbShare -Name sistemas -Path C:\\compartilhada -FullAccess Everyone | Out-Null; "
+             "'relatorio de teste' | Set-Content C:\\lab\\planilha.txt; '@echo off','title Lote de teste','echo rodando > C:\\lab\\lote.ok','ping -n 900 127.0.0.1 > nul' | Set-Content C:\\lab\\lote.bat -Encoding ASCII; "
+             "'versao ' + [Environment]::OSVersion.Version; (Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System' | Select-Object EnableLUA,ConsentPromptBehaviorAdmin,PromptOnSecureDesktop,TypeOfAdminApprovalMode | Format-List | Out-String).Trim(); (Get-Culture).Name", 600)
+    anotar('preparo', o)
+    o = t.ps("Get-MpComputerStatus | Select-Object RealTimeProtectionEnabled,AntivirusSignatureVersion | Format-List | Out-String")
+    anotar('defender', o.strip())
+    t.desligar()
+    return t
+
+
+def interface(t):
+    t.ligar()
+    t.explorer()
+    time.sleep(25)
+    vm = t.vm
+    t.usuario('explorer.exe C:\\trat\\bin\\Arranque.exe')
+    l = t.aguardar('^Instalar$', 60)
+    t.foto('instalar')
+    if not anotar_se('janela de instalar', l): return False
+    t.clicar('^Instalar$', 4, l)
+    t.foto('pergunta_do_windows')
+    vm.tecla_junto(['alt', 'y'])
+    l = t.aguardar('Adicionar programa', 90)
+    time.sleep(1)
+    t.foto('janela_vazia')
+    if not anotar_se('janela principal depois de instalar', l): return False
+    R['alvos_vazia'] = l
+    anotar('tarefas criadas', t.tarefas(), 'Iniciar' in t.tarefas())
+    anotar('pastas', t.ps("(Get-Acl C:\\ProgramData\\Arranque).Access | ForEach-Object { \"$($_.IdentityReference) $($_.FileSystemRights)\" }; (Get-Acl C:\\ProgramData\\Arranque).Owner; Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Arranque' | Select-Object DisplayName,DisplayVersion,UninstallString | Format-List | Out-String"))
+    t.clicar('^Adicionar programa$', 1.5, l)
+    l = t.aguardar('Programas instalados|7-Zip', 60)
+    time.sleep(4)
+    t.foto('adicionar')
+    t.escrever('7-zip')
+    time.sleep(2)
+    t.foto('adicionar_busca')
+    vm.tecla('ret')
+    time.sleep(3)
+    t.foto('com_um')
+    l = t.alvos()
+    R['alvos_com_um'] = l
+    t.clicar('^Permissão: Administrador$', 1, l)
+    t.clicar('^Tela: Tela cheia$', 1, l)
+    t.clicar('^Abrir: Prioridade máxima$', 1, l)
+    t.foto('com_um_mudado')
+    x = t.lista()
+    anotar('escolhas pela janela', x, all(k in x for k in ('7zFM.exe', 'admin="sim"', 'abrir="maxima"', 'tela="cheia"')))
+    t.clicar('^Adicionar site$', 2)
+    t.foto('site')
+    t.escrever('example.com')
+    time.sleep(1)
+    t.foto('site_escrito')
+    vm.tecla('ret')
+    time.sleep(3)
+    t.foto('com_dois')
+    x = t.lista()
+    anotar('site na lista', x, 'https://example.com/' in x and 'msedge.exe' in x)
+    l = t.alvos()
+    t.clicar('^Abrir agora ', 8, l)
+    s = t.sonda()
+    conferir(s, '7-Zip aberto pela janela', 'cheia', True, exe='7zFM.exe')
+    t.foto('abriu_o_primeiro')
+    vm.tecla_junto(['alt', 'f4'])
+    time.sleep(2)
+    t.clicar('^Abrir: Manual$', 1, depois='example')
+    time.sleep(1)
+    t.clicar('^Criar atalho na área de trabalho$', 3)
+    t.foto('atalho_criado')
+    anotar('atalho', t.ps("Get-ChildItem C:\\Users\\Public\\Desktop -Filter *.lnk | ForEach-Object Name"))
+    return True
+
+
+def anotar_se(nome, l):
+    anotar(nome, 'apareceu' if l else 'não apareceu', bool(l))
+    return bool(l)
+
+
+def lista_grande():
+    return [
+        programa('p0000001', 'ERP', r'C:\Program Files\ERP Teste\erp.exe', '/login ERP', 'sim', 'maxima', 'full'),
+        programa('p0000002', 'Portatil', r'C:\Portateis\npp\notepad++.exe', '', 'nao', 'inicio', 'cheia'),
+        programa('p0000003', '7-Zip', r'C:\Program Files\7-Zip\7zFM.exe', '', 'sim', 'inicio', 'janela'),
+        programa('p0000004', 'Site', r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe', '--new-window "https://example.com/"', 'nao', 'inicio', 'full'),
+        programa('p0000005', 'Fundo', r'C:\Program Files\ERP Teste\erp.exe', 'Fundo', 'nao', 'inicio', 'fundo'),
+        programa('p0000006', 'Documento', r'C:\lab\planilha.txt', '', 'nao', 'inicio', 'cheia'),
+        programa('p0000007', 'Calculadora', 'Microsoft.WindowsCalculator_8wekyb3d8bbwe!App', '', 'nao', 'inicio', 'janela', 'loja'),
+        programa('p0000008', 'Manual', r'C:\Program Files\ERP Teste\erp.exe', 'Manual', 'sim', 'manual', 'janela', atalho=r'C:\Users\Public\Desktop\Manual.lnk'),
+        programa('p0000009', 'Antigo', r'C:\Program Files\ERP Teste\erp.exe', '/dono Antigo', 'nao', 'inicio', 'cheia'),
+        programa('p0000010', 'Fixa', r'C:\Program Files\ERP Teste\erp.exe', '/fixa Fixa', 'nao', 'inicio', 'full'),
+        programa('p0000011', 'Lote', r'C:\lab\lote.bat', '', 'nao', 'inicio', 'fundo'),
+        programa('p0000012', 'Atrasado', r'C:\lab\tarde\erp.exe', 'Atrasado', 'nao', 'inicio', 'janela'),
+        programa('p0000013', 'Rede', r'Z:\erp\erp.exe', 'Rede', 'sim', 'inicio', 'janela'),
+    ]
+
+
+def arranque(t):
+    vm = t.vm
+    t.ps("Stop-Process -Name Arranque -Force -ErrorAction SilentlyContinue; Remove-Item C:\\ProgramData\\Arranque\\registro.txt,C:\\lab\\programas.log,C:\\lab\\tarde,C:\\lab\\lote.ok -Recurse -Force -ErrorAction SilentlyContinue")
+    gravar_lista(t, lista_grande())
+    t.vm.gravar('C:\\lab\\mapear.cmd', '@net use Z: \\\\localhost\\sistemas /persistent:yes > C:\\lab\\mapear.log 2>&1\r\n@echo ok > C:\\lab\\mapear.ok\r\n')
+    t.usuario('C:\\lab\\mapear.cmd', 'C:\\lab\\mapear.ok', 60)
+    anotar('unidade de rede', t.ps("Get-Content C:\\lab\\mapear.log"))
+    c, o, e = vm.rodar(EXE, ['/instalar', '/silencioso'], 120)
+    anotar('reinstalar por cima com a lista cheia', [c, o, e], c == 0)
+    time.sleep(5)
+    anotar('tarefa de arranque ligada', t.tarefas(), 'Iniciar Ready' in t.tarefas())
+    anotar('atalho refeito', t.ps("Test-Path C:\\Users\\Public\\Desktop\\Manual.lnk"), 'True' in t.ps("Test-Path C:\\Users\\Public\\Desktop\\Manual.lnk"))
+    t.desligar()
+    t.ligar()
+    for i in range(14):
+        t.foto('entrada_%02d' % i)
+        time.sleep(2.5)
+    t.explorer()
+    time.sleep(35)
+    t.ps("New-Item -ItemType Directory -Force C:\\lab\\tarde | Out-Null; Copy-Item C:\\trat\\bin\\erp.exe C:\\lab\\tarde\\erp.exe")
+    time.sleep(45)
+    t.foto('tudo_aberto')
+    s = t.sonda()
+    R['sonda_arranque'] = s
+    d, p = t.diario('arranque')
+    anotar('registro', d[-6000:])
+    anotar('programas de teste', p)
+    anotar('Arranque na memória', s['arranque'], len(s['arranque']) == 1 and s['arranque'][0]['elevado'] == 1)
+    conferir(s, 'ERP', 'full', True, titulo='^Janela de ERP')
+    conferir(s, 'Portátil', 'cheia', False, exe='notepad++.exe')
+    conferir(s, '7-Zip', 'janela', True, exe='7zFM.exe')
+    conferir(s, 'Site', 'full', False, titulo='Example Domain|example')
+    conferir(s, 'Fundo', 'fundo', False, titulo='^Janela de Fundo')
+    conferir(s, 'Documento', 'cheia', False, titulo='planilha')
+    conferir(s, 'Calculadora', 'janela', None, titulo='^Calculator')
+    conferir(s, 'Antigo', 'cheia', False, titulo='^Janela de Antigo')
+    conferir(s, 'Fixa', 'janela', False, titulo='^Janela de Fixa')
+    conferir(s, 'Lote', 'fundo', False, titulo='Lote de teste')
+    conferir(s, 'Atrasado', 'janela', False, titulo='^Janela de Atrasado')
+    conferir(s, 'Rede', 'janela', True, titulo='^Janela de Rede')
+    anotar('manual não abriu sozinho', 'Manual' in p, not re.search(r'\tManual\t', p))
+    anotar('o primeiro da lista ficou na frente', [j['titulo'] for j in s['janelas'] if j['frente']], any(j['frente'] and 'ERP' in j['titulo'] for j in s['janelas']))
+    ordem = re.findall(r'\t(\w+)\tcomecou\t', p)
+    anotar('ordem em que os programas de teste começaram', ordem, ordem[:1] == ['ERP'])
+    anotar('prioridade do ERP ao começar', re.findall(r'ERP\tcomecou.*', p), bool(re.search(r'ERP\tcomecou.*prioridade=High', p)))
+    anotar('entrada', t.ps("Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-TaskScheduler/Operational'} -MaxEvents 5 -ErrorAction SilentlyContinue | ForEach-Object { $_.Message }"))
+
+
+def bandeja(t):
+    vm = t.vm
+    vm.ps("Get-Process erp,7zFM,msedge,CalculatorApp,Calculator,notepad,Notepad -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -notlike '*Fundo*' -and $_.MainWindowTitle -ne '' } | Stop-Process -Force", 60)
+    time.sleep(4)
+    t.usuario('explorer.exe C:\\Users\\Public\\Desktop\\Manual.lnk')
+    time.sleep(9)
+    t.foto('atalho_abriu')
+    s = t.sonda()
+    conferir(s, 'Manual pelo atalho, sem pergunta', 'janela', True, titulo='^Janela de Manual')
+    t.usuario('explorer.exe "%s"' % EXE)
+    l = t.aguardar('Desfazer tudo', 60)
+    time.sleep(1.5)
+    t.foto('janela_cheia')
+    anotar_se('janela pelo menu Iniciar, sem pergunta', l)
+    R['alvos_cheia'] = l
+    l = t.alvos('explorer')
+    R['alvos_explorer'] = [a for a in l if 'Tray' in (a['classe'] or '') or a['tipo'] in ('Button', 'ListItem')][:80]
+    a = t.achar('Show hidden icons|Notification Chevron|hidden icons', l)
+    anotar('botão da setinha', a, bool(a))
+    if a:
+        vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2)
+        time.sleep(2.5)
+        t.foto('setinha')
+        l = t.alvos('explorer')
+        icones = [x['nome'] for x in l if re.search('Arranque|Fundo|Lote', x['nome'] or '')]
+        anotar('ícones na setinha', icones, any('Fundo' in x for x in icones) and any('Arranque' in x for x in icones))
+        a = t.achar('^Fundo', l)
+        if a:
+            vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2)
+            time.sleep(3)
+            t.foto('fundo_mostrado')
+            s = t.sonda()
+            conferir(s, 'Fundo depois de clicar no ícone', 'janela', False, titulo='^Janela de Fundo')
+    vm.tecla('esc')
+
+
+def desfazer(t):
+    vm = t.vm
+    t.usuario('explorer.exe "%s"' % EXE)
+    l = t.aguardar('Desfazer tudo', 60)
+    l = t.alvos()
+    for nome in ('ERP', 'Portatil'): t.clicar('^Selecionar %s$' % nome, 0.8, l)
+    t.foto('dois_marcados')
+    t.clicar(r'^Desfazer selecionados \(2\)', 3)
+    t.foto('dois_desfeitos')
+    x = t.lista()
+    anotar('desfazer selecionados', re.findall(r'nome="([^"]*)"', x), 'nome="ERP"' not in x and 'nome="Portatil"' not in x and 'nome="7-Zip"' in x)
+    t.clicar('^Voltar atrás$', 3)
+    t.foto('voltou_atras')
+    x = t.lista()
+    anotar('voltar atrás', re.findall(r'nome="([^"]*)"', x), 'nome="ERP"' in x and 'nome="Portatil"' in x)
+    t.clicar('^Desfazer tudo$', 2)
+    t.foto('pergunta_desfazer_tudo')
+    vm.tecla('ret')
+    time.sleep(4)
+    t.foto('tudo_desfeito')
+    x = t.lista()
+    anotar('desfazer tudo', x, '<programa ' not in x)
+    anotar('tarefa de arranque desligada', t.tarefas(), 'Iniciar Disabled' in t.tarefas())
+    anotar('atalho apagado', t.ps("Test-Path C:\\Users\\Public\\Desktop\\Manual.lnk"), 'False' in t.ps("Test-Path C:\\Users\\Public\\Desktop\\Manual.lnk"))
+    t.desligar()
+    t.ligar()
+    t.explorer()
+    time.sleep(60)
+    s = t.sonda()
+    t.foto('depois_de_desfazer')
+    anotar('nada abre depois de desfazer tudo', [j['titulo'] for j in s['janelas'] if j['visivel'] and re.search('Janela de|Example|7-Zip|Notepad|planilha', j['titulo'])], not any(j['visivel'] and re.search('Janela de|Example|7-Zip|Notepad|planilha', j['titulo']) for j in s['janelas']))
+
+
+def desinstalar(t):
+    vm = t.vm
+    gravar_lista(t, [programa('p0000001', 'ERP', r'C:\Program Files\ERP Teste\erp.exe', 'ERP', 'sim', 'maxima', 'full', atalho=r'C:\Users\Public\Desktop\ERP.lnk'), programa('p0000002', 'Portatil', r'C:\Portateis\npp\notepad++.exe', '', 'nao', 'inicio', 'cheia')])
+    c, o, e = vm.rodar(EXE, ['/instalar', '/silencioso'], 120)
+    time.sleep(4)
+    t.usuario('"%s" /desinstalar' % EXE)
+    l = t.aguardar('^Desinstalar$', 60)
+    t.foto('desinstalar')
+    if anotar_se('janela de desinstalar', l):
+        t.clicar('^Desinstalar$', 3, l)
+        t.foto('desinstalar_pergunta')
+        vm.tecla_junto(['alt', 'y'])
+        time.sleep(12)
+    t.foto('desinstalado')
+    resto = t.ps("\"pasta $(Test-Path 'C:\\Program Files\\Arranque')\"; \"lista $(Test-Path C:\\ProgramData\\Arranque\\programas.xml)\"; \"atalho $(Test-Path C:\\Users\\Public\\Desktop\\ERP.lnk)\"; \"menu $(Test-Path 'C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Arranque.lnk')\"; \"registro $(Test-Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Arranque')\"; \"tarefas $(@(Get-ScheduledTask -TaskPath '\\Arranque\\' -ErrorAction SilentlyContinue).Count)\"; \"processos $(@(Get-Process Arranque -ErrorAction SilentlyContinue).Count)\"")
+    anotar('desinstalar tira tudo e guarda a lista', resto, resto.split() == 'pasta False lista True atalho False menu False registro False tarefas 0 processos 0'.split())
+    t.usuario('C:\\trat\\bin\\Arranque.exe')
+    l = t.aguardar('^Instalar$', 60)
+    t.foto('instalar_de_novo')
+    if l:
+        t.clicar('^Instalar$', 3, l)
+        vm.tecla_junto(['alt', 'y'])
+        t.aguardar('Desfazer tudo', 90)
+        time.sleep(1)
+        t.foto('lista_de_volta')
+    x = t.lista()
+    anotar('instalar de novo traz a lista', re.findall(r'nome="([^"]*)"', x), 'nome="ERP"' in x and 'nome="Portatil"' in x)
+    anotar('tarefa ligada de novo', t.tarefas(), 'Iniciar Ready' in t.tarefas())
+    anotar('atalho de volta', t.ps("Test-Path C:\\Users\\Public\\Desktop\\ERP.lnk"), 'True' in t.ps("Test-Path C:\\Users\\Public\\Desktop\\ERP.lnk"))
+    c, o, e = vm.rodar(EXE, ['/desinstalar', '/silencioso', '/apagar-lista'], 120)
+    time.sleep(6)
+    anotar('desinstalar apagando a lista', t.ps("(Test-Path 'C:\\Program Files\\Arranque'),(Test-Path C:\\ProgramData\\Arranque) -join ' '"), 'False False' in t.ps("(Test-Path 'C:\\Program Files\\Arranque'),(Test-Path C:\\ProgramData\\Arranque) -join ' '"))
+
+
+def compilar(t):
+    o = t.ps("Set-Location C:\\trat\\codigo; cmd /c compilar.bat /silencioso 2>&1 | Out-String; Get-Item C:\\trat\\codigo\\Arranque.exe -ErrorAction SilentlyContinue | ForEach-Object Length", 180)
+    anotar('compilar no próprio Windows', o, bool(re.search(r'\d{5,}\s*$', o)))
+
+
+def principal():
+    R['host'] = subprocess.run("lscpu | sed -n 's/^Model name: *//p'", shell=True, capture_output=True, text=True).stdout.strip()
+    diz(R['host'])
+    ferramentas()
+    p = preparar()
+    t = Teste('uso', p)
+    try:
+        if interface(t):
+            compilar(t)
+            arranque(t)
+            for f in (bandeja, desfazer, desinstalar):
+                try: f(t)
+                except Exception as e:
+                    anotar(f.__name__, '%s: %s' % (type(e).__name__, e), False)
+                    traceback.print_exc()
+                    try: t.vm.agente(120)
+                    except Exception: pass
+        else:
+            t.diario('interface')
+            anotar('eventos', t.ps("Get-WinEvent -FilterHashtable @{LogName='Application';Level=1,2} -MaxEvents 8 -ErrorAction SilentlyContinue | ForEach-Object { $_.Message.Substring(0,[math]::Min(900,$_.Message.Length)) }"))
+    except Exception as e:
+        anotar('teste', '%s: %s' % (type(e).__name__, e), False)
+        traceback.print_exc()
+        t.foto('parou')
+    try: t.desligar()
+    except Exception: t.vm.matar()
+    R['fim'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    salvar()
+    diz('%d passos, %d falhas' % (len(R['passos']), len(R['falhas'])))
+
+
+principal()
