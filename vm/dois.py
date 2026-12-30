@@ -776,6 +776,32 @@ def explora5():
     t.desligar()
 
 
+def explora6():
+    """Windows 10: quem instala o aplicativo Microsoft.Copilot quando o Windows Update volta a funcionar, e se a marca de nao reinstalar segura."""
+    x = lambda t, f, l=900: t.script('explora2.ps1', f, l, nome=re.sub(r'[^a-z0-9]+', '_', f.lower())[:50], mostrar=30)
+    for nome, marca in (('sem_marca', False), ('com_marca', True)):
+        t = novo_teste(nome)
+        time.sleep(90)
+        t.bat('1-aplicar.bat', 'aplicar', nome='aplicar')
+        if marca: t.ps("New-Item -Force 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Appx\\AppxAllUserStore\\Deprovisioned\\Microsoft.Copilot_8wekyb3d8bbwe' | Out-Null")
+        t.reiniciar(120)
+        x(t, 'eventos Copilot')
+        t.bat('2-desfazer.bat', 'ligar-atualizacoes', nome='ligar')
+        veio = False
+        for k in range(16):
+            time.sleep(55)
+            if 'Installed' in x(t, 'estado Microsoft.Copilot'): veio = True; break
+        if not veio:
+            t.usuario('explorer.exe ms-windows-store://downloadsandupdates')
+            for k in range(8):
+                time.sleep(55)
+                if 'Installed' in x(t, 'estado Microsoft.Copilot'): veio = True; break
+        anotar(nome + ': o aplicativo Copilot apareceu', veio)
+        x(t, 'eventos Copilot')
+        t.foto('fim')
+        t.desligar()
+
+
 def copilot():
     """Um Windows 11 com o programa Copilot instalado, como nos PCs de verdade."""
     t = preparar()
@@ -791,6 +817,16 @@ def copilot():
         e = t.prova('reiniciado_%d' % vez)
         uids = [u for u, a, b in lista_do_programa(t)]
         tudo_desligado(t, e, uids, 'depois do reinício %d' % vez)
+    t.bat('2-desfazer.bat', 'ligar-atualizacoes', nome='ligar')
+    x('pacote')
+    p = t.prova('pacote_instalado')['pacotes'].get('Microsoft.Copilot')
+    anotar('instalei o aplicativo Copilot da Loja, como uma atualização do Windows faz', p, bool(p))
+    ok, o, s = t.bat('2-desfazer.bat', 'travar-atualizacoes', nome='travar')
+    v = [l.strip() for l in o.split('\n') if 'Voltaram:' in l]
+    anotar('TRAVAR ATUALIZAÇÕES mostrou o que voltou', v, any('Copilot' in l for l in v))
+    ok, o, s = t.bat('2-desfazer.bat', 'aplicar-itens', ['apps:copilot'], 1800, nome='tirar_o_que_voltou')
+    f = julga.desligado('apps:copilot', t.prova('tirou_o_que_voltou'), win, VERSAO, False)
+    anotar('e tirou de novo', f or 'fora', not f)
     for uid in ('apps:copilot', 'apps:office', 'apps:teams', 'apps:outlook', 'apps:celular', 'fundo:widgets'):
         ok, o, s = t.bat('2-desfazer.bat', 'desfazer-itens', [uid], 1800, nome='desfazer_' + uid.replace(':', '_'))
         e = t.prova('voltou_' + uid.replace(':', '_'))
@@ -818,6 +854,7 @@ FASES['copilot'] = (copilot, ARQ + ['dois7/explora5.ps1'])
 FASES['explora3'] = (explora3, ['dois7/explora2.ps1', 'dois7/explora3.ps1', 'arranque/testes/alvos.ps1'])
 FASES['office'] = (office, ['dois7/explora2.ps1', 'testes/atualizar.ps1'])
 FASES['explora4'] = (explora4, ['dois7/explora2.ps1', 'tratamentos/1-aplicar.bat', 'tratamentos/2-desfazer.bat'])
+FASES['explora6'] = (explora6, ['dois7/explora2.ps1', 'tratamentos/1-aplicar.bat', 'tratamentos/2-desfazer.bat'])
 FASES['explora5'] = (explora5, ['dois7/explora2.ps1', 'dois7/explora5.ps1'])
 FASES['explora2'] = (explora2, ['dois7/explora2.ps1'])
 FASES['caminho'] = (caminho, ARQ + ['tratamentos/antigos/1-otimizar-tudo.bat', 'tratamentos/antigos/v6-1-aplicar.bat', 'tratamentos/antigos/v6-2-desfazer.bat'])

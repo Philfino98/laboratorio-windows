@@ -2641,6 +2641,18 @@ function TirarProgramaCopilot {
     }
     return ('programa Copilot: o desinstalador da Microsoft não tirou (' + $codigo + ')')
 }
+function FecharCopilotDoInstalador {
+    $limite = (Get-Date).AddSeconds(25)
+    while ((Get-Date) -lt $limite) {
+        $abertos = @(Get-CimInstance -ClassName 'Win32_Process' -Filter "Name='copilotapp.exe'" -ErrorAction SilentlyContinue | Where-Object { [string]$_.CommandLine -like '*--from-installer*' })
+        if ($abertos.Count -gt 0) {
+            Start-Sleep -Seconds 3
+            Get-Process -Name 'copilotapp', 'copilotapphost' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+            return
+        }
+        Start-Sleep -Seconds 1
+    }
+}
 function VoltarProgramaCopilot {
     $extras = Guardado 'extras'
     if (-not $extras.ContainsKey('programacopilot')) { return '' }
@@ -2660,19 +2672,18 @@ function VoltarProgramaCopilot {
     foreach ($uid in 'apps:copilot', 'apps:office') { MarcarAplicado $porUid[$uid] $false }
     Detalhe 'programa Copilot: instalado'
     EsperarPacote $pacoteDoCopilot 40
+    FecharCopilotDoInstalador
     return ''
 }
 function EstadoApp($item) {
     if ($null -eq $memoria.Instalados) { LerApps }
     if ($null -eq $memoria.Instalados) { return 'erro' }
-    if ($item.Id -eq 'copilot') {
-        if ($null -ne (ProgramaCopilot)) { return 'ligado' }
-        if ((Guardado 'extras').ContainsKey('programacopilot')) { return 'desligado' }
-    }
+    if ($item.Id -eq 'copilot' -and $null -ne (ProgramaCopilot)) { return 'ligado' }
     foreach ($pac in $item.Pacotes) {
         if (@($memoria.Instalados | Where-Object { [string]$_.Name -eq $pac }).Count -gt 0) { return 'ligado' }
     }
     if ((Guardado 'apps').ContainsKey($item.Id)) { return 'desligado' }
+    if ($item.Id -eq 'copilot' -and (Guardado 'extras').ContainsKey('programacopilot')) { return 'desligado' }
     return 'ausente'
 }
 function CalarLinksDaGameBar {

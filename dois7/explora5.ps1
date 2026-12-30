@@ -29,6 +29,11 @@ switch ($Fase) {
             if (-not $p.WaitForExit(180000)) { 'passou de 180 s'; Stop-Process -Id $p.Id -Force } else { "codigo $($p.ExitCode) em $([int]$t.Elapsed.TotalSeconds) s" }
         }
     }
+    'pacote' {
+        & "$env:LOCALAPPDATA\Microsoft\WindowsApps\winget.exe" install --id 9NHT9RB2F4HD --source msstore --accept-package-agreements --accept-source-agreements --silent 2>&1 | Select-Object -Last 3; "codigo $LASTEXITCODE"
+        for ($i = 0; $i -lt 30 -and -not (Get-AppxPackage Microsoft.Copilot); $i++) { Start-Sleep 4 }
+        "pacote $((Get-AppxPackage Microsoft.Copilot).PackageFullName)"
+    }
     'instalar' {
         $w = "$env:LOCALAPPDATA\Microsoft\WindowsApps\winget.exe"
         if (-not (Test-Path $w)) { 'sem winget'; return }
