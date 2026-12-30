@@ -1,0 +1,35 @@
+--- Microsoft-Windows-AppXDeploymentServer/Operational
+--- Microsoft-Windows-AppReadiness/Admin
+--- Microsoft-Windows-AppReadiness/Operational
+--- Microsoft-Windows-Store/Operational
+Get-WinEvent : The maximum number of replacements has been reached
+At C:\trat\explora2.ps1:70 char:13
++             Get-WinEvent -LogName $log -MaxEvents 3000 | Where-Object ...
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Get-WinEvent], EventLogException
+    + FullyQualifiedErrorId : The maximum number of replacements has been reached,Microsoft.PowerShell.Commands.GetWin    EventCommand
+ 
+Get-WinEvent : The maximum number of replacements has been reached
+At C:\trat\explora2.ps1:70 char:13
++             Get-WinEvent -LogName $log -MaxEvents 3000 | Where-Object ...
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Get-WinEvent], EventLogException
+    + FullyQualifiedErrorId : The maximum number of replacements has been reached,Microsoft.PowerShell.Commands.GetWin    EventCommand
+ 
+chaves:
+strator\UScheduler_Oobe : 
+strator\UScheduler_Oobe\CrossDeviceUpdate : cmdLine, startArg, updaterClientMetadata, updaterPriority
+strator\UScheduler_Oobe\DevHomeUpdate : cmdLine, startArg, updaterClientMetadata, updaterPriority
+strator\UScheduler_Oobe\EdgeUpdate : cmdLine, startArg, updaterClientMetadata, updaterPriority
+strator\UScheduler_Oobe\IA : cmdLine, startArg, updaterClientMetadata, updaterPriority
+strator\UScheduler_Oobe\LXP : allowedToReRun, cmdLine, startArg, updaterClientMetadata, updaterPriority
+strator\UScheduler_Oobe\OutlookUpdate : cmdLine, startArg, updaterClientMetadata, updaterPriority
+strator\UScheduler_Oobe\TFLUpdate : cmdLine, startArg, updaterClientMetadata, updaterPriority
+strator\USOShared : 
+strator\USOShared\EtwSessionsToDump : DataMigrationFramework, DeploymentServer, NotificationUx, NotificationUxBroker, ProvisionDevice, UpdateSessionOrchestration, UpdateUx, UsoCoreWorker
+strator\USOShared\RegPathsInHKCUToDump : Software\Microsoft\WindowsSelfhost
+strator\USOShared\RegPathsInHKLMToDump : Software\Microsoft\Windows\CurrentVersion\DataMigrationFramework, Software\Microsoft\Windows\CurrentVersion\DeviceUpdate, Software\Microsoft\Windows\CurrentVersion\Store, Software\Microsoft\Windows\CurrentVersion\WindowsUpdate, Software\Microsoft\WindowsSelfhost, Software\Microsoft\WindowsUpdate, Software\Policies\Microsoft\Windows\WindowsUpdate, System\ControlSet001\Control\WMI\Autologger\DeviceUpdate
+strator\USOShared\ScheduleTimeDump : EdgeUpdate\LastComplete, TFLUpdate\LastComplete, Microsoft_WindowsStore\LastComplete, MS_AutoSuperRes\LastComplete, CrossDeviceUpdate\LastComplete, DevHomeUpdate\LastComplete, OutlookUpdate\LastComplete, IA\LastComplete
+strator\USOShared\StaticFilePathsToDump : [EFIESP]\cbs_pbr.log, [EFIESP]\EFI\Microsoft\logs\DiagnosticLog.cab, [EFIESP]\EFI\Microsoft\logs\DiagnosticLogSprayed.cab, [EFIESP]\ResetLog.txt, [SERVICING_METADATA]\SharedData\DuShared\ResetLog.txt, [SERVICING_METADATA]\SharedData\DuShared\UpdateHistory.xml, C:\Windows\Logs\CBS\*, C:\Windows\imageupdate\FeatureManifest\OEM\*.xml
+tarefas:
+FIM eventos

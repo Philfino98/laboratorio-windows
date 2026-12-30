@@ -1,6 +1,6 @@
 Abrindo a janela do programa...
 Deixe esta janela preta aberta ate o programa terminar.
-  Início: 30/12/2026 05:41 | Windows 11 26H2 (build 26300)
+  Início: 30/12/2026 10:24 | Windows 11 26H2 (build 26300)
   
   === Antes de mudar: ponto de restauração ===
   O que faço: peço ao Windows uma cópia do sistema, para você poder voltar por Win+R, rstrui.
@@ -8,7 +8,7 @@ Deixe esta janela preta aberta ate o programa terminar.
   
   === Antes de mudar: cópias de segurança ===
   O que faço: copio as partes do registro, os serviços e as tarefas que vou mudar.
-  [PRONTO] Copiei 44 partes do registro, 28 serviços e 22 tarefas para C:\backup-jogos\copias-20261230-054114.
+  [PRONTO] Copiei 44 partes do registro, 28 serviços e 22 tarefas para C:\backup-jogos\copias-20261230-102415.
   
   === Passo 1 de 14: Desempenho ===
   O que ajuda o jogo de verdade. Cada item diz se o ganho foi medido no meu teste, publicado por outra pessoa ou se é só conforto.
@@ -152,7 +152,7 @@ Deixe esta janela preta aberta ate o programa terminar.
   20 de 180 - Data de último acesso aos arquivos
         O que faço: O Windows não grava a data toda vez que um arquivo é lido.
         Por quê: Um pouco menos de escrita no SSD. Não medi ganho.
-          - NtfsDisableLastAccessUpdate: -2147483646 -> 1   (HKLM\SYSTEM\CurrentControlSet\Control\FileSystem)
+          - NtfsDisableLastAccessUpdate: -2147483646 -> 2147483649   (HKLM\SYSTEM\CurrentControlSet\Control\FileSystem)
         [PRONTO]
   
   === Passo 2 de 14: Segundo plano ===
@@ -162,7 +162,7 @@ Deixe esta janela preta aberta ate o programa terminar.
         O que faço: Removo o painel de notícias e clima e os processos que ele mantém abertos.
         Por quê: Foi o maior ganho de memória do Windows 11: 167 MB no teste, junto com os três itens seguintes.
           - pacote MicrosoftWindows.Client.WebExperience: desinstalado. O Windows guarda uma cópia para ele poder voltar
-          - pacote Microsoft.WidgetsPlatformRuntime: desinstalado
+          - pacote Microsoft.WidgetsPlatformRuntime: desinstalado. O Windows guarda uma cópia para ele poder voltar
         [PRONTO]
   
   22 de 180 - Internet e propaganda na busca do Iniciar
@@ -355,8 +355,9 @@ Deixe esta janela preta aberta ate o programa terminar.
         [NÃO EXISTE AQUI] Só existe no Windows 10, então pulei.
   
   45 de 180 - Copilot e Cortana impedidos de voltar
-        O que faço: O Windows não reinstala o Copilot nem liga a Cortana.
+        O que faço: Políticas do Windows seguram o Copilot e desligam a Cortana.
         Por quê: A Cortana já foi encerrada pela Microsoft.
+        Atenção: No meu teste, atualizar o Windows 10 ainda trouxe o Copilot. O botão TRAVAR ATUALIZAÇÕES mostra e tira de novo.
           - RemoveMicrosoftCopilotApp: não existia -> 1   (HKCU\SOFTWARE\Policies\Microsoft\Windows\WindowsAI)
           - AllowCortana: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search)
           - AllowCortanaAboveLock: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search)
@@ -760,8 +761,8 @@ Deixe esta janela preta aberta ate o programa terminar.
   
   102 de 180 - Temas
         O que faço: Desligo o serviço de temas e cores.
-        Por quê: Não medi ganho em tirar.
-        Atenção: Janelas e botões ficam com a aparência antiga. A Microsoft pede para manter este serviço.
+        Por quê: Um serviço a menos. Não medi ganho.
+        Atenção: No meu teste a aparência e a troca de tema continuaram normais, mas a Microsoft pede para manter este serviço.
           - serviço Themes: Automático -> desativado e travado, parado agora
         [PRONTO]
   
@@ -775,7 +776,7 @@ Deixe esta janela preta aberta ate o programa terminar.
   
   104 de 180 - Teams
         O que faço: Removo. Chat e reuniões da Microsoft.
-          - pacote MSTeams: desinstalado. O Windows guarda uma cópia para ele poder voltar
+          - pacote MSTeams: desinstalado sem deixar cópia, porque ele se atualiza sozinho e voltaria. Se você quiser de volta, baixo da Loja
         [PRONTO]
   
   105 de 180 - Outlook, Email e Calendário
@@ -788,7 +789,7 @@ Deixe esta janela preta aberta ate o programa terminar.
         [JÁ ESTAVA ASSIM] Não está instalado.
   
   107 de 180 - Copilot
-        O que faço: Removo. Assistente de IA da Microsoft.
+        O que faço: Removo. Assistente de IA da Microsoft, o aplicativo e o programa.
         [JÁ ESTAVA ASSIM] Não está instalado.
   
   108 de 180 - Vincular ao Celular
@@ -893,7 +894,6 @@ Deixe esta janela preta aberta ate o programa terminar.
         Atenção: Amigos e convites do Minecraft e dos jogos da Loja param. A entrada na conta Xbox continua.
           - pacote Microsoft.GamingApp: desinstalado. O Windows guarda uma cópia para ele poder voltar
           - pacote Microsoft.XboxGamingOverlay: desinstalado. O Windows guarda uma cópia para ele poder voltar
-          - Microsoft.XboxGameOverlay é protegido, nunca removo
           - pacote Microsoft.Xbox.TCUI: desinstalado. O Windows guarda uma cópia para ele poder voltar
           - pacote Microsoft.XboxSpeechToTextOverlay: desinstalado. O Windows guarda uma cópia para ele poder voltar
         [PRONTO]
@@ -1171,7 +1171,7 @@ Deixe esta janela preta aberta ate o programa terminar.
         O que faço: Faço o Defender buscar vacina direto no site da Microsoft, a cada 4 horas.
         Por quê: Com o Windows Update travado, é o que mantém o antivírus em dia.
           - o Defender procura vacina a cada 4 horas, direto no site da Microsoft
-          - a vacina já era a mais nova: 1.469.35.0
+          - a vacina já era a mais nova: 1.469.39.0
         [PRONTO]
   
   164 de 180 - Windows Update
@@ -1317,4 +1317,4 @@ Deixe esta janela preta aberta ate o programa terminar.
   Mudei agora: 167
   Já estava assim: 9
   Não existe neste Windows: 4
-  Relatório: C:\backup-jogos\relatorio-aplicar-20261230-054101.txt
+  Relatório: C:\backup-jogos\relatorio-aplicar-20261230-102400.txt
