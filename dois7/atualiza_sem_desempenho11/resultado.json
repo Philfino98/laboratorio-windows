@@ -1,0 +1,57 @@
+{
+ "win": "11",
+ "fase": "atualiza_sem_desempenho",
+ "inicio": "2026-12-30T12:12:24Z",
+ "passos": [
+  [
+   "preparo",
+   "15\r\n26H2 26300.9457",
+   null
+  ],
+  [
+   "1-aplicar.bat aplicou em 148 s",
+   true,
+   true
+  ],
+  [
+   "desfiz 10 itens novos em 11 s",
+   [
+    "desempenho:rede",
+    "desempenho:placa_rede",
+    "desempenho:gravacao_total",
+    "desempenho:login",
+    "desempenho:ntfs",
+    "avisos:encaixe",
+    "telemetria:erros",
+    "telemetria:travamentos",
+    "telemetria:remoto",
+    "permissoes:conta"
+   ],
+   true
+  ],
+  [
+   "instalou",
+   [
+    "INSTALOU | 2 | 0x00000000 | Windows Malicious Software Removal Tool x64 - v5.148 (KB890830)",
+    "INSTALOU | 2 | 0x00000000 | Update for Windows Security platform - KB5007651 (Version 10.0.29700.1004) - Current Channel",
+    "INSTALOU | 2 | 0x00000000 | 2026-12 .NET Framework Security Update (KB5137299)",
+    "INSTALOU | 2 | 0x00000000 | 2026-12 Security Update (KB5143579) (26300.10251)",
+    "REINICIAR | True",
+    "VERSAO | 26H2 26300.9457"
+   ],
+   null
+  ],
+  [
+   "sem_desempenho: desligou depois da atualização em 110 s",
+   "sozinho",
+   true
+  ],
+  [
+   "sem_desempenho: ligou",
+   "18 s",
+   true
+  ]
+ ],
+ "falhas": [],
+ "host": "AMD EPYC 9V45 96-Core Processor"
+}
