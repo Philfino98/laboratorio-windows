@@ -1,6 +1,6 @@
 {
  "win": "11",
- "inicio": "2026-12-30T01:21:27Z",
+ "inicio": "2026-12-30T01:47:49Z",
  "passos": [
   [
    "preparo",
@@ -240,6 +240,18 @@
    "janelas pretas",
    [
     [
+     "Lote 3",
+     "ConsoleWindowClass",
+     "C:\\Windows\\System32\\cmd.exe",
+     1,
+     [
+      78,
+      78,
+      1071,
+      597
+     ]
+    ],
+    [
      "Administrator:  Lote 5",
      "ConsoleWindowClass",
      "C:\\Windows\\System32\\cmd.exe",
@@ -261,18 +273,6 @@
       -8,
       1288,
       760
-     ]
-    ],
-    [
-     "Lote 3",
-     "ConsoleWindowClass",
-     "C:\\Windows\\System32\\cmd.exe",
-     1,
-     [
-      78,
-      78,
-      1071,
-      597
      ]
     ],
     [
@@ -448,7 +448,7 @@
   ],
   [
    "processos",
-   "7308 pai 4596 cmd.exe \"C:\\WINDOWS\\system32\\cmd.exe\" /d /c \"\"C:\\lab\\lote1.bat\"\"\r\n7336 pai 7308 conhost.exe \\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4\r\n7400 pai 4596 cmd.exe \"C:\\WINDOWS\\system32\\cmd.exe\" /d /c \"\"C:\\lab\\lote2.bat\"\"\r\n7412 pai 7400 conhost.exe \\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4\r\n7536 pai 4596 conhost.exe \"C:\\WINDOWS\\system32\\conhost.exe\" \"C:\\WINDOWS\\system32\\cmd.exe\" /d /c \"\"C:\\lab\\lote3.bat\"\"\r\n7560 pai 7536 cmd.exe C:\\WINDOWS\\system32\\cmd.exe /d /c C:\\lab\\lote3.bat\r\n7580 pai 7308 PING.EXE ping  -n 900 127.0.0.1 \r\n7588 pai 7400 PING.EXE ping  -n 900 127.0.0.1 \r\n7600 pai 4596 conhost.exe \"C:\\WINDOWS\\system32\\conhost.exe\" \"C:\\WINDOWS\\system32\\cmd.exe\" /d /c \"\"C:\\lab\\lote4.bat\"\"\r\n7640 pai 7600 cmd.exe C:\\WINDOWS\\system32\\cmd.exe /d /c C:\\lab\\lote4.bat\r\n7668 pai 7560 PING.EXE ping  -n 900 127.0.0.1 \r\n7720 pai 4596 conhost.exe \"C:\\WINDOWS\\system32\\conhost.exe\" \"C:\\WINDOWS\\system32\\cmd.exe\" /d /c \"\"C:\\lab\\lote5.bat\"\"\r\n7748 pai 7720 cmd.exe C:\\WINDOWS\\system32\\cmd.exe /d /c C:\\lab\\lote5.bat\r\n7768 pai 7640 PING.EXE ping  -n 900 127.0.0.1 \r\n7796 pai 4596 conhost.exe \"C:\\WINDOWS\\system32\\conhost.exe\" \"C:\\Windows\\System32\\ping.exe\" -n 900 127.0.0.1\r\n7824 pai 7796 PING.EXE C:\\Windows\\System32\\ping.exe -n 900 127.0.0.1\r\n7844 pai 7748 PING.EXE ping  -n 900 127.0.0.1 \r\n7492 pai 7880 conhost.exe \\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4",
+   "7492 pai 4764 cmd.exe \"C:\\WINDOWS\\system32\\cmd.exe\" /d /c \"\"C:\\lab\\lote1.bat\"\"\r\n7500 pai 7492 conhost.exe \\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4\r\n7560 pai 7492 PING.EXE ping  -n 900 127.0.0.1 \r\n7592 pai 4764 cmd.exe \"C:\\WINDOWS\\system32\\cmd.exe\" /d /c \"\"C:\\lab\\lote2.bat\"\"\r\n7600 pai 7592 conhost.exe \\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4\r\n7660 pai 7592 PING.EXE ping  -n 900 127.0.0.1 \r\n7720 pai 4764 conhost.exe \"C:\\WINDOWS\\system32\\conhost.exe\" \"C:\\WINDOWS\\system32\\cmd.exe\" /d /c \"\"C:\\lab\\lote3.bat\"\"\r\n7748 pai 7720 cmd.exe C:\\WINDOWS\\system32\\cmd.exe /d /c C:\\lab\\lote3.bat\r\n7788 pai 4764 conhost.exe \"C:\\WINDOWS\\system32\\conhost.exe\" \"C:\\WINDOWS\\system32\\cmd.exe\" /d /c \"\"C:\\lab\\lote4.bat\"\"\r\n7820 pai 7788 cmd.exe C:\\WINDOWS\\system32\\cmd.exe /d /c C:\\lab\\lote4.bat\r\n7848 pai 7748 PING.EXE ping  -n 900 127.0.0.1 \r\n7864 pai 4764 conhost.exe \"C:\\WINDOWS\\system32\\conhost.exe\" \"C:\\WINDOWS\\system32\\cmd.exe\" /d /c \"\"C:\\lab\\lote5.bat\"\"\r\n7896 pai 7864 cmd.exe C:\\WINDOWS\\system32\\cmd.exe /d /c C:\\lab\\lote5.bat\r\n7932 pai 7820 PING.EXE ping  -n 900 127.0.0.1 \r\n7948 pai 4764 conhost.exe \"C:\\WINDOWS\\system32\\conhost.exe\" \"C:\\Windows\\System32\\ping.exe\" -n 900 127.0.0.1\r\n7980 pai 7948 PING.EXE C:\\Windows\\System32\\ping.exe -n 900 127.0.0.1\r\n8016 pai 7896 PING.EXE ping  -n 900 127.0.0.1 \r\n6192 pai 6196 conhost.exe \\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4",
    null
   ],
   [
@@ -458,7 +458,7 @@
   ],
   [
    "registro",
-   "30/12/2026 01:23:44.764  Instalado, versão 1.0.0, com 6 programa(s) na lista\r\n30/12/2026 01:23:44.994  Arranque 1.0.0 ligado, como administrador\r\n30/12/2026 01:24:12.463  Arranque 1.0.0 ligado junto com o Windows, 8.0 s depois da entrada, como administrador\r\n30/12/2026 01:24:13.949  Arranque: Lote 1 aberto, processo 7308, normal\r\n30/12/2026 01:24:14.131  Lote 1: janela preta escondida desde o começo\r\n30/12/2026 01:24:14.179  Arranque: Lote 2 aberto, processo 7400, administrador\r\n30/12/2026 01:24:14.380  Lote 2: janela preta escondida desde o começo\r\n30/12/2026 01:24:14.390  Arranque: Lote 3 aberto, processo 7536, normal\r\n30/12/2026 01:24:14.470  Lote 3: janela \"Lote 3\" (ConsoleWindowClass) em 94 ms\r\n30/12/2026 01:24:14.488  Arranque: Lote 4 aberto, processo 7600, normal\r\n30/12/2026 01:24:14.705  Lote 4: janela \"Lote 4\" (ConsoleWindowClass) em 234 ms\r\n30/12/2026 01:24:14.710  Arranque: Lote 5 aberto, processo 7720, administrador\r\n30/12/2026 01:24:14.816  Lote 5: janela \"Lote 5\" (ConsoleWindowClass) em 110 ms\r\n30/12/2026 01:24:14.839  Arranque: Ping aberto, processo 7796, normal\r\n30/12/2026 01:24:14.948  Ping: janela \"Ping\" (ConsoleWindowClass) em 125 ms\r\n30/12/2026 01:24:15.656  Lote 5: F11 na janela\r\n30/12/2026 01:24:18.197  Arranque completo",
+   "30/12/2026 01:49:30.652  Instalado, versão 1.0.0, com 6 programa(s) na lista\r\n30/12/2026 01:49:31.135  Arranque 1.0.0 ligado, como administrador\r\n30/12/2026 01:49:53.834  Arranque 1.0.0 ligado junto com o Windows, 5.9 s depois da entrada, como administrador\r\n30/12/2026 01:49:55.151  Arranque: Lote 1 aberto, processo 7492, normal\r\n30/12/2026 01:49:55.465  Lote 1: janela preta escondida desde o começo\r\n30/12/2026 01:49:55.468  Arranque: Lote 2 aberto, processo 7592, administrador\r\n30/12/2026 01:49:55.728  Lote 2: janela preta escondida desde o começo\r\n30/12/2026 01:49:55.737  Arranque: Lote 3 aberto, processo 7720, normal\r\n30/12/2026 01:49:55.796  Lote 3: janela \"Lote 3\" (ConsoleWindowClass) em 62 ms\r\n30/12/2026 01:49:55.806  Arranque: Lote 4 aberto, processo 7788, normal\r\n30/12/2026 01:49:55.883  Lote 4: janela \"Lote 4\" (ConsoleWindowClass) em 94 ms\r\n30/12/2026 01:49:55.888  Arranque: Lote 5 aberto, processo 7864, administrador\r\n30/12/2026 01:49:55.947  Lote 5: janela \"Lote 5\" (ConsoleWindowClass) em 63 ms\r\n30/12/2026 01:49:55.959  Arranque: Ping aberto, processo 7948, normal\r\n30/12/2026 01:49:56.041  Ping: janela \"Ping\" (ConsoleWindowClass) em 93 ms\r\n30/12/2026 01:49:56.744  Lote 5: F11 na janela\r\n30/12/2026 01:49:59.306  Arranque completo",
    null
   ],
   [
@@ -498,15 +498,123 @@
     "prioridade": 32
    },
    true
+  ],
+  [
+   "Lote 1 mudado para full screen: tela full",
+   {
+    "titulo": "Lote 1",
+    "classe": "ConsoleWindowClass",
+    "maximizada": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ],
+    "frente": 0
+   },
+   true
+  ],
+  [
+   "Lote 1 mudado para full screen: administrador não",
+   {
+    "elevado": 0,
+    "exe": "C:\\Windows\\System32\\cmd.exe",
+    "prioridade": 32
+   },
+   true
+  ],
+  [
+   "Lote 1 de volta para janela: tela janela",
+   {
+    "titulo": "Lote 1",
+    "classe": "ConsoleWindowClass",
+    "maximizada": 0,
+    "moldura": 1,
+    "area": [
+     26,
+     26,
+     1019,
+     545
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ],
+    "frente": 0
+   },
+   true
+  ],
+  [
+   "Lote 1 de volta para janela: administrador não",
+   {
+    "elevado": 0,
+    "exe": "C:\\Windows\\System32\\cmd.exe",
+    "prioridade": 32
+   },
+   true
   ]
  ],
  "falhas": [],
- "host": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+ "host": "AMD EPYC 9V45 96-Core Processor",
  "janelas_pretas": [
+  {
+   "titulo": "Lote 3",
+   "classe": "ConsoleWindowClass",
+   "pid": 7748,
+   "exe": "C:\\Windows\\System32\\cmd.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 1,
+   "camuflada": 0,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 1,
+   "area": [
+    78,
+    78,
+    1071,
+    597
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
   {
    "titulo": "Administrator:  Lote 5",
    "classe": "ConsoleWindowClass",
-   "pid": 7748,
+   "pid": 7896,
    "exe": "C:\\Windows\\System32\\cmd.exe",
    "elevado": 1,
    "prioridade": 32,
@@ -538,7 +646,7 @@
   {
    "titulo": "Lote 4",
    "classe": "ConsoleWindowClass",
-   "pid": 7640,
+   "pid": 7820,
    "exe": "C:\\Windows\\System32\\cmd.exe",
    "elevado": 0,
    "prioridade": 32,
@@ -568,41 +676,9 @@
    ]
   },
   {
-   "titulo": "Lote 3",
-   "classe": "ConsoleWindowClass",
-   "pid": 7560,
-   "exe": "C:\\Windows\\System32\\cmd.exe",
-   "elevado": 0,
-   "prioridade": 32,
-   "visivel": 1,
-   "camuflada": 0,
-   "maximizada": 0,
-   "minimizada": 0,
-   "frente": 0,
-   "moldura": 1,
-   "area": [
-    78,
-    78,
-    1071,
-    597
-   ],
-   "tela": [
-    0,
-    0,
-    1280,
-    800
-   ],
-   "trabalho": [
-    0,
-    0,
-    1280,
-    752
-   ]
-  },
-  {
    "titulo": "Administrator:  Lote 2",
    "classe": "ConsoleWindowClass",
-   "pid": 7400,
+   "pid": 7592,
    "exe": "C:\\Windows\\System32\\cmd.exe",
    "elevado": 1,
    "prioridade": 32,
@@ -634,7 +710,7 @@
   {
    "titulo": "Lote 1",
    "classe": "ConsoleWindowClass",
-   "pid": 7308,
+   "pid": 7492,
    "exe": "C:\\Windows\\System32\\cmd.exe",
    "elevado": 0,
    "prioridade": 32,
@@ -666,7 +742,7 @@
   {
    "titulo": "MSCTFIME UI",
    "classe": "MSCTFIME UI",
-   "pid": 5996,
+   "pid": 5416,
    "exe": "C:\\Windows\\System32\\conhost.exe",
    "elevado": 1,
    "prioridade": 16384,
@@ -698,7 +774,7 @@
   {
    "titulo": "Default IME",
    "classe": "IME",
-   "pid": 5996,
+   "pid": 5416,
    "exe": "C:\\Windows\\System32\\conhost.exe",
    "elevado": 1,
    "prioridade": 16384,
@@ -732,7 +808,7 @@
    "classe": "MSCTFIME UI",
    "pid": 7720,
    "exe": "C:\\Windows\\System32\\conhost.exe",
-   "elevado": 1,
+   "elevado": 0,
    "prioridade": 32,
    "visivel": 0,
    "camuflada": 0,
@@ -764,70 +840,6 @@
    "classe": "IME",
    "pid": 7720,
    "exe": "C:\\Windows\\System32\\conhost.exe",
-   "elevado": 1,
-   "prioridade": 32,
-   "visivel": 0,
-   "camuflada": 0,
-   "maximizada": 0,
-   "minimizada": 0,
-   "frente": 0,
-   "moldura": 0,
-   "area": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "tela": [
-    0,
-    0,
-    1280,
-    800
-   ],
-   "trabalho": [
-    0,
-    0,
-    1280,
-    752
-   ]
-  },
-  {
-   "titulo": "MSCTFIME UI",
-   "classe": "MSCTFIME UI",
-   "pid": 7796,
-   "exe": "C:\\Windows\\System32\\conhost.exe",
-   "elevado": 0,
-   "prioridade": 32,
-   "visivel": 0,
-   "camuflada": 0,
-   "maximizada": 0,
-   "minimizada": 0,
-   "frente": 0,
-   "moldura": 0,
-   "area": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "tela": [
-    0,
-    0,
-    1280,
-    800
-   ],
-   "trabalho": [
-    0,
-    0,
-    1280,
-    752
-   ]
-  },
-  {
-   "titulo": "Default IME",
-   "classe": "IME",
-   "pid": 7796,
-   "exe": "C:\\Windows\\System32\\conhost.exe",
    "elevado": 0,
    "prioridade": 32,
    "visivel": 0,
@@ -858,135 +870,7 @@
   {
    "titulo": "MSCTFIME UI",
    "classe": "MSCTFIME UI",
-   "pid": 7600,
-   "exe": "C:\\Windows\\System32\\conhost.exe",
-   "elevado": 0,
-   "prioridade": 32,
-   "visivel": 0,
-   "camuflada": 0,
-   "maximizada": 0,
-   "minimizada": 0,
-   "frente": 0,
-   "moldura": 0,
-   "area": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "tela": [
-    0,
-    0,
-    1280,
-    800
-   ],
-   "trabalho": [
-    0,
-    0,
-    1280,
-    752
-   ]
-  },
-  {
-   "titulo": "Default IME",
-   "classe": "IME",
-   "pid": 7600,
-   "exe": "C:\\Windows\\System32\\conhost.exe",
-   "elevado": 0,
-   "prioridade": 32,
-   "visivel": 0,
-   "camuflada": 0,
-   "maximizada": 0,
-   "minimizada": 0,
-   "frente": 0,
-   "moldura": 0,
-   "area": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "tela": [
-    0,
-    0,
-    1280,
-    800
-   ],
-   "trabalho": [
-    0,
-    0,
-    1280,
-    752
-   ]
-  },
-  {
-   "titulo": "MSCTFIME UI",
-   "classe": "MSCTFIME UI",
-   "pid": 7536,
-   "exe": "C:\\Windows\\System32\\conhost.exe",
-   "elevado": 0,
-   "prioridade": 32,
-   "visivel": 0,
-   "camuflada": 0,
-   "maximizada": 0,
-   "minimizada": 0,
-   "frente": 0,
-   "moldura": 0,
-   "area": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "tela": [
-    0,
-    0,
-    1280,
-    800
-   ],
-   "trabalho": [
-    0,
-    0,
-    1280,
-    752
-   ]
-  },
-  {
-   "titulo": "Default IME",
-   "classe": "IME",
-   "pid": 7536,
-   "exe": "C:\\Windows\\System32\\conhost.exe",
-   "elevado": 0,
-   "prioridade": 32,
-   "visivel": 0,
-   "camuflada": 0,
-   "maximizada": 0,
-   "minimizada": 0,
-   "frente": 0,
-   "moldura": 0,
-   "area": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "tela": [
-    0,
-    0,
-    1280,
-    800
-   ],
-   "trabalho": [
-    0,
-    0,
-    1280,
-    752
-   ]
-  },
-  {
-   "titulo": "Default IME",
-   "classe": "IME",
-   "pid": 7412,
+   "pid": 7864,
    "exe": "C:\\Windows\\System32\\conhost.exe",
    "elevado": 1,
    "prioridade": 32,
@@ -1018,7 +902,199 @@
   {
    "titulo": "Default IME",
    "classe": "IME",
-   "pid": 7336,
+   "pid": 7864,
+   "exe": "C:\\Windows\\System32\\conhost.exe",
+   "elevado": 1,
+   "prioridade": 32,
+   "visivel": 0,
+   "camuflada": 0,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "MSCTFIME UI",
+   "classe": "MSCTFIME UI",
+   "pid": 7948,
+   "exe": "C:\\Windows\\System32\\conhost.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 0,
+   "camuflada": 0,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "Default IME",
+   "classe": "IME",
+   "pid": 7948,
+   "exe": "C:\\Windows\\System32\\conhost.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 0,
+   "camuflada": 0,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "MSCTFIME UI",
+   "classe": "MSCTFIME UI",
+   "pid": 7788,
+   "exe": "C:\\Windows\\System32\\conhost.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 0,
+   "camuflada": 0,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "Default IME",
+   "classe": "IME",
+   "pid": 7788,
+   "exe": "C:\\Windows\\System32\\conhost.exe",
+   "elevado": 0,
+   "prioridade": 32,
+   "visivel": 0,
+   "camuflada": 0,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "Default IME",
+   "classe": "IME",
+   "pid": 7600,
+   "exe": "C:\\Windows\\System32\\conhost.exe",
+   "elevado": 1,
+   "prioridade": 32,
+   "visivel": 0,
+   "camuflada": 0,
+   "maximizada": 0,
+   "minimizada": 0,
+   "frente": 0,
+   "moldura": 0,
+   "area": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tela": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "trabalho": [
+    0,
+    0,
+    1280,
+    752
+   ]
+  },
+  {
+   "titulo": "Default IME",
+   "classe": "IME",
+   "pid": 7500,
    "exe": "C:\\Windows\\System32\\conhost.exe",
    "elevado": 0,
    "prioridade": 32,
@@ -1048,5 +1124,5 @@
    ]
   }
  ],
- "fim": "2026-12-30T01:26:57Z"
+ "fim": "2026-12-30T01:52:55Z"
 }
