@@ -180,6 +180,11 @@ class Teste:
         return self.ps("Get-ScheduledTask -TaskPath '\\Arranque\\' -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.TaskName) $($_.State) $($_.Principal.GroupId) $($_.Principal.RunLevel) prioridade $($_.Settings.Priority) ligada $($_.Settings.Enabled)\" }")
 
 
+def defender(t):
+    o = t.ps("Get-MpThreatDetection -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.InitialDetectionTime) $($_.ProcessName) $($_.Resources -join ',')\" }; Get-MpThreat -ErrorAction SilentlyContinue | ForEach-Object { $_.ThreatName }; Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Windows Defender/Operational';Id=1006,1007,1015,1116,1117,1121,1123} -MaxEvents 8 -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.Id) $($_.Message.Substring(0,[math]::Min(400,$_.Message.Length)))\" }")
+    anotar('Defender não acusou nada', o, o == '')
+
+
 def programa(id, nome, caminho, parametros='', admin='nao', abrir='inicio', tela='janela', tipo='arquivo', pasta='', atalho=''):
     e = lambda s: s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
     return '<programa id="%s" nome="%s" tipo="%s" caminho="%s" parametros="%s" pasta="%s" admin="%s" abrir="%s" tela="%s" atalho="%s" />' % tuple(e(x) for x in (id, nome, tipo, caminho, parametros, pasta, admin, abrir, tela, atalho))
@@ -391,6 +396,7 @@ def arranque(t):
     anotar('prioridade do ERP ao começar', re.findall(r'ERP\tcomecou.*', p), bool(re.search(r'ERP\tcomecou.*prioridade=High', p)))
     anotar('erros do programa no Windows', t.erros(), t.erros() == '')
     anotar('janelas pretas', [j for j in s['janelas'] if re.search('conhost|cmd.exe', j['exe'])][:6])
+    defender(t)
     anotar('lote rodou', t.ps("Test-Path C:\\lab\\lote.ok"), 'True' in t.ps("Test-Path C:\\lab\\lote.ok"))
 
 
@@ -659,6 +665,48 @@ def escala(p):
     t.desligar()
 
 
+def preta(p):
+    t = Teste('preta', p)
+    vm = t.ligar()
+    vm.mover(1000, 560)
+    t.explorer()
+    time.sleep(20)
+    for n in range(1, 6): vm.gravar('C:\\lab\\lote%d.bat' % n, '@echo off\r\ntitle Lote %d\r\necho rodando> C:\\lab\\lote%d.ok\r\necho Lote %d na tela\r\nping -n 900 127.0.0.1 > nul\r\n' % (n, n, n))
+    instalar_direto(t, [
+        programa('b0000001', 'Lote 1', r'C:\lab\lote1.bat', '', 'nao', 'inicio', 'fundo'),
+        programa('b0000002', 'Lote 2', r'C:\lab\lote2.bat', '', 'sim', 'inicio', 'fundo'),
+        programa('b0000003', 'Lote 3', r'C:\lab\lote3.bat', '', 'nao', 'inicio', 'janela'),
+        programa('b0000004', 'Lote 4', r'C:\lab\lote4.bat', '', 'nao', 'inicio', 'cheia'),
+        programa('b0000005', 'Lote 5', r'C:\lab\lote5.bat', '', 'sim', 'inicio', 'full'),
+        programa('b0000006', 'Ping', r'C:\Windows\System32\ping.exe', '-n 900 127.0.0.1', 'nao', 'inicio', 'janela')])
+    t.desligar()
+    vm = t.ligar()
+    vm.mover(1000, 560)
+    t.explorer()
+    for i in range(7):
+        time.sleep(10)
+        t.foto('entrada_%02d' % i)
+    s = t.sonda()
+    R['janelas_pretas'] = [j for j in s['janelas'] if re.search('conhost|cmd.exe|ping|Terminal|OpenConsole', j['exe'])]
+    for n, modo, adm in ((1, 'fundo', False), (2, 'fundo', True), (3, 'janela', False), (4, 'cheia', False), (5, 'full', True)):
+        anotar('lote %d rodou' % n, t.ps("Test-Path C:\\lab\\lote%d.ok" % n), 'True' in t.ps("Test-Path C:\\lab\\lote%d.ok" % n))
+        conferir(s, 'Lote %d' % n, modo, adm, titulo='Lote %d' % n)
+    conferir(s, 'Ping', 'janela', False, titulo='(?i)ping')
+    anotar('janelas pretas', [[j['titulo'], j['classe'], j['exe'], j['visivel'], j['area']] for j in R['janelas_pretas']])
+    anotar('processos', t.ps("Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'conhost|cmd|OpenConsole|WindowsTerminal|ping' } | ForEach-Object { \"$($_.ProcessId) pai $($_.ParentProcessId) $($_.Name) $($_.CommandLine)\" }"))
+    defender(t)
+    d, g = t.diario('preta')
+    anotar('registro', d[-3500:])
+    t.abrir('"%s"' % EXE)
+    l = t.aguardar('Desfazer tudo', 60)
+    time.sleep(1.5)
+    t.foto('janela')
+    t.cartao('Lote 1', 'Mostrar', 4)
+    t.foto('lote_mostrado')
+    conferir(t.sonda(), 'Lote 1 depois de Mostrar', 'janela', False, titulo='Lote 1')
+    t.desligar()
+
+
 CHROME, FIREFOX, SOFFICE = r'C:\Program Files\Google\Chrome\Application\chrome.exe', r'C:\Program Files\Mozilla Firefox\firefox.exe', r'C:\Program Files\LibreOffice\program\soffice.exe'
 
 
@@ -732,7 +780,7 @@ def principal():
     ferramentas()
     p = preparar()
     if fases != 'uso':
-        try: {'tempo': tempo, 'protecao': protecao, 'escala': escala, 'navegadores': navegadores}[fases](p)
+        try: {'tempo': tempo, 'protecao': protecao, 'escala': escala, 'navegadores': navegadores, 'preta': preta}[fases](p)
         except Exception as e:
             anotar(fases, '%s: %s' % (type(e).__name__, e), False)
             traceback.print_exc()

@@ -464,7 +464,9 @@ namespace Arranque
                 if (e.PrimeiraJanela == 0 && agora - e.Comecou > 3000 && !Vive(e)) Adotar(e);
                 if (e.Janelas.Count == 0 && agora - e.Comecou > 20000 && !Vive(e))
                 {
+                    uint codigo;
                     e.Terminou = true;
+                    Diario.Anotar(e.Item.Nome + ": fechou" + (e.Processo != IntPtr.Zero && Nativo.GetExitCodeProcess(e.Processo, out codigo) ? ", código " + unchecked((int)codigo) : ""));
                     e.TemJanela.Set();
                     Avisar(e);
                 }

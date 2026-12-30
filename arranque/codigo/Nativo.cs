@@ -168,6 +168,8 @@ namespace Arranque
         public static extern bool IsZoomed(IntPtr h);
         [DllImport("user32.dll")]
         public static extern bool IsIconic(IntPtr h);
+        [DllImport("kernel32.dll")]
+        public static extern bool GetExitCodeProcess(IntPtr h, out uint codigo);
         [DllImport("user32.dll")]
         public static extern bool IsHungAppWindow(IntPtr h);
         [DllImport("user32.dll")]

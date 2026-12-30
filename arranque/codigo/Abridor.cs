@@ -158,7 +158,7 @@ namespace Arranque
             short mostrar = (short)(i.Tela == Tela.Cheia ? Nativo.SW_SHOWMAXIMIZED : i.Tela == Tela.Fundo ? a.Preta ? Nativo.SW_HIDE : Nativo.SW_SHOWMINNOACTIVE : Nativo.SW_SHOWNORMAL);
             r.Preta = a.Preta;
             string janela = Path.Combine(Environment.SystemDirectory, "conhost.exe");
-            if (a.Preta && File.Exists(janela))
+            if (a.Preta && i.Tela != Tela.Fundo && File.Exists(janela))
             {
                 a.Parametros = ("\"" + a.Exe + "\" " + a.Parametros).Trim();
                 a.Exe = janela;
