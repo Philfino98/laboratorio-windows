@@ -1,6 +1,6 @@
 Abrindo a janela do programa...
 Deixe esta janela preta aberta ate o programa terminar.
-  Início: 30/12/2026 09:18 | Windows 10 22H2 (build 19045)
+  Início: 30/12/2026 10:23 | Windows 10 22H2 (build 19045)
   
   === Antes de mudar: ponto de restauração ===
   O que faço: peço ao Windows uma cópia do sistema, para você poder voltar por Win+R, rstrui.
@@ -8,7 +8,7 @@ Deixe esta janela preta aberta ate o programa terminar.
   
   === Antes de mudar: cópias de segurança ===
   O que faço: copio as partes do registro, os serviços e as tarefas que vou mudar.
-  [PRONTO] Copiei 43 partes do registro, 24 serviços e 21 tarefas para C:\backup-jogos\copias-20261230-091824.
+  [PRONTO] Copiei 43 partes do registro, 24 serviços e 21 tarefas para C:\backup-jogos\copias-20261230-102346.
   
   === Passo 1 de 14: Desempenho ===
   O que ajuda o jogo de verdade. Cada item diz se o ganho foi medido no meu teste, publicado por outra pessoa ou se é só conforto.
@@ -347,8 +347,9 @@ Deixe esta janela preta aberta ate o programa terminar.
         [PRONTO]
   
   46 de 181 - Copilot e Cortana impedidos de voltar
-        O que faço: O Windows não reinstala o Copilot nem liga a Cortana.
+        O que faço: Políticas do Windows seguram o Copilot e desligam a Cortana.
         Por quê: A Cortana já foi encerrada pela Microsoft.
+        Atenção: No meu teste, atualizar o Windows 10 ainda trouxe o Copilot. O botão TRAVAR ATUALIZAÇÕES mostra e tira de novo.
           - RemoveMicrosoftCopilotApp: não existia -> 1   (HKCU\SOFTWARE\Policies\Microsoft\Windows\WindowsAI)
           - AllowCortana: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search)
           - AllowCortanaAboveLock: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search)
@@ -1151,14 +1152,14 @@ Deixe esta janela preta aberta ate o programa terminar.
         O que faço: Faço o Defender buscar vacina direto no site da Microsoft, a cada 4 horas.
         Por quê: Com o Windows Update travado, é o que mantém o antivírus em dia.
           - o Defender procura vacina a cada 4 horas, direto no site da Microsoft
-          - a vacina já era a mais nova: 1.469.37.0
+          - a vacina já era a mais nova: 1.469.39.0
         [PRONTO]
   
   165 de 181 - Windows Update
         O que faço: Travo o Windows Update. Nada baixa, instala nem reinicia sozinho.
         Por quê: Foi o que você pediu. O botão LIGAR ATUALIZAÇÕES do 2-desfazer.bat destrava quando você quiser.
         Atenção: Sem ele o Windows não recebe correção de segurança, e Loja, Xbox e Minecraft não atualizam. Ligue uma vez por mês.
-          - serviço WaaSMedicSvc: Manual -> desativado e travado, parado agora
+          - serviço WaaSMedicSvc: Manual -> desativado e travado
           - serviço wuauserv: Manual -> desativado e travado, parado agora
         [PRONTO]
   
@@ -1292,4 +1293,4 @@ Deixe esta janela preta aberta ate o programa terminar.
   Mudei agora: 152
   Já estava assim: 12
   Não existe neste Windows: 17
-  Relatório: C:\backup-jogos\relatorio-aplicar-20261230-091817.txt
+  Relatório: C:\backup-jogos\relatorio-aplicar-20261230-102342.txt
