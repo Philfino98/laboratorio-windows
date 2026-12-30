@@ -1,0 +1,68 @@
+{
+ "win": "11",
+ "inicio": "2026-12-30T00:48:54Z",
+ "passos": [
+  [
+   "preparo",
+   "241\r\nmsi 0\r\nversao 10.0.26300.0\r\nEnableLUA                  : 1\r\nConsentPromptBehaviorAdmin : 5\r\nPromptOnSecureDesktop      : 1\r\nTypeOfAdminApprovalMode    : 1\r\nen-US",
+   null
+  ],
+  [
+   "defender",
+   "RealTimeProtectionEnabled : True\r\nAntivirusSignatureVersion : 1.437.1.0",
+   null
+  ],
+  [
+   "instalar",
+   [
+    0,
+    "",
+    ""
+   ],
+   true
+  ],
+  [
+   "ligar a proteção",
+   "TypeOfAdminApprovalMode            : 2\r\nConsentPromptBehaviorEnhancedAdmin : 2",
+   null
+  ],
+  [
+   "registro com a proteção",
+   "30/12/2026 00:50:44.146  Instalado, versão 1.0.0, com 3 programa(s) na lista\r\n30/12/2026 00:50:44.904  Arranque 1.0.0 ligado, como administrador\r\n30/12/2026 00:51:13.133  Arranque 1.0.0 ligado junto com o Windows, 8.1 s depois da entrada, como administrador\r\n30/12/2026 00:51:15.405  Arranque: ERP aberto, processo 2800, administrador, prioridade alta\r\n30/12/2026 00:51:16.958  ERP: janela \"Janela de ERP\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 3468 ms\r\n30/12/2026 00:51:18.465  Arranque: Portatil aberto, processo 8436, normal\r\n30/12/2026 00:51:19.398  Portatil: janela \"new 1 - Notepad++\" (Notepad++) em 1922 ms\r\n30/12/2026 00:51:19.440  Arranque: Fundo aberto, processo 8672, normal\r\n30/12/2026 00:51:19.544  Fundo: janela \"Janela de Fundo\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 156 ms\r\n30/12/2026 00:51:21.064  Arranque completo\r\n30/12/2026 00:51:37.166  ERP: já carregou, volta à prioridade normal",
+   null
+  ],
+  [
+   "programas de teste com a proteção",
+   "00:51:16.277\tERP\tcomecou\t11.27\tadmin=True\tprioridade=High\tpid=2800\r\n00:51:17.348\tERP\tjanela na tela\t12.34\tadmin=True\tprioridade=High\tpid=2800\r\n00:51:19.484\tFundo\tcomecou\t14.48\tadmin=False\tprioridade=Normal\tpid=8672\r\n00:51:19.557\tFundo\tjanela na tela\t14.55\tadmin=False\tprioridade=Normal\tpid=8672",
+   null
+  ],
+  [
+   "tarefas",
+   "Chamar Ready ultimo 12/30/2026 00:50:44 resultado 40010004\r\nIniciar Running ultimo 12/30/2026 00:51:05 resultado 41301",
+   null
+  ],
+  [
+   "quem roda",
+   "Arranque.exe 4532 sessao 1 \\\r\nerp.exe 2800 sessao 1 \\\r\nnotepad++.exe 8436 sessao 1 \\\r\nerp.exe 8672 sessao 1 \\",
+   null
+  ],
+  [
+   "contas",
+   "Administrator False Built-in account for administering the computer/domain\r\nDefaultAccount False A user account managed by the system.\r\nGuest False Built-in account for guest access to the computer/domain\r\nlab True \r\nWDAGUtilityAccount False A user account managed and used by the system for Windows Defender Application Guard scenarios.",
+   null
+  ],
+  [
+   "quem roda depois",
+   "Arranque.exe 4532 sessao 1 \\\r\nerp.exe 2800 sessao 1 \\\r\nnotepad++.exe 8436 sessao 1 \\\r\nerp.exe 8672 sessao 1 \\",
+   null
+  ],
+  [
+   "registro no fim",
+   "30/12/2026 00:50:44.146  Instalado, versão 1.0.0, com 3 programa(s) na lista\r\n30/12/2026 00:50:44.904  Arranque 1.0.0 ligado, como administrador\r\n30/12/2026 00:51:13.133  Arranque 1.0.0 ligado junto com o Windows, 8.1 s depois da entrada, como administrador\r\n30/12/2026 00:51:15.405  Arranque: ERP aberto, processo 2800, administrador, prioridade alta\r\n30/12/2026 00:51:16.958  ERP: janela \"Janela de ERP\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 3468 ms\r\n30/12/2026 00:51:18.465  Arranque: Portatil aberto, processo 8436, normal\r\n30/12/2026 00:51:19.398  Portatil: janela \"new 1 - Notepad++\" (Notepad++) em 1922 ms\r\n30/12/2026 00:51:19.440  Arranque: Fundo aberto, processo 8672, normal\r\n30/12/2026 00:51:19.544  Fundo: janela \"Janela de Fundo\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 156 ms\r\n30/12/2026 00:51:21.064  Arranque completo\r\n30/12/2026 00:51:37.166  ERP: já carregou, volta à prioridade normal",
+   null
+  ]
+ ],
+ "falhas": [],
+ "host": "AMD EPYC 9V74 80-Core Processor",
+ "fim": "2026-12-30T00:53:15Z"
+}
