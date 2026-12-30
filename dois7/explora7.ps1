@@ -26,6 +26,26 @@ switch ($Fase) {
         foreach ($p in @(Get-AppxPackage -AllUsers -Name $Pacote)) { try { Remove-AppxPackage -Package $p.PackageFullName -User $sid -ErrorAction Stop; 'TIREI pelo SID' } catch { "ERRO sid: $_" }; try { New-Item -Path "$loja\EndOfLife\$sid\$($p.PackageFullName)" -Force -ErrorAction Stop | Out-Null; 'MARQUEI' } catch { "ERRO marca: $_" } }
         Mostrar
     }
+    { $_ -in 'corrida', 'corridamarca' } {
+        Stop-Service AppReadiness -Force -ErrorAction SilentlyContinue; & sc.exe config AppReadiness start= disabled
+        Provisionar
+        foreach ($p in @(Get-AppxPackage -Name $Pacote)) { try { Remove-AppxPackage -Package $p.PackageFullName -ErrorAction Stop; 'TIREI pela conta' } catch { "ERRO conta: $_" } }
+        '--- antes da marca'; Mostrar
+        if ($Fase -eq 'corridamarca') {
+            foreach ($k in @(Get-ChildItem "$loja\Applications" | Where-Object { $_.PSChildName -like "$Pacote*" })) {
+                $n = "$loja\$sid\$($k.PSChildName)"
+                if (Test-Path $n) { 'ja tinha marca'; continue }
+                New-Item -Path $n -Force | Out-Null
+                Set-ItemProperty $n Path $k.GetValue('Path'); Set-ItemProperty $n Regions $k.GetValue('Regions')
+                New-ItemProperty $n LastReturnValue -PropertyType DWord -Value 0 -Force | Out-Null; New-ItemProperty $n NumberOfAttempts -PropertyType DWord -Value 1 -Force | Out-Null
+                'MARQUEI'
+            }
+        }
+        & sc.exe config AppReadiness start= demand
+        '--- no fim'; Mostrar
+    }
+    'tipos' { foreach ($k in @(Get-ChildItem "$loja\$sid" | Select-Object -First 4)) { "$($k.PSChildName): $(@($k.GetValueNames() | ForEach-Object { "$_ $($k.GetValueKind($_)) $($k.GetValue($_))" }) -join ' | ')" } }
+    'volta' { foreach ($p in @(Get-AppxPackage -AllUsers -Name $Pacote)) { try { Add-AppxPackage -DisableDevelopmentMode -Register (Join-Path $p.InstallLocation 'AppxManifest.xml') -ErrorAction Stop; 'REGISTREI' } catch { "ERRO volta: $_" } }; Mostrar }
     'depois' { foreach ($p in @(Get-AppxPackage -Name $Pacote)) { try { Remove-AppxPackage -Package $p.PackageFullName -ErrorAction Stop; 'TIREI pela conta' } catch { "ERRO conta: $_" } }; Mostrar }
     'eventos' {
         foreach ($log in 'Microsoft-Windows-AppXDeploymentServer/Operational', 'Microsoft-Windows-AppReadiness/Admin', 'Microsoft-Windows-AppReadiness/Operational', 'Microsoft-Windows-AppXDeployment/Operational') {
