@@ -85,6 +85,7 @@ def desligado(uid, e, win, versao, reiniciou=True):
         return f if n else None
     if t == 'app':
         f = ['%s instalado' % p for p in L(i['Pacotes']) if e['pacotes'].get(p) == 'instalado']
+        if uid in ('apps:office', 'apps:copilot') and s.get('copilot'): f.append('programa Copilot instalado')
         if uid == 'apps:xbox' and not all('systray' in x for x in s['links_gamebar']): f.append('Win+G ainda pede outro aplicativo')
         return f
     sys = e['servicos']['SysMain']
@@ -126,6 +127,7 @@ def partes(uid, win):
     if i['Tipo'] == 'prioridade': p.add(('registro', 'hklm\\system\\currentcontrolset\\control\\prioritycontrol|win32priorityseparation'))
     if uid == 'apps:xbox': p.add(('especiais', 'links_gamebar'))
     if uid == 'apps:onedrive': p.add(('inicio', 'HKCU OneDrive'))
+    if uid in ('apps:office', 'apps:copilot'): p |= {('especiais', 'copilot'), ('pacotes', 'microsoft.microsoftofficehub'), ('inicio', 'loja Microsoft.MicrosoftOfficeHub')}
     if i['Tipo'] == 'app': p |= {('inicio', 'loja ' + x) for x in L(i.get('Pacotes'))}
     return p
 

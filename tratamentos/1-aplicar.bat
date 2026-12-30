@@ -207,10 +207,10 @@ foreach ($itemFixo in @(
     [pscustomobject]@{ Uid = 'servicos:temas'; Id = 'temas'; Aba = 'servicos'; Tipo = 'servicos'; Estilo = 'desliga'; Nome = 'Temas'; Faco = 'Desligo o serviço de temas e cores.'; Porque = 'Um serviço a menos. Não medi ganho.'; Cuidado = 'No meu teste a aparência e a troca de tema continuaram normais, mas a Microsoft pede para manter este serviço.'; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Servicos = @([pscustomobject]@{ Nome = 'Themes'; P11 = 'auto'; P10 = 'auto' }) },
     [pscustomobject]@{ Uid = 'servicos:assinaturas'; Id = 'assinaturas'; Aba = 'servicos'; Tipo = 'assinaturas'; Estilo = 'ajuste'; Nome = 'Serviços de criptografia'; Faco = 'Confiro se este serviço está ligado e ligo se alguém desligou.'; Porque = 'É ele que confere a assinatura dos programas. Sem ele, a Loja e vários instaladores falham.'; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = 'LIGADO'; RotuloNao = 'DESLIGADO' },
     [pscustomobject]@{ Uid = 'servicos:sysmain'; Id = 'sysmain'; Aba = 'servicos'; Tipo = 'semsysmain'; Estilo = 'desliga'; Nome = 'SysMain desligado'; Faco = 'Desligo e travo o SysMain, como o arquivo antigo fazia.'; Porque = ''; Cuidado = 'Com 8 GB cheios, desligar derrubou os quadros em 90% no meu teste. O 1-aplicar.bat liga de novo.'; Rec = $false; Win = 'Ambos'; RotuloSim = ''; RotuloNao = '' },
-    [pscustomobject]@{ Uid = 'apps:teams'; Id = 'teams'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Teams'; Faco = 'Removo. Chat e reuniões da Microsoft.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('MSTeams', 'MicrosoftTeams'); Loja = @([pscustomobject]@{ Pacote = 'MSTeams'; Codigo = 'XP8BT8DW290MPQ'; Opcional = $false }); Processos = @() },
+    [pscustomobject]@{ Uid = 'apps:teams'; Id = 'teams'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Teams'; Faco = 'Removo. Chat e reuniões da Microsoft.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('MSTeams', 'MicrosoftTeams'); Loja = @([pscustomobject]@{ Pacote = 'MSTeams'; Codigo = 'https://go.microsoft.com/fwlink/?linkid=2261411|XP8BT8DW290MPQ'; Opcional = $false }); Processos = @() },
     [pscustomobject]@{ Uid = 'apps:outlook'; Id = 'outlook'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Outlook, Email e Calendário'; Faco = 'Removo. Os aplicativos de e-mail que vêm com o Windows.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.OutlookForWindows', 'microsoft.windowscommunicationsapps'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.OutlookForWindows'; Codigo = '9NRX63209R7B'; Opcional = $false }); Processos = @() },
     [pscustomobject]@{ Uid = 'apps:office'; Id = 'office'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Microsoft 365 Copilot (antigo Office Hub)'; Faco = 'Removo. Atalho de assinatura do Office. No Windows 10 ele abre sozinho e ocupava 208 MB no teste.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.MicrosoftOfficeHub'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.MicrosoftOfficeHub'; Codigo = '9WZDNCRD29V9'; Opcional = $false }); Processos = @() },
-    [pscustomobject]@{ Uid = 'apps:copilot'; Id = 'copilot'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Copilot'; Faco = 'Removo. Assistente de IA da Microsoft.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Libera = @('propaganda:copilot'); Pacotes = @('Microsoft.Copilot', 'Microsoft.MicrosoftCopilot', 'Microsoft.Windows.Ai.Copilot.Provider', 'Microsoft.Windows.Copilot'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.Copilot'; Codigo = 'XP9CXNGPPJ97XX|9NHT9RB2F4HD'; Opcional = $false }); Processos = @() },
+    [pscustomobject]@{ Uid = 'apps:copilot'; Id = 'copilot'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Copilot'; Faco = 'Removo. Assistente de IA da Microsoft, o aplicativo e o programa.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Libera = @('propaganda:copilot'); Pacotes = @('Microsoft.Copilot', 'Microsoft.MicrosoftCopilot', 'Microsoft.Windows.Ai.Copilot.Provider', 'Microsoft.Windows.Copilot'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.Copilot'; Codigo = '9NHT9RB2F4HD|XP9CXNGPPJ97XX'; Opcional = $false }); Processos = @() },
     [pscustomobject]@{ Uid = 'apps:celular'; Id = 'celular'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Vincular ao Celular'; Faco = 'Removo. Mensagens e avisos do celular no PC. Deixa um processo aberto o tempo todo.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Libera = @('conta:celular'); Pacotes = @('Microsoft.YourPhone', 'MicrosoftWindows.CrossDevice'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.YourPhone'; Codigo = '9NMPJ99VJBWV'; Opcional = $false }, [pscustomobject]@{ Pacote = 'MicrosoftWindows.CrossDevice'; Codigo = '9NTXGKQ8P7N0'; Opcional = $true }); Processos = @() },
     [pscustomobject]@{ Uid = 'apps:noticias'; Id = 'noticias'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Notícias, Clima e Bing'; Faco = 'Removo. Aplicativos de conteúdo da Microsoft.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.BingNews', 'Microsoft.BingWeather', 'Microsoft.BingSearch'); Loja = @([pscustomobject]@{ Pacote = 'Microsoft.BingNews'; Codigo = '9WZDNCRFHVFW'; Opcional = $false }, [pscustomobject]@{ Pacote = 'Microsoft.BingWeather'; Codigo = '9WZDNCRFJ3Q2'; Opcional = $false }, [pscustomobject]@{ Pacote = 'Microsoft.BingSearch'; Codigo = '9NZBF4GT040C'; Opcional = $false }); Processos = @() },
     [pscustomobject]@{ Uid = 'apps:paciencia'; Id = 'paciencia'; Aba = 'apps'; Tipo = 'app'; Estilo = 'app'; Nome = 'Solitaire Collection'; Faco = 'Removo. Paciência com anúncios.'; Porque = ''; Cuidado = ''; Rec = $true; Win = 'Ambos'; RotuloSim = ''; RotuloNao = ''; Pacotes = @('Microsoft.MicrosoftSolitaireCollection'); Loja = @(); Processos = @() },
@@ -314,6 +314,7 @@ $protegidos = @('bthserv', 'BthAvctpSvc', 'BTAGService', 'BthHFSrv', 'BluetoothU
 $appsProtegidos = @('Microsoft.WindowsStore*', 'Microsoft.StorePurchaseApp*', 'Microsoft.DesktopAppInstaller*', 'Microsoft.SecHealthUI*', 'Microsoft.Windows.SecHealthUI*', 'Microsoft.UI.Xaml*', 'Microsoft.VCLibs*', 'Microsoft.NET.Native*', 'Microsoft.Services.Store*', 'Microsoft.WindowsAppRuntime*', 'Microsoft.WinAppRuntime*', 'MicrosoftWindows.Client.*', 'Microsoft.Windows.ShellExperienceHost*', 'Microsoft.Windows.StartMenuExperienceHost*', 'Microsoft.Windows.Search*', 'Microsoft.AAD.BrokerPlugin*', 'Microsoft.AccountsControl*', 'Microsoft.Windows.CloudExperienceHost*', 'Microsoft.LockApp*', 'Microsoft.XboxIdentityProvider*', 'Microsoft.XboxGameCallableUI*', 'Microsoft.GamingServices*', 'Microsoft.Windows.Photos*', 'Microsoft.Windows.Peop*', 'Microsoft.HEIFImageExtension*', 'Microsoft.HEVCVideoExtension*', 'Microsoft.VP9VideoExtensions*', 'Microsoft.WebpImageExtension*', 'Microsoft.RawImageExtension*', 'Microsoft.AV1VideoExtension*', 'Microsoft.MPEG2VideoExtension*', 'Microsoft.WebMediaExtensions*', 'Microsoft.AVCEncoderVideoExtension*', 'Microsoft.WindowsNotepad*', 'Microsoft.Paint*', 'Microsoft.MSPaint*', 'Microsoft.ScreenSketch*', 'Microsoft.WindowsCalculator*', 'Microsoft.WindowsTerminal*', 'Microsoft.MicrosoftEdge*', 'Microsoft.MicrosoftEdgeDevToolsClient*', 'Microsoft.AsyncTextService*', 'Microsoft.BioEnrollment*', 'Microsoft.CredDialogHost*', 'Microsoft.ECApp*', 'Microsoft.Win32WebViewHost*', 'Microsoft.Windows.NarratorQuickStart*', 'Microsoft.Windows.ParentalControls*', 'Microsoft.Windows.PeopleExperienceHost*', 'Microsoft.Windows.PinningConfirmationDialog*', 'Microsoft.Windows.XGpuEjectDialog*', 'Microsoft.XboxGameOverlay*', 'NcsiUwpApp*', 'Microsoft.Windows.AppResolverUX*', 'Microsoft.Windows.CapturePicker*', 'Microsoft.Windows.ContentDeliveryManager*', 'windows.immersivecontrolpanel*', 'c5e2524a-ea46-4f67-841f-6a9465d9d515*', 'E2A4F912-2574-4A75-9BB0-0D023378592B*', 'F46D4000-FD22-4DB4-AC8E-4E1DDDE828FE*')
 $appsLiberados = @('MicrosoftWindows.Client.WebExperience', 'Microsoft.WidgetsPlatformRuntime', 'Microsoft.XboxGameOverlay')
 $guardarAntes = @('Microsoft.WidgetsPlatformRuntime')
+$pacoteDoCopilot = 'Microsoft.MicrosoftOfficeHub'
 $linksDaGameBar = @('ms-gamebar', 'ms-gamebarservices', 'ms-gamingoverlay')
 $arquivoGuardado = Join-Path $pasta 'estado-original.xml'
 $arquivoEscolhas = Join-Path $pasta 'mantidos.xml'
@@ -2606,9 +2607,67 @@ function CaminhoWinget {
     } catch { }
     return ''
 }
+function ProgramaCopilot {
+    foreach ($raiz in @('HKLM:\SOFTWARE\WOW6432Node', 'HKLM:\SOFTWARE', 'HKCU:\Software')) {
+        $texto = [string](LerValorReg ($raiz + '\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Copilot') 'UninstallString').Valor
+        $achado = [regex]::Match($texto, '^\s*"?(?<exe>.+?\.exe)"?\s*(?<arg>.*)$', 'IgnoreCase')
+        if (-not $achado.Success) { continue }
+        $exe = $achado.Groups['exe'].Value
+        if ($exe -match '\\Microsoft\\Copilot\\Application\\' -and (Test-Path -LiteralPath $exe)) { return [pscustomobject]@{ Exe = $exe; Arg = $achado.Groups['arg'].Value.Trim() } }
+    }
+    return $null
+}
+function TirarProgramaCopilot {
+    $codigo = 0
+    foreach ($vez in 1, 2) {
+        $programa = ProgramaCopilot
+        if ($null -eq $programa) { return '' }
+        (Guardado 'extras')['programacopilot'] = $true
+        [void](SalvarGuardado)
+        Get-Process -Name 'copilotapp' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+        $r = RodarEspera ([string]$programa.Exe) ([string]$programa.Arg + ' --force-uninstall') 180
+        if ($r.Erro) { $codigo = $r.Erro } else { $codigo = 'código ' + $r.Codigo }
+        $limite = (Get-Date).AddSeconds(30)
+        while ((Get-Date) -lt $limite) {
+            if ($null -eq (ProgramaCopilot)) {
+                Detalhe 'programa Copilot: desinstalado pelo próprio desinstalador da Microsoft'
+                if (@(PacotesInstalados $pacoteDoCopilot).Count -gt 0) { [void](TirarDeVez $pacoteDoCopilot) }
+                foreach ($uid in 'apps:copilot', 'apps:office') { MarcarAplicado $porUid[$uid] $true }
+                return ''
+            }
+            Start-Sleep -Milliseconds 700
+        }
+    }
+    return ('programa Copilot: o desinstalador da Microsoft não tirou (' + $codigo + ')')
+}
+function VoltarProgramaCopilot {
+    $extras = Guardado 'extras'
+    if (-not $extras.ContainsKey('programacopilot')) { return '' }
+    $erro = ''
+    if ($null -eq (ProgramaCopilot)) {
+        LiberarLoja
+        Detalhe 'baixando o Copilot da Loja, pode demorar...'
+        $erro = InstalarPelaLoja 'XP9CXNGPPJ97XX'
+        $limite = (Get-Date).AddSeconds(90)
+        while (-not $erro -and $null -eq (ProgramaCopilot) -and (Get-Date) -lt $limite) { Start-Sleep -Seconds 3 }
+    }
+    if ($null -eq (ProgramaCopilot)) {
+        if (-not $erro) { $erro = 'a Loja terminou, mas o programa não apareceu' }
+        return ('Copilot: ' + $erro)
+    }
+    $extras.Remove('programacopilot')
+    foreach ($uid in 'apps:copilot', 'apps:office') { MarcarAplicado $porUid[$uid] $false }
+    Detalhe 'programa Copilot: instalado'
+    EsperarPacote $pacoteDoCopilot 40
+    return ''
+}
 function EstadoApp($item) {
     if ($null -eq $memoria.Instalados) { LerApps }
     if ($null -eq $memoria.Instalados) { return 'erro' }
+    if ($item.Id -eq 'copilot') {
+        if ($null -ne (ProgramaCopilot)) { return 'ligado' }
+        if ((Guardado 'extras').ContainsKey('programacopilot')) { return 'desligado' }
+    }
     foreach ($pac in $item.Pacotes) {
         if (@($memoria.Instalados | Where-Object { [string]$_.Name -eq $pac }).Count -gt 0) { return 'ligado' }
     }
@@ -2636,22 +2695,32 @@ function DevolverLinksDaGameBar {
         try { Remove-Item -LiteralPath $chave -Recurse -Force -ErrorAction Stop } catch { Detalhe ('o atalho Win+G não voltou: ' + $_.Exception.Message) }
     }
 }
-function AplicarApp($item) {
+function GuardarFamilias([string]$id, $familias) {
     $guardados = Guardado 'apps'
+    $lista = New-Object System.Collections.ArrayList
+    if ($guardados.ContainsKey($id)) { foreach ($f in @($guardados[$id])) { [void]$lista.Add([string]$f) } }
+    foreach ($f in @($familias)) { if ($f -and @($lista) -notcontains [string]$f) { [void]$lista.Add([string]$f) } }
+    if ($lista.Count -eq 0) { return }
+    $guardados[$id] = $lista
+    [void](SalvarGuardado)
+}
+function AplicarApp($item) {
     $existia = $false
     $falhas = New-Object System.Collections.ArrayList
     foreach ($processo in @($item.Processos)) { if ($processo) { Get-Process -Name $processo -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue } }
+    if ($item.Id -in @('office', 'copilot') -and $null -ne (ProgramaCopilot)) {
+        $existia = $true
+        GuardarFamilias 'office' @(PacotesInstalados $pacoteDoCopilot | ForEach-Object { [string]$_.PackageFamilyName })
+        $erro = TirarProgramaCopilot
+        if ($erro) { [void]$falhas.Add($erro) }
+    }
     foreach ($pac in $item.Pacotes) {
         if (AppProtegido $pac) { Detalhe ($pac + ' é protegido, nunca removo'); continue }
         $instalados = @(PacotesInstalados $pac)
         if ($instalados.Count -eq 0) { continue }
         $existia = $true
         $familias = @($instalados | Where-Object { $_.PackageFamilyName } | ForEach-Object { [string]$_.PackageFamilyName } | Select-Object -Unique)
-        $lista = New-Object System.Collections.ArrayList
-        if ($guardados.ContainsKey($item.Id)) { foreach ($f in @($guardados[$item.Id])) { [void]$lista.Add([string]$f) } }
-        foreach ($f in $familias) { if (@($lista) -notcontains $f) { [void]$lista.Add($f) } }
-        $guardados[$item.Id] = $lista
-        [void](SalvarGuardado)
+        GuardarFamilias ([string]$item.Id) $familias
         if (@($instalados | Where-Object { AtualizaSozinho $_ }).Count -gt 0) {
             $erro = TirarDeVez $pac
             if ($erro) { [void]$falhas.Add($pac + ': ' + $erro); continue }
@@ -2730,6 +2799,9 @@ function AtualizarWinget {
     }
     return $false
 }
+function InstalarDoSite([string]$endereco) {
+    try { Add-AppxPackage -Path $endereco -ErrorAction Stop; return '' } catch { return ([string]$_.Exception.Message -replace '\s+', ' ') }
+}
 function InstalarPelaLoja([string]$codigoLoja) {
     foreach ($vez in 1, 2) {
         $winget = CaminhoWinget
@@ -2804,7 +2876,8 @@ function AppsSemVolta($item) {
 }
 function VoltarApp($item, [bool]$exato) {
     $guardados = Guardado 'apps'
-    if ($exato -and -not $guardados.ContainsKey($item.Id)) { return (Resposta 'ja' '') }
+    $comPrograma = ($item.Id -in @('office', 'copilot') -and (Guardado 'extras').ContainsKey('programacopilot'))
+    if ($exato -and -not $guardados.ContainsKey($item.Id) -and -not $comPrograma) { return (Resposta 'ja' '') }
     $familias = @()
     if ($guardados.ContainsKey($item.Id)) { $familias = @($guardados[$item.Id] | ForEach-Object { [string]$_ }) }
     foreach ($familia in @(@($familias) + @($item.Pacotes | ForEach-Object { $_ + '_8wekyb3d8bbwe' }) | Select-Object -Unique)) {
@@ -2814,18 +2887,21 @@ function VoltarApp($item, [bool]$exato) {
     if ($item.Id -eq 'xbox') { DevolverLinksDaGameBar }
     $erros = New-Object System.Collections.ArrayList
     $mudou = $false
+    if ($comPrograma) {
+        $erro = VoltarProgramaCopilot
+        if ($erro) { [void]$erros.Add($erro) } else { $mudou = $true }
+    }
     foreach ($pac in $item.Pacotes) {
         if (@(PacotesInstalados $pac).Count -gt 0) { continue }
         $eraMeu = (@($familias | Where-Object { $_ -like ($pac + '_*') }).Count -gt 0)
-        if (-not $eraMeu -and ($exato -or $familias.Count -gt 0)) { continue }
+        if (-not $eraMeu -and ($exato -or $familias.Count -gt 0 -or $comPrograma)) { continue }
         if (VoltarPacote $pac) { $mudou = $true; Detalhe ('pacote ' + $pac + ': de volta, da cópia guardada pelo Windows'); continue }
         $l = @($item.Loja | Where-Object { $null -ne $_ -and [string]$_.Pacote -eq $pac }) | Select-Object -First 1
         if ($null -eq $l) { continue }
-        LiberarLoja
-        Detalhe ('baixando ' + $pac + ' da Loja, pode demorar...')
         $erro = ''
         foreach ($codigo in @(([string]$l.Codigo) -split '\|')) {
-            $erro = InstalarPelaLoja $codigo
+            if ($codigo -like 'https://*') { Detalhe ('baixando ' + $pac + ' do site da Microsoft, pode demorar...'); $erro = InstalarDoSite $codigo }
+            else { LiberarLoja; Detalhe ('baixando ' + $pac + ' da Loja, pode demorar...'); $erro = InstalarPelaLoja $codigo }
             if (-not $erro) { EsperarPacote $pac 120 }
             if (@(PacotesInstalados $pac).Count -gt 0) { break }
             if (-not $erro) { $erro = 'a Loja terminou, mas o aplicativo não apareceu' }
@@ -3371,7 +3447,7 @@ function ItensDe($uids) {
     return ,$r
 }
 function AvisarPares($lista) {
-    foreach ($par in @(@('desempenho:sysmain', 'servicos:sysmain'), @('desempenho:energia', 'desempenho:plano_maximo'))) {
+    foreach ($par in @(@('desempenho:sysmain', 'servicos:sysmain'), @('desempenho:energia', 'desempenho:plano_maximo'), @('apps:office', 'apps:copilot'))) {
         $mudaram = @($lista | Where-Object { $par -contains [string]$_.Uid })
         if ($mudaram.Count -gt 0) { foreach ($uid in $par) { [void](AvisarEstado $porUid[$uid]) } }
     }

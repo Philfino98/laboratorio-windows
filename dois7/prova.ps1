@@ -68,6 +68,7 @@ $p = Get-MpPreference; $e.vacinas = "$($p.SignatureFallbackOrder) $($p.Signature
 $e.trim = (& fsutil.exe behavior query DisableDeleteNotify | Out-String) -match 'NTFS DisableDeleteNotify = 0|DisableDeleteNotify = 0'
 $e.onedrive = @("C:\Users\lab\AppData\Local\Microsoft\OneDrive\OneDrive.exe", 'C:\Program Files\Microsoft OneDrive\OneDrive.exe', 'C:\Program Files (x86)\Microsoft OneDrive\OneDrive.exe' | Where-Object { Test-Path -LiteralPath $_ }).Count -gt 0
 $e.atalhos_edge = @('C:\Users\Public\Desktop', 'C:\Users\lab\Desktop', 'C:\ProgramData\Microsoft\Windows\Start Menu\Programs', 'C:\Users\lab\AppData\Roaming\Microsoft\Windows\Start Menu\Programs', 'C:\Users\lab\AppData\Roaming\Microsoft\Internet Explorer\Quick Launch' | Where-Object { Test-Path -LiteralPath (Join-Path $_ 'Microsoft Edge.lnk') })
+$e.copilot = Test-Path -LiteralPath 'C:\Program Files (x86)\Microsoft\Copilot\Application\copilotapp.exe'
 $e.menu_classico = $null -ne $raizes.HKCU.OpenSubKey('Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32')
 $e.links_gamebar = @('ms-gamebar', 'ms-gamebarservices', 'ms-gamingoverlay' | ForEach-Object { $k = $raizes.HKCU.OpenSubKey("Software\Classes\$_\shell\open\command"); if ($k) { "$($k.GetValue(''))" } else { '' } })
 $e.placa_rede = @(Get-NetAdapter -Physical | ForEach-Object { "$((Get-NetAdapterPowerManagement -Name $_.Name).AllowComputerToTurnOffDevice)" })

@@ -188,7 +188,7 @@ def itens(parte, de):
             quadro[u] = {'existe': False}
             continue
         pac = julga.L(julga.ITENS.get(u, {}).get('Pacotes'))
-        if pac and not any(s0['pacotes'].get(x) == 'instalado' for x in pac):
+        if pac and not any(s0['pacotes'].get(x) == 'instalado' for x in pac) and not (u == 'apps:copilot' and s0['especiais'].get('copilot')):
             quadro[u] = {'existe': False, 'porque': 'nenhum pacote dele vem neste Windows'}
             continue
         q = quadro[u] = {'existe': True}
@@ -717,9 +717,45 @@ def explora5():
     t.desligar()
 
 
+def copilot():
+    """Um Windows 11 com o programa Copilot instalado, como nos PCs de verdade."""
+    t = preparar()
+    x = lambda f, l=1200: t.script('explora5.ps1', f, l, nome=f, mostrar=6)
+    x('instalar'); time.sleep(45)
+    s0 = t.prova('original')
+    anotar('programa Copilot instalado antes', s0['especiais'].get('copilot'), bool(s0['especiais'].get('copilot')))
+    ok, o, s = t.bat('1-aplicar.bat', 'aplicar', nome='aplicar')
+    ruins = [l.strip() for l in o.split('\n') if 'CONSEGUI' in l or 'inesperado' in l]
+    anotar('1-aplicar.bat levou %.0f s' % s, ruins or 'nenhuma falha relatada', ok and not ruins)
+    for vez in (1, 2):
+        t.reiniciar(150)
+        e = t.prova('reiniciado_%d' % vez)
+        uids = [u for u, a, b in lista_do_programa(t)]
+        tudo_desligado(t, e, uids, 'depois do reinício %d' % vez)
+    for uid in ('apps:copilot', 'apps:office', 'apps:teams', 'apps:outlook', 'apps:celular', 'fundo:widgets'):
+        ok, o, s = t.bat('2-desfazer.bat', 'desfazer-itens', [uid], 1800, nome='desfazer_' + uid.replace(':', '_'))
+        e = t.prova('voltou_' + uid.replace(':', '_'))
+        f = julga.voltou(uid, e, s0, win, False)
+        anotar('voltar %s em %.0f s' % (uid, s), f or 'voltou', not f)
+        ok, o, s = t.bat('2-desfazer.bat', 'aplicar-itens', [uid], 1800, nome='aplicar_' + uid.replace(':', '_'))
+        time.sleep(90)
+        e = t.prova('tirou_' + uid.replace(':', '_'))
+        f = julga.desligado(uid, e, win, VERSAO, False)
+        anotar('tirar %s de novo em %.0f s, 90 s depois' % (uid, s), f or 'fora', not f)
+    t.reiniciar(150)
+    e = t.prova('fim'); tudo_desligado(t, e, uids, 'no fim')
+    ok, o, s = t.bat('2-desfazer.bat', 'desfazer-tudo', None, 5400, nome='desfazer_tudo')
+    anotar('desfazer tudo em %.0f s' % s, [l.strip() for l in o.split('\n') if 'CONSEGUI' in l or 'não volta por aqui' in l] or 'sem falhas')
+    t.reiniciar(150)
+    comparar_com_o_original(t, s0, t.prova('desfeito'), uids)
+    relatorios(t)
+    t.desligar()
+
+
 PARTES = {'a': ('desempenho', 'fundo', 'inicio', 'propaganda'), 'b': ('avisos', 'telemetria', 'permissoes', 'servicos'), 'c': ('apps', 'edge', 'conta', 'barra'), 'd': ('sistema', 'seguranca')}
 FASES = {'explora': (explora, ['dois7/explora.ps1', 'arranque/testes/alvos.ps1', 'testes/quadros_d3d11.cs'])}
 FASES['janela'] = (janela, ARQ)
+FASES['copilot'] = (copilot, ARQ + ['dois7/explora5.ps1'])
 FASES['explora3'] = (explora3, ['dois7/explora2.ps1', 'dois7/explora3.ps1', 'arranque/testes/alvos.ps1'])
 FASES['office'] = (office, ['dois7/explora2.ps1', 'testes/atualizar.ps1'])
 FASES['explora4'] = (explora4, ['dois7/explora2.ps1', 'tratamentos/1-aplicar.bat', 'tratamentos/2-desfazer.bat'])
