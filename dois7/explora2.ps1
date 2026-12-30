@@ -53,6 +53,16 @@ switch ($Fase) {
         Get-ChildItem 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore' | ForEach-Object { "$($_.PSChildName): $(@(Get-ChildItem $_.PSPath).Count)" }
         Get-WinEvent -LogName 'Microsoft-Windows-AppXDeploymentServer/Operational' -MaxEvents 400 | Where-Object { $_.Message -match $Pacote -and $_.Id -in 400, 401, 404, 603, 607, 613, 639, 649, 658, 761, 762, 819, 822, 854, 855, 5505 } | Select-Object -First 22 | ForEach-Object { "$($_.TimeCreated.ToString('HH:mm:ss')) $($_.Id) $(($_.Message -replace '\s+', ' ').Substring(0, [Math]::Min(330, ($_.Message -replace '\s+', ' ').Length)))" }
     }
+    'eventos' {
+        foreach ($log in 'Microsoft-Windows-AppXDeploymentServer/Operational', 'Microsoft-Windows-AppReadiness/Admin', 'Microsoft-Windows-AppReadiness/Operational', 'Microsoft-Windows-Store/Operational') {
+            "--- $log"
+            Get-WinEvent -LogName $log -MaxEvents 3000 | Where-Object { $_.Message -match $Pacote } | Select-Object -First 45 | Sort-Object TimeCreated | ForEach-Object { $m = ($_.Message -replace '\s+', ' '); "$($_.TimeCreated.ToString('HH:mm:ss')) $($_.Id) $($m.Substring(0, [Math]::Min(420, $m.Length)))" }
+        }
+        'chaves:'
+        foreach ($k in 'AppxAllUserStore\Applications', 'AppxAllUserStore\InboxApplications', 'AppxAllUserStore\Deprovisioned', 'AppxAllUserStore\EndOfLife', 'AppxAllUserStore\Config', 'AppxAllUserStore\Upgrade', 'AppxAllUserStore\DownlevelGather', 'AppxAllUserStore\Staged') { Get-ChildItem "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\$k" -Recurse -ErrorAction SilentlyContinue | Where-Object PSChildName -match $Pacote | ForEach-Object { "$k\$($_.PSChildName)" } }
+        Get-ChildItem 'HKLM:\SOFTWARE\Microsoft\WindowsUpdate\Orchestrator' -Recurse -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Name.Substring(57)) : $(@($_.GetValueNames() | Select-Object -First 8 | ForEach-Object { $_ }) -join ', ')" } | Select-Object -First 60
+        'tarefas:'; Get-ScheduledTask | Where-Object { "$($_.Actions.Execute) $($_.Actions.Arguments) $($_.TaskName)" -match "$Pacote|OfficeHub|Office|Copilot" } | ForEach-Object { "$($_.TaskPath)$($_.TaskName) | $($_.Actions.Execute) $($_.Actions.Arguments)" }
+    }
     'manutencao' { Start-Process rundll32.exe 'advapi32.dll,ProcessIdleTasks' -Wait; & schtasks.exe /run /tn '\Microsoft\Windows\AppxDeploymentClient\Pre-staged app cleanup' 2>&1; & schtasks.exe /run /tn '\Microsoft\Windows\AppxDeploymentClient\UCPD velocity' 2>&1 }
 }
 "FIM $Fase"

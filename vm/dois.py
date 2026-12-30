@@ -642,10 +642,34 @@ def explora3():
     t.desligar()
 
 
+def office():
+    """Depois da atualizacao de verdade, quem traz o Office Hub de volta, e como tirar de vez."""
+    pac = 'Microsoft.MicrosoftOfficeHub'
+    x = lambda t, f, l=900: t.script('explora2.ps1', f, l, nome=re.sub(r'[^a-z0-9]+', '_', f.lower())[:50], mostrar=30)
+    t = preparar()
+    x(t, 'estado ' + pac)
+    for n in range(5):
+        o = t.script('atualizar.ps1', 'instalar', 5400, nome='atualizar_%d' % n)
+        if 'NADA' in o: break
+        t.vm.desligar(3600); t.ligar(2700); t.explorer(1800); time.sleep(240)
+    x(t, 'estado ' + pac); x(t, 'eventos MicrosoftOfficeHub')
+    t.desligar()
+    for modo in ('conta', 'chave', 'tudo'):
+        c = Teste(modo, t)
+        c.ligar(); c.explorer(); time.sleep(60)
+        x(c, 'estado ' + pac); x(c, 'tirar %s %s' % (pac, modo))
+        for _ in range(2): time.sleep(60); x(c, 'estado ' + pac)
+        for vez in range(2):
+            c.reiniciar(150); x(c, 'estado ' + pac); time.sleep(150); x(c, 'estado ' + pac)
+        x(c, 'eventos MicrosoftOfficeHub')
+        c.desligar()
+
+
 PARTES = {'a': ('desempenho', 'fundo', 'inicio', 'propaganda'), 'b': ('avisos', 'telemetria', 'permissoes', 'servicos'), 'c': ('apps', 'edge', 'conta', 'barra'), 'd': ('sistema', 'seguranca')}
 FASES = {'explora': (explora, ['dois7/explora.ps1', 'arranque/testes/alvos.ps1', 'testes/quadros_d3d11.cs'])}
 FASES['janela'] = (janela, ARQ)
 FASES['explora3'] = (explora3, ['dois7/explora2.ps1', 'dois7/explora3.ps1', 'arranque/testes/alvos.ps1'])
+FASES['office'] = (office, ['dois7/explora2.ps1', 'testes/atualizar.ps1'])
 FASES['explora2'] = (explora2, ['dois7/explora2.ps1'])
 FASES['caminho'] = (caminho, ARQ + ['tratamentos/antigos/1-otimizar-tudo.bat', 'tratamentos/antigos/v6-1-aplicar.bat', 'tratamentos/antigos/v6-2-desfazer.bat'])
 FASES['atualizacao'] = (atualizacao, ARQ + ['testes/atualizar.ps1', 'dois7/loja.ps1'])
