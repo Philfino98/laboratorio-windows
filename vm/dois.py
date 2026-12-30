@@ -581,6 +581,8 @@ def atualizar_a_loja(t, v0):
     t.foto('loja_terminou')
     mudou = {k: '%s -> %s' % (v0['apps'][k], v) for k, v in agora['apps'].items() if k in v0['apps'] and v0['apps'][k] != v}
     anotar('aplicativos atualizados pela Loja com o que o 1-aplicar.bat deixa', mudou or 'nenhum', bool(mudou))
+    anotar('aplicativos novos depois da Loja', sorted(set(agora['apps']) - set(v0['apps'])) or 'nenhum')
+    t.script('explora2.ps1', 'eventos Microsoft.Copilot', 300, nome='eventos_copilot_loja', mostrar=5)
     t.ps("Get-Process WinStore.App -ErrorAction SilentlyContinue | Stop-Process -Force")
 
 
@@ -610,11 +612,14 @@ def atualizacao():
         s, forcado = t.vm.desligar(3600)
         t.ligar(2700); t.explorer(1800); time.sleep(240)
         anotar('reiniciou depois da atualização', '%.0f s para desligar' % s)
+        x = versoes(t, 'vez_%d' % (n + 1))
+        anotar('aplicativos novos depois da vez %d' % (n + 1), sorted(set(x['apps']) - set(v0['apps'])) or 'nenhum')
     vm = t.vm
     v2 = versoes(t, 'depois_do_windows_update')
     e = t.prova('atualizado')
     voltaram = [u for u in uids if u not in OPCIONAIS and julga.desligado(u, e, win, VERSAO) and not julga.desligado(u, json.load(open('%s/estado_%s_aplicado.json' % (saida, t.nome))), win, VERSAO)]
     anotar('o que a atualização trouxe de volta', voltaram)
+    t.script('explora2.ps1', 'eventos Microsoft.Copilot', 300, nome='eventos_copilot_fim', mostrar=5)
     l = abrir_bat(t, '2-desfazer.bat', '^Marque o que você quer de volta', 300)
     t.foto('ligado')
     clicar(t, '^TRAVAR ATUALIZAÇÕES$', 2.5); t.foto('pergunta_travar'); vm.tecla('ret')
@@ -858,7 +863,7 @@ FASES['explora6'] = (explora6, ['dois7/explora2.ps1', 'tratamentos/1-aplicar.bat
 FASES['explora5'] = (explora5, ['dois7/explora2.ps1', 'dois7/explora5.ps1'])
 FASES['explora2'] = (explora2, ['dois7/explora2.ps1'])
 FASES['caminho'] = (caminho, ARQ + ['tratamentos/antigos/1-otimizar-tudo.bat', 'tratamentos/antigos/v6-1-aplicar.bat', 'tratamentos/antigos/v6-2-desfazer.bat'])
-FASES['atualizacao'] = (atualizacao, ARQ + ['testes/atualizar.ps1', 'dois7/loja.ps1'])
+FASES['atualizacao'] = (atualizacao, ARQ + ['testes/atualizar.ps1', 'dois7/loja.ps1', 'dois7/explora2.ps1'])
 for _p, _de in PARTES.items(): FASES['itens_' + _p] = ((lambda p, de: lambda: itens(p, de))(_p, _de), ARQ)
 if __name__ == '__main__':
     R['host'] = subprocess.run("lscpu | sed -n 's/^Model name: *//p'", shell=True, capture_output=True, text=True).stdout.strip()
