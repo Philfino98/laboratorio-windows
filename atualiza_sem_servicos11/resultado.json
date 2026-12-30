@@ -1,0 +1,55 @@
+{
+ "win": "11",
+ "fase": "atualiza_sem_servicos",
+ "inicio": "2026-12-30T12:20:30Z",
+ "passos": [
+  [
+   "preparo",
+   "15\r\n26H2 26300.9457",
+   null
+  ],
+  [
+   "1-aplicar.bat aplicou em 206 s",
+   true,
+   true
+  ],
+  [
+   "desfiz 8 itens novos em 14 s",
+   [
+    "servicos:hotspot",
+    "servicos:cartao",
+    "servicos:parados",
+    "servicos:insider",
+    "servicos:pais",
+    "servicos:telefonia",
+    "servicos:temas",
+    "servicos:assinaturas"
+   ],
+   true
+  ],
+  [
+   "instalou",
+   [
+    "INSTALOU | 2 | 0x00000000 | Windows Malicious Software Removal Tool x64 - v5.148 (KB890830)",
+    "INSTALOU | 2 | 0x00000000 | Update for Windows Security platform - KB5007651 (Version 10.0.29700.1004) - Current Channel",
+    "INSTALOU | 2 | 0x00000000 | 2026-12 .NET Framework Security Update (KB5137299)",
+    "INSTALOU | 2 | 0x00000000 | 2026-12 Security Update (KB5143579) (26300.10251)",
+    "REINICIAR | True",
+    "VERSAO | 26H2 26300.9457"
+   ],
+   null
+  ],
+  [
+   "sem_servicos: desligou depois da atualização em 175 s",
+   "sozinho",
+   true
+  ],
+  [
+   "sem_servicos: ligou",
+   "24 s",
+   true
+  ]
+ ],
+ "falhas": [],
+ "host": "AMD EPYC 9V74 80-Core Processor"
+}
