@@ -41,7 +41,11 @@ namespace Arranque
                 t.IsBackground = true;
                 t.Start();
             }
-            else ThreadPool.QueueUserWorkItem(delegate { Tarefas.Ajustar(); });
+            else ThreadPool.QueueUserWorkItem(delegate
+            {
+                Tarefas.Ajustar();
+                if (Lista.Todos.Any(ForaDoAlcance)) Unidades.Garantir();
+            });
         }
 
         void NaTela(Action a)

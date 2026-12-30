@@ -186,8 +186,10 @@ namespace Arranque
             r.Exe = a.Exe;
             r.Documento = a.Documento;
             if (a.Erro.Length > 0) { r.Erro = a.Erro; return r; }
+            if (!File.Exists(a.Exe)) Unidades.Garantir();
             if (!File.Exists(a.Exe)) { r.Erro = "não achei " + a.Exe; return r; }
             string arquivo = Environment.ExpandEnvironmentVariables(i.Caminho);
+            if (!File.Exists(arquivo)) Unidades.Garantir();
             if (!File.Exists(arquivo)) { r.Erro = "não achei " + arquivo; return r; }
             string pasta = Directory.Exists(a.Pasta) ? a.Pasta : Path.GetDirectoryName(a.Exe);
             short mostrar = (short)(i.Tela == Tela.Cheia ? Nativo.SW_SHOWMAXIMIZED : i.Tela == Tela.Fundo ? a.Preta ? Nativo.SW_HIDE : Nativo.SW_SHOWMINNOACTIVE : Nativo.SW_SHOWNORMAL);
@@ -267,7 +269,7 @@ namespace Arranque
             }
         }
 
-        static IntPtr TokenComum()
+        public static IntPtr TokenComum()
         {
             for (int vez = 0; vez < 60; vez++)
             {
@@ -358,31 +360,71 @@ namespace Arranque
 
     static class Unidades
     {
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+        static extern int QueryDosDeviceW(string nome, StringBuilder alvo, int n);
+
+        static readonly object trava = new object();
+        static string ultimo = "";
+
         public static void Garantir()
         {
-            try
+            lock (trava)
             {
-                using (RegistryKey rede = Registry.CurrentUser.OpenSubKey("Network"))
+                try
                 {
-                    if (rede == null) return;
-                    foreach (string letra in rede.GetSubKeyNames())
+                    foreach (KeyValuePair<string, string> u in Conhecidas())
                     {
-                        if (letra.Length != 1 || Directory.Exists(letra + ":\\")) continue;
-                        using (RegistryKey k = rede.OpenSubKey(letra))
-                        {
-                            string remoto = k == null ? null : k.GetValue("RemotePath") as string;
-                            if (string.IsNullOrEmpty(remoto)) continue;
-                            Nativo.NETRESOURCE r = new Nativo.NETRESOURCE();
-                            r.dwType = 1;
-                            r.lpLocalName = letra + ":";
-                            r.lpRemoteName = remoto;
-                            int e = Nativo.WNetAddConnection2W(ref r, null, null, 4);
-                            Diario.Anotar("Unidade " + letra + ": (" + remoto + "): " + (e == 0 ? "ligada" : new Win32Exception(e).Message));
-                        }
+                        if (Directory.Exists(u.Key + ":\\")) continue;
+                        Nativo.NETRESOURCE r = new Nativo.NETRESOURCE();
+                        r.dwType = 1;
+                        r.lpLocalName = u.Key + ":";
+                        r.lpRemoteName = u.Value;
+                        int e = Nativo.WNetAddConnection2W(ref r, null, null, 4);
+                        Contar("Unidade " + u.Key + ": (" + u.Value + "): " + (e == 0 ? "ligada" : new Win32Exception(e).Message));
+                    }
+                }
+                catch (Exception e) { Contar("Unidades de rede: " + e.Message); }
+            }
+        }
+
+        static void Contar(string texto)
+        {
+            if (texto != ultimo) Diario.Anotar(texto);
+            ultimo = texto;
+        }
+
+        static Dictionary<string, string> Conhecidas()
+        {
+            Dictionary<string, string> l = new Dictionary<string, string>();
+            using (RegistryKey rede = Registry.CurrentUser.OpenSubKey("Network"))
+            {
+                foreach (string letra in rede == null ? new string[0] : rede.GetSubKeyNames())
+                {
+                    using (RegistryKey k = rede.OpenSubKey(letra))
+                    {
+                        string remoto = k == null ? null : k.GetValue("RemotePath") as string;
+                        if (letra.Length == 1 && !string.IsNullOrEmpty(remoto)) l[letra.ToUpperInvariant()] = remoto;
                     }
                 }
             }
-            catch (Exception e) { Diario.Anotar("Unidades de rede: " + e.Message); }
+            if (!Sessao.Elevado || Sessao.SemUac) return l;
+            IntPtr t = Abridor.TokenComum();
+            if (t == IntPtr.Zero) return l;
+            try
+            {
+                using (System.Security.Principal.WindowsIdentity.Impersonate(t))
+                {
+                    for (char c = 'A'; c <= 'Z'; c++)
+                    {
+                        StringBuilder s = new StringBuilder(1024);
+                        if (QueryDosDeviceW(c + ":", s, s.Capacity) == 0) continue;
+                        System.Text.RegularExpressions.Match m = System.Text.RegularExpressions.Regex.Match(s.ToString(), @"^\\Device\\[^\\]+\\;[^\\]+\\(.+)$");
+                        if (m.Success) l[c.ToString()] = @"\\" + m.Groups[1].Value;
+                    }
+                }
+            }
+            finally { Nativo.CloseHandle(t); }
+            return l;
         }
     }
 }

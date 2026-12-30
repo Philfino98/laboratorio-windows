@@ -343,6 +343,7 @@ def lista_grande():
         programa('p0000011', 'Lote', r'C:\lab\lote.bat', '', 'nao', 'inicio', 'fundo'),
         programa('p0000012', 'Atrasado', r'C:\lab\tarde\erp.exe', 'Atrasado', 'nao', 'inicio', 'janela'),
         programa('p0000013', 'Rede', r'Z:\erp\erp.exe', 'Rede', 'sim', 'inicio', 'janela'),
+        programa('p0000017', 'Script', r'Y:\erp\erp.exe', 'Script', 'nao', 'inicio', 'janela'),
         programa('p0000014', 'Livre', r'C:\Program Files\ERP Teste\erp.exe', '/login /livre Livre', 'nao', 'inicio', 'full'),
         programa('p0000015', 'Junto', r'C:\Program Files\ERP Teste\erp.exe', '/junto Junto', 'nao', 'inicio', 'cheia'),
         programa('p0000016', 'Filha', r'C:\Program Files\ERP Teste\erp.exe', '/filha Filha', 'nao', 'inicio', 'full'),
@@ -353,7 +354,7 @@ def arranque(t):
     vm = t.vm
     t.ps("Stop-Process -Name Arranque -Force -ErrorAction SilentlyContinue; Remove-Item C:\\ProgramData\\Arranque\\registro.txt,C:\\lab\\programas.log,C:\\lab\\tarde,C:\\lab\\lote.ok -Recurse -Force -ErrorAction SilentlyContinue")
     gravar_lista(t, lista_grande())
-    t.vm.gravar('C:\\lab\\mapear.cmd', '@net use Z: \\\\localhost\\sistemas /persistent:yes > C:\\lab\\mapear.log 2>&1\r\n@echo ok > C:\\lab\\mapear.ok\r\n')
+    t.vm.gravar('C:\\lab\\mapear.cmd', '@net use Z: \\\\localhost\\sistemas /persistent:yes > C:\\lab\\mapear.log 2>&1\r\n@reg add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v mapa /d "cmd /c net use Y: \\\\localhost\\sistemas /persistent:no" /f >> C:\\lab\\mapear.log 2>&1\r\n@echo ok > C:\\lab\\mapear.ok\r\n')
     t.usuario('C:\\lab\\mapear.cmd', 'C:\\lab\\mapear.ok', 60)
     anotar('unidade de rede', t.ps("Get-Content C:\\lab\\mapear.log"))
     c, o, e = vm.rodar(EXE, ['/instalar', '/silencioso'], 120)
@@ -390,6 +391,7 @@ def arranque(t):
     conferir(s, 'Lote', 'fundo', False, titulo='Lote de teste')
     conferir(s, 'Atrasado', 'janela', False, titulo='^Janela de Atrasado')
     conferir(s, 'Rede', 'janela', True, titulo='^Janela de Rede')
+    conferir(s, 'Unidade criada por script ao entrar', 'janela', False, titulo='^Janela de Script')
     conferir(s, 'Livre, depois do login', 'full', False, titulo='^Janela de Livre')
     conferir(s, 'Junto, depois da tela de carregar', 'cheia', False, titulo='^Janela de Junto')
     conferir(s, 'Filha', 'full', False, titulo='^Janela de Filha')

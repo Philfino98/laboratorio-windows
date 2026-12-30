@@ -42,6 +42,7 @@ namespace Arranque
         readonly ListaDeProgramas lista = new ListaDeProgramas();
         readonly Rotulo espera;
         readonly Botao ok;
+        readonly Thread unidades = new Thread(Unidades.Garantir);
         List<Oferta> todos = new List<Oferta>();
         bool fechou, leu;
 
@@ -78,7 +79,8 @@ namespace Arranque
             espera.BringToFront();
             busca.TabIndex = 0;
             lista.TabIndex = 1;
-            Shown += delegate { busca.Focus(); Ler(); };
+            unidades.IsBackground = true;
+            Shown += delegate { busca.Focus(); Ler(); unidades.Start(); };
             FormClosed += delegate { fechou = true; };
         }
 
@@ -131,6 +133,9 @@ namespace Arranque
 
         void Procurar()
         {
+            Cursor = Cursors.WaitCursor;
+            unidades.Join(4000);
+            Cursor = Cursors.Default;
             using (OpenFileDialog d = new OpenFileDialog())
             {
                 d.Title = "Escolha o programa, o atalho ou o arquivo";
