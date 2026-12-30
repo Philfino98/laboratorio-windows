@@ -1,7 +1,7 @@
 {
  "win": "11",
  "fase": "janela",
- "inicio": "2026-12-30T05:32:26Z",
+ "inicio": "2026-12-30T09:13:19Z",
  "passos": [
   [
    "preparo",
@@ -25,9 +25,9 @@
   [
    "efeitos antes",
    {
-    "memoria_em_uso_mb": 2942,
-    "processos": 137,
-    "servicos_rodando": 86,
+    "memoria_em_uso_mb": 2766,
+    "processos": 136,
+    "servicos_rodando": 87,
     "fundo": {
      "Widgets": 1,
      "WidgetService": 1,
@@ -54,7 +54,7 @@
    null
   ],
   [
-   "1-aplicar.bat terminou sozinho em 203 s",
+   "1-aplicar.bat terminou sozinho em 196 s",
    true,
    true
   ],
@@ -71,146 +71,16 @@
    null
   ],
   [
-   "depois do 1-aplicar.bat pela janela: 155 itens desligados, 4 não existem neste Windows, 20 faltando",
-   [
-    [
-     "desempenho:ntfs",
-     [
-      "HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem|NtfsDisableLastAccessUpdate é DWord:2147483650, devia ser DWord:1"
-     ]
-    ],
-    [
-     "servicos:impressao",
-     [
-      "PrintNotify sem trava: O:BAG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "PrintScanBrokerService sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "PrintDeviceConfigurationService sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "Spooler sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:telemetria",
-     [
-      "DiagTrack sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "dmwappushservice sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:inventario",
-     [
-      "InventorySvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:saude",
-     [
-      "whesvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:ia",
-     [
-      "WSAIFabricSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:indexacao",
-     [
-      "WSearch sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:compatibilidade",
-     [
-      "PcaSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:mapas",
-     [
-      "MapsBroker sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:atalhos",
-     [
-      "TrkWks sem trava: O:BAG:BAD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:nfc",
-     [
-      "SEMgrSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:agenda",
-     [
-      "OneSyncSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:hotspot",
-     [
-      "icssvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:cartao",
-     [
-      "SCardSvr sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "ScDeviceEnum sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "SCPolicySvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:parados",
-     [
-      "PhoneSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "WalletService sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "RetailDemo sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:insider",
-     [
-      "wisvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:pais",
-     [
-      "WpcMonSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:telefonia",
-     [
-      "TapiSrv sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:temas",
-     [
-      "Themes sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "seguranca:update",
-     [
-      "WaaSMedicSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "wuauserv sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ]
-   ],
-   false
+   "depois do 1-aplicar.bat pela janela: 175 itens desligados, 4 não existem neste Windows, 0 faltando",
+   "nenhum",
+   true
   ],
   [
    "efeitos depois",
    {
-    "memoria_em_uso_mb": 1761,
-    "processos": 108,
-    "servicos_rodando": 71,
+    "memoria_em_uso_mb": 1743,
+    "processos": 105,
+    "servicos_rodando": 70,
     "fundo": {
      "MicrosoftEdgeUpdate": 1,
      "CrossDeviceResume": 1,
@@ -231,506 +101,187 @@
    null
   ],
   [
-   "aba 1: 19 itens voltaram ao que eram (52 s)",
+   "aba 1: 19 itens voltaram ao que eram (46 s)",
    "todos",
    true
   ],
   [
-   "aba 1: 19 itens desligados de novo (44 s)",
+   "aba 1: 19 itens desligados de novo (39 s)",
    "todos",
    true
   ],
   [
-   "aba 2: 4 itens voltaram ao que eram (65 s)",
-   {
-    "não voltou": [
-     [
-      "fundo:widgets",
-      [
-       "microsoft.widgetsplatformruntime: agora False, antes de tudo True"
-      ]
-     ]
-    ],
-    "mexeu a mais": []
-   },
-   false
-  ],
-  [
-   "aba 2: 5 itens desligados de novo (56 s)",
+   "aba 2: 5 itens voltaram ao que eram (63 s)",
    "todos",
    true
   ],
   [
-   "aba 3: 7 itens voltaram ao que eram (40 s)",
+   "aba 2: 5 itens desligados de novo (52 s)",
    "todos",
    true
   ],
   [
-   "aba 3: 7 itens desligados de novo (40 s)",
+   "aba 3: 7 itens voltaram ao que eram (37 s)",
    "todos",
    true
   ],
   [
-   "aba 4: 10 itens voltaram ao que eram (55 s)",
+   "aba 3: 7 itens desligados de novo (39 s)",
    "todos",
    true
   ],
   [
-   "aba 4: 10 itens desligados de novo (40 s)",
+   "aba 4: 10 itens voltaram ao que eram (47 s)",
    "todos",
    true
   ],
   [
-   "aba 5: 12 itens voltaram ao que eram (57 s)",
+   "aba 4: 10 itens desligados de novo (38 s)",
    "todos",
    true
   ],
   [
-   "aba 5: 12 itens desligados de novo (40 s)",
+   "aba 5: 12 itens voltaram ao que eram (50 s)",
    "todos",
    true
   ],
   [
-   "aba 6: 9 itens voltaram ao que eram (40 s)",
+   "aba 5: 12 itens desligados de novo (38 s)",
    "todos",
    true
   ],
   [
-   "aba 6: 9 itens desligados de novo (44 s)",
+   "aba 6: 9 itens voltaram ao que eram (38 s)",
    "todos",
    true
   ],
   [
-   "aba 7: 17 itens voltaram ao que eram (49 s)",
+   "aba 6: 9 itens desligados de novo (38 s)",
    "todos",
    true
   ],
   [
-   "aba 7: 17 itens desligados de novo (40 s)",
+   "aba 7: 17 itens voltaram ao que eram (46 s)",
    "todos",
    true
   ],
   [
-   "aba 8: 19 itens voltaram ao que eram (53 s)",
+   "aba 7: 17 itens desligados de novo (39 s)",
    "todos",
    true
   ],
   [
-   "aba 8: 1 itens desligados de novo (52 s)",
-   [
-    [
-     "servicos:impressao",
-     [
-      "PrintNotify sem trava: O:BAG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "PrintScanBrokerService sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "PrintDeviceConfigurationService sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "Spooler sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:telemetria",
-     [
-      "DiagTrack sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "dmwappushservice sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:inventario",
-     [
-      "InventorySvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:saude",
-     [
-      "whesvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:ia",
-     [
-      "WSAIFabricSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:indexacao",
-     [
-      "WSearch sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:compatibilidade",
-     [
-      "PcaSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:mapas",
-     [
-      "MapsBroker sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:atalhos",
-     [
-      "TrkWks sem trava: O:BAG:BAD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:nfc",
-     [
-      "SEMgrSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:agenda",
-     [
-      "OneSyncSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:hotspot",
-     [
-      "icssvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:cartao",
-     [
-      "SCardSvr sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "ScDeviceEnum sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "SCPolicySvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:parados",
-     [
-      "PhoneSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "WalletService sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "RetailDemo sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:insider",
-     [
-      "wisvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:pais",
-     [
-      "WpcMonSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:telefonia",
-     [
-      "TapiSrv sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:temas",
-     [
-      "Themes sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ]
-   ],
-   false
-  ],
-  [
-   "aba 9: 24 itens voltaram ao que eram (90 s)",
-   {
-    "não voltou": [],
-    "mexeu a mais": [
-     "servicos bits: (3, 0, 'O:SYG:SYD:AI(A;CIID;KR;;;BU)(A;CIID;KA;;;BA)(A;CIID;KA;;;SY)(A;CIIOID;KA;;;CO)(A;CIID;KR;;;A -> (2, 1, 'O:SYG:SYD:AI(A;CIID;KR;;;BU)(A;CIID;KA;;;BA)(A;CIID;KA;;;SY)(A;CIIOID;KA;;;CO)(A;CIID;KR;;;A"
-    ]
-   },
-   false
-  ],
-  [
-   "aba 9: 24 itens desligados de novo (88 s)",
+   "aba 8: 19 itens voltaram ao que eram (49 s)",
    "todos",
    true
   ],
   [
-   "aba 10: 4 itens voltaram ao que eram (49 s)",
+   "aba 8: 19 itens desligados de novo (45 s)",
    "todos",
    true
   ],
   [
-   "aba 10: 4 itens desligados de novo (40 s)",
+   "aba 9: 24 itens voltaram ao que eram (198 s)",
    "todos",
    true
   ],
   [
-   "aba 11: 7 itens voltaram ao que eram (49 s)",
+   "aba 9: 24 itens desligados de novo (89 s)",
    "todos",
    true
   ],
   [
-   "aba 11: 7 itens desligados de novo (40 s)",
+   "aba 10: 4 itens voltaram ao que eram (46 s)",
    "todos",
    true
   ],
   [
-   "aba 12: 12 itens voltaram ao que eram (40 s)",
+   "aba 10: 4 itens desligados de novo (38 s)",
    "todos",
    true
   ],
   [
-   "aba 12: 12 itens desligados de novo (40 s)",
+   "aba 11: 7 itens voltaram ao que eram (47 s)",
    "todos",
    true
   ],
   [
-   "aba 13: 10 itens voltaram ao que eram (49 s)",
-   {
-    "não voltou": [
-     [
-      "sistema:tarefas",
-      [
-       "\\microsoft\\windows\\maps\\mapsupdatetask: agora True, antes de tudo False"
-      ]
-     ],
-     [
-      "sistema:limpeza",
-      [
-       "hkcu\\software\\microsoft\\windows\\currentversion\\storagesense\\parameters\\storagepolicy|256: agora DWord:30, antes de tudo None",
-       "hkcu\\software\\microsoft\\windows\\currentversion\\storagesense\\parameters\\storagepolicy|08: agora DWord:1, antes de tudo None"
-      ]
-     ]
-    ],
-    "mexeu a mais": []
-   },
-   false
-  ],
-  [
-   "aba 13: 12 itens desligados de novo (40 s)",
+   "aba 11: 7 itens desligados de novo (39 s)",
    "todos",
    true
   ],
   [
-   "aba 14: 18 itens voltaram ao que eram (61 s)",
+   "aba 12: 12 itens voltaram ao que eram (38 s)",
    "todos",
    true
   ],
   [
-   "aba 14: 17 itens desligados de novo (52 s)",
-   [
-    [
-     "seguranca:update",
-     [
-      "WaaSMedicSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "wuauserv sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ]
-   ],
-   false
+   "aba 12: 12 itens desligados de novo (38 s)",
+   "todos",
+   true
   ],
   [
-   "marcar a linha Temas",
-   "não achei",
-   false
+   "aba 13: 12 itens voltaram ao que eram (46 s)",
+   "todos",
+   true
   ],
   [
-   "marcar a linha Telefonia antiga",
-   "não achei",
-   false
+   "aba 13: 12 itens desligados de novo (39 s)",
+   "todos",
+   true
   ],
   [
-   "marcar a linha Xbox e Game Bar",
-   "não achei",
-   false
+   "aba 14: 18 itens voltaram ao que eram (53 s)",
+   "todos",
+   true
   ],
   [
-   "marcar a linha Avisos de aplicativos na tela",
-   "não achei",
-   false
+   "aba 14: 18 itens desligados de novo (60 s)",
+   "todos",
+   true
   ],
   [
-   "marcar a linha Correções para programas antigos",
-   "não achei",
-   false
+   "marquei a linha servicos:temas",
+   "TEMAS",
+   true
+  ],
+  [
+   "marquei a linha servicos:telefonia",
+   "TELEFONIA ANTIGA",
+   true
+  ],
+  [
+   "marquei a linha apps:xbox",
+   "XBOX E GAME BAR",
+   true
+  ],
+  [
+   "marquei a linha avisos:telinhas",
+   "AVISOS DE APLICATIVOS NA TELA",
+   true
+  ],
+  [
+   "marquei a linha sistema:compat",
+   "CORREÇÕES PARA PROGRAMAS ANTIGOS",
+   true
   ],
   [
    "cinco itens de abas diferentes desfeitos juntos",
-   [
-    [
-     "servicos:temas",
-     [
-      "themes: agora (4, 0, 'O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC)'), antes de tudo (2, 0, 'O:SYG:SYD:AI(A;CIID;KR;;;BU)(A;CIID;KA;;;BA)(A;CIID;KA;;;SY)(A;CIIOID;KA;;;CO)(A;CIID;KR;;;AC)(A;CIID;KR;;;S-1-15-3-1024-1",
-      "Themes não ligou de novo (Stopped)"
-     ]
-    ],
-    [
-     "servicos:telefonia",
-     [
-      "tapisrv: agora (4, 0, 'O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC)'), antes de tudo (3, 0, 'O:SYG:SYD:AI(A;CIID;KR;;;BU)(A;CIID;KA;;;BA)(A;CIID;KA;;;SY)(A;CIIOID;KA;;;CO)(A;CIID;KR;;;AC)(A;CIID;KR;;;S-1-15-3-1024-1"
-     ]
-    ],
-    [
-     "apps:xbox",
-     [
-      "microsoft.xboxgamingoverlay: agora False, antes de tudo True",
-      "links_gamebar: agora [\"\\\"C:\\\\WINDOWS\\\\System32\\\\systray.exe\\\"\", \"\\\"C:\\\\WINDOWS\\\\System32\\\\systray.exe\\\"\", \"\\\"C:\\\\WINDOWS\\\\System32\\\\systray.exe\\\"\"], antes de tudo [\"\", \"\", \"\"]",
-      "microsoft.xbox.tcui: agora False, antes de tudo True",
-      "microsoft.gamingapp: agora False, antes de tudo True",
-      "microsoft.xboxspeechtotextoverlay: agora False, antes de tudo True"
-     ]
-    ],
-    [
-     "avisos:telinhas",
-     [
-      "hkcu\\software\\policies\\microsoft\\windows\\currentversion\\pushnotifications|notoastapplicationnotification: agora DWord:1, antes de tudo None",
-      "hkcu\\software\\microsoft\\windows\\currentversion\\policies\\explorer|taskbarnonotification: agora DWord:1, antes de tudo None"
-     ]
-    ],
-    [
-     "sistema:compat",
-     [
-      "hklm\\software\\policies\\microsoft\\windows\\appcompat|sbenable: agora DWord:0, antes de tudo None",
-      "hklm\\software\\policies\\microsoft\\windows\\appcompat|disableengine: agora DWord:1, antes de tudo None"
-     ]
-    ]
-   ],
-   false
+   "os cinco voltaram",
+   true
   ],
   [
-   "1-aplicar.bat de novo, em 68 s",
+   "1-aplicar.bat de novo, em 71 s",
    true,
    true
   ],
   [
-   "depois de rodar o 1-aplicar.bat de novo: 156 itens desligados, 4 não existem neste Windows, 19 faltando",
-   [
-    [
-     "servicos:impressao",
-     [
-      "PrintNotify sem trava: O:BAG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "PrintScanBrokerService sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "PrintDeviceConfigurationService sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "Spooler sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:telemetria",
-     [
-      "DiagTrack sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "dmwappushservice sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:inventario",
-     [
-      "InventorySvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:saude",
-     [
-      "whesvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:ia",
-     [
-      "WSAIFabricSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:indexacao",
-     [
-      "WSearch sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:compatibilidade",
-     [
-      "PcaSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:mapas",
-     [
-      "MapsBroker sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:atalhos",
-     [
-      "TrkWks sem trava: O:BAG:BAD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:nfc",
-     [
-      "SEMgrSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:agenda",
-     [
-      "OneSyncSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:hotspot",
-     [
-      "icssvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:cartao",
-     [
-      "SCardSvr sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "ScDeviceEnum sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "SCPolicySvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:parados",
-     [
-      "PhoneSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "WalletService sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "RetailDemo sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:insider",
-     [
-      "wisvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:pais",
-     [
-      "WpcMonSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:telefonia",
-     [
-      "TapiSrv sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:temas",
-     [
-      "Themes sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "seguranca:update",
-     [
-      "WaaSMedicSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "wuauserv sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ]
-   ],
-   false
+   "depois de rodar o 1-aplicar.bat de novo: 175 itens desligados, 4 não existem neste Windows, 0 faltando",
+   "nenhum",
+   true
   ],
   [
-   "DESFAZER TUDO terminou em 120 s",
+   "DESFAZER TUDO terminou em 217 s",
    true,
    true
   ],
@@ -754,37 +305,24 @@
    null
   ],
   [
-   "depois de desfazer tudo e reiniciar: 178 itens iguais ao Windows de antes",
-   [
-    [
-     "sistema:limpeza",
-     [
-      "hkcu\\software\\microsoft\\windows\\currentversion\\storagesense\\parameters\\storagepolicy|04: agora DWord:1, antes de tudo None",
-      "hkcu\\software\\microsoft\\windows\\currentversion\\storagesense\\parameters\\storagepolicy|256: agora DWord:30, antes de tudo None",
-      "hkcu\\software\\microsoft\\windows\\currentversion\\storagesense\\parameters\\storagepolicy|08: agora DWord:1, antes de tudo None",
-      "hkcu\\software\\microsoft\\windows\\currentversion\\storagesense\\parameters\\storagepolicy|32: agora DWord:0, antes de tudo None"
-     ]
-    ]
-   ],
-   false
+   "depois de desfazer tudo e reiniciar: 179 itens iguais ao Windows de antes",
+   "todos",
+   true
   ],
   [
    "diferenças em relação ao começo",
    [
-    "inicio loja MSTeams_8wekyb3d8bbwe TeamsTfwStartupTask: None -> estado 2",
-    "registro hkcu\\software\\microsoft\\windows\\currentversion\\storagesense\\parameters\\storagepolicy|04: None -> DWord:1",
-    "registro hkcu\\software\\microsoft\\windows\\currentversion\\storagesense\\parameters\\storagepolicy|08: None -> DWord:1",
-    "registro hkcu\\software\\microsoft\\windows\\currentversion\\storagesense\\parameters\\storagepolicy|256: None -> DWord:30",
-    "registro hkcu\\software\\microsoft\\windows\\currentversion\\storagesense\\parameters\\storagepolicy|32: None -> DWord:0"
+    "inicio HKCU MicrosoftEdgeAutoLaunch_B484C04D8D802CDBD62CD3A10F7BF049: abre -> None",
+    "inicio loja MSTeams_8wekyb3d8bbwe TeamsTfwStartupTask: None -> estado 2"
    ],
    null
   ],
   [
    "efeitos volta",
    {
-    "memoria_em_uso_mb": 2376,
+    "memoria_em_uso_mb": 2350,
     "processos": 134,
-    "servicos_rodando": 85,
+    "servicos_rodando": 84,
     "fundo": {
      "Widgets": 1,
      "WidgetService": 1,
@@ -811,538 +349,23 @@
    null
   ],
   [
-   "erro no teste",
-   "TimeoutError: sem resposta em /home/runner/work/_temp/trab/preparo/qga.sock",
-   false
+   "erros internos do programa",
+   "nenhum",
+   true
+  ],
+  [
+   "falhas nos relatórios",
+   "nenhuma",
+   true
   ]
  ],
- "falhas": [
-  [
-   "depois do 1-aplicar.bat pela janela: 155 itens desligados, 4 não existem neste Windows, 20 faltando",
-   [
-    [
-     "desempenho:ntfs",
-     [
-      "HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem|NtfsDisableLastAccessUpdate é DWord:2147483650, devia ser DWord:1"
-     ]
-    ],
-    [
-     "servicos:impressao",
-     [
-      "PrintNotify sem trava: O:BAG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "PrintScanBrokerService sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "PrintDeviceConfigurationService sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "Spooler sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:telemetria",
-     [
-      "DiagTrack sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "dmwappushservice sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:inventario",
-     [
-      "InventorySvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:saude",
-     [
-      "whesvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:ia",
-     [
-      "WSAIFabricSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:indexacao",
-     [
-      "WSearch sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:compatibilidade",
-     [
-      "PcaSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:mapas",
-     [
-      "MapsBroker sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:atalhos",
-     [
-      "TrkWks sem trava: O:BAG:BAD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:nfc",
-     [
-      "SEMgrSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:agenda",
-     [
-      "OneSyncSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:hotspot",
-     [
-      "icssvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:cartao",
-     [
-      "SCardSvr sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "ScDeviceEnum sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "SCPolicySvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:parados",
-     [
-      "PhoneSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "WalletService sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "RetailDemo sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:insider",
-     [
-      "wisvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:pais",
-     [
-      "WpcMonSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:telefonia",
-     [
-      "TapiSrv sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:temas",
-     [
-      "Themes sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "seguranca:update",
-     [
-      "WaaSMedicSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "wuauserv sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ]
-   ]
-  ],
-  [
-   "aba 2: 4 itens voltaram ao que eram (65 s)",
-   {
-    "não voltou": [
-     [
-      "fundo:widgets",
-      [
-       "microsoft.widgetsplatformruntime: agora False, antes de tudo True"
-      ]
-     ]
-    ],
-    "mexeu a mais": []
-   }
-  ],
-  [
-   "aba 8: 1 itens desligados de novo (52 s)",
-   [
-    [
-     "servicos:impressao",
-     [
-      "PrintNotify sem trava: O:BAG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "PrintScanBrokerService sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "PrintDeviceConfigurationService sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "Spooler sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:telemetria",
-     [
-      "DiagTrack sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "dmwappushservice sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:inventario",
-     [
-      "InventorySvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:saude",
-     [
-      "whesvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:ia",
-     [
-      "WSAIFabricSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:indexacao",
-     [
-      "WSearch sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:compatibilidade",
-     [
-      "PcaSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:mapas",
-     [
-      "MapsBroker sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:atalhos",
-     [
-      "TrkWks sem trava: O:BAG:BAD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:nfc",
-     [
-      "SEMgrSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:agenda",
-     [
-      "OneSyncSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:hotspot",
-     [
-      "icssvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:cartao",
-     [
-      "SCardSvr sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "ScDeviceEnum sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "SCPolicySvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:parados",
-     [
-      "PhoneSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "WalletService sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "RetailDemo sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:insider",
-     [
-      "wisvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:pais",
-     [
-      "WpcMonSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:telefonia",
-     [
-      "TapiSrv sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:temas",
-     [
-      "Themes sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ]
-   ]
-  ],
-  [
-   "aba 9: 24 itens voltaram ao que eram (90 s)",
-   {
-    "não voltou": [],
-    "mexeu a mais": [
-     "servicos bits: (3, 0, 'O:SYG:SYD:AI(A;CIID;KR;;;BU)(A;CIID;KA;;;BA)(A;CIID;KA;;;SY)(A;CIIOID;KA;;;CO)(A;CIID;KR;;;A -> (2, 1, 'O:SYG:SYD:AI(A;CIID;KR;;;BU)(A;CIID;KA;;;BA)(A;CIID;KA;;;SY)(A;CIIOID;KA;;;CO)(A;CIID;KR;;;A"
-    ]
-   }
-  ],
-  [
-   "aba 13: 10 itens voltaram ao que eram (49 s)",
-   {
-    "não voltou": [
-     [
-      "sistema:tarefas",
-      [
-       "\\microsoft\\windows\\maps\\mapsupdatetask: agora True, antes de tudo False"
-      ]
-     ],
-     [
-      "sistema:limpeza",
-      [
-       "hkcu\\software\\microsoft\\windows\\currentversion\\storagesense\\parameters\\storagepolicy|256: agora DWord:30, antes de tudo None",
-       "hkcu\\software\\microsoft\\windows\\currentversion\\storagesense\\parameters\\storagepolicy|08: agora DWord:1, antes de tudo None"
-      ]
-     ]
-    ],
-    "mexeu a mais": []
-   }
-  ],
-  [
-   "aba 14: 17 itens desligados de novo (52 s)",
-   [
-    [
-     "seguranca:update",
-     [
-      "WaaSMedicSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "wuauserv sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ]
-   ]
-  ],
-  [
-   "marcar a linha Temas",
-   "não achei"
-  ],
-  [
-   "marcar a linha Telefonia antiga",
-   "não achei"
-  ],
-  [
-   "marcar a linha Xbox e Game Bar",
-   "não achei"
-  ],
-  [
-   "marcar a linha Avisos de aplicativos na tela",
-   "não achei"
-  ],
-  [
-   "marcar a linha Correções para programas antigos",
-   "não achei"
-  ],
-  [
-   "cinco itens de abas diferentes desfeitos juntos",
-   [
-    [
-     "servicos:temas",
-     [
-      "themes: agora (4, 0, 'O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC)'), antes de tudo (2, 0, 'O:SYG:SYD:AI(A;CIID;KR;;;BU)(A;CIID;KA;;;BA)(A;CIID;KA;;;SY)(A;CIIOID;KA;;;CO)(A;CIID;KR;;;AC)(A;CIID;KR;;;S-1-15-3-1024-1",
-      "Themes não ligou de novo (Stopped)"
-     ]
-    ],
-    [
-     "servicos:telefonia",
-     [
-      "tapisrv: agora (4, 0, 'O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC)'), antes de tudo (3, 0, 'O:SYG:SYD:AI(A;CIID;KR;;;BU)(A;CIID;KA;;;BA)(A;CIID;KA;;;SY)(A;CIIOID;KA;;;CO)(A;CIID;KR;;;AC)(A;CIID;KR;;;S-1-15-3-1024-1"
-     ]
-    ],
-    [
-     "apps:xbox",
-     [
-      "microsoft.xboxgamingoverlay: agora False, antes de tudo True",
-      "links_gamebar: agora [\"\\\"C:\\\\WINDOWS\\\\System32\\\\systray.exe\\\"\", \"\\\"C:\\\\WINDOWS\\\\System32\\\\systray.exe\\\"\", \"\\\"C:\\\\WINDOWS\\\\System32\\\\systray.exe\\\"\"], antes de tudo [\"\", \"\", \"\"]",
-      "microsoft.xbox.tcui: agora False, antes de tudo True",
-      "microsoft.gamingapp: agora False, antes de tudo True",
-      "microsoft.xboxspeechtotextoverlay: agora False, antes de tudo True"
-     ]
-    ],
-    [
-     "avisos:telinhas",
-     [
-      "hkcu\\software\\policies\\microsoft\\windows\\currentversion\\pushnotifications|notoastapplicationnotification: agora DWord:1, antes de tudo None",
-      "hkcu\\software\\microsoft\\windows\\currentversion\\policies\\explorer|taskbarnonotification: agora DWord:1, antes de tudo None"
-     ]
-    ],
-    [
-     "sistema:compat",
-     [
-      "hklm\\software\\policies\\microsoft\\windows\\appcompat|sbenable: agora DWord:0, antes de tudo None",
-      "hklm\\software\\policies\\microsoft\\windows\\appcompat|disableengine: agora DWord:1, antes de tudo None"
-     ]
-    ]
-   ]
-  ],
-  [
-   "depois de rodar o 1-aplicar.bat de novo: 156 itens desligados, 4 não existem neste Windows, 19 faltando",
-   [
-    [
-     "servicos:impressao",
-     [
-      "PrintNotify sem trava: O:BAG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "PrintScanBrokerService sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "PrintDeviceConfigurationService sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "Spooler sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:telemetria",
-     [
-      "DiagTrack sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "dmwappushservice sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:inventario",
-     [
-      "InventorySvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:saude",
-     [
-      "whesvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:ia",
-     [
-      "WSAIFabricSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:indexacao",
-     [
-      "WSearch sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:compatibilidade",
-     [
-      "PcaSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:mapas",
-     [
-      "MapsBroker sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:atalhos",
-     [
-      "TrkWks sem trava: O:BAG:BAD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:nfc",
-     [
-      "SEMgrSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:agenda",
-     [
-      "OneSyncSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:hotspot",
-     [
-      "icssvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:cartao",
-     [
-      "SCardSvr sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "ScDeviceEnum sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "SCPolicySvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:parados",
-     [
-      "PhoneSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "WalletService sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "RetailDemo sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:insider",
-     [
-      "wisvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:pais",
-     [
-      "WpcMonSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:telefonia",
-     [
-      "TapiSrv sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "servicos:temas",
-     [
-      "Themes sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ],
-    [
-     "seguranca:update",
-     [
-      "WaaSMedicSvc sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC",
-      "wuauserv sem trava: O:SYG:SYD:PAI(A;CI;KR;;;OW)(A;CI;KR;;;SY)(A;CI;CCSWRPRCWD;;;BA)(A;CI;KR;;;BU)(A;CI;KR;;;AC"
-     ]
-    ]
-   ]
-  ],
-  [
-   "depois de desfazer tudo e reiniciar: 178 itens iguais ao Windows de antes",
-   [
-    [
-     "sistema:limpeza",
-     [
-      "hkcu\\software\\microsoft\\windows\\currentversion\\storagesense\\parameters\\storagepolicy|04: agora DWord:1, antes de tudo None",
-      "hkcu\\software\\microsoft\\windows\\currentversion\\storagesense\\parameters\\storagepolicy|256: agora DWord:30, antes de tudo None",
-      "hkcu\\software\\microsoft\\windows\\currentversion\\storagesense\\parameters\\storagepolicy|08: agora DWord:1, antes de tudo None",
-      "hkcu\\software\\microsoft\\windows\\currentversion\\storagesense\\parameters\\storagepolicy|32: agora DWord:0, antes de tudo None"
-     ]
-    ]
-   ]
-  ],
-  [
-   "erro no teste",
-   "TimeoutError: sem resposta em /home/runner/work/_temp/trab/preparo/qga.sock"
-  ]
- ],
- "host": "AMD EPYC 7763 64-Core Processor",
+ "falhas": [],
+ "host": "INTEL(R) XEON(R) PLATINUM 8573C",
  "efeitos": {
   "antes": {
-   "memoria_em_uso_mb": 2942,
-   "processos": 137,
-   "servicos_rodando": 86,
+   "memoria_em_uso_mb": 2766,
+   "processos": 136,
+   "servicos_rodando": 87,
    "fundo": {
     "Widgets": 1,
     "WidgetService": 1,
@@ -1442,9 +465,9 @@
    }
   },
   "depois": {
-   "memoria_em_uso_mb": 1761,
-   "processos": 108,
-   "servicos_rodando": 71,
+   "memoria_em_uso_mb": 1743,
+   "processos": 105,
+   "servicos_rodando": 70,
    "fundo": {
     "MicrosoftEdgeUpdate": 1,
     "CrossDeviceResume": 1,
@@ -1516,9 +539,9 @@
    }
   },
   "volta": {
-   "memoria_em_uso_mb": 2376,
+   "memoria_em_uso_mb": 2350,
    "processos": 134,
-   "servicos_rodando": 85,
+   "servicos_rodando": 84,
    "fundo": {
     "Widgets": 1,
     "WidgetService": 1,
@@ -1632,5 +655,5 @@
    "telemetria:nvidia"
   ]
  },
- "fim": "2026-12-30T06:47:52Z"
+ "fim": "2026-12-30T10:13:03Z"
 }
