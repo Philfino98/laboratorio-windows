@@ -494,11 +494,109 @@ def compilar(t):
     anotar('compilar no próprio Windows', o, bool(re.search(r'\d{5,}\s*$', o)))
 
 
+def instalar_direto(t, itens):
+    t.ps("New-Item -ItemType Directory -Force C:\\ProgramData\\Arranque | Out-Null")
+    gravar_lista(t, itens)
+    c, o, e = t.vm.rodar('C:\\trat\\bin\\Arranque.exe', ['/instalar', '/silencioso'], 120)
+    anotar('instalar', [c, o, e], c == 0)
+    time.sleep(4)
+
+
+def tempo(p):
+    pasta = "$i=[Environment]::GetFolderPath('CommonStartup')"
+    modos = {
+        'pasta': "%s; $w=New-Object -ComObject WScript.Shell; $l=$w.CreateShortcut(\"$i\\ERP.lnk\"); $l.TargetPath='C:\\Program Files\\ERP Teste\\erp.exe'; $l.Arguments='pasta'; $l.Save()" % pasta,
+        'inicio': [programa('p0000001', 'ERP', r'C:\Program Files\ERP Teste\erp.exe', 'inicio', 'nao', 'inicio', 'janela')],
+        'maxima': [programa('p0000001', 'ERP', r'C:\Program Files\ERP Teste\erp.exe', 'maxima', 'nao', 'maxima', 'janela')],
+        'admin': [programa('p0000001', 'ERP', r'C:\Program Files\ERP Teste\erp.exe', 'admin', 'sim', 'maxima', 'janela')],
+    }
+    bracos = {}
+    for nome, m in modos.items():
+        t = Teste('t_' + nome, p)
+        t.ligar()
+        t.explorer()
+        time.sleep(15)
+        if isinstance(m, str): anotar('preparar ' + nome, t.ps(m))
+        else: instalar_direto(t, m)
+        t.desligar()
+        bracos[nome] = t
+    R['tempo'] = {k: [] for k in modos}
+    for rodada in range(6):
+        ordem = list(modos)
+        ordem = ordem[rodada % 4:] + ordem[:rodada % 4]
+        for nome in ordem:
+            t = bracos[nome]
+            try:
+                t.ligar()
+                t.explorer()
+                time.sleep(50)
+                o = t.ps("Get-Content C:\\lab\\programas.log -Raw -Encoding UTF8; Remove-Item C:\\lab\\programas.log")
+                a = re.search(r'\tcomecou\t([\d.,]+)', o)
+                b = re.search(r'\tjanela na tela\t([\d.,]+)', o)
+                g = t.ps("Get-Content C:\\ProgramData\\Arranque\\registro.txt -Tail 6 -Encoding UTF8 -ErrorAction SilentlyContinue") if nome != 'pasta' else ''
+                r = re.findall(r'junto com o Windows, ([\d.,]+) s', g)
+                v = [float(x.group(1).replace(',', '.')) if x else None for x in (a, b)] + [float(r[-1].replace(',', '.')) if r else None]
+                R['tempo'][nome].append(v)
+                diz('%s rodada %d: comecou %s, janela %s, arranque %s' % (nome, rodada, *v))
+                salvar()
+                t.desligar()
+            except Exception as e:
+                anotar('tempo ' + nome, '%s: %s' % (type(e).__name__, e), None)
+                t.vm.matar()
+    for nome, l in R['tempo'].items():
+        x = sorted(v[1] for v in l if v[1] is not None)
+        anotar('tempo até a janela, ' + nome, x)
+
+
+def protecao(p):
+    t = Teste('protecao', p)
+    t.ligar()
+    t.explorer()
+    time.sleep(15)
+    instalar_direto(t, [
+        programa('p0000001', 'ERP', r'C:\Program Files\ERP Teste\erp.exe', 'ERP', 'sim', 'maxima', 'full'),
+        programa('p0000002', 'Portatil', r'C:\Portateis\npp\notepad++.exe', '', 'nao', 'inicio', 'cheia'),
+        programa('p0000005', 'Fundo', r'C:\Program Files\ERP Teste\erp.exe', 'Fundo', 'nao', 'inicio', 'fundo')])
+    anotar('ligar a proteção', t.ps("$k='HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System'; Set-ItemProperty $k TypeOfAdminApprovalMode 2 -Type DWord; Set-ItemProperty $k ConsentPromptBehaviorEnhancedAdmin 2 -Type DWord; (Get-ItemProperty $k | Select-Object TypeOfAdminApprovalMode,ConsentPromptBehaviorEnhancedAdmin | Format-List | Out-String).Trim()"))
+    t.desligar()
+    t.ligar()
+    for i in range(16):
+        t.foto('entrada_%02d' % i)
+        time.sleep(3)
+    t.explorer()
+    time.sleep(30)
+    t.foto('depois')
+    d, g = t.diario('protecao')
+    anotar('registro com a proteção', d[-3000:])
+    anotar('programas de teste com a proteção', g)
+    anotar('tarefas', t.ps("Get-ScheduledTask -TaskPath '\\Arranque\\' | ForEach-Object { $i=Get-ScheduledTaskInfo $_; \"$($_.TaskName) $($_.State) ultimo $($i.LastRunTime) resultado $('{0:X}' -f $i.LastTaskResult)\" }"))
+    anotar('quem roda', t.ps("Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'Arranque|erp|notepad|consent' } | ForEach-Object { $o=Invoke-CimMethod $_ GetOwner; \"$($_.Name) $($_.ProcessId) sessao $($_.SessionId) $($o.Domain)\\$($o.User)\" }"))
+    anotar('contas', t.ps("Get-LocalUser | ForEach-Object { \"$($_.Name) $($_.Enabled) $($_.Description)\" }"))
+    t.abrir('"%s"' % EXE)
+    for i in range(4):
+        time.sleep(4)
+        t.foto('abrir_%d' % i)
+    t.vm.tecla_junto(['alt', 'y'])
+    time.sleep(6)
+    t.foto('abrir_depois')
+    anotar('quem roda depois', t.ps("Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'Arranque|erp|notepad|consent' } | ForEach-Object { $o=Invoke-CimMethod $_ GetOwner; \"$($_.Name) $($_.ProcessId) sessao $($_.SessionId) $($o.Domain)\\$($o.User)\" }"))
+    anotar('registro no fim', t.diario('protecao_fim')[0][-2500:])
+    t.desligar()
+
+
 def principal():
     R['host'] = subprocess.run("lscpu | sed -n 's/^Model name: *//p'", shell=True, capture_output=True, text=True).stdout.strip()
     diz(R['host'])
     ferramentas()
     p = preparar()
+    if fases in ('tempo', 'protecao'):
+        try: (tempo if fases == 'tempo' else protecao)(p)
+        except Exception as e:
+            anotar(fases, '%s: %s' % (type(e).__name__, e), False)
+            traceback.print_exc()
+        R['fim'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+        salvar()
+        return
     t = Teste('uso', p)
     try:
         if interface(t):

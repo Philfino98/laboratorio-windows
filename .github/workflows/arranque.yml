@@ -7,16 +7,25 @@ on:
 permissions:
   contents: write
   actions: read
-concurrency:
-  group: arranque
-  cancel-in-progress: true
 jobs:
+  fases:
+    runs-on: ubuntu-latest
+    outputs:
+      lista: ${{ steps.l.outputs.lista }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: echo "lista=$(jq -c . arranque/fases.json)" >> "$GITHUB_OUTPUT"
   arranque:
     strategy:
       fail-fast: false
       matrix:
-        win: ['11', '10']
-    name: arranque-${{ matrix.win }}
+        include: ${{ fromJSON(needs.fases.outputs.lista) }}
+    needs: fases
+    name: ${{ matrix.fase }}-${{ matrix.win }}
+    concurrency:
+      group: arranque-${{ matrix.fase }}-${{ matrix.win }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -32,11 +41,11 @@ jobs:
           run-id: 52414292173
           github-token: ${{ github.token }}
       - run: cd "$RUNNER_TEMP/base" && cat base.parte.* > base.qcow2 && rm base.parte.*
-      - run: python3 vm/arranque.py ${{ matrix.win }} "$RUNNER_TEMP/base" "$RUNNER_TEMP/trab" "$RUNNER_TEMP/saida" tudo
+      - run: python3 vm/arranque.py ${{ matrix.win }} "$RUNNER_TEMP/base" "$RUNNER_TEMP/trab" "$RUNNER_TEMP/saida" ${{ matrix.fase }}
       - if: always()
         run: |
           mkdir -p "$RUNNER_TEMP/saida" && cd "$RUNNER_TEMP/saida" && ls -la
           git clone -q --depth 1 --branch resultados "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/res"
           cd "$RUNNER_TEMP/res" && git config user.name laboratorio && git config user.email laboratorio@users.noreply.github.com
-          rm -rf arranque/win${{ matrix.win }} && mkdir -p arranque/win${{ matrix.win }} && cp -r "$RUNNER_TEMP/saida/." arranque/win${{ matrix.win }}/ && git add -A arranque && git commit -qm "Arranque no Windows ${{ matrix.win }}" || true
+          rm -rf arranque/${{ matrix.fase }}${{ matrix.win }} && mkdir -p arranque/${{ matrix.fase }}${{ matrix.win }} && cp -r "$RUNNER_TEMP/saida/." arranque/${{ matrix.fase }}${{ matrix.win }}/ && git add -A arranque && git commit -qm "Arranque: ${{ matrix.fase }} no Windows ${{ matrix.win }}" || true
           for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((i*3)); done
