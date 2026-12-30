@@ -65,10 +65,13 @@ namespace Arranque
                 BitmapData d = b.LockBits(r, ImageLockMode.ReadOnly, b.PixelFormat);
                 try
                 {
-                    byte[] linhas = new byte[Math.Abs(d.Stride) * d.Height];
-                    Marshal.Copy(d.Scan0, linhas, 0, linhas.Length);
+                    byte[] linha = new byte[d.Width * 4];
                     bool vazio = true;
-                    for (int i = 3; i < linhas.Length && vazio; i += 4) vazio = linhas[i] == 0;
+                    for (int y = 0; y < d.Height && vazio; y++)
+                    {
+                        Marshal.Copy(new IntPtr(d.Scan0.ToInt64() + (long)y * d.Stride), linha, 0, linha.Length);
+                        for (int i = 3; i < linha.Length && vazio; i += 4) vazio = linha[i] == 0;
+                    }
                     if (vazio) return null;
                     using (Bitmap a = new Bitmap(b.Width, b.Height, d.Stride, PixelFormat.Format32bppPArgb, d.Scan0)) return new Bitmap(a);
                 }

@@ -89,6 +89,7 @@ namespace Arranque
         static readonly object trava = new object();
         static List<Item> itens = new List<Item>();
         static bool lida;
+        static DateTime quando;
 
         public static List<Item> Todos
         {
@@ -96,7 +97,7 @@ namespace Arranque
             {
                 lock (trava)
                 {
-                    if (!lida) Ler();
+                    if (!lida || Data() != quando) Ler();
                     return itens.Select(i => i.Copia()).ToList();
                 }
             }
@@ -130,14 +131,20 @@ namespace Arranque
                 using (StreamWriter w = new StreamWriter(novo, false, new UTF8Encoding(true))) new XDocument(raiz).Save(w);
                 if (File.Exists(Lugar.Arquivo)) File.Replace(novo, Lugar.Arquivo, Lugar.Arquivo + ".anterior", true);
                 else File.Move(novo, Lugar.Arquivo);
+                quando = Data();
             }
         }
 
-        public static void Reler() { lock (trava) lida = false; }
+        static DateTime Data()
+        {
+            try { return File.GetLastWriteTimeUtc(Lugar.Arquivo); }
+            catch (IOException) { return DateTime.MinValue; }
+        }
 
         static void Ler()
         {
             lida = true;
+            quando = Data();
             itens = new List<Item>();
             foreach (string arquivo in new[] { Lugar.Arquivo, Lugar.Arquivo + ".anterior" })
             {
@@ -208,6 +215,38 @@ namespace Arranque
                 if (tipo < 0) tipo = TipoDeToken(System.Diagnostics.Process.GetCurrentProcess().Handle);
                 return tipo == 1;
             }
+        }
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        struct WTSINFO
+        {
+            public int Estado, Sessao, B1, B2, B3, B4, B5, B6;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
+            public string Estacao;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 17)]
+            public string Dominio;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 21)]
+            public string Usuario;
+            public long Conectou, Desconectou, Mexeu, Entrou, Agora;
+        }
+
+        [DllImport("wtsapi32.dll", CharSet = CharSet.Unicode)]
+        static extern bool WTSQuerySessionInformationW(IntPtr s, int sessao, int classe, out IntPtr dados, out int n);
+        [DllImport("wtsapi32.dll")]
+        static extern void WTSFreeMemory(IntPtr p);
+
+        public static double SegundosDesdeAEntrada()
+        {
+            IntPtr p;
+            int n;
+            try
+            {
+                if (!WTSQuerySessionInformationW(IntPtr.Zero, -1, 24, out p, out n)) return -1;
+                WTSINFO i = (WTSINFO)Marshal.PtrToStructure(p, typeof(WTSINFO));
+                WTSFreeMemory(p);
+                return (DateTime.UtcNow - DateTime.FromFileTimeUtc(i.Entrou)).TotalSeconds;
+            }
+            catch (Exception) { return -1; }
         }
 
         public static int TipoDeToken(IntPtr processo)

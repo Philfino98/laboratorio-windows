@@ -190,7 +190,6 @@ namespace Arranque
         {
             Nativo.STARTUPINFO s = new Nativo.STARTUPINFO();
             s.cb = Marshal.SizeOf(typeof(Nativo.STARTUPINFO));
-            s.lpDesktop = "winsta0\\default";
             s.dwFlags = 1;
             s.wShowWindow = mostrar;
             return s;
@@ -216,6 +215,7 @@ namespace Arranque
             {
                 if (!Nativo.CreateEnvironmentBlock(out env, t, false)) env = IntPtr.Zero;
                 Nativo.STARTUPINFO s = Partida(mostrar);
+                s.lpDesktop = "winsta0\\default";
                 Nativo.PROCESS_INFORMATION p;
                 if (!Nativo.CreateProcessWithTokenW(t, 0, a.Exe, Linha(a), prioridade | Nativo.CREATE_NEW_CONSOLE | (env == IntPtr.Zero ? 0 : Nativo.CREATE_UNICODE_ENVIRONMENT), env, pasta, ref s, out p)) return Marshal.GetLastWin32Error();
                 Nativo.CloseHandle(p.hThread);

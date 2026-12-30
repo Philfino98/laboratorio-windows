@@ -15,7 +15,7 @@ namespace Arranque
         public IntPtr H;
         public int Desde, Tentativas, Proxima;
         public long Estilo, Extra;
-        public Nativo.RECT Antes;
+        public Nativo.RECT Antes, Tomada;
         public bool SemBorda, Pronta, Oculta;
     }
 
@@ -26,7 +26,7 @@ namespace Arranque
         public IntPtr Processo;
         public int Raiz, Comecou;
         public uint Prioridade;
-        public bool ComoAdmin, Mostrado, SoPrimeira, Terminou, NoArranque, Preta;
+        public bool ComoAdmin, Mostrado, SoPrimeira, Terminou, NoArranque, Preta, Preparando;
         public HashSet<int> Pids = new HashSet<int>();
         public HashSet<IntPtr> Antes = new HashSet<IntPtr>();
         public Dictionary<IntPtr, JanelaVigiada> Janelas = new Dictionary<IntPtr, JanelaVigiada>();
@@ -58,6 +58,7 @@ namespace Arranque
 
         void Laco()
         {
+            Application.ThreadException += delegate (object s, ThreadExceptionEventArgs e) { Diario.Anotar("Erro ao cuidar das janelas: " + e.Exception); };
             fila = new Control();
             fila.CreateControl();
             IntPtr h = fila.Handle;
@@ -98,6 +99,7 @@ namespace Arranque
                 if (!abertos.TryGetValue(id, out e)) return Situacao.Fechado;
                 if (e.Erro.Length > 0) { detalhe = e.Erro; return Situacao.Falhou; }
                 if (e.Terminou) return Situacao.Fechado;
+                if (e.Janelas.Count == 0 && e.Preta && e.Item.Tela == Tela.Fundo && !e.Preparando) return Situacao.Escondido;
                 if (e.Janelas.Count == 0) return Environment.TickCount - e.Comecou > 45000 ? Situacao.Aberto : Situacao.Abrindo;
                 return e.Janelas.Values.All(j => j.Oculta) ? Situacao.Escondido : Situacao.Aberto;
             }
@@ -120,7 +122,9 @@ namespace Arranque
                 if (e.Janelas.Count > 0) Mostrar(item.Id);
                 return e;
             }
+            if (e != null) Largar(e);
             e = new Execucao();
+            e.Preparando = true;
             e.Item = item.Copia();
             e.Comecou = Environment.TickCount;
             e.NoArranque = noArranque;
@@ -138,11 +142,19 @@ namespace Arranque
             e.Preta = a.Preta;
             e.SoPrimeira = item.Tipo == Tipo.Loja || Alvo.VariasJanelas(a.Exe);
             if (a.Pid != 0) lock (trava) e.Pids.Add(a.Pid);
+            e.Preparando = false;
             Diario.Anotar((noArranque ? "Arranque: " : "Pedido: ") + item.Nome + (e.Erro.Length > 0 ? " não abriu: " + e.Erro : " aberto, processo " + e.Raiz + (e.ComoAdmin ? ", administrador" : ", normal") + (prioridade ? ", prioridade alta" : "")));
             if (e.Erro.Length > 0) e.TemJanela.Set();
             Avisar(e);
             NaFila(Volta);
             return e;
+        }
+
+        static void Largar(Execucao e)
+        {
+            if (e.Processo == IntPtr.Zero) return;
+            Nativo.CloseHandle(e.Processo);
+            e.Processo = IntPtr.Zero;
         }
 
         public void Mostrar(string id)
@@ -235,6 +247,7 @@ namespace Arranque
                 Execucao e = Achar(id);
                 if (e == null) return;
                 Devolver(e);
+                Largar(e);
                 lock (trava) abertos.Remove(id);
                 Avisar(e);
             });
@@ -267,6 +280,12 @@ namespace Arranque
         void Ouvir(IntPtr gancho, uint ev, IntPtr h, int objeto, int filho, uint thread, uint tempo)
         {
             if (h == IntPtr.Zero || objeto != 0 || filho != 0) return;
+            try { Reagir(ev, h); }
+            catch (Exception e) { Diario.Anotar("Erro ao cuidar das janelas: " + e); }
+        }
+
+        void Reagir(uint ev, IntPtr h)
+        {
             if (ev == Nativo.EVENT_OBJECT_SHOW)
             {
                 if ((Nativo.Estilo(h, Nativo.GWL_STYLE) & Nativo.WS_CHILD) != 0) return;
@@ -334,7 +353,7 @@ namespace Arranque
             lock (trava)
             {
                 if (abertos.Values.Any(e => e.Janelas.ContainsKey(h))) return;
-                l = abertos.Values.Where(e => !e.Terminou && e.Erro.Length == 0 && !(e.SoPrimeira && e.PrimeiraJanela != 0)).ToList();
+                l = abertos.Values.Where(e => !e.Terminou && !e.Preparando && e.Erro.Length == 0 && !(e.SoPrimeira && e.PrimeiraJanela != 0)).ToList();
             }
             if (l.Count == 0 || !Principal(h)) return;
             int pid;
@@ -403,7 +422,7 @@ namespace Arranque
                 if (e.Pids.Contains(acima) && (acima != e.Raiz || !pais.ContainsKey(acima) || Nativo.CriadoEm(acima) <= Nativo.CriadoEm(p))) return true;
                 p = acima;
             }
-            if (e.PrimeiraJanela != 0 || e.Antes.Contains(h)) return false;
+            if (e.PrimeiraJanela != 0 || e.Exe.Length == 0 || e.Antes.Contains(h)) return false;
             return string.Equals(Nativo.CaminhoDoProcesso(pid), Irmao(e.Exe), StringComparison.OrdinalIgnoreCase);
         }
 
@@ -417,7 +436,7 @@ namespace Arranque
         {
             int agora = Environment.TickCount;
             List<Execucao> l;
-            lock (trava) l = abertos.Values.Where(e => !e.Terminou && e.Erro.Length == 0).ToList();
+            lock (trava) l = abertos.Values.Where(e => !e.Terminou && !e.Preparando && e.Erro.Length == 0).ToList();
             foreach (Execucao e in l)
             {
                 foreach (JanelaVigiada j in e.Janelas.Values.ToList())
@@ -431,6 +450,11 @@ namespace Arranque
             if (agora - ultimaVolta < (novos ? 250 : 3000)) return;
             ultimaVolta = agora;
             if (l.Count == 0) return;
+            foreach (JanelaVigiada j in l.SelectMany(e => e.Janelas.Values).Where(x => x.SemBorda && !x.Oculta && !Nativo.IsIconic(x.H)).ToList())
+            {
+                Nativo.RECT m = Nativo.Monitor(j.H).rcMonitor;
+                if (m.Largura != j.Tomada.Largura || m.Altura != j.Tomada.Altura) TirarBorda(j);
+            }
             List<IntPtr> todas = Todas();
             foreach (IntPtr h in todas) Examinar(h);
             foreach (Execucao e in l)
@@ -565,7 +589,7 @@ namespace Arranque
                 Nativo.GetWindowRect(j.H, out j.Antes);
                 j.SemBorda = true;
             }
-            Nativo.RECT m = Nativo.Monitor(j.H).rcMonitor;
+            Nativo.RECT m = j.Tomada = Nativo.Monitor(j.H).rcMonitor;
             Nativo.MudarEstilo(j.H, Nativo.GWL_STYLE, Nativo.Estilo(j.H, Nativo.GWL_STYLE) & ~(Nativo.WS_CAPTION | Nativo.WS_THICKFRAME));
             Nativo.MudarEstilo(j.H, Nativo.GWL_EXSTYLE, Nativo.Estilo(j.H, Nativo.GWL_EXSTYLE) & ~(Nativo.WS_EX_DLGMODALFRAME | Nativo.WS_EX_WINDOWEDGE | Nativo.WS_EX_CLIENTEDGE | Nativo.WS_EX_STATICEDGE));
             Nativo.SetWindowPos(j.H, IntPtr.Zero, m.Left, m.Top, m.Largura, m.Altura, Nativo.SWP_FRAMECHANGED | Nativo.SWP_NOOWNERZORDER | Nativo.SWP_ASYNCWINDOWPOS | Nativo.SWP_NOACTIVATE);

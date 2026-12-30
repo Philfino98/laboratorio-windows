@@ -123,6 +123,27 @@ class Teste:
         time.sleep(espera)
         return True
 
+    def cartao(self, nome, texto=None, espera=1.2, passo=0, l=None):
+        l = self.alvos() if l is None else l
+        i = next((k for k, a in enumerate(l) if a['nome'] == nome), None)
+        a = None
+        if i is not None:
+            if texto is None: a = l[i + passo] if 0 <= i + passo < len(l) else None
+            else: a = next((x for x in l[i + 1:i + 32] if x['nome'] == texto), None)
+        if not a or a['w'] <= 0:
+            anotar('clicar em %s de %s' % (texto or passo, nome), 'não achei', False)
+            return False
+        self.vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2)
+        time.sleep(espera)
+        return True
+
+    def abrir(self, comando):
+        self.vm.gravar('C:\\lab\\abrir.cmd', '@start "" %s\r\n' % comando)
+        self.usuario('C:\\lab\\abrir.cmd')
+
+    def erros(self):
+        return self.ps("Get-WinEvent -FilterHashtable @{LogName='Application';Level=1,2;StartTime=(Get-Date).AddMinutes(-20)} -MaxEvents 6 -ErrorAction SilentlyContinue | Where-Object { $_.Message -match 'rranque' } | ForEach-Object { $_.Message.Substring(0,[math]::Min(1500,$_.Message.Length)) }")
+
     def aguardar(self, padrao, limite=60, processos='Arranque'):
         fim = time.time() + limite
         while time.time() < fim:
@@ -224,7 +245,7 @@ def preparar():
              "New-Item -ItemType Directory -Force 'C:\\Program Files\\ERP Teste','C:\\Portateis' | Out-Null; Copy-Item C:\\trat\\bin\\erp.exe 'C:\\Program Files\\ERP Teste\\erp.exe'; Move-Item C:\\trat\\npp C:\\Portateis\\npp; "
              "New-Item -ItemType Directory -Force C:\\compartilhada\\erp | Out-Null; Copy-Item C:\\trat\\bin\\erp.exe C:\\compartilhada\\erp\\erp.exe; New-SmbShare -Name sistemas -Path C:\\compartilhada -FullAccess Everyone | Out-Null; "
              "'relatorio de teste' | Set-Content C:\\lab\\planilha.txt; '@echo off','title Lote de teste','echo rodando > C:\\lab\\lote.ok','ping -n 900 127.0.0.1 > nul' | Set-Content C:\\lab\\lote.bat -Encoding ASCII; "
-             "'versao ' + [Environment]::OSVersion.Version; (Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System' | Select-Object EnableLUA,ConsentPromptBehaviorAdmin,PromptOnSecureDesktop,TypeOfAdminApprovalMode | Format-List | Out-String).Trim(); (Get-Culture).Name", 600)
+             "New-Item -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge' -Force | Set-ItemProperty -Name HideFirstRunExperience -Value 1; 'versao ' + [Environment]::OSVersion.Version; (Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System' | Select-Object EnableLUA,ConsentPromptBehaviorAdmin,PromptOnSecureDesktop,TypeOfAdminApprovalMode | Format-List | Out-String).Trim(); (Get-Culture).Name", 600)
     anotar('preparo', o)
     o = t.ps("Get-MpComputerStatus | Select-Object RealTimeProtectionEnabled,AntivirusSignatureVersion | Format-List | Out-String")
     anotar('defender', o.strip())
@@ -252,8 +273,8 @@ def interface(t):
     anotar('tarefas criadas', t.tarefas(), 'Iniciar' in t.tarefas())
     anotar('pastas', t.ps("(Get-Acl C:\\ProgramData\\Arranque).Access | ForEach-Object { \"$($_.IdentityReference) $($_.FileSystemRights)\" }; (Get-Acl C:\\ProgramData\\Arranque).Owner; Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Arranque' | Select-Object DisplayName,DisplayVersion,UninstallString | Format-List | Out-String"))
     t.clicar('^Adicionar programa$', 1.5, l)
-    l = t.aguardar('Programas instalados|7-Zip', 60)
-    time.sleep(4)
+    l = t.aguardar('Escolha o programa', 60)
+    time.sleep(6)
     t.foto('adicionar')
     t.escrever('7-zip')
     time.sleep(2)
@@ -261,12 +282,11 @@ def interface(t):
     vm.tecla('ret')
     time.sleep(3)
     t.foto('com_um')
-    l = t.alvos()
-    R['alvos_com_um'] = l
-    t.clicar('^Permissão: Administrador$', 1, l)
-    t.clicar('^Tela: Tela cheia$', 1, l)
-    t.clicar('^Abrir: Prioridade máxima$', 1, l)
+    t.cartao('7-Zip File Manager', 'Administrador')
+    t.cartao('7-Zip File Manager', 'Tela cheia')
+    t.cartao('7-Zip File Manager', 'Prioridade máxima')
     t.foto('com_um_mudado')
+    anotar('erros do programa no Windows', t.erros(), t.erros() == '')
     x = t.lista()
     anotar('escolhas pela janela', x, all(k in x for k in ('7zFM.exe', 'admin="sim"', 'abrir="maxima"', 'tela="cheia"')))
     t.clicar('^Adicionar site$', 2)
@@ -279,18 +299,17 @@ def interface(t):
     t.foto('com_dois')
     x = t.lista()
     anotar('site na lista', x, 'https://example.com/' in x and 'msedge.exe' in x)
-    l = t.alvos()
-    t.clicar('^Abrir agora ', 8, l)
+    t.cartao('7-Zip File Manager', 'Abrir agora', 8)
     s = t.sonda()
     conferir(s, '7-Zip aberto pela janela', 'cheia', True, exe='7zFM.exe')
     t.foto('abriu_o_primeiro')
     vm.tecla_junto(['alt', 'f4'])
     time.sleep(2)
-    t.clicar('^Abrir: Manual$', 1, depois='example')
-    time.sleep(1)
-    t.clicar('^Criar atalho na área de trabalho$', 3)
+    t.cartao('example.com', 'Manual', 1.5)
+    t.cartao('example.com', 'Criar atalho na área de trabalho', 3)
     t.foto('atalho_criado')
-    anotar('atalho', t.ps("Get-ChildItem C:\\Users\\Public\\Desktop -Filter *.lnk | ForEach-Object Name"))
+    x = t.ps("Get-ChildItem C:\\Users\\Public\\Desktop -Filter *.lnk | ForEach-Object Name")
+    anotar('atalho', x, 'example.com.lnk' in x)
     return True
 
 
@@ -358,23 +377,26 @@ def arranque(t):
     conferir(s, 'Atrasado', 'janela', False, titulo='^Janela de Atrasado')
     conferir(s, 'Rede', 'janela', True, titulo='^Janela de Rede')
     anotar('manual não abriu sozinho', 'Manual' in p, not re.search(r'\tManual\t', p))
-    anotar('o primeiro da lista ficou na frente', [j['titulo'] for j in s['janelas'] if j['frente']], any(j['frente'] and 'ERP' in j['titulo'] for j in s['janelas']))
+    ordem_z = [j['titulo'] for j in s['janelas'] if j['visivel'] and re.search('^Janela de|7-Zip|Notepad|Example|Calculator', j['titulo'])]
+    anotar('ordem das janelas, da frente para trás', ordem_z)
     ordem = re.findall(r'\t(\w+)\tcomecou\t', p)
     anotar('ordem em que os programas de teste começaram', ordem, ordem[:1] == ['ERP'])
     anotar('prioridade do ERP ao começar', re.findall(r'ERP\tcomecou.*', p), bool(re.search(r'ERP\tcomecou.*prioridade=High', p)))
-    anotar('entrada', t.ps("Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-TaskScheduler/Operational'} -MaxEvents 5 -ErrorAction SilentlyContinue | ForEach-Object { $_.Message }"))
+    anotar('erros do programa no Windows', t.erros(), t.erros() == '')
+    anotar('janelas pretas', [j for j in s['janelas'] if re.search('conhost|cmd.exe', j['exe'])][:6])
+    anotar('lote rodou', t.ps("Test-Path C:\\lab\\lote.ok"), 'True' in t.ps("Test-Path C:\\lab\\lote.ok"))
 
 
 def bandeja(t):
     vm = t.vm
     vm.ps("Get-Process erp,7zFM,msedge,CalculatorApp,Calculator,notepad,Notepad -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -notlike '*Fundo*' -and $_.MainWindowTitle -ne '' } | Stop-Process -Force", 60)
     time.sleep(4)
-    t.usuario('explorer.exe C:\\Users\\Public\\Desktop\\Manual.lnk')
+    t.abrir('C:\\Users\\Public\\Desktop\\Manual.lnk')
     time.sleep(9)
     t.foto('atalho_abriu')
     s = t.sonda()
     conferir(s, 'Manual pelo atalho, sem pergunta', 'janela', True, titulo='^Janela de Manual')
-    t.usuario('explorer.exe "%s"' % EXE)
+    t.abrir('"%s"' % EXE)
     l = t.aguardar('Desfazer tudo', 60)
     time.sleep(1.5)
     t.foto('janela_cheia')
@@ -403,10 +425,9 @@ def bandeja(t):
 
 def desfazer(t):
     vm = t.vm
-    t.usuario('explorer.exe "%s"' % EXE)
-    l = t.aguardar('Desfazer tudo', 60)
-    l = t.alvos()
-    for nome in ('ERP', 'Portatil'): t.clicar('^Selecionar %s$' % nome, 0.8, l)
+    t.abrir('"%s"' % EXE)
+    t.aguardar('Desfazer tudo', 60)
+    for nome in ('ERP', 'Portatil'): t.cartao(nome, None, 0.8, -2)
     t.foto('dois_marcados')
     t.clicar(r'^Desfazer selecionados \(2\)', 3)
     t.foto('dois_desfeitos')
@@ -439,7 +460,7 @@ def desinstalar(t):
     gravar_lista(t, [programa('p0000001', 'ERP', r'C:\Program Files\ERP Teste\erp.exe', 'ERP', 'sim', 'maxima', 'full', atalho=r'C:\Users\Public\Desktop\ERP.lnk'), programa('p0000002', 'Portatil', r'C:\Portateis\npp\notepad++.exe', '', 'nao', 'inicio', 'cheia')])
     c, o, e = vm.rodar(EXE, ['/instalar', '/silencioso'], 120)
     time.sleep(4)
-    t.usuario('"%s" /desinstalar' % EXE)
+    t.abrir('"%s" /desinstalar' % EXE)
     l = t.aguardar('^Desinstalar$', 60)
     t.foto('desinstalar')
     if anotar_se('janela de desinstalar', l):

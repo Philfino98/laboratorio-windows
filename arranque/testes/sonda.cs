@@ -73,9 +73,10 @@ static class Sonda
             GetWindowTextW(h, t, 300);
             GetClassNameW(h, c, 300);
             bool v = IsWindowVisible(h);
-            if (!v && t.Length == 0) return true;
             int pid, cam;
             GetWindowThreadProcessId(h, out pid);
+            string proc = Processo(pid);
+            if (!v && t.Length == 0 && proc.IndexOf("conhost") < 0 && proc.IndexOf("cmd.exe") < 0) return true;
             RECT r;
             GetWindowRect(h, out r);
             MI m = new MI();
@@ -83,7 +84,7 @@ static class Sonda
             GetMonitorInfoW(MonitorFromWindow(h, 2), ref m);
             DwmGetWindowAttribute(h, 14, out cam, 4);
             long s = GetWindowLong(h, -16).ToInt64();
-            l.Add("{\"titulo\":" + J(t.ToString()) + ",\"classe\":" + J(c.ToString()) + ",\"pid\":" + pid + "," + Processo(pid) + ",\"visivel\":" + (v ? 1 : 0) + ",\"camuflada\":" + cam + ",\"maximizada\":" + (IsZoomed(h) ? 1 : 0) + ",\"minimizada\":" + (IsIconic(h) ? 1 : 0) + ",\"frente\":" + (h == frente ? 1 : 0) + ",\"moldura\":" + ((s & 0xC00000) == 0xC00000 ? 1 : 0) + ",\"area\":[" + r.L + "," + r.T + "," + r.R + "," + r.B + "],\"tela\":[" + m.m.L + "," + m.m.T + "," + m.m.R + "," + m.m.B + "],\"trabalho\":[" + m.w.L + "," + m.w.T + "," + m.w.R + "," + m.w.B + "]}");
+            l.Add("{\"titulo\":" + J(t.ToString()) + ",\"classe\":" + J(c.ToString()) + ",\"pid\":" + pid + "," + proc + ",\"visivel\":" + (v ? 1 : 0) + ",\"camuflada\":" + cam + ",\"maximizada\":" + (IsZoomed(h) ? 1 : 0) + ",\"minimizada\":" + (IsIconic(h) ? 1 : 0) + ",\"frente\":" + (h == frente ? 1 : 0) + ",\"moldura\":" + ((s & 0xC00000) == 0xC00000 ? 1 : 0) + ",\"area\":[" + r.L + "," + r.T + "," + r.R + "," + r.B + "],\"tela\":[" + m.m.L + "," + m.m.T + "," + m.m.R + "," + m.m.B + "],\"trabalho\":[" + m.w.L + "," + m.w.T + "," + m.w.R + "," + m.w.B + "]}");
             return true;
         }, IntPtr.Zero);
         List<string> p = new List<string>();

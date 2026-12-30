@@ -10,6 +10,7 @@ using System.Windows.Forms;
 [assembly: AssemblyCompany("Gonello")]
 [assembly: AssemblyVersion("1.0.0.0")]
 [assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8", FrameworkDisplayName = ".NET Framework 4.8")]
 
 namespace Arranque
 {
@@ -20,6 +21,7 @@ namespace Arranque
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
             string modo = a.Length > 0 ? a[0].ToLowerInvariant() : "";
             bool calado = a.Any(x => x.Equals("/silencioso", StringComparison.OrdinalIgnoreCase));
             try
@@ -52,6 +54,7 @@ namespace Arranque
             {
                 if (!novo) return 0;
                 Application.ThreadException += delegate (object s, ThreadExceptionEventArgs e) { Diario.Anotar("Erro na janela: " + e.Exception); };
+                AppDomain.CurrentDomain.ProcessExit += delegate { Diario.Anotar("Processo do Arranque encerrado"); };
                 AppDomain.CurrentDomain.UnhandledException += delegate (object s, UnhandledExceptionEventArgs e) { Diario.Anotar("Erro: " + e.ExceptionObject); };
                 Application.Run(new Residente(noArranque));
                 GC.KeepAlive(m);

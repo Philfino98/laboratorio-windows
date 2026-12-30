@@ -24,7 +24,7 @@ namespace Arranque
             Atual = this;
             fila.CreateControl();
             IntPtr h = fila.Handle;
-            Diario.Anotar("Arranque " + Lugar.Versao + " ligado" + (noArranque ? " junto com o Windows, " + SegundosDesdeAEntrada() + " s depois da entrada" : "") + (Sessao.Elevado ? ", como administrador" : ", sem administrador"));
+            Diario.Anotar("Arranque " + Lugar.Versao + " ligado" + (noArranque ? " junto com o Windows, " + Sessao.SegundosDesdeAEntrada().ToString("0.0") + " s depois da entrada" : "") + (Sessao.Elevado ? ", como administrador" : ", sem administrador"));
             icone.Icon = new Icon(Icones.Programa, SystemInformation.SmallIconSize);
             icone.Text = "Arranque";
             icone.ContextMenuStrip = new ContextMenuStrip();
@@ -41,19 +41,6 @@ namespace Arranque
                 t.IsBackground = true;
                 t.Start();
             }
-        }
-
-        static string SegundosDesdeAEntrada()
-        {
-            try
-            {
-                foreach (System.Diagnostics.Process p in System.Diagnostics.Process.GetProcessesByName("winlogon"))
-                {
-                    using (p) if (p.SessionId == Sessao.Numero) return (DateTime.Now - DateTime.FromFileTime(Nativo.CriadoEm(p.Id))).TotalSeconds.ToString("0.0");
-                }
-            }
-            catch (Exception) { }
-            return "?";
         }
 
         void NaTela(Action a)

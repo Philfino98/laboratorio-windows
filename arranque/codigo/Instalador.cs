@@ -37,7 +37,22 @@ namespace Arranque
                 k.SetValue("NoRepair", 1, RegistryValueKind.DWord);
             }
             RefazerAtalhos();
+            Preparar("install");
             Diario.Anotar("Instalado, versão " + Lugar.Versao + ", com " + Lista.Todos.Count + " programa(s) na lista");
+        }
+
+        static void Preparar(string acao)
+        {
+            string ngen = Path.Combine(System.Runtime.InteropServices.RuntimeEnvironment.GetRuntimeDirectory(), "ngen.exe");
+            if (!File.Exists(ngen)) return;
+            try
+            {
+                ProcessStartInfo i = new ProcessStartInfo(ngen, acao + " \"" + Lugar.Executavel + "\" /silent /nologo");
+                i.UseShellExecute = false;
+                i.CreateNoWindow = true;
+                using (Process p = Process.Start(i)) p.WaitForExit(60000);
+            }
+            catch (Exception e) { Diario.Anotar("Preparação do .NET: " + e.Message); }
         }
 
         static void RefazerAtalhos()
@@ -110,6 +125,7 @@ namespace Arranque
         {
             foreach (Item i in Lista.Todos) ApagarAtalho(i);
             FecharResidentes();
+            Preparar("uninstall");
             Tarefas.Apagar();
             try { File.Delete(AtalhoDoMenu); } catch (IOException) { }
             Registry.LocalMachine.DeleteSubKeyTree(ChaveRemover, false);
