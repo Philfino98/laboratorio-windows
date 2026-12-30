@@ -415,9 +415,154 @@ def comparar_com_o_original(t, s0, e, uids):
     anotar('diferenças em relação ao começo', outros or 'nenhuma')
 
 
+def clicar_em(t, processos, padrao, limite=60, espera=3):
+    fim = time.time() + limite
+    while time.time() < fim:
+        l = t.alvos(processos)
+        a = t.achar(padrao, l)
+        if a and a['ativo']:
+            t.vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2)
+            time.sleep(espera)
+            return a
+        time.sleep(3)
+    anotar('clicar em %s de %s' % (padrao, processos), 'não achei: %s' % [x['nome'][:40] for x in l if x['tipo'] in ('Button', 'Hyperlink', 'ListItem')][:30], False)
+
+
+def versoes(t, nome):
+    t.usuario('powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\\trat\\loja.ps1 C:\\lab\\loja.json', 'C:\\lab\\loja.json', 120, True)
+    x = json.loads(t.vm.ler('C:\\lab\\loja.json').decode('utf-8-sig', 'replace'))
+    R.setdefault('versoes', {})[nome] = x
+    anotar('versões ' + nome, {k: v for k, v in x.items() if k != 'apps'})
+    return x
+
+
+def faltando(t, s0, e, quando, reiniciou=True):
+    uids = [u for u, a, b in lista_do_programa(t)]
+    return tudo_desligado(t, e, uids, quando, reiniciou), uids
+
+
+def caminho():
+    """O PC de quem usou o arquivo antigo, depois a versao 6 e agora a nova."""
+    t = comeco()
+    vm = t.vm
+    s0 = t.prova('original')
+    ini = time.time()
+    abrir_bat(t, '1-otimizar-tudo.bat', '^(Tudo pronto|Terminou):', 3600, 'v5')
+    l = t.aguardar('^(Tudo pronto|Terminou):', 60, 'powershell') or []
+    anotar('arquivo antigo (1-otimizar-tudo.bat) terminou em %.0f s' % (time.time() - ini), [x['nome'] for x in l if re.search('^(Tudo pronto|Terminou):', x['nome'])][:1], bool(l))
+    t.reiniciar(120); vm = t.vm
+    anotar('programas que abriram depois do arquivo antigo', ligaram(t))
+    t.prova('v5')
+    l = abrir_bat(t, 'v6-1-aplicar.bat', '^Terminei', 3000, 'v6')
+    anotar('versão 6 terminou', bool(l), bool(l))
+    clicar(t, '^Fechar$', 4)
+    t.reiniciar(120); vm = t.vm
+    t.prova('v6')
+    l = abrir_bat(t, 'v6-2-desfazer.bat', '^Marque o que você quer de volta', 240)
+    for n, linha in ((4, 'Anúncios feitos para você'), (5, 'Janela das Teclas de Aderência'), (8, 'Impressão'), (13, 'Mapas baixados sozinhos')):
+        clicar(t, '^%d\\. ' % n)
+        marcar_linha(t, linha)
+    clicar(t, '^DESFAZER MARCADOS', 2.5); vm.tecla('ret')
+    l = t.aguardar('^Voltei ao normal', 900, 'powershell'); time.sleep(2); t.foto('v6_religados')
+    fechar_desfazer(t)
+    t.prova('v6_com_itens_religados')
+    ini = time.time()
+    l = abrir_bat(t, '1-aplicar.bat', '^Terminei', 3000, 'v7')
+    anotar('versão nova terminou em %.0f s' % (time.time() - ini), bool(l), bool(l))
+    antes = ligado_em(t)
+    clicar(t, '^Reiniciar agora')
+    anotar('reiniciou pelo botão', '', esperar_reinicio(t, antes)); vm = t.vm
+    anotar('programas que abriram com o Windows depois da versão nova', ligaram(t))
+    e = t.prova('v7', tentar=True)
+    f, uids = faltando(t, s0, e, 'arquivo antigo, depois versão 6 com 4 itens religados, depois a nova')
+    efeitos(t, 'depois_dos_tres')
+    l = abrir_bat(t, '2-desfazer.bat', '^Marque o que você quer de volta', 240, 'desfazer')
+    ini = time.time()
+    clicar(t, '^DESFAZER TUDO$', 2.5); t.foto('pergunta_desfazer_tudo'); vm.tecla('ret')
+    l = t.aguardar('^Voltou ao que era antes', 5400, 'powershell'); time.sleep(2); t.foto('desfez_tudo')
+    anotar('DESFAZER TUDO terminou em %.0f s' % (time.time() - ini), [x['nome'] for x in l or [] if x['nome'].startswith('Voltou ao que')][:1], bool(l))
+    vm.tecla_junto(['alt', 'f4']); time.sleep(3)
+    antes = ligado_em(t)
+    vm.tecla('ret')
+    anotar('reiniciou ao fechar', '', esperar_reinicio(t, antes)); vm = t.vm
+    anotar('programas que abriram com o Windows depois de desfazer tudo', ligaram(t))
+    comparar_com_o_original(t, s0, t.prova('desfeito'), uids)
+    relatorios(t)
+    t.desligar()
+
+
+def atualizacao():
+    t = comeco()
+    s0 = t.prova('original')
+    ok, o, s = t.bat('1-aplicar.bat', 'aplicar', nome='aplicar')
+    t.reiniciar(150); vm = t.vm
+    e = t.prova('aplicado')
+    f, uids = faltando(t, s0, e, 'antes de atualizar')
+    v0 = versoes(t, 'antes')
+    l = abrir_bat(t, '2-desfazer.bat', '^Marque o que você quer de volta', 240, 'travado')
+    clicar(t, '^LIGAR ATUALIZAÇÕES$', 2.5); t.foto('pergunta_ligar'); vm.tecla('ret')
+    l = t.aguardar('^Atualizações ligadas', 300, 'powershell'); time.sleep(8); t.foto('ligou')
+    anotar('LIGAR ATUALIZAÇÕES', bool(l), bool(l))
+    fechar_desfazer(t)
+    t.usuario('explorer.exe ms-settings:windowsupdate'); time.sleep(12); t.foto('tela_de_atualizacao')
+    if win == '10': clicar_em(t, 'ApplicationFrameHost,SystemSettings', '^(Check for updates|Download|Retry|Resume updates)', 60)
+    else: clicar_em(t, 'ApplicationFrameHost,SystemSettings', '^(Check for updates|Download|Retry|Resume updates)', 60)
+    for k in range(6):
+        time.sleep(40); t.foto('procurando_%d' % k)
+        l = t.alvos('ApplicationFrameHost,SystemSettings')
+        x = [a['nome'][:120] for a in l if re.search(r'(?i)download|install|pending|up to date|error|restart|checking|KB\d', a['nome'])]
+        anotar('tela de atualização depois de %d s' % (40 * (k + 1)), x[:14])
+        if any(re.search(r'(?i)downloading|installing|restart|pending|install all|download & install|up to date', y) for y in x) and k > 1: break
+    t.ps("Get-Process SystemSettings -ErrorAction SilentlyContinue | Stop-Process -Force")
+    t.usuario('explorer.exe ms-windows-store://downloadsandupdates'); time.sleep(35); t.foto('loja_atualizacoes')
+    clicar_em(t, 'ApplicationFrameHost,WinStore.App', '^(Get updates|Check for updates|Update all)', 90)
+    for k in range(4): time.sleep(75); t.foto('loja_baixando_%d' % k)
+    l = t.alvos('ApplicationFrameHost,WinStore.App')
+    if t.achar('^Update all', l): clicar_em(t, 'ApplicationFrameHost,WinStore.App', '^Update all', 30)
+    for k in range(4): time.sleep(90); t.foto('loja_instalando_%d' % k)
+    v1 = versoes(t, 'depois_da_loja')
+    mudou = {k: '%s -> %s' % (v0['apps'][k], v) for k, v in v1['apps'].items() if k in v0['apps'] and v0['apps'][k] != v}
+    anotar('aplicativos atualizados pela Loja com o que o 1-aplicar.bat deixa', mudou or 'nenhum', bool(mudou))
+    vazio = 0
+    for n in range(5):
+        o = t.script('atualizar.ps1', 'instalar', 5400, nome='atualizar_%d' % n)
+        anotar('Windows Update, vez %d' % (n + 1), [x[:170] for x in o.split('\n') if x.strip()])
+        vazio = vazio + 1 if 'NADA' in o else 0
+        if vazio: break
+        s, forcado = t.vm.desligar(3600)
+        t.ligar(2700); t.explorer(1800); time.sleep(240)
+        anotar('reiniciou depois da atualização', '%.0f s para desligar' % s)
+    vm = t.vm
+    v2 = versoes(t, 'depois_do_windows_update')
+    e = t.prova('atualizado')
+    voltaram = [u for u in uids if u not in OPCIONAIS and julga.desligado(u, e, win, VERSAO) and not julga.desligado(u, json.load(open('%s/estado_%s_aplicado.json' % (saida, t.nome))), win, VERSAO)]
+    anotar('o que a atualização trouxe de volta', voltaram)
+    l = abrir_bat(t, '2-desfazer.bat', '^Marque o que você quer de volta', 300)
+    t.foto('ligado')
+    clicar(t, '^TRAVAR ATUALIZAÇÕES$', 2.5); t.foto('pergunta_travar'); vm.tecla('ret')
+    l = t.aguardar('^Atualizações travadas', 600, 'powershell'); time.sleep(3); t.foto('travou')
+    anotar('TRAVAR ATUALIZAÇÕES', bool(l), bool(l))
+    if l and t.achar('^Voltou com a atualização', t.alvos('powershell')):
+        vm.tecla('ret')
+        l = t.aguardar('^Mudei agora', 1800, 'powershell'); time.sleep(2); t.foto('aplicou_o_que_voltou')
+        anotar('aplicou de novo o que voltou', bool(l), bool(l))
+    fechar_desfazer(t)
+    t.reiniciar(150)
+    e = t.prova('travado_reiniciado', tentar=True)
+    tudo_desligado(t, e, uids, 'depois de atualizar, travar e reiniciar')
+    efeitos(t, 'atualizado')
+    relatorios(t)
+    ok, o, s = t.bat('2-desfazer.bat', 'desfazer-tudo', nome='desfazer_tudo')
+    t.reiniciar(150)
+    comparar_com_o_original(t, s0, t.prova('desfeito'), uids)
+    t.desligar()
+
+
 PARTES = {'a': ('desempenho', 'fundo', 'inicio', 'propaganda'), 'b': ('avisos', 'telemetria', 'permissoes', 'servicos'), 'c': ('apps', 'edge', 'conta', 'barra'), 'd': ('sistema', 'seguranca')}
 FASES = {'explora': (explora, ['dois7/explora.ps1', 'arranque/testes/alvos.ps1', 'testes/quadros_d3d11.cs'])}
 FASES['janela'] = (janela, ARQ)
+FASES['caminho'] = (caminho, ARQ + ['tratamentos/antigos/1-otimizar-tudo.bat', 'tratamentos/antigos/v6-1-aplicar.bat', 'tratamentos/antigos/v6-2-desfazer.bat'])
+FASES['atualizacao'] = (atualizacao, ARQ + ['testes/atualizar.ps1', 'dois7/loja.ps1'])
 for _p, _de in PARTES.items(): FASES['itens_' + _p] = ((lambda p, de: lambda: itens(p, de))(_p, _de), ARQ)
 if __name__ == '__main__':
     R['host'] = subprocess.run("lscpu | sed -n 's/^Model name: *//p'", shell=True, capture_output=True, text=True).stdout.strip()
