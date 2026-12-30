@@ -7,6 +7,7 @@ using System.Runtime.InteropServices;
 using System.Security.Principal;
 using System.Text;
 using System.Threading;
+using System.Xml;
 using System.Xml.Linq;
 
 namespace Arranque
@@ -151,14 +152,23 @@ namespace Arranque
                 if (!File.Exists(arquivo)) continue;
                 try
                 {
-                    itens = Interpretar(XDocument.Load(arquivo));
+                    itens = LerDe(arquivo);
                     return;
                 }
                 catch (Exception e) { Diario.Anotar("Não consegui ler " + arquivo + ": " + e.Message); }
             }
         }
 
-        public static List<Item> Interpretar(XDocument d)
+        public static List<Item> LerDe(string arquivo)
+        {
+            XmlReaderSettings s = new XmlReaderSettings();
+            s.DtdProcessing = DtdProcessing.Prohibit;
+            s.XmlResolver = null;
+            s.MaxCharactersInDocument = 4000000;
+            using (XmlReader r = XmlReader.Create(arquivo, s)) return Interpretar(XDocument.Load(r));
+        }
+
+        static List<Item> Interpretar(XDocument d)
         {
             List<Item> r = new List<Item>();
             if (d.Root == null) return r;

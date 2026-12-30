@@ -292,7 +292,8 @@ namespace Arranque
             bool antes = Lugar.Instalado, guardada = File.Exists(Lugar.Arquivo);
             string texto = antes ? "Troca o Arranque instalado por esta versão. A sua lista de programas continua como está."
                 : "O Arranque fica em Arquivos de Programas e abre junto com o Windows para chamar os programas que você escolher. Só esta instalação pede autorização.";
-            if (!antes && guardada) texto += "\r\n\r\nAchei a sua lista de antes. Os programas voltam como estavam.";
+            if (!antes && guardada) texto += Instalador.DadosConfiaveis ? "\r\n\r\nAchei a sua lista de antes. Os programas voltam como estavam."
+                : "\r\n\r\nAchei uma lista que não foi guardada por um administrador. Os programas voltam, mas sem a permissão de administrador.";
             using (JanelaInstalar j = new JanelaInstalar(antes ? "Atualizar o Arranque" : "Instalar o Arranque", texto, antes ? "Atualizar" : "Instalar", false)) return j.ShowDialog() == DialogResult.OK;
         }
 

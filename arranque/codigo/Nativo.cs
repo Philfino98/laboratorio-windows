@@ -170,6 +170,15 @@ namespace Arranque
         public static extern bool IsIconic(IntPtr h);
         [DllImport("kernel32.dll")]
         public static extern bool GetExitCodeProcess(IntPtr h, out uint codigo);
+        [StructLayout(LayoutKind.Sequential)]
+        struct FLASHWINFO
+        {
+            public int cbSize;
+            public IntPtr hwnd;
+            public uint dwFlags, uCount, dwTimeout;
+        }
+        [DllImport("user32.dll")]
+        static extern bool FlashWindowEx(ref FLASHWINFO f);
         [DllImport("user32.dll")]
         public static extern bool IsHungAppWindow(IntPtr h);
         [DllImport("user32.dll")]
@@ -478,6 +487,14 @@ namespace Arranque
             i[1].u.ki.dwFlags = 2;
             SendInput(2, i, Marshal.SizeOf(typeof(INPUT)));
             EntradaNossa = UltimaEntrada();
+        }
+
+        public static void PararDePiscar(IntPtr h)
+        {
+            FLASHWINFO f = new FLASHWINFO();
+            f.cbSize = Marshal.SizeOf(typeof(FLASHWINFO));
+            f.hwnd = h;
+            FlashWindowEx(ref f);
         }
 
         public static bool Responde(IntPtr h, uint ms)

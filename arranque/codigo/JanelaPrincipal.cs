@@ -452,7 +452,7 @@ namespace Arranque
             List<Item> l = desfeitos;
             foreach (Item i in l)
             {
-                if (i.Atalho.Length == 0 || File.Exists(i.Atalho)) continue;
+                if (i.Atalho.Length == 0 || Atalhos.Nosso(i.Atalho, i.Id)) continue;
                 try { i.Atalho = Instalador.CriarAtalho(i); }
                 catch (Exception) { i.Atalho = ""; }
             }

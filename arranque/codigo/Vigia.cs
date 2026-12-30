@@ -632,6 +632,16 @@ namespace Arranque
             lock (trava) return e.Janelas.Count > 0 && e.Janelas.Values.All(j => j.Pronta || j.Certa);
         }
 
+        public void PararDePiscar()
+        {
+            NaFila(delegate
+            {
+                List<IntPtr> l;
+                lock (trava) l = abertos.Values.SelectMany(e => e.Janelas.Keys).ToList();
+                foreach (IntPtr h in l) Nativo.PararDePiscar(h);
+            });
+        }
+
         public void Trazer(string id)
         {
             NaFila(delegate

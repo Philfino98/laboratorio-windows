@@ -31,13 +31,13 @@ namespace Arranque
                     case "/inicio": return Residir(true);
                     case "/residente": return Residir(false);
                     case "/abrir": return a.Length > 1 ? Pedir("abrir " + a[1]) : 2;
-                    case "/instalar": return Instalar(calado, false);
+                    case "/instalar": return Instalar(calado, false, Valor(a, "/lista"));
                     case "/desinstalar": return Desinstalar(calado, a.Any(x => x.Equals("/apagar-lista", StringComparison.OrdinalIgnoreCase)));
                     case "/limpar": Instalador.Limpar(int.Parse(a[1])); return 0;
                     case "/estado": return Estado(a);
                 }
                 if (Lugar.RodandoInstalado) return Pedir("mostrar");
-                return Instalar(false, true);
+                return Instalar(false, true, "");
             }
             catch (Exception e)
             {
@@ -45,6 +45,12 @@ namespace Arranque
                 if (!calado && modo != "/inicio") Caixa.Dizer(null, "O Arranque encontrou um erro", e.Message);
                 return 1;
             }
+        }
+
+        static string Valor(string[] a, string nome)
+        {
+            int i = Array.FindIndex(a, x => x.Equals(nome, StringComparison.OrdinalIgnoreCase));
+            return i >= 0 && i + 1 < a.Length ? System.IO.Path.GetFullPath(a[i + 1]) : "";
         }
 
         static int Residir(bool noArranque)
@@ -86,15 +92,15 @@ namespace Arranque
             return Sessao.RodarElevado(Lugar.Executavel, "/instalar /silencioso", true) ? Pedir("mostrar") : 1;
         }
 
-        static int Instalar(bool calado, bool perguntar)
+        static int Instalar(bool calado, bool perguntar, string lista)
         {
             if (!Sessao.Elevado)
             {
                 if (perguntar && !JanelaInstalar.Instalar()) return 1;
-                return Sessao.RodarElevado(Lugar.Este, "/instalar" + (calado ? " /silencioso" : ""), true) ? 0 : 1;
+                return Sessao.RodarElevado(Lugar.Este, "/instalar" + (calado ? " /silencioso" : "") + (lista.Length > 0 ? " /lista \"" + lista + "\"" : ""), true) ? 0 : 1;
             }
             if (perguntar && !JanelaInstalar.Instalar()) return 1;
-            Instalador.Instalar();
+            Instalador.Instalar(lista);
             if (calado) { Tarefas.RodarChamar(); return 0; }
             return Pedir("mostrar");
         }

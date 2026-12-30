@@ -80,6 +80,13 @@ namespace Arranque
             finally { Marshal.ReleaseComObject(o); }
         }
 
+        public static bool Nosso(string arquivo, string id)
+        {
+            if (!arquivo.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase) || !File.Exists(arquivo)) return false;
+            DadosDoAtalho d = Ler(arquivo);
+            return string.Equals(d.Alvo, Lugar.Executavel, StringComparison.OrdinalIgnoreCase) && string.Equals(d.Parametros.Trim(), "/abrir " + id, StringComparison.OrdinalIgnoreCase);
+        }
+
         public static string NomeLivre(string pasta, string nome)
         {
             foreach (char c in Path.GetInvalidFileNameChars()) nome = nome.Replace(c, ' ');

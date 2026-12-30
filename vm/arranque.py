@@ -707,6 +707,79 @@ def preta(p):
     t.desligar()
 
 
+def seguranca(p):
+    t = Teste('seg', p)
+    vm = t.ligar()
+    vm.mover(1000, 560)
+    t.explorer()
+    time.sleep(20)
+    itens = [programa('s0000001', 'ERP', r'C:\Program Files\ERP Teste\erp.exe', 'ERP', 'sim', 'maxima', 'full', atalho=r'C:\lab\nao_apagar.txt'),
+             programa('s0000002', 'Fornecedor', r'C:\Program Files\ERP Teste\erp.exe', 'Fornecedor', 'sim', 'manual', 'janela', atalho=r'C:\Users\Public\Desktop\Fornecedor.lnk')]
+    xml = '\ufeff<?xml version="1.0" encoding="utf-8"?>\n<arranque versao="1">\n' + '\n'.join(itens) + '\n</arranque>'
+    vm.gravar('C:\\lab\\lista.xml', xml)
+    vm.gravar('C:\\lab\\nao_apagar.txt', 'arquivo que tem que continuar aqui')
+    t.ps("$w=New-Object -ComObject WScript.Shell; $l=$w.CreateShortcut('C:\\Users\\Public\\Desktop\\Fornecedor.lnk'); $l.TargetPath='C:\\Windows\\System32\\notepad.exe'; $l.Save()")
+    vm.gravar('C:\\lab\\plantar.cmd', '@mkdir C:\\ProgramData\\Arranque\r\n@copy C:\\lab\\lista.xml C:\\ProgramData\\Arranque\\programas.xml\r\n@echo ok > C:\\lab\\plantar.ok\r\n')
+    t.usuario('C:\\lab\\plantar.cmd', 'C:\\lab\\plantar.ok', 60)
+    anotar('dono da pasta plantada', t.ps("(Get-Acl C:\\ProgramData\\Arranque).Owner"))
+    c, o, e = vm.rodar('C:\\trat\\bin\\Arranque.exe', ['/instalar', '/silencioso'], 120)
+    x = t.lista()
+    anotar('lista plantada por conta comum volta sem administrador', [c, x], c == 0 and 'admin="sim"' not in x and x.count('<programa ') == 2)
+    vm.gravar('C:\\lab\\mexer.cmd', '@echo x>> C:\\ProgramData\\Arranque\\programas.xml\r\n@echo x> C:\\ProgramData\\Arranque\\novo.xml\r\n@echo x> "C:\\Program Files\\Arranque\\version.dll"\r\n@schtasks /change /tn \\Arranque\\Iniciar /disable\r\n@echo ok > C:\\lab\\mexer.ok\r\n')
+    antes = t.ps("(Get-FileHash C:\\ProgramData\\Arranque\\programas.xml).Hash")
+    t.usuario('C:\\lab\\mexer.cmd', 'C:\\lab\\mexer.ok', 60)
+    depois = t.ps("(Get-FileHash C:\\ProgramData\\Arranque\\programas.xml).Hash; (Test-Path C:\\ProgramData\\Arranque\\novo.xml); (Test-Path 'C:\\Program Files\\Arranque\\version.dll')").split()
+    anotar('conta comum não consegue mexer na lista, no programa nem na tarefa', [antes, depois, t.tarefas()], depois == [antes, 'False', 'False'] and ligada(t) is True)
+    c, o, e = vm.rodar('C:\\trat\\bin\\Arranque.exe', ['/desinstalar', '/silencioso', '/apagar-lista'], 120)
+    time.sleep(5)
+    o = t.ps("(Test-Path C:\\lab\\nao_apagar.txt),(Test-Path C:\\Users\\Public\\Desktop\\Fornecedor.lnk),(Test-Path C:\\ProgramData\\Arranque),(Test-Path 'C:\\Program Files\\Arranque') -join ' '; Get-ChildItem C:\\Users\\Public\\Desktop | ForEach-Object Name")
+    anotar('desinstalar não apaga o que não é dele', [c, o], o.startswith('True True False False') and 'Fornecedor (2).lnk' not in o)
+    c, o, e = vm.rodar('C:\\trat\\bin\\Arranque.exe', ['/instalar', '/silencioso', '/lista', 'C:\\lab\\lista.xml'], 120)
+    x = t.lista()
+    anotar('instalar com a lista de outro computador', [c, x, t.tarefas()], c == 0 and x.count('admin="sim"') == 2 and ligada(t) is True)
+    c, o, e = vm.rodar('C:\\trat\\bin\\Arranque.exe', ['/instalar', '/silencioso', '/lista', 'C:\\lab\\nao_existe.xml'], 120)
+    anotar('lista que não existe', [c, o, e, t.lista() == x], c == 1 and t.lista() == x)
+    vm.rodar('C:\\trat\\bin\\Arranque.exe', ['/desinstalar', '/silencioso', '/apagar-lista'], 120)
+    time.sleep(5)
+    anotar('controle de aplicativos', t.ps("Get-MpComputerStatus | Select-Object SmartAppControlState,RealTimeProtectionEnabled | Format-List | Out-String; Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer' | Select-Object SmartScreenEnabled | Format-List | Out-String"))
+    t.ps("Copy-Item C:\\trat\\bin\\Arranque.exe C:\\Users\\lab\\Downloads\\Arranque.exe; Set-Content C:\\Users\\lab\\Downloads\\Arranque.exe -Stream Zone.Identifier -Value '[ZoneTransfer]','ZoneId=3','HostUrl=https://claude.ai/'")
+    t.usuario('explorer.exe C:\\Users\\lab\\Downloads\\Arranque.exe')
+    time.sleep(14)
+    t.foto('aviso_do_smartscreen')
+    l = t.alvos('smartscreen,explorer,Arranque')
+    R['alvos_smartscreen'] = [a for a in l if a['nome']][:60]
+    anotar('aviso do SmartScreen', [a['nome'] for a in l if a['nome'] and a['origem'] != 'janela'][:20])
+    a = t.achar('(?i)^More info', l)
+    if a:
+        vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2)
+        time.sleep(2)
+        t.foto('mais_informacoes')
+        a = t.achar('(?i)^Run anyway', t.alvos('smartscreen,explorer'))
+        if a: vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2)
+        time.sleep(5)
+    l = t.aguardar('^Instalar$', 40)
+    t.foto('instalar_baixado')
+    if anotar_se('janela de instalar do arquivo baixado', l):
+        t.clicar('^Instalar$', 5, l)
+        t.foto('pergunta_do_windows')
+        vm.tecla_junto(['alt', 'y'])
+        anotar_se('janela principal do arquivo baixado', t.aguardar('Adicionar programa', 90))
+        t.foto('principal')
+        anotar('marca de internet na cópia instalada', t.ps("(Get-Item 'C:\\Program Files\\Arranque\\Arranque.exe' -Stream * | ForEach-Object Stream) -join ' '"), 'Zone' not in t.ps("(Get-Item 'C:\\Program Files\\Arranque\\Arranque.exe' -Stream * | ForEach-Object Stream) -join ' '"))
+        t.desligar()
+        vm = t.ligar()
+        t.explorer()
+        time.sleep(25)
+        t.usuario('explorer.exe "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Arranque.lnk"')
+        l = t.aguardar('Adicionar programa', 60)
+        t.foto('pelo_menu_iniciar')
+        anotar_se('abrir pelo atalho do menu Iniciar, sem aviso', l)
+    defender(t)
+    d, g = t.diario('seguranca')
+    anotar('registro', d[-2500:])
+    t.desligar()
+
+
 CHROME, FIREFOX, SOFFICE = r'C:\Program Files\Google\Chrome\Application\chrome.exe', r'C:\Program Files\Mozilla Firefox\firefox.exe', r'C:\Program Files\LibreOffice\program\soffice.exe'
 
 
@@ -780,7 +853,7 @@ def principal():
     ferramentas()
     p = preparar()
     if fases != 'uso':
-        try: {'tempo': tempo, 'protecao': protecao, 'escala': escala, 'navegadores': navegadores, 'preta': preta}[fases](p)
+        try: {'tempo': tempo, 'protecao': protecao, 'escala': escala, 'navegadores': navegadores, 'preta': preta, 'seguranca': seguranca}[fases](p)
         except Exception as e:
             anotar(fases, '%s: %s' % (type(e).__name__, e), False)
             traceback.print_exc()

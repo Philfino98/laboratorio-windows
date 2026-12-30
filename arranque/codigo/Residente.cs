@@ -41,6 +41,7 @@ namespace Arranque
                 t.IsBackground = true;
                 t.Start();
             }
+            else ThreadPool.QueueUserWorkItem(delegate { Tarefas.Ajustar(); });
         }
 
         void NaTela(Action a)
@@ -111,6 +112,8 @@ namespace Arranque
                     Thread.Sleep(1500);
                     uint ultima = Nativo.UltimaEntrada();
                     if (ultima == mexeu || ultima == Nativo.EntradaNossa || Environment.TickCount - (int)ultima > 4000) Vigia.Trazer(frente.Id);
+                    Thread.Sleep(700);
+                    Vigia.PararDePiscar();
                 }
                 for (int fim = Environment.TickCount + 180000; faltam.Count > 0 && Environment.TickCount - fim < 0;)
                 {
