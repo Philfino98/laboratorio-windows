@@ -1,6 +1,6 @@
 {
  "win": "11",
- "inicio": "2026-12-30T00:23:22Z",
+ "inicio": "2026-12-30T00:47:47Z",
  "passos": [
   [
    "preparo",
@@ -33,63 +33,66 @@
    null
   ],
   [
-   "clicar em ^Permissão: Administrador$",
-   "não achei",
-   false
-  ],
-  [
-   "clicar em ^Tela: Tela cheia$",
-   "não achei",
-   false
-  ],
-  [
-   "clicar em ^Abrir: Prioridade máxima$",
-   "não achei",
-   false
+   "erros do programa no Windows",
+   "",
+   true
   ],
   [
    "escolhas pela janela",
-   "sem lista",
-   false
-  ],
-  [
-   "clicar em ^Adicionar site$",
-   "não achei",
-   false
+   "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<arranque versao=\"1\">\r\n  <programa id=\"89a1d095\" nome=\"7-Zip File Manager\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\7-Zip\\7zFM.exe\" parametros=\"\" pasta=\"C:\\Program Files\\7-Zip\" admin=\"sim\" abrir=\"maxima\" tela=\"cheia\" atalho=\"\" />\r\n</arranque>",
+   true
   ],
   [
    "site na lista",
-   "sem lista",
-   false
+   "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<arranque versao=\"1\">\r\n  <programa id=\"89a1d095\" nome=\"7-Zip File Manager\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\7-Zip\\7zFM.exe\" parametros=\"\" pasta=\"C:\\Program Files\\7-Zip\" admin=\"sim\" abrir=\"maxima\" tela=\"cheia\" atalho=\"\" />\r\n  <programa id=\"ff0c1071\" nome=\"example.com\" tipo=\"arquivo\" caminho=\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" parametros=\"--new-window &quot;https://example.com/&quot;\" pasta=\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\" admin=\"nao\" abrir=\"inicio\" tela=\"janela\" atalho=\"\" />\r\n</arranque>",
+   true
   ],
   [
-   "clicar em ^Abrir agora ",
-   "não achei",
-   false
+   "7-Zip aberto pela janela: tela cheia",
+   {
+    "titulo": "7-Zip",
+    "classe": "7-Zip::FM",
+    "maximizada": 1,
+    "moldura": 1,
+    "area": [
+     -8,
+     -8,
+     1288,
+     760
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ],
+    "frente": 0
+   },
+   true
   ],
   [
-   "7-Zip aberto pela janela na tela",
-   "sem janela visível: []",
-   false
-  ],
-  [
-   "clicar em ^Abrir: Manual$",
-   "não achei",
-   false
-  ],
-  [
-   "clicar em ^Criar atalho na área de trabalho$",
-   "não achei",
-   false
+   "7-Zip aberto pela janela: administrador sim",
+   {
+    "elevado": 1,
+    "exe": "C:\\Program Files\\7-Zip\\7zFM.exe",
+    "prioridade": 32
+   },
+   true
   ],
   [
    "atalho",
-   "Microsoft Edge.lnk",
-   null
+   "example.com.lnk\r\nMicrosoft Edge.lnk",
+   true
   ],
   [
    "compilar no próprio Windows",
-   "Pronto: Arranque.exe\r\n\r\n268288",
+   "Pronto: Arranque.exe\r\n\r\n270336",
    true
   ],
   [
@@ -118,12 +121,12 @@
   ],
   [
    "registro",
-   "30/12/2026 00:28:02.357  Instalado, versão 1.0.0, com 13 programa(s) na lista\r\n30/12/2026 00:28:02.443  Arranque 1.0.0 ligado, como administrador\r\n30/12/2026 00:28:42.973  Arranque 1.0.0 ligado junto com o Windows, 14.8 s depois da entrada, como administrador\r\n30/12/2026 00:28:43.260  Unidade Z: (\\\\localhost\\sistemas): ligada\r\n30/12/2026 00:28:44.108  Arranque: ERP aberto, processo 8128, administrador, prioridade alta\r\n30/12/2026 00:28:44.495  ERP: janela \"Entrar - ERP\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 1203 ms\r\n30/12/2026 00:28:46.099  Arranque: Portatil aberto, processo 3964, normal\r\n30/12/2026 00:28:47.184  Portatil: janela \"new 1 - Notepad++\" (Notepad++) em 2610 ms\r\n30/12/2026 00:28:47.298  Arranque: 7-Zip aberto, processo 7984, administrador\r\n30/12/2026 00:28:47.422  7-Zip: janela \"7-Zip\" (7-Zip::FM) em 234 ms\r\n30/12/2026 00:28:47.450  Arranque: Site aberto, processo 8116, normal\r\n30/12/2026 00:28:48.505  ERP: janela \"Janela de ERP\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 5219 ms\r\n30/12/2026 00:28:52.472  Arranque: Fundo aberto, processo 9604, normal\r\n30/12/2026 00:28:52.765  Fundo: janela \"Janela de Fundo\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 297 ms\r\n30/12/2026 00:28:53.219  Arranque: Documento aberto, processo 9904, normal\r\n30/12/2026 00:28:54.397  Documento: janela \"Notepad\" (Notepad) em 1562 ms\r\n30/12/2026 00:28:54.820  Arranque: Calculadora aberto, processo 0, normal\r\n30/12/2026 00:28:56.591  Calculadora: janela \"Calculator\" (ApplicationFrameWindow) em 2172 ms\r\n30/12/2026 00:28:56.623  Arranque: Antigo aberto, processo 10308, normal\r\n30/12/2026 00:28:56.851  Antigo: janela \"Janela de Antigo\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 250 ms\r\n30/12/2026 00:28:56.917  Arranque: Fixa aberto, processo 10416, normal\r\n30/12/2026 00:28:57.073  Fixa: janela \"Janela de Fixa\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 172 ms\r\n30/12/2026 00:28:57.125  Arranque: Lote aberto, processo 10468, normal\r\n30/12/2026 00:29:02.147  Atrasado: ainda não achei C:\\lab\\tarde\\erp.exe, tento de novo daqui a pouco\r\n30/12/2026 00:29:02.212  Arranque: Rede aberto, processo 10672, administrador\r\n30/12/2026 00:29:02.312  Rede: janela \"Janela de Rede\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 157 ms\r\n30/12/2026 00:29:04.755  ERP: já carregou, volta à prioridade normal\r\n30/12/2026 00:29:48.953  Arranque: Atrasado aberto, processo 10792, normal\r\n30/12/2026 00:29:48.953  Arranque completo\r\n30/12/2026 00:29:49.047  Atrasado: janela \"Janela de Atrasado\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 141 ms",
+   "30/12/2026 00:52:28.784  Instalado, versão 1.0.0, com 13 programa(s) na lista\r\n30/12/2026 00:52:28.857  Arranque 1.0.0 ligado, como administrador\r\n30/12/2026 00:53:03.673  Arranque 1.0.0 ligado junto com o Windows, 9.5 s depois da entrada, como administrador\r\n30/12/2026 00:53:04.536  Unidade Z: (\\\\localhost\\sistemas): ligada\r\n30/12/2026 00:53:05.239  Arranque: ERP aberto, processo 5552, administrador, prioridade alta\r\n30/12/2026 00:53:05.913  ERP: janela \"Entrar - ERP\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 1296 ms\r\n30/12/2026 00:53:07.154  Arranque: Portatil aberto, processo 8196, normal\r\n30/12/2026 00:53:08.508  Portatil: janela \"new 1 - Notepad++\" (Notepad++) em 2594 ms\r\n30/12/2026 00:53:08.525  Arranque: 7-Zip aberto, processo 8584, administrador\r\n30/12/2026 00:53:08.683  7-Zip: janela \"7-Zip\" (7-Zip::FM) em 172 ms\r\n30/12/2026 00:53:08.711  Arranque: Site aberto, processo 8636, normal\r\n30/12/2026 00:53:09.779  Site: janela \"Untitled - Profile 1 - Microsoft​ Edge\" (Chrome_WidgetWin_1) em 1093 ms\r\n30/12/2026 00:53:09.823  Arranque: Fundo aberto, processo 8296, normal\r\n30/12/2026 00:53:10.195  ERP: janela \"Janela de ERP\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 5593 ms\r\n30/12/2026 00:53:10.600  Fundo: janela \"Janela de Fundo\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 813 ms\r\n30/12/2026 00:53:10.771  Arranque: Documento aberto, processo 8572, normal\r\n30/12/2026 00:53:12.899  Documento: janela \"Notepad\" (Notepad) em 2296 ms\r\n30/12/2026 00:53:13.172  Arranque: Calculadora aberto, processo 0, normal\r\n30/12/2026 00:53:15.082  Calculadora: janela \"Calculator\" (ApplicationFrameWindow) em 1968 ms\r\n30/12/2026 00:53:15.715  Arranque: Antigo aberto, processo 9844, normal\r\n30/12/2026 00:53:15.989  Antigo: janela \"Janela de Antigo\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 782 ms\r\n30/12/2026 00:53:16.191  Arranque: Fixa aberto, processo 10152, normal\r\n30/12/2026 00:53:16.360  Fixa: janela \"Janela de Fixa\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 188 ms\r\n30/12/2026 00:53:16.536  Arranque: Lote aberto, processo 10216, normal\r\n30/12/2026 00:53:21.568  Atrasado: ainda não achei C:\\lab\\tarde\\erp.exe, tento de novo daqui a pouco\r\n30/12/2026 00:53:21.942  Arranque: Rede aberto, processo 10056, administrador\r\n30/12/2026 00:53:22.148  Rede: janela \"Janela de Rede\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 328 ms\r\n30/12/2026 00:53:26.028  ERP: já carregou, volta à prioridade normal\r\n30/12/2026 00:54:11.305  Arranque: Atrasado aberto, processo 10816, normal\r\n30/12/2026 00:54:11.305  Arranque completo\r\n30/12/2026 00:54:11.384  Atrasado: janela \"Janela de Atrasado\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 125 ms",
    null
   ],
   [
    "programas de teste",
-   "00:28:44.202\tERP\tcomecou\t11.54\tadmin=True\tprioridade=High\tpid=8128\r\n00:28:44.387\tERP\tlogin na tela\t11.72\tadmin=True\tprioridade=High\tpid=8128\r\n00:28:48.507\tERP\tjanela na tela\t15.84\tadmin=True\tprioridade=High\tpid=8128\r\n00:28:52.699\tFundo\tcomecou\t20.03\tadmin=False\tprioridade=Normal\tpid=9604\r\n00:28:52.844\tFundo\tjanela na tela\t20.17\tadmin=False\tprioridade=Normal\tpid=9604\r\n00:28:56.691\tAntigo\tcomecou\t24.03\tadmin=False\tprioridade=Normal\tpid=10308\r\n00:28:56.863\tAntigo\tjanela na tela\t24.19\tadmin=False\tprioridade=Normal\tpid=10308\r\n00:28:56.985\tFixa\tcomecou\t24.32\tadmin=False\tprioridade=Normal\tpid=10416\r\n00:28:57.113\tFixa\tjanela na tela\t24.44\tadmin=False\tprioridade=Normal\tpid=10416\r\n00:29:02.260\tRede\tcomecou\t29.59\tadmin=True\tprioridade=Normal\tpid=10672\r\n00:29:02.320\tRede\tjanela na tela\t29.65\tadmin=True\tprioridade=Normal\tpid=10672\r\n00:29:48.993\tAtrasado\tcomecou\t76.33\tadmin=False\tprioridade=Normal\tpid=10792\r\n00:29:49.073\tAtrasado\tjanela na tela\t76.40\tadmin=False\tprioridade=Normal\tpid=10792",
+   "00:53:05.685\tERP\tcomecou\t11.54\tadmin=True\tprioridade=High\tpid=5552\r\n00:53:05.913\tERP\tlogin na tela\t11.72\tadmin=True\tprioridade=High\tpid=5552\r\n00:53:10.139\tFundo\tcomecou\t15.96\tadmin=False\tprioridade=Normal\tpid=8296\r\n00:53:10.233\tERP\tjanela na tela\t16.04\tadmin=True\tprioridade=High\tpid=5552\r\n00:53:10.336\tFundo\tjanela na tela\t16.14\tadmin=False\tprioridade=Normal\tpid=8296\r\n00:53:15.829\tAntigo\tcomecou\t21.64\tadmin=False\tprioridade=Normal\tpid=9844\r\n00:53:16.019\tAntigo\tjanela na tela\t21.83\tadmin=False\tprioridade=Normal\tpid=9844\r\n00:53:16.278\tFixa\tcomecou\t22.09\tadmin=False\tprioridade=Normal\tpid=10152\r\n00:53:16.419\tFixa\tjanela na tela\t22.23\tadmin=False\tprioridade=Normal\tpid=10152\r\n00:53:22.071\tRede\tcomecou\t27.88\tadmin=True\tprioridade=Normal\tpid=10056\r\n00:53:22.172\tRede\tjanela na tela\t27.98\tadmin=True\tprioridade=Normal\tpid=10056\r\n00:54:11.341\tAtrasado\tcomecou\t77.15\tadmin=False\tprioridade=Normal\tpid=10816\r\n00:54:11.397\tAtrasado\tjanela na tela\t77.21\tadmin=False\tprioridade=Normal\tpid=10816",
    null
   ],
   [
@@ -134,7 +137,7 @@
      "sessao": 1,
      "memoria_mb": 32,
      "trabalho_mb": 31,
-     "cpu_s": 2.41,
+     "cpu_s": 0.94,
      "exe": "C:\\Program Files\\Arranque\\Arranque.exe",
      "elevado": 1,
      "prioridade": 128
@@ -226,10 +229,10 @@
     "maximizada": 0,
     "moldura": 1,
     "area": [
-     26,
-     26,
-     986,
-     569
+     104,
+     104,
+     1064,
+     647
     ],
     "tela": [
      0,
@@ -257,9 +260,42 @@
    true
   ],
   [
-   "Site na tela",
-   "sem janela visível: [['Example Domain - Profile 1 - Microsoft\\u200b Edge', 'Chrome_WidgetWin_1', 0, 0]]",
-   false
+   "Site: tela full",
+   {
+    "titulo": "Example Domain - Profile 1 - Microsoft​ Edge",
+    "classe": "Chrome_WidgetWin_1",
+    "maximizada": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ],
+    "frente": 0
+   },
+   true
+  ],
+  [
+   "Site: administrador não",
+   {
+    "elevado": 0,
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "prioridade": 32
+   },
+   true
   ],
   [
    "Fundo em segundo plano",
@@ -510,11 +546,20 @@
    true
   ],
   [
-   "o primeiro da lista ficou na frente",
+   "ordem das janelas, da frente para trás",
    [
-    "C:\\trat\\bin\\sonda.exe"
+    "Janela de Atrasado",
+    "Janela de ERP",
+    "Janela de Rede",
+    "Janela de Fixa",
+    "Janela de Antigo",
+    "Example Domain - Profile 1 - Microsoft​ Edge",
+    "Calculator",
+    "planilha.txt - Notepad",
+    "7-Zip",
+    "new 1 - Notepad++"
    ],
-   false
+   null
   ],
   [
    "ordem em que os programas de teste começaram",
@@ -531,14 +576,89 @@
   [
    "prioridade do ERP ao começar",
    [
-    "ERP\tcomecou\t11.54\tadmin=True\tprioridade=High\tpid=8128\r"
+    "ERP\tcomecou\t11.54\tadmin=True\tprioridade=High\tpid=5552\r"
    ],
    true
   ],
   [
-   "entrada",
+   "erros do programa no Windows",
    "",
+   true
+  ],
+  [
+   "janelas pretas",
+   [
+    {
+     "titulo": "MSCTFIME UI",
+     "classe": "MSCTFIME UI",
+     "pid": 6288,
+     "exe": "C:\\Windows\\System32\\conhost.exe",
+     "elevado": 1,
+     "prioridade": 16384,
+     "visivel": 0,
+     "camuflada": 0,
+     "maximizada": 0,
+     "minimizada": 0,
+     "frente": 0,
+     "moldura": 0,
+     "area": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "tela": [
+      0,
+      0,
+      1280,
+      800
+     ],
+     "trabalho": [
+      0,
+      0,
+      1280,
+      752
+     ]
+    },
+    {
+     "titulo": "Default IME",
+     "classe": "IME",
+     "pid": 6288,
+     "exe": "C:\\Windows\\System32\\conhost.exe",
+     "elevado": 1,
+     "prioridade": 16384,
+     "visivel": 0,
+     "camuflada": 0,
+     "maximizada": 0,
+     "minimizada": 0,
+     "frente": 0,
+     "moldura": 0,
+     "area": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "tela": [
+      0,
+      0,
+      1280,
+      800
+     ],
+     "trabalho": [
+      0,
+      0,
+      1280,
+      752
+     ]
+    }
+   ],
    null
+  ],
+  [
+   "lote rodou",
+   "False",
+   false
   ],
   [
    "Manual pelo atalho, sem pergunta: tela janela",
@@ -580,8 +700,8 @@
   ],
   [
    "janela pelo menu Iniciar, sem pergunta",
-   "não apareceu",
-   false
+   "apareceu",
+   true
   ],
   [
    "botão da setinha",
@@ -589,25 +709,8 @@
    false
   ],
   [
-   "clicar em ^Selecionar ERP$",
-   "não achei",
-   false
-  ],
-  [
-   "clicar em ^Selecionar Portatil$",
-   "não achei",
-   false
-  ],
-  [
-   "clicar em ^Desfazer selecionados \\(2\\)",
-   "não achei",
-   false
-  ],
-  [
    "desfazer selecionados",
    [
-    "ERP",
-    "Portatil",
     "7-Zip",
     "Site",
     "Fundo",
@@ -620,12 +723,7 @@
     "Atrasado",
     "Rede"
    ],
-   false
-  ],
-  [
-   "clicar em ^Voltar atrás$",
-   "não achei",
-   false
+   true
   ],
   [
    "voltar atrás",
@@ -647,14 +745,9 @@
    true
   ],
   [
-   "clicar em ^Desfazer tudo$",
-   "não achei",
-   false
-  ],
-  [
    "desfazer tudo",
-   "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<arranque versao=\"1\">\r\n  <programa id=\"p0000001\" nome=\"ERP\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"/login ERP\" pasta=\"\" admin=\"sim\" abrir=\"maxima\" tela=\"full\" atalho=\"\" />\r\n  <programa id=\"p0000002\" nome=\"Portatil\" tipo=\"arquivo\" caminho=\"C:\\Portateis\\npp\\notepad++.exe\" parametros=\"\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"cheia\" atalho=\"\" />\r\n  <programa id=\"p0000003\" nome=\"7-Zip\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\7-Zip\\7zFM.exe\" parametros=\"\" pasta=\"\" admin=\"sim\" abrir=\"inicio\" tela=\"janela\" atalho=\"\" />\r\n  <programa id=\"p0000004\" nome=\"Site\" tipo=\"arquivo\" caminho=\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" parametros=\"--new-window &quot;https://example.com/&quot;\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"full\" atalho=\"\" />\r\n  <programa id=\"p0000005\" nome=\"Fundo\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"Fundo\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"fundo\" atalho=\"\" />\r\n  <programa id=\"p0000006\" nome=\"Documento\" tipo=\"arquivo\" caminho=\"C:\\lab\\planilha.txt\" parametros=\"\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"cheia\" atalho=\"\" />\r\n  <programa id=\"p0000007\" nome=\"Calculadora\" tipo=\"loja\" caminho=\"Microsoft.WindowsCalculator_8wekyb3d8bbwe!App\" parametros=\"\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"janela\" atalho=\"\" />\r\n  <programa id=\"p0000008\" nome=\"Manual\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"Manual\" pasta=\"\" admin=\"sim\" abrir=\"manual\" tela=\"janela\" atalho=\"C:\\Users\\Public\\Desktop\\Manual.lnk\" />\r\n  <programa id=\"p0000009\" nome=\"Antigo\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"/dono Antigo\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"cheia\" atalho=\"\" />\r\n  <programa id=\"p0000010\" nome=\"Fixa\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"/fixa Fixa\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"full\" atalho=\"\" />\r\n  <programa id=\"p0000011\" nome=\"Lote\" tipo=\"arquivo\" caminho=\"C:\\lab\\lote.bat\" parametros=\"\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"fundo\" atalho=\"\" />\r\n  <programa id=\"p0000012\" nome=\"Atrasado\" tipo=\"arquivo\" caminho=\"C:\\lab\\tarde\\erp.exe\" parametros=\"Atrasado\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"janela\" atalho=\"\" />\r\n  <programa id=\"p0000013\" nome=\"Rede\" tipo=\"arquivo\" caminho=\"Z:\\erp\\erp.exe\" parametros=\"Rede\" pasta=\"\" admin=\"sim\" abrir=\"inicio\" tela=\"janela\" atalho=\"\" />\r\n</arranque>",
-   false
+   "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<arranque versao=\"1\" />",
+   true
   ],
   [
    "tarefa de arranque desligada",
@@ -663,33 +756,23 @@
   ],
   [
    "atalho apagado",
-   "True",
-   false
+   "False",
+   true
   ],
   [
    "nada abre depois de desfazer tudo",
-   [
-    "Example Domain - Profile 1 - Microsoft​ Edge",
-    "Janela de Rede",
-    "Janela de Atrasado",
-    "Janela de Fixa",
-    "Janela de Antigo",
-    "Janela de ERP",
-    "planilha.txt - Notepad",
-    "7-Zip",
-    "new 1 - Notepad++"
-   ],
-   false
+   [],
+   true
   ],
   [
    "janela de desinstalar",
-   "não apareceu",
-   false
+   "apareceu",
+   true
   ],
   [
    "desinstalar tira tudo e guarda a lista",
-   "pasta True\r\nlista True\r\natalho True\r\nmenu True\r\nregistro True\r\ntarefas 2\r\nprocessos 1",
-   false
+   "pasta False\r\nlista True\r\natalho False\r\nmenu False\r\nregistro False\r\ntarefas 0\r\nprocessos 0",
+   true
   ],
   [
    "instalar de novo traz a lista",
@@ -717,147 +800,29 @@
  ],
  "falhas": [
   [
-   "clicar em ^Permissão: Administrador$",
-   "não achei"
-  ],
-  [
-   "clicar em ^Tela: Tela cheia$",
-   "não achei"
-  ],
-  [
-   "clicar em ^Abrir: Prioridade máxima$",
-   "não achei"
-  ],
-  [
-   "escolhas pela janela",
-   "sem lista"
-  ],
-  [
-   "clicar em ^Adicionar site$",
-   "não achei"
-  ],
-  [
-   "site na lista",
-   "sem lista"
-  ],
-  [
-   "clicar em ^Abrir agora ",
-   "não achei"
-  ],
-  [
-   "7-Zip aberto pela janela na tela",
-   "sem janela visível: []"
-  ],
-  [
-   "clicar em ^Abrir: Manual$",
-   "não achei"
-  ],
-  [
-   "clicar em ^Criar atalho na área de trabalho$",
-   "não achei"
-  ],
-  [
-   "Site na tela",
-   "sem janela visível: [['Example Domain - Profile 1 - Microsoft\\u200b Edge', 'Chrome_WidgetWin_1', 0, 0]]"
-  ],
-  [
    "Lote em segundo plano",
    []
   ],
   [
-   "o primeiro da lista ficou na frente",
-   [
-    "C:\\trat\\bin\\sonda.exe"
-   ]
-  ],
-  [
-   "janela pelo menu Iniciar, sem pergunta",
-   "não apareceu"
+   "lote rodou",
+   "False"
   ],
   [
    "botão da setinha",
    null
   ],
   [
-   "clicar em ^Selecionar ERP$",
-   "não achei"
-  ],
-  [
-   "clicar em ^Selecionar Portatil$",
-   "não achei"
-  ],
-  [
-   "clicar em ^Desfazer selecionados \\(2\\)",
-   "não achei"
-  ],
-  [
-   "desfazer selecionados",
-   [
-    "ERP",
-    "Portatil",
-    "7-Zip",
-    "Site",
-    "Fundo",
-    "Documento",
-    "Calculadora",
-    "Manual",
-    "Antigo",
-    "Fixa",
-    "Lote",
-    "Atrasado",
-    "Rede"
-   ]
-  ],
-  [
-   "clicar em ^Voltar atrás$",
-   "não achei"
-  ],
-  [
-   "clicar em ^Desfazer tudo$",
-   "não achei"
-  ],
-  [
-   "desfazer tudo",
-   "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<arranque versao=\"1\">\r\n  <programa id=\"p0000001\" nome=\"ERP\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"/login ERP\" pasta=\"\" admin=\"sim\" abrir=\"maxima\" tela=\"full\" atalho=\"\" />\r\n  <programa id=\"p0000002\" nome=\"Portatil\" tipo=\"arquivo\" caminho=\"C:\\Portateis\\npp\\notepad++.exe\" parametros=\"\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"cheia\" atalho=\"\" />\r\n  <programa id=\"p0000003\" nome=\"7-Zip\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\7-Zip\\7zFM.exe\" parametros=\"\" pasta=\"\" admin=\"sim\" abrir=\"inicio\" tela=\"janela\" atalho=\"\" />\r\n  <programa id=\"p0000004\" nome=\"Site\" tipo=\"arquivo\" caminho=\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" parametros=\"--new-window &quot;https://example.com/&quot;\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"full\" atalho=\"\" />\r\n  <programa id=\"p0000005\" nome=\"Fundo\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"Fundo\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"fundo\" atalho=\"\" />\r\n  <programa id=\"p0000006\" nome=\"Documento\" tipo=\"arquivo\" caminho=\"C:\\lab\\planilha.txt\" parametros=\"\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"cheia\" atalho=\"\" />\r\n  <programa id=\"p0000007\" nome=\"Calculadora\" tipo=\"loja\" caminho=\"Microsoft.WindowsCalculator_8wekyb3d8bbwe!App\" parametros=\"\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"janela\" atalho=\"\" />\r\n  <programa id=\"p0000008\" nome=\"Manual\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"Manual\" pasta=\"\" admin=\"sim\" abrir=\"manual\" tela=\"janela\" atalho=\"C:\\Users\\Public\\Desktop\\Manual.lnk\" />\r\n  <programa id=\"p0000009\" nome=\"Antigo\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"/dono Antigo\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"cheia\" atalho=\"\" />\r\n  <programa id=\"p0000010\" nome=\"Fixa\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"/fixa Fixa\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"full\" atalho=\"\" />\r\n  <programa id=\"p0000011\" nome=\"Lote\" tipo=\"arquivo\" caminho=\"C:\\lab\\lote.bat\" parametros=\"\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"fundo\" atalho=\"\" />\r\n  <programa id=\"p0000012\" nome=\"Atrasado\" tipo=\"arquivo\" caminho=\"C:\\lab\\tarde\\erp.exe\" parametros=\"Atrasado\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"janela\" atalho=\"\" />\r\n  <programa id=\"p0000013\" nome=\"Rede\" tipo=\"arquivo\" caminho=\"Z:\\erp\\erp.exe\" parametros=\"Rede\" pasta=\"\" admin=\"sim\" abrir=\"inicio\" tela=\"janela\" atalho=\"\" />\r\n</arranque>"
-  ],
-  [
    "tarefa de arranque desligada",
    "Chamar Ready Administrators Highest prioridade 1\r\nIniciar Running Administrators Highest prioridade 1"
-  ],
-  [
-   "atalho apagado",
-   "True"
-  ],
-  [
-   "nada abre depois de desfazer tudo",
-   [
-    "Example Domain - Profile 1 - Microsoft​ Edge",
-    "Janela de Rede",
-    "Janela de Atrasado",
-    "Janela de Fixa",
-    "Janela de Antigo",
-    "Janela de ERP",
-    "planilha.txt - Notepad",
-    "7-Zip",
-    "new 1 - Notepad++"
-   ]
-  ],
-  [
-   "janela de desinstalar",
-   "não apareceu"
-  ],
-  [
-   "desinstalar tira tudo e guarda a lista",
-   "pasta True\r\nlista True\r\natalho True\r\nmenu True\r\nregistro True\r\ntarefas 2\r\nprocessos 1"
   ]
  ],
- "host": "Intel(R) Xeon(R) 6973P-C",
+ "host": "AMD EPYC 9V74 80-Core Processor",
  "alvos_vazia": [
   {
    "origem": "janela",
    "nome": "Arranque",
    "tipo": "Window",
-   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
    "x": 192,
    "y": 11,
    "w": 896,
@@ -870,7 +835,7 @@
    "origem": "Arranque",
    "nome": "Arranque",
    "tipo": "Pane",
-   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
    "x": 220,
    "y": 56,
    "w": 300,
@@ -883,7 +848,7 @@
    "origem": "Arranque",
    "nome": "O que abre neste computador, em que ordem e de que jeito.",
    "tipo": "Pane",
-   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
    "x": 220,
    "y": 88,
    "w": 524,
@@ -896,7 +861,7 @@
    "origem": "Arranque",
    "nome": "Adicionar site",
    "tipo": "Pane",
-   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
    "x": 756,
    "y": 66,
    "w": 116,
@@ -909,7 +874,7 @@
    "origem": "Arranque",
    "nome": "Adicionar programa",
    "tipo": "Pane",
-   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
    "x": 880,
    "y": 66,
    "w": 180,
@@ -922,7 +887,7 @@
    "origem": "Arranque",
    "nome": "",
    "tipo": "Pane",
-   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
    "x": 200,
    "y": 122,
    "w": 880,
@@ -935,7 +900,7 @@
    "origem": "Arranque",
    "nome": "Nenhum programa ainda.\r\nClique em Adicionar programa e escolha o primeiro que deve abrir com o Windows.",
    "tipo": "Pane",
-   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
    "x": 220,
    "y": 357,
    "w": 840,
@@ -948,7 +913,7 @@
    "origem": "Arranque",
    "nome": "Desfazer selecionados",
    "tipo": "Pane",
-   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
    "x": 220,
    "y": 686,
    "w": 168,
@@ -961,7 +926,7 @@
    "origem": "Arranque",
    "nome": "Desfazer tudo",
    "tipo": "Pane",
-   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
    "x": 392,
    "y": 686,
    "w": 119,
@@ -974,7 +939,7 @@
    "origem": "Arranque",
    "nome": "Nenhum programa abre com o Windows.",
    "tipo": "Pane",
-   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
    "x": 828,
    "y": 686,
    "w": 232,
@@ -984,7 +949,6 @@
    "marcado": ""
   }
  ],
- "alvos_com_um": [],
  "sonda_arranque": {
   "janelas": [
    {
@@ -1022,7 +986,7 @@
    {
     "titulo": "C:\\trat\\bin\\sonda.exe",
     "classe": "ConsoleWindowClass",
-    "pid": 3308,
+    "pid": 6264,
     "exe": "C:\\trat\\bin\\sonda.exe",
     "elevado": 1,
     "prioridade": 16384,
@@ -1033,10 +997,10 @@
     "frente": 1,
     "moldura": 1,
     "area": [
-     78,
-     78,
-     1071,
-     597
+     52,
+     52,
+     1045,
+     571
     ],
     "tela": [
      0,
@@ -1054,7 +1018,7 @@
    {
     "titulo": "Janela de Atrasado",
     "classe": "WindowsForms10.Window.8.app.0.1ca0192_r6_ad1",
-    "pid": 10792,
+    "pid": 10816,
     "exe": "C:\\lab\\tarde\\erp.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -1086,7 +1050,7 @@
    {
     "titulo": "GDI+ Window (erp.exe)",
     "classe": "GDI+ Hook Window Class",
-    "pid": 10792,
+    "pid": 10816,
     "exe": "C:\\lab\\tarde\\erp.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -1118,7 +1082,7 @@
    {
     "titulo": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
     "classe": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
-    "pid": 10792,
+    "pid": 10816,
     "exe": "C:\\lab\\tarde\\erp.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -1150,7 +1114,7 @@
    {
     "titulo": "Janela de ERP",
     "classe": "WindowsForms10.Window.8.app.0.1ca0192_r6_ad1",
-    "pid": 8128,
+    "pid": 5552,
     "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
     "elevado": 1,
     "prioridade": 32,
@@ -1182,7 +1146,7 @@
    {
     "titulo": "Task Host Window",
     "classe": "COMTASKSWINDOWCLASS",
-    "pid": 10344,
+    "pid": 1996,
     "exe": "C:\\Windows\\System32\\taskhostw.exe",
     "elevado": 1,
     "prioridade": 32,
@@ -1212,41 +1176,9 @@
     ]
    },
    {
-    "titulo": "Calculator",
-    "classe": "ApplicationFrameWindow",
-    "pid": 10200,
-    "exe": "C:\\Windows\\System32\\ApplicationFrameHost.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 1,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 1,
-    "area": [
-     40,
-     32,
-     376,
-     573
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
     "titulo": "Janela de Rede",
     "classe": "WindowsForms10.Window.8.app.0.1ca0192_r6_ad1",
-    "pid": 10672,
+    "pid": 10056,
     "exe": "\\\\localhost\\sistemas\\erp\\erp.exe",
     "elevado": 1,
     "prioridade": 32,
@@ -1278,7 +1210,7 @@
    {
     "titulo": "GDI+ Window (erp.exe)",
     "classe": "GDI+ Hook Window Class",
-    "pid": 10672,
+    "pid": 10056,
     "exe": "\\\\localhost\\sistemas\\erp\\erp.exe",
     "elevado": 1,
     "prioridade": 32,
@@ -1310,7 +1242,7 @@
    {
     "titulo": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
     "classe": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
-    "pid": 10672,
+    "pid": 10056,
     "exe": "\\\\localhost\\sistemas\\erp\\erp.exe",
     "elevado": 1,
     "prioridade": 32,
@@ -1340,9 +1272,41 @@
     ]
    },
    {
+    "titulo": "OneDrive - Personal",
+    "classe": "SkyDrive Class Name {090B42FF-7B26-4416-99B6-CB17896CF07C}-Personal",
+    "pid": 7468,
+    "exe": "C:\\Users\\lab\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     0,
+     0,
+     136,
+     39
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
     "titulo": "Janela de Fixa",
     "classe": "WindowsForms10.Window.8.app.0.1ca0192_r6_ad1",
-    "pid": 10416,
+    "pid": 10152,
     "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -1374,7 +1338,7 @@
    {
     "titulo": "GDI+ Window (erp.exe)",
     "classe": "GDI+ Hook Window Class",
-    "pid": 10416,
+    "pid": 10152,
     "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -1406,7 +1370,7 @@
    {
     "titulo": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
     "classe": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
-    "pid": 10416,
+    "pid": 10152,
     "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -1438,7 +1402,7 @@
    {
     "titulo": "Janela de Antigo",
     "classe": "WindowsForms10.Window.8.app.0.1ca0192_r6_ad1",
-    "pid": 10308,
+    "pid": 9844,
     "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -1470,7 +1434,7 @@
    {
     "titulo": "dona invisivel",
     "classe": "WindowsForms10.Window.8.app.0.1ca0192_r6_ad1",
-    "pid": 10308,
+    "pid": 9844,
     "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -1481,10 +1445,10 @@
     "frente": 0,
     "moldura": 1,
     "area": [
-     52,
-     52,
-     352,
-     352
+     78,
+     78,
+     378,
+     378
     ],
     "tela": [
      0,
@@ -1502,7 +1466,7 @@
    {
     "titulo": "GDI+ Window (erp.exe)",
     "classe": "GDI+ Hook Window Class",
-    "pid": 10308,
+    "pid": 9844,
     "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -1534,7 +1498,7 @@
    {
     "titulo": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
     "classe": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
-    "pid": 10308,
+    "pid": 9844,
     "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -1549,6 +1513,70 @@
      0,
      0,
      0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "Example Domain - Profile 1 - Microsoft​ Edge",
+    "classe": "Chrome_WidgetWin_1",
+    "pid": 8636,
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "Calculator",
+    "classe": "ApplicationFrameWindow",
+    "pid": 9504,
+    "exe": "C:\\Windows\\System32\\ApplicationFrameHost.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     40,
+     32,
+     376,
+     573
     ],
     "tela": [
      0,
@@ -1598,7 +1626,7 @@
    {
     "titulo": "planilha.txt - Notepad",
     "classe": "Notepad",
-    "pid": 9944,
+    "pid": 8324,
     "exe": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\\Notepad\\Notepad.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -1630,7 +1658,7 @@
    {
     "titulo": "GDI+ Window (Notepad.exe)",
     "classe": "GDI+ Hook Window Class",
-    "pid": 9944,
+    "pid": 8324,
     "exe": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\\Notepad\\Notepad.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -1662,7 +1690,7 @@
    {
     "titulo": "GDI+ Window (erp.exe)",
     "classe": "GDI+ Hook Window Class",
-    "pid": 9604,
+    "pid": 8296,
     "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -1694,7 +1722,7 @@
    {
     "titulo": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
     "classe": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
-    "pid": 9604,
+    "pid": 8296,
     "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -1724,201 +1752,9 @@
     ]
    },
    {
-    "titulo": "OneDrive - Personal",
-    "classe": "SkyDrive Class Name {090B42FF-7B26-4416-99B6-CB17896CF07C}-Personal",
-    "pid": 9356,
-    "exe": "C:\\Users\\lab\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 1,
-    "area": [
-     0,
-     0,
-     136,
-     39
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "Translate page from Russian?",
-    "classe": "Chrome_WidgetWin_1",
-    "pid": 8116,
-    "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 1,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     701,
-     72,
-     1045,
-     278
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "Example Domain - Profile 1 - Microsoft​ Edge",
-    "classe": "Chrome_WidgetWin_1",
-    "pid": 8116,
-    "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 1,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 1,
-    "area": [
-     -8,
-     -8,
-     1288,
-     760
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "",
-    "classe": "Chrome_WidgetWin_1",
-    "pid": 8116,
-    "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 1,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     1280,
-     752
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "7-Zip",
-    "classe": "7-Zip::FM",
-    "pid": 7984,
-    "exe": "C:\\Program Files\\7-Zip\\7zFM.exe",
-    "elevado": 1,
-    "prioridade": 32,
-    "visivel": 1,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 1,
-    "area": [
-     26,
-     26,
-     986,
-     569
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "new 1 - Notepad++",
-    "classe": "Notepad++",
-    "pid": 3964,
-    "exe": "C:\\Portateis\\npp\\notepad++.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 1,
-    "camuflada": 0,
-    "maximizada": 1,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 1,
-    "area": [
-     -8,
-     -8,
-     1288,
-     760
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
     "titulo": "SecurityHealthSystray",
     "classe": "SecHealth Window Class",
-    "pid": 8056,
+    "pid": 8124,
     "exe": "C:\\Windows\\System32\\SecurityHealthSystray.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -1948,9 +1784,73 @@
     ]
    },
    {
+    "titulo": "7-Zip",
+    "classe": "7-Zip::FM",
+    "pid": 8584,
+    "exe": "C:\\Program Files\\7-Zip\\7zFM.exe",
+    "elevado": 1,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     104,
+     104,
+     1064,
+     647
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "new 1 - Notepad++",
+    "classe": "Notepad++",
+    "pid": 8196,
+    "exe": "C:\\Portateis\\npp\\notepad++.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 0,
+    "maximizada": 1,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     -8,
+     -8,
+     1288,
+     760
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
     "titulo": "GDI+ Window (erp.exe)",
     "classe": "GDI+ Hook Window Class",
-    "pid": 8128,
+    "pid": 5552,
     "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
     "elevado": 1,
     "prioridade": 32,
@@ -1982,7 +1882,7 @@
    {
     "titulo": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
     "classe": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
-    "pid": 8128,
+    "pid": 5552,
     "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
     "elevado": 1,
     "prioridade": 32,
@@ -2044,8 +1944,8 @@
     ]
    },
    {
-    "titulo": ".NET-BroadcastEventWindow.4.0.0.0.34f5582.0",
-    "classe": ".NET-BroadcastEventWindow.4.0.0.0.34f5582.0",
+    "titulo": ".NET-BroadcastEventWindow.4.0.0.0.141b42a.0",
+    "classe": ".NET-BroadcastEventWindow.4.0.0.0.141b42a.0",
     "pid": 4428,
     "exe": "C:\\Program Files\\Arranque\\Arranque.exe",
     "elevado": 1,
@@ -2206,7 +2106,7 @@
    {
     "titulo": "CrossDeviceResumeWindow",
     "classe": "CrossDeviceResumeWindowClass",
-    "pid": 2192,
+    "pid": 4752,
     "exe": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\CrossDeviceResume.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -2430,7 +2330,7 @@
    {
     "titulo": "DesktopWindowXamlSource",
     "classe": "Windows.UI.Core.CoreWindow",
-    "pid": 4568,
+    "pid": 1376,
     "exe": "C:\\Windows\\System32\\ShellHost.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -2462,7 +2362,7 @@
    {
     "titulo": "Windows Push Notifications Platform",
     "classe": "PushNotificationsPowerManagement",
-    "pid": 4200,
+    "pid": 4316,
     "exe": "C:\\Windows\\System32\\svchost.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -2494,7 +2394,7 @@
    {
     "titulo": "Task Host Window",
     "classe": "COMTASKSWINDOWCLASS",
-    "pid": 4392,
+    "pid": 4544,
     "exe": "C:\\Windows\\System32\\taskhostw.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -2526,7 +2426,7 @@
    {
     "titulo": "DWM Notification Window",
     "classe": "Dwm",
-    "pid": 1092,
+    "pid": 1068,
     "exe": "",
     "elevado": -1,
     "prioridade": 0,
@@ -2558,7 +2458,7 @@
    {
     "titulo": "Janela de Fundo",
     "classe": "WindowsForms10.Window.8.app.0.1ca0192_r6_ad1",
-    "pid": 9604,
+    "pid": 8296,
     "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -2718,7 +2618,7 @@
    {
     "titulo": "MSCTFIME UI",
     "classe": "MSCTFIME UI",
-    "pid": 2636,
+    "pid": 6288,
     "exe": "C:\\Windows\\System32\\conhost.exe",
     "elevado": 1,
     "prioridade": 16384,
@@ -2750,7 +2650,7 @@
    {
     "titulo": "Default IME",
     "classe": "IME",
-    "pid": 2636,
+    "pid": 6288,
     "exe": "C:\\Windows\\System32\\conhost.exe",
     "elevado": 1,
     "prioridade": 16384,
@@ -2782,7 +2682,7 @@
    {
     "titulo": "MSCTFIME UI",
     "classe": "MSCTFIME UI",
-    "pid": 10792,
+    "pid": 10816,
     "exe": "C:\\lab\\tarde\\erp.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -2814,7 +2714,7 @@
    {
     "titulo": "Default IME",
     "classe": "IME",
-    "pid": 10792,
+    "pid": 10816,
     "exe": "C:\\lab\\tarde\\erp.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -2846,7 +2746,7 @@
    {
     "titulo": "Default IME",
     "classe": "IME",
-    "pid": 10792,
+    "pid": 10816,
     "exe": "C:\\lab\\tarde\\erp.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -2878,7 +2778,7 @@
    {
     "titulo": "MSCTFIME UI",
     "classe": "MSCTFIME UI",
-    "pid": 8128,
+    "pid": 5552,
     "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
     "elevado": 1,
     "prioridade": 32,
@@ -2910,7 +2810,7 @@
    {
     "titulo": "Default IME",
     "classe": "IME",
-    "pid": 8128,
+    "pid": 5552,
     "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
     "elevado": 1,
     "prioridade": 32,
@@ -2942,8 +2842,104 @@
    {
     "titulo": "MSCTFIME UI",
     "classe": "MSCTFIME UI",
-    "pid": 10236,
-    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsCalculator_11.2311.0.0_x64__8wekyb3d8bbwe\\CalculatorApp.exe",
+    "pid": 10056,
+    "exe": "\\\\localhost\\sistemas\\erp\\erp.exe",
+    "elevado": 1,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 10056,
+    "exe": "\\\\localhost\\sistemas\\erp\\erp.exe",
+    "elevado": 1,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 10056,
+    "exe": "\\\\localhost\\sistemas\\erp\\erp.exe",
+    "elevado": 1,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 7468,
+    "exe": "C:\\Users\\lab\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe",
     "elevado": 0,
     "prioridade": 32,
     "visivel": 0,
@@ -2974,7 +2970,359 @@
    {
     "titulo": "Default IME",
     "classe": "IME",
-    "pid": 10236,
+    "pid": 7468,
+    "exe": "C:\\Users\\lab\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 7468,
+    "exe": "C:\\Users\\lab\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 7468,
+    "exe": "C:\\Users\\lab\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 10152,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 10152,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 10152,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 9844,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 9844,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 9844,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 8636,
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 8636,
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 9492,
     "exe": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsCalculator_11.2311.0.0_x64__8wekyb3d8bbwe\\CalculatorApp.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -3006,7 +3354,7 @@
    {
     "titulo": "MSCTFIME UI",
     "classe": "MSCTFIME UI",
-    "pid": 10200,
+    "pid": 9504,
     "exe": "C:\\Windows\\System32\\ApplicationFrameHost.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -3038,296 +3386,8 @@
    {
     "titulo": "Default IME",
     "classe": "IME",
-    "pid": 10200,
+    "pid": 9504,
     "exe": "C:\\Windows\\System32\\ApplicationFrameHost.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "MSCTFIME UI",
-    "classe": "MSCTFIME UI",
-    "pid": 10672,
-    "exe": "\\\\localhost\\sistemas\\erp\\erp.exe",
-    "elevado": 1,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "Default IME",
-    "classe": "IME",
-    "pid": 10672,
-    "exe": "\\\\localhost\\sistemas\\erp\\erp.exe",
-    "elevado": 1,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "Default IME",
-    "classe": "IME",
-    "pid": 10672,
-    "exe": "\\\\localhost\\sistemas\\erp\\erp.exe",
-    "elevado": 1,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "MSCTFIME UI",
-    "classe": "MSCTFIME UI",
-    "pid": 10416,
-    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "Default IME",
-    "classe": "IME",
-    "pid": 10416,
-    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "Default IME",
-    "classe": "IME",
-    "pid": 10416,
-    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "MSCTFIME UI",
-    "classe": "MSCTFIME UI",
-    "pid": 10308,
-    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "Default IME",
-    "classe": "IME",
-    "pid": 10308,
-    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "Default IME",
-    "classe": "IME",
-    "pid": 10308,
-    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
     "elevado": 0,
     "prioridade": 32,
     "visivel": 0,
@@ -3390,7 +3450,7 @@
    {
     "titulo": "MSCTFIME UI",
     "classe": "MSCTFIME UI",
-    "pid": 9944,
+    "pid": 8324,
     "exe": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\\Notepad\\Notepad.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -3422,7 +3482,39 @@
    {
     "titulo": "Default IME",
     "classe": "IME",
-    "pid": 9944,
+    "pid": 8324,
+    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\\Notepad\\Notepad.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 8324,
     "exe": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\\Notepad\\Notepad.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -3454,7 +3546,7 @@
    {
     "titulo": "MSCTFIME UI",
     "classe": "MSCTFIME UI",
-    "pid": 9944,
+    "pid": 8324,
     "exe": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\\Notepad\\Notepad.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -3486,7 +3578,7 @@
    {
     "titulo": "Default IME",
     "classe": "IME",
-    "pid": 9944,
+    "pid": 8324,
     "exe": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\\Notepad\\Notepad.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -3518,39 +3610,7 @@
    {
     "titulo": "Default IME",
     "classe": "IME",
-    "pid": 9944,
-    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\\Notepad\\Notepad.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "Default IME",
-    "classe": "IME",
-    "pid": 9604,
+    "pid": 8296,
     "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -3582,7 +3642,7 @@
    {
     "titulo": "Default IME",
     "classe": "IME",
-    "pid": 9604,
+    "pid": 8296,
     "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -3614,391 +3674,7 @@
    {
     "titulo": "Default IME",
     "classe": "IME",
-    "pid": 9356,
-    "exe": "C:\\Users\\lab\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "Default IME",
-    "classe": "IME",
-    "pid": 9356,
-    "exe": "C:\\Users\\lab\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "Default IME",
-    "classe": "IME",
-    "pid": 9356,
-    "exe": "C:\\Users\\lab\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "Default IME",
-    "classe": "IME",
-    "pid": 9356,
-    "exe": "C:\\Users\\lab\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "Default IME",
-    "classe": "IME",
-    "pid": 8400,
-    "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
-    "elevado": 0,
-    "prioridade": 32768,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "MSCTFIME UI",
-    "classe": "MSCTFIME UI",
-    "pid": 8116,
-    "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "Default IME",
-    "classe": "IME",
-    "pid": 8116,
-    "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "Default IME",
-    "classe": "IME",
-    "pid": 3952,
-    "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "MSCTFIME UI",
-    "classe": "MSCTFIME UI",
-    "pid": 7984,
-    "exe": "C:\\Program Files\\7-Zip\\7zFM.exe",
-    "elevado": 1,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "Default IME",
-    "classe": "IME",
-    "pid": 7984,
-    "exe": "C:\\Program Files\\7-Zip\\7zFM.exe",
-    "elevado": 1,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "MSCTFIME UI",
-    "classe": "MSCTFIME UI",
-    "pid": 3964,
-    "exe": "C:\\Portateis\\npp\\notepad++.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "Default IME",
-    "classe": "IME",
-    "pid": 3964,
-    "exe": "C:\\Portateis\\npp\\notepad++.exe",
-    "elevado": 0,
-    "prioridade": 32,
-    "visivel": 0,
-    "camuflada": 0,
-    "maximizada": 0,
-    "minimizada": 0,
-    "frente": 0,
-    "moldura": 0,
-    "area": [
-     0,
-     0,
-     0,
-     0
-    ],
-    "tela": [
-     0,
-     0,
-     1280,
-     800
-    ],
-    "trabalho": [
-     0,
-     0,
-     1280,
-     752
-    ]
-   },
-   {
-    "titulo": "Default IME",
-    "classe": "IME",
-    "pid": 8056,
+    "pid": 8124,
     "exe": "C:\\Windows\\System32\\SecurityHealthSystray.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -4030,7 +3706,199 @@
    {
     "titulo": "Default IME",
     "classe": "IME",
-    "pid": 8128,
+    "pid": 8920,
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "elevado": 0,
+    "prioridade": 32768,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 8668,
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 8584,
+    "exe": "C:\\Program Files\\7-Zip\\7zFM.exe",
+    "elevado": 1,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 8584,
+    "exe": "C:\\Program Files\\7-Zip\\7zFM.exe",
+    "elevado": 1,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 8196,
+    "exe": "C:\\Portateis\\npp\\notepad++.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 8196,
+    "exe": "C:\\Portateis\\npp\\notepad++.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     752
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 5552,
     "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
     "elevado": 1,
     "prioridade": 32,
@@ -4126,7 +3994,7 @@
    {
     "titulo": "Default IME",
     "classe": "IME",
-    "pid": 5808,
+    "pid": 5824,
     "exe": "C:\\Windows\\System32\\RuntimeBroker.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -4254,7 +4122,7 @@
    {
     "titulo": "Default IME",
     "classe": "IME",
-    "pid": 2192,
+    "pid": 4752,
     "exe": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\CrossDeviceResume.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -4414,7 +4282,7 @@
    {
     "titulo": "Default IME",
     "classe": "IME",
-    "pid": 4200,
+    "pid": 4316,
     "exe": "C:\\Windows\\System32\\svchost.exe",
     "elevado": 0,
     "prioridade": 32,
@@ -4450,14 +4318,4539 @@
     "sessao": 1,
     "memoria_mb": 32,
     "trabalho_mb": 31,
-    "cpu_s": 2.41,
+    "cpu_s": 0.94,
     "exe": "C:\\Program Files\\Arranque\\Arranque.exe",
     "elevado": 1,
     "prioridade": 128
    }
   ]
  },
- "alvos_cheia": null,
+ "alvos_cheia": [
+  {
+   "origem": "janela",
+   "nome": "Arranque",
+   "tipo": "Window",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 192,
+   "y": 11,
+   "w": 896,
+   "h": 729,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Arranque",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 220,
+   "y": 56,
+   "w": 300,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "O que abre neste computador, em que ordem e de que jeito.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 220,
+   "y": 88,
+   "w": 524,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Adicionar site",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 756,
+   "y": 66,
+   "w": 116,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Adicionar programa",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 880,
+   "y": 66,
+   "w": 180,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 200,
+   "y": 122,
+   "w": 880,
+   "h": 550,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 220,
+   "y": 124,
+   "w": 831,
+   "h": 178,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 232,
+   "y": 143,
+   "w": 24,
+   "h": 24,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 266,
+   "y": 139,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "ERP",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 136,
+   "w": 38,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Aberto",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 360,
+   "y": 137,
+   "w": 463,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "C:\\Program Files\\ERP Teste\\erp.exe  /login ERP",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 156,
+   "w": 513,
+   "h": 17,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Mostrar",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 835,
+   "y": 138,
+   "w": 104,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 945,
+   "y": 138,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 977,
+   "y": 138,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 1009,
+   "y": 138,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abrir",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 188,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 188,
+   "w": 332,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Manual",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 190,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Com o Windows",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 190,
+   "w": 118,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Prioridade máxima",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 476,
+   "y": 190,
+   "w": 134,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Permissão",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 636,
+   "y": 188,
+   "w": 66,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 706,
+   "y": 188,
+   "w": 188,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Normal",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 708,
+   "y": 190,
+   "w": 74,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Administrador",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 782,
+   "y": 190,
+   "w": 110,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 226,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 226,
+   "w": 376,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Janela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 228,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela cheia",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 228,
+   "w": 88,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Full screen",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 446,
+   "y": 228,
+   "w": 92,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Segundo plano",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 538,
+   "y": 228,
+   "w": 116,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abre sozinho ao entrar no Windows, antes dos outros, como administrador, na tela inteira e sem bordas.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 266,
+   "w": 791,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 220,
+   "y": 314,
+   "w": 831,
+   "h": 178,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 232,
+   "y": 333,
+   "w": 24,
+   "h": 24,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 266,
+   "y": 329,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Portatil",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 326,
+   "w": 61,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Aberto",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 383,
+   "y": 327,
+   "w": 440,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "C:\\Portateis\\npp\\notepad++.exe",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 346,
+   "w": 513,
+   "h": 17,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Mostrar",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 835,
+   "y": 328,
+   "w": 104,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 945,
+   "y": 328,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 977,
+   "y": 328,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 1009,
+   "y": 328,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abrir",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 378,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 378,
+   "w": 332,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Manual",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 380,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Com o Windows",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 380,
+   "w": 118,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Prioridade máxima",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 476,
+   "y": 380,
+   "w": 134,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Permissão",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 636,
+   "y": 378,
+   "w": 66,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 706,
+   "y": 378,
+   "w": 188,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Normal",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 708,
+   "y": 380,
+   "w": 74,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Administrador",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 782,
+   "y": 380,
+   "w": 110,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 416,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 416,
+   "w": 376,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Janela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 418,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela cheia",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 418,
+   "w": 88,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Full screen",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 446,
+   "y": 418,
+   "w": 92,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Segundo plano",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 538,
+   "y": 418,
+   "w": 116,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abre sozinho ao entrar no Windows, ocupando a tela com a barra do Windows visível.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 456,
+   "w": 791,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 220,
+   "y": 504,
+   "w": 831,
+   "h": 178,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 232,
+   "y": 523,
+   "w": 24,
+   "h": 24,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 266,
+   "y": 519,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "7-Zip",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 516,
+   "w": 48,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Aberto",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 370,
+   "y": 517,
+   "w": 453,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "C:\\Program Files\\7-Zip\\7zFM.exe",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 536,
+   "w": 513,
+   "h": 17,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Mostrar",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 835,
+   "y": 518,
+   "w": 104,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 945,
+   "y": 518,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 977,
+   "y": 518,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 1009,
+   "y": 518,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abrir",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 568,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 568,
+   "w": 332,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Manual",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 570,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Com o Windows",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 570,
+   "w": 118,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Prioridade máxima",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 476,
+   "y": 570,
+   "w": 134,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Permissão",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 636,
+   "y": 568,
+   "w": 66,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 706,
+   "y": 568,
+   "w": 188,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Normal",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 708,
+   "y": 570,
+   "w": 74,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Administrador",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 782,
+   "y": 570,
+   "w": 110,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 606,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 606,
+   "w": 376,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Janela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 608,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela cheia",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 608,
+   "w": 88,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Full screen",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 446,
+   "y": 608,
+   "w": 92,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Segundo plano",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 538,
+   "y": 608,
+   "w": 116,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abre sozinho ao entrar no Windows, como administrador, em janela.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 646,
+   "w": 791,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 220,
+   "y": 694,
+   "w": 831,
+   "h": 178,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 232,
+   "y": 713,
+   "w": 24,
+   "h": 24,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 266,
+   "y": 709,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Site",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 706,
+   "w": 37,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Aberto",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 359,
+   "y": 707,
+   "w": 464,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe  --new-window \"https://example.com/\"",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 726,
+   "w": 513,
+   "h": 17,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Mostrar",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 835,
+   "y": 708,
+   "w": 104,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 945,
+   "y": 708,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 977,
+   "y": 708,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 1009,
+   "y": 708,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abrir",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 758,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 758,
+   "w": 332,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Manual",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 760,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Com o Windows",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 760,
+   "w": 118,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Prioridade máxima",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 476,
+   "y": 760,
+   "w": 134,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Permissão",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 636,
+   "y": 758,
+   "w": 66,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 706,
+   "y": 758,
+   "w": 188,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Normal",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 708,
+   "y": 760,
+   "w": 74,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Administrador",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 782,
+   "y": 760,
+   "w": 110,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 796,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 796,
+   "w": 376,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Janela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 798,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela cheia",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 798,
+   "w": 88,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Full screen",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 446,
+   "y": 798,
+   "w": 92,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Segundo plano",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 538,
+   "y": 798,
+   "w": 116,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abre sozinho ao entrar no Windows, na tela inteira e sem bordas.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 836,
+   "w": 791,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 220,
+   "y": 884,
+   "w": 831,
+   "h": 178,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 232,
+   "y": 903,
+   "w": 24,
+   "h": 24,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 266,
+   "y": 899,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Fundo",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 896,
+   "w": 56,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Na setinha do relógio",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 378,
+   "y": 897,
+   "w": 445,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "C:\\Program Files\\ERP Teste\\erp.exe  Fundo",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 916,
+   "w": 513,
+   "h": 17,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Mostrar",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 835,
+   "y": 898,
+   "w": 104,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 945,
+   "y": 898,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 977,
+   "y": 898,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 1009,
+   "y": 898,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abrir",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 948,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 948,
+   "w": 332,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Manual",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 950,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Com o Windows",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 950,
+   "w": 118,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Prioridade máxima",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 476,
+   "y": 950,
+   "w": 134,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Permissão",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 636,
+   "y": 948,
+   "w": 66,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 706,
+   "y": 948,
+   "w": 188,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Normal",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 708,
+   "y": 950,
+   "w": 74,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Administrador",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 782,
+   "y": 950,
+   "w": 110,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 986,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 986,
+   "w": 376,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Janela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 988,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela cheia",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 988,
+   "w": 88,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Full screen",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 446,
+   "y": 988,
+   "w": 92,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Segundo plano",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 538,
+   "y": 988,
+   "w": 116,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abre sozinho ao entrar no Windows, escondido na setinha ao lado do relógio.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 1026,
+   "w": 791,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 220,
+   "y": 1074,
+   "w": 831,
+   "h": 178,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 232,
+   "y": 1093,
+   "w": 24,
+   "h": 24,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 266,
+   "y": 1089,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Documento",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 1086,
+   "w": 92,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Aberto",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 414,
+   "y": 1087,
+   "w": 409,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "C:\\lab\\planilha.txt",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 1106,
+   "w": 513,
+   "h": 17,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Mostrar",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 835,
+   "y": 1088,
+   "w": 104,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 945,
+   "y": 1088,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 977,
+   "y": 1088,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 1009,
+   "y": 1088,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abrir",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 1138,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 1138,
+   "w": 332,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Manual",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 1140,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Com o Windows",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 1140,
+   "w": 118,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Prioridade máxima",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 476,
+   "y": 1140,
+   "w": 134,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Permissão",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 636,
+   "y": 1138,
+   "w": 66,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 706,
+   "y": 1138,
+   "w": 188,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Normal",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 708,
+   "y": 1140,
+   "w": 74,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Administrador",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 782,
+   "y": 1140,
+   "w": 110,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 1176,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 1176,
+   "w": 376,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Janela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 1178,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela cheia",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 1178,
+   "w": 88,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Full screen",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 446,
+   "y": 1178,
+   "w": 92,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Segundo plano",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 538,
+   "y": 1178,
+   "w": 116,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abre sozinho ao entrar no Windows, ocupando a tela com a barra do Windows visível.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 1216,
+   "w": 791,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 220,
+   "y": 1264,
+   "w": 831,
+   "h": 178,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 232,
+   "y": 1283,
+   "w": 24,
+   "h": 24,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 266,
+   "y": 1279,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Calculadora",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 1276,
+   "w": 93,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Aberto",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 415,
+   "y": 1277,
+   "w": 408,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Aplicativo da Loja",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 1296,
+   "w": 513,
+   "h": 17,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Mostrar",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 835,
+   "y": 1278,
+   "w": 104,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 945,
+   "y": 1278,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 977,
+   "y": 1278,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 1009,
+   "y": 1278,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abrir",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 1328,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 1328,
+   "w": 332,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Manual",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 1330,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Com o Windows",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 1330,
+   "w": 118,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Prioridade máxima",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 476,
+   "y": 1330,
+   "w": 134,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Permissão",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 636,
+   "y": 1328,
+   "w": 66,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 706,
+   "y": 1328,
+   "w": 188,
+   "h": 30,
+   "ativo": false,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Normal",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 708,
+   "y": 1330,
+   "w": 74,
+   "h": 26,
+   "ativo": false,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Administrador",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 782,
+   "y": 1330,
+   "w": 110,
+   "h": 26,
+   "ativo": false,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 1366,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 1366,
+   "w": 376,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Janela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 1368,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela cheia",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 1368,
+   "w": 88,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Full screen",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 446,
+   "y": 1368,
+   "w": 92,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Segundo plano",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 538,
+   "y": 1368,
+   "w": 116,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abre sozinho ao entrar no Windows, em janela.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 1406,
+   "w": 791,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 220,
+   "y": 1454,
+   "w": 831,
+   "h": 178,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 232,
+   "y": 1473,
+   "w": 24,
+   "h": 24,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 266,
+   "y": 1469,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Manual",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 1466,
+   "w": 64,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Aberto",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 386,
+   "y": 1467,
+   "w": 437,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "C:\\Program Files\\ERP Teste\\erp.exe  Manual",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 1486,
+   "w": 513,
+   "h": 17,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Mostrar",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 835,
+   "y": 1468,
+   "w": 104,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 945,
+   "y": 1468,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 977,
+   "y": 1468,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 1009,
+   "y": 1468,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abrir",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 1518,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 1518,
+   "w": 332,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Manual",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 1520,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Com o Windows",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 1520,
+   "w": 118,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Prioridade máxima",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 476,
+   "y": 1520,
+   "w": 134,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Permissão",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 636,
+   "y": 1518,
+   "w": 66,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 706,
+   "y": 1518,
+   "w": 188,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Normal",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 708,
+   "y": 1520,
+   "w": 74,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Administrador",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 782,
+   "y": 1520,
+   "w": 110,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 1556,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 1556,
+   "w": 376,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Janela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 1558,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela cheia",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 1558,
+   "w": 88,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Full screen",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 446,
+   "y": 1558,
+   "w": 92,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Segundo plano",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 538,
+   "y": 1558,
+   "w": 116,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Só abre quando você mandar, como administrador, em janela.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 1596,
+   "w": 791,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 220,
+   "y": 1644,
+   "w": 831,
+   "h": 178,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 232,
+   "y": 1663,
+   "w": 24,
+   "h": 24,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 266,
+   "y": 1659,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Antigo",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 1656,
+   "w": 58,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Aberto",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 380,
+   "y": 1657,
+   "w": 443,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "C:\\Program Files\\ERP Teste\\erp.exe  /dono Antigo",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 1676,
+   "w": 513,
+   "h": 17,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Mostrar",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 835,
+   "y": 1658,
+   "w": 104,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 945,
+   "y": 1658,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 977,
+   "y": 1658,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 1009,
+   "y": 1658,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abrir",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 1708,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 1708,
+   "w": 332,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Manual",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 1710,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Com o Windows",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 1710,
+   "w": 118,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Prioridade máxima",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 476,
+   "y": 1710,
+   "w": 134,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Permissão",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 636,
+   "y": 1708,
+   "w": 66,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 706,
+   "y": 1708,
+   "w": 188,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Normal",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 708,
+   "y": 1710,
+   "w": 74,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Administrador",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 782,
+   "y": 1710,
+   "w": 110,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 1746,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 1746,
+   "w": 376,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Janela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 1748,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela cheia",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 1748,
+   "w": 88,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Full screen",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 446,
+   "y": 1748,
+   "w": 92,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Segundo plano",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 538,
+   "y": 1748,
+   "w": 116,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abre sozinho ao entrar no Windows, ocupando a tela com a barra do Windows visível.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 1786,
+   "w": 791,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 220,
+   "y": 1834,
+   "w": 831,
+   "h": 178,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 232,
+   "y": 1853,
+   "w": 24,
+   "h": 24,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 266,
+   "y": 1849,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Fixa",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 1846,
+   "w": 40,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Aberto",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 362,
+   "y": 1847,
+   "w": 461,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "C:\\Program Files\\ERP Teste\\erp.exe  /fixa Fixa",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 1866,
+   "w": 513,
+   "h": 17,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Mostrar",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 835,
+   "y": 1848,
+   "w": 104,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 945,
+   "y": 1848,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 977,
+   "y": 1848,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 1009,
+   "y": 1848,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abrir",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 1898,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 1898,
+   "w": 332,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Manual",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 1900,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Com o Windows",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 1900,
+   "w": 118,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Prioridade máxima",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 476,
+   "y": 1900,
+   "w": 134,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Permissão",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 636,
+   "y": 1898,
+   "w": 66,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 706,
+   "y": 1898,
+   "w": 188,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Normal",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 708,
+   "y": 1900,
+   "w": 74,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Administrador",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 782,
+   "y": 1900,
+   "w": 110,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 1936,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 1936,
+   "w": 376,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Janela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 1938,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela cheia",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 1938,
+   "w": 88,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Full screen",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 446,
+   "y": 1938,
+   "w": 92,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Segundo plano",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 538,
+   "y": 1938,
+   "w": 116,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abre sozinho ao entrar no Windows, na tela inteira e sem bordas.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 1976,
+   "w": 791,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 220,
+   "y": 2024,
+   "w": 831,
+   "h": 178,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 232,
+   "y": 2043,
+   "w": 24,
+   "h": 24,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 266,
+   "y": 2039,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Lote",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 2036,
+   "w": 41,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 363,
+   "y": 2037,
+   "w": 460,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "C:\\lab\\lote.bat",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 2056,
+   "w": 513,
+   "h": 17,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abrir agora",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 835,
+   "y": 2038,
+   "w": 104,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 945,
+   "y": 2038,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 977,
+   "y": 2038,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 1009,
+   "y": 2038,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abrir",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 2088,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 2088,
+   "w": 332,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Manual",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 2090,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Com o Windows",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 2090,
+   "w": 118,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Prioridade máxima",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 476,
+   "y": 2090,
+   "w": 134,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Permissão",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 636,
+   "y": 2088,
+   "w": 66,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 706,
+   "y": 2088,
+   "w": 188,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Normal",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 708,
+   "y": 2090,
+   "w": 74,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Administrador",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 782,
+   "y": 2090,
+   "w": 110,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 2126,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 2126,
+   "w": 376,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Janela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 2128,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela cheia",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 2128,
+   "w": 88,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Full screen",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 446,
+   "y": 2128,
+   "w": 92,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Segundo plano",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 538,
+   "y": 2128,
+   "w": 116,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abre sozinho ao entrar no Windows, escondido na setinha ao lado do relógio.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 2166,
+   "w": 791,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 220,
+   "y": 2214,
+   "w": 831,
+   "h": 178,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 232,
+   "y": 2233,
+   "w": 24,
+   "h": 24,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 266,
+   "y": 2229,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Atrasado",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 2226,
+   "w": 73,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Aberto",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 395,
+   "y": 2227,
+   "w": 428,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "C:\\lab\\tarde\\erp.exe  Atrasado",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 2246,
+   "w": 513,
+   "h": 17,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Mostrar",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 835,
+   "y": 2228,
+   "w": 104,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 945,
+   "y": 2228,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 977,
+   "y": 2228,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 1009,
+   "y": 2228,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abrir",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 2278,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 2278,
+   "w": 332,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Manual",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 2280,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Com o Windows",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 2280,
+   "w": 118,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Prioridade máxima",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 476,
+   "y": 2280,
+   "w": 134,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Permissão",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 636,
+   "y": 2278,
+   "w": 66,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 706,
+   "y": 2278,
+   "w": 188,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Normal",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 708,
+   "y": 2280,
+   "w": 74,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Administrador",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 782,
+   "y": 2280,
+   "w": 110,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 2316,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 2316,
+   "w": 376,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Janela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 2318,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela cheia",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 2318,
+   "w": 88,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Full screen",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 446,
+   "y": 2318,
+   "w": 92,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Segundo plano",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 538,
+   "y": 2318,
+   "w": 116,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abre sozinho ao entrar no Windows, em janela.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 2356,
+   "w": 791,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 220,
+   "y": 2404,
+   "w": 831,
+   "h": 200,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 232,
+   "y": 2423,
+   "w": 24,
+   "h": 24,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 266,
+   "y": 2419,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Rede",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 2416,
+   "w": 46,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Aberto",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 368,
+   "y": 2417,
+   "w": 455,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Z:\\erp\\erp.exe  Rede",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 310,
+   "y": 2436,
+   "w": 513,
+   "h": 17,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Mostrar",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 835,
+   "y": 2418,
+   "w": 104,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 945,
+   "y": 2418,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 977,
+   "y": 2418,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 1009,
+   "y": 2418,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abrir",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 2468,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 2468,
+   "w": 332,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Manual",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 2470,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Com o Windows",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 2470,
+   "w": 118,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Prioridade máxima",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 476,
+   "y": 2470,
+   "w": 134,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Permissão",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 636,
+   "y": 2468,
+   "w": 66,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 706,
+   "y": 2468,
+   "w": 188,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Normal",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 708,
+   "y": 2470,
+   "w": 74,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Administrador",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 782,
+   "y": 2470,
+   "w": 110,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 2506,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 280,
+   "y": 2506,
+   "w": 376,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Janela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 282,
+   "y": 2508,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela cheia",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 358,
+   "y": 2508,
+   "w": 88,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Full screen",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 446,
+   "y": 2508,
+   "w": 92,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Segundo plano",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 538,
+   "y": 2508,
+   "w": 116,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abre sozinho ao entrar no Windows, como administrador, em janela.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 236,
+   "y": 2546,
+   "w": 791,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Qualquer programa pode trocar este arquivo. Para abrir como administrador com segurança, guarde-o em Arquivos de Programas.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 256,
+   "y": 2568,
+   "w": 779,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Desfazer selecionados",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 220,
+   "y": 686,
+   "w": 168,
+   "h": 32,
+   "ativo": false,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Desfazer tudo",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.141b42a_r6_ad1",
+   "x": 392,
+   "y": 686,
+   "w": 119,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "12 programas abrem com o Windows. Tudo salvo.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.141b42a_r6_ad1",
+   "x": 783,
+   "y": 686,
+   "w": 277,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  }
+ ],
  "alvos_explorer": [
   {
    "origem": "janela",
@@ -4474,12 +8867,12 @@
   },
   {
    "origem": "",
-   "nome": "Widgets Fog advisory In effect",
+   "nome": "Widgets 62°F Mostly clear",
    "tipo": "Button",
    "classe": "ToggleButton",
-   "x": 10,
+   "x": 0,
    "y": 752,
-   "w": 44,
+   "w": 54,
    "h": 48,
    "ativo": true,
    "fora": false,
@@ -4490,7 +8883,7 @@
    "nome": "Start",
    "tipo": "Button",
    "classe": "ToggleButton",
-   "x": 259,
+   "x": 215,
    "y": 752,
    "w": 45,
    "h": 48,
@@ -4503,7 +8896,7 @@
    "nome": "Search",
    "tipo": "Button",
    "classe": "ToggleButton",
-   "x": 306,
+   "x": 262,
    "y": 760,
    "w": 220,
    "h": 32,
@@ -4516,7 +8909,7 @@
    "nome": "Search - Rocca Calascio castle, Abruzzo, Italy",
    "tipo": "Button",
    "classe": "Button",
-   "x": 470,
+   "x": 426,
    "y": 760,
    "w": 56,
    "h": 32,
@@ -4529,7 +8922,7 @@
    "nome": "Task View",
    "tipo": "Button",
    "classe": "ToggleButton",
-   "x": 528,
+   "x": 484,
    "y": 752,
    "w": 44,
    "h": 48,
@@ -4542,7 +8935,7 @@
    "nome": "File Explorer pinned",
    "tipo": "Button",
    "classe": "Taskbar.TaskListButtonAutomationPeer",
-   "x": 572,
+   "x": 528,
    "y": 752,
    "w": 44,
    "h": 48,
@@ -4555,7 +8948,7 @@
    "nome": "Microsoft Edge - 1 running window pinned",
    "tipo": "Button",
    "classe": "Taskbar.TaskListButtonAutomationPeer",
-   "x": 616,
+   "x": 572,
    "y": 752,
    "w": 44,
    "h": 48,
@@ -4568,7 +8961,7 @@
    "nome": "Microsoft Store pinned",
    "tipo": "Button",
    "classe": "Taskbar.TaskListButtonAutomationPeer",
-   "x": 660,
+   "x": 616,
    "y": 752,
    "w": 44,
    "h": 48,
@@ -4581,7 +8974,7 @@
    "nome": "Notepad++ - 1 running window",
    "tipo": "Button",
    "classe": "Taskbar.TaskListButtonAutomationPeer",
-   "x": 704,
+   "x": 660,
    "y": 752,
    "w": 44,
    "h": 48,
@@ -4594,7 +8987,7 @@
    "nome": "7-Zip File Manager - 1 running window",
    "tipo": "Button",
    "classe": "Taskbar.TaskListButtonAutomationPeer",
-   "x": 748,
+   "x": 704,
    "y": 752,
    "w": 44,
    "h": 48,
@@ -4607,7 +9000,7 @@
    "nome": "erp - 4 running windows",
    "tipo": "Button",
    "classe": "Taskbar.TaskListButtonAutomationPeer",
-   "x": 792,
+   "x": 748,
    "y": 752,
    "w": 44,
    "h": 48,
@@ -4620,7 +9013,7 @@
    "nome": "Notepad - 1 running window",
    "tipo": "Button",
    "classe": "Taskbar.TaskListButtonAutomationPeer",
-   "x": 836,
+   "x": 792,
    "y": 752,
    "w": 44,
    "h": 48,
@@ -4633,7 +9026,7 @@
    "nome": "Calculator - 1 running window",
    "tipo": "Button",
    "classe": "Taskbar.TaskListButtonAutomationPeer",
-   "x": 880,
+   "x": 836,
    "y": 752,
    "w": 44,
    "h": 48,
@@ -4646,7 +9039,7 @@
    "nome": "erp.exe - 1 running window",
    "tipo": "Button",
    "classe": "Taskbar.TaskListButtonAutomationPeer",
-   "x": 924,
+   "x": 880,
    "y": 752,
    "w": 44,
    "h": 48,
@@ -4657,6 +9050,19 @@
   {
    "origem": "",
    "nome": "erp - 1 running window",
+   "tipo": "Button",
+   "classe": "Taskbar.TaskListButtonAutomationPeer",
+   "x": 924,
+   "y": 752,
+   "w": 44,
+   "h": 48,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "Arranque - 1 running window",
    "tipo": "Button",
    "classe": "Taskbar.TaskListButtonAutomationPeer",
    "x": 968,
@@ -4721,7 +9127,7 @@
   },
   {
    "origem": "",
-   "nome": "Clock 12:32 AM\n‎12/‎30/‎2026",
+   "nome": "Clock 12:55 AM\n‎12/‎30/‎2026",
    "tipo": "Button",
    "classe": "SystemTray.OmniButton",
    "x": 1190,
@@ -4759,5 +9165,5 @@
    "marcado": ""
   }
  ],
- "fim": "2026-12-30T00:38:32Z"
+ "fim": "2026-12-30T00:59:42Z"
 }
