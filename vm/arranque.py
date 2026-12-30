@@ -659,13 +659,80 @@ def escala(p):
     t.desligar()
 
 
+CHROME, FIREFOX, SOFFICE = r'C:\Program Files\Google\Chrome\Application\chrome.exe', r'C:\Program Files\Mozilla Firefox\firefox.exe', r'C:\Program Files\LibreOffice\program\soffice.exe'
+
+
+def navegadores(p):
+    t = Teste('nav', p)
+    vm = t.ligar()
+    vm.mover(1000, 560)
+    t.explorer()
+    time.sleep(30)
+    ids = ['Google.Chrome', 'Mozilla.Firefox', 'TheDocumentFoundation.LibreOffice']
+    vm.gravar('C:\\lab\\instala.cmd', ''.join('@winget install --id %s --exact --source winget --silent --scope machine --accept-source-agreements --accept-package-agreements > C:\\lab\\winget%d.txt 2>&1\r\n' % (x, k) for k, x in enumerate(ids)) + '@echo ok > C:\\lab\\instala.ok\r\n')
+    anotar('instalar Chrome, Firefox e LibreOffice', t.usuario('C:\\lab\\instala.cmd', 'C:\\lab\\instala.ok', 1500, True))
+    anotar('saída do winget', t.ps("0..2 | ForEach-Object { Get-Content C:\\lab\\winget$_.txt -Tail 2 }"))
+    o = t.ps("'%s','%s','%s' | ForEach-Object { \"$(Test-Path $_) $((Get-Item $_ -ErrorAction SilentlyContinue).VersionInfo.ProductVersion) $_\" }" % (CHROME, FIREFOX, SOFFICE))
+    anotar('programas instalados', o, o.count('True') == 3)
+    t.ps("$k='HKLM:\\SOFTWARE\\Policies\\Google\\Chrome'; New-Item $k -Force | Out-Null; 'DefaultBrowserSettingEnabled','PromotionalTabsEnabled','BrowserSignin','PrivacySandboxPromptEnabled' | ForEach-Object { Set-ItemProperty $k $_ 0 -Type DWord }; New-Item -ItemType Directory -Force 'C:\\Program Files\\Mozilla Firefox\\distribution' | Out-Null; '{\"policies\":{\"OverrideFirstRunPage\":\"\",\"OverridePostUpdatePage\":\"\",\"SkipTermsOfUse\":true,\"DontCheckDefaultBrowser\":true}}' | Set-Content 'C:\\Program Files\\Mozilla Firefox\\distribution\\policies.json' -Encoding ASCII; 'produto;valor','caneta;2','papel;30' | Set-Content C:\\lab\\dados.csv -Encoding ASCII")
+    vm.gravar('C:\\lab\\planilha.cmd', '@"%s" --headless --convert-to xlsx --outdir C:\\lab C:\\lab\\dados.csv > C:\\lab\\planilha.log 2>&1\r\n@echo ok > C:\\lab\\planilha.ok\r\n' % SOFFICE)
+    t.usuario('C:\\lab\\planilha.cmd', 'C:\\lab\\planilha.ok', 180)
+    anotar('planilha criada', t.ps("Test-Path C:\\lab\\dados.xlsx; cmd /c assoc .xlsx"))
+    instalar_direto(t, [
+        programa('n0000001', 'Chrome', CHROME, '--new-window "https://example.com/"', 'nao', 'maxima', 'full'),
+        programa('n0000002', 'Firefox', FIREFOX, '-new-window "https://example.org/"', 'nao', 'inicio', 'full'),
+        programa('n0000003', 'Planilha', r'C:\lab\dados.xlsx', '', 'nao', 'inicio', 'cheia'),
+        programa('n0000004', 'Calc', SOFFICE, '--calc', 'nao', 'inicio', 'janela'),
+        programa('n0000005', 'Sistema', CHROME, '--app="https://example.net/"', 'nao', 'inicio', 'janela')])
+    for vez in ('primeira', 'segunda'):
+        t.desligar()
+        vm = t.ligar()
+        vm.mover(1000, 560)
+        t.explorer()
+        for i in range(8):
+            time.sleep(12)
+            t.foto('%s_%02d' % (vez, i))
+        s = t.sonda()
+        R['sonda_' + vez] = [j for j in s['janelas'] if j['visivel']]
+        conferir(s, vez + ': Chrome', 'full', False, titulo='Example.*Chrome', exe='chrome.exe')
+        conferir(s, vez + ': Firefox', 'full', False, titulo='Firefox', exe='firefox.exe')
+        conferir(s, vez + ': Planilha', 'cheia', False, titulo='dados')
+        conferir(s, vez + ': Calc', 'janela', False, titulo='Untitled.*Calc')
+        conferir(s, vez + ': site em janela própria', 'janela', False, titulo='^(?!.*Chrome).*(Example|example)', exe='chrome.exe')
+        anotar(vez + ': quem ficou na frente', [j['titulo'] for j in s['janelas'] if j['visivel'] and not j['camuflada']][:8])
+        d, g = t.diario('nav_' + vez)
+        anotar(vez + ': registro', d[-3500:])
+    t.abrir('"%s"' % EXE)
+    l = t.aguardar('Desfazer tudo', 60)
+    time.sleep(1.5)
+    t.foto('janela')
+    t.cartao('Chrome', 'Janela', 5)
+    s = t.sonda()
+    conferir(s, 'Chrome mudado para janela', 'janela', False, titulo='Example.*Chrome', exe='chrome.exe')
+    t.foto('chrome_em_janela')
+    t.abrir('"%s"' % EXE)
+    time.sleep(3)
+    t.cartao('Chrome', 'Full screen', 9)
+    s = t.sonda()
+    conferir(s, 'Chrome de volta para full screen', 'full', False, titulo='Example.*Chrome', exe='chrome.exe')
+    t.foto('chrome_full_de_novo')
+    t.abrir('"%s"' % EXE)
+    time.sleep(3)
+    t.clicar('^Adicionar site$', 3)
+    t.foto('site_com_navegadores')
+    vm.tecla('esc')
+    d, g = t.diario('nav_fim')
+    anotar('registro no fim', d[-3000:])
+    t.desligar()
+
+
 def principal():
     R['host'] = subprocess.run("lscpu | sed -n 's/^Model name: *//p'", shell=True, capture_output=True, text=True).stdout.strip()
     diz(R['host'])
     ferramentas()
     p = preparar()
-    if fases in ('tempo', 'protecao', 'escala'):
-        try: {'tempo': tempo, 'protecao': protecao, 'escala': escala}[fases](p)
+    if fases != 'uso':
+        try: {'tempo': tempo, 'protecao': protecao, 'escala': escala, 'navegadores': navegadores}[fases](p)
         except Exception as e:
             anotar(fases, '%s: %s' % (type(e).__name__, e), False)
             traceback.print_exc()
