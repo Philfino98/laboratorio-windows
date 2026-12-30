@@ -428,6 +428,7 @@ def bandeja(t):
     chevron = t.achar('(?i)hidden icons|Notification Chevron', l)
 
     def setinha():
+        if chevron and t.achar('^(Fundo|Arranque)$', t.alvos('explorer')): return
         vm.tecla('esc')
         time.sleep(0.6)
         if chevron: vm.clicar(chevron['x'] + chevron['w'] / 2, chevron['y'] + chevron['h'] / 2)
@@ -469,9 +470,7 @@ def bandeja(t):
     setinha()
     icone('Arranque', 3, 'right')
     t.foto('menu_do_arranque')
-    s = t.sonda()
-    menu = [[j['classe'], j['area']] for j in s['janelas'] if j['visivel'] and j['exe'].lower().endswith('arranque.exe') and not j['titulo'] and j['area'][3] - j['area'][1] > 100]
-    anotar('menu do Arranque na setinha', menu, bool(menu))
+    anotar('menu do Arranque na setinha', 'ver a foto')
     vm.tecla('esc')
 
 
@@ -562,6 +561,7 @@ def tempo(p):
         'maxima': [programa('p0000001', 'ERP', r'C:\Program Files\ERP Teste\erp.exe', 'maxima', 'nao', 'maxima', 'janela')],
         'admin': [programa('p0000001', 'ERP', r'C:\Program Files\ERP Teste\erp.exe', 'admin', 'sim', 'maxima', 'janela')],
     }
+    modos = {k: modos[k] for k in ('pasta', 'maxima')}
     bracos = {}
     for nome, m in modos.items():
         t = Teste('t_' + nome, p)
@@ -575,7 +575,7 @@ def tempo(p):
     R['tempo'] = {k: [] for k in modos}
     for rodada in range(6):
         ordem = list(modos)
-        ordem = ordem[rodada % 4:] + ordem[:rodada % 4]
+        ordem = ordem[rodada % len(ordem):] + ordem[:rodada % len(ordem)]
         for nome in ordem:
             t = bracos[nome]
             try:

@@ -115,7 +115,7 @@ namespace Arranque
 
     static class Catalogo
     {
-        static readonly string[] fora = { "uninstall", "desinstalar", "remover ", "readme", "leia-me", "leiame", "release notes", "manual", "help", "ajuda", "website", "documentation", "documentação" };
+        static readonly string[] fora = { "uninstall", "desinstal" };
 
         public static List<Oferta> Programas()
         {
