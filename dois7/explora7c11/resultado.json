@@ -1,37 +1,45 @@
 {
  "win": "11",
  "fase": "explora7c",
- "inicio": "2026-12-30T10:46:20Z",
+ "inicio": "2026-12-30T11:28:36Z",
  "passos": [
   [
-   "bat4: instalado para a conta depois do reinício 1",
-   [
-    "PACOTE Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe Ok [S-1-5-18Microsoft.Windows.Appx.PackageManager.Commands.AppxUserSecurityId=Staged]"
-   ],
+   "bat5: fora depois do reinício 1",
+   "fora",
    true
   ],
   [
-   "bat4: instalado para a conta depois do reinício 2",
-   [
-    "PACOTE Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe Ok [S-1-5-18Microsoft.Windows.Appx.PackageManager.Commands.AppxUserSecurityId=Staged]"
-   ],
+   "bat5: fora depois do reinício 2",
+   "fora",
    true
   ],
   [
-   "bat5: instalado para a conta depois do reinício 1",
-   [
-    "PACOTE Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe Ok [S-1-5-18Microsoft.Windows.Appx.PackageManager.Commands.AppxUserSecurityId=Staged]"
-   ],
+   "bat5: fora depois do reinício 3",
+   "fora",
    true
   ],
   [
-   "bat5: instalado para a conta depois do reinício 2",
-   [
-    "PACOTE Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe Ok [S-1-5-18Microsoft.Windows.Appx.PackageManager.Commands.AppxUserSecurityId=Staged]"
-   ],
+   "bat5: Widgets de volta sem internet em 20 s",
+   "voltou",
    true
+  ],
+  [
+   "bat5: fora depois de tirar de novo e reiniciar",
+   "fora",
+   true
+  ],
+  [
+   "erro no teste",
+   "TimeoutError: agente nao respondeu em 600s",
+   false
   ]
  ],
- "falhas": [],
- "host": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz"
+ "falhas": [
+  [
+   "erro no teste",
+   "TimeoutError: agente nao respondeu em 600s"
+  ]
+ ],
+ "host": "AMD EPYC 9V45 96-Core Processor",
+ "fim": "2026-12-30T12:03:26Z"
 }
