@@ -207,7 +207,7 @@ def itens(parte, de):
                 ligou = e['ligado']
             if oque == 'desligou': f = julga.desligado(u, e, win, VERSAO, False)
             elif opcional: f = julga.desligado(par, e, win, VERSAO, False)
-            else: f = julga.voltou(u, e, s0, win)
+            else: f = julga.voltou(u, e, s0, win, False)
             mais = julga.mexeu_a_mais(antes, e, juntos, win)
             q[oque] = {'faltou': f, 'a_mais': mais, 's': round(s), 'relato': relato}
             if acao == 'aplicar-itens' and not opcional and len(juntos) > 1 and not par:
@@ -374,7 +374,7 @@ def janela():
         ok = t.aguardar('^Voltei ao normal', 1500, 'powershell')
         time.sleep(2); t.foto('aba_%02d_desfeita' % n)
         e = t.prova('aba_%02d_desfeita' % n)
-        ruins = [[u, f] for u in daqui for f in [julga.voltou(u, e, s0, win)] if f]
+        ruins = [[u, f] for u in daqui for f in [julga.voltou(u, e, s0, win, False)] if f]
         mais = julga.mexeu_a_mais(s, e, juntos, win)
         anotar('aba %d: %d itens voltaram ao que eram (%.0f s)' % (n, len(daqui) - len(ruins), time.time() - ini), {'não voltou': ruins, 'mexeu a mais': mais} if ruins or mais else 'todos', bool(ok) and not ruins and not mais)
         ini = time.time()
@@ -395,7 +395,7 @@ def janela():
     clicar(t, '^DESFAZER MARCADOS', 2.5); t.foto('cinco_pergunta'); vm.tecla('ret')
     t.aguardar('^Voltei ao normal', 900, 'powershell'); time.sleep(2); t.foto('cinco_desfeitos')
     e = t.prova('cinco_desfeitos')
-    ruins = [[u, f] for u in ('servicos:temas', 'servicos:telefonia', 'apps:xbox', 'avisos:telinhas', 'sistema:compat') for f in [julga.voltou(u, e, s0, win)] if f]
+    ruins = [[u, f] for u in ('servicos:temas', 'servicos:telefonia', 'apps:xbox', 'avisos:telinhas', 'sistema:compat') for f in [julga.voltou(u, e, s0, win, False)] if f]
     anotar('cinco itens de abas diferentes desfeitos juntos', ruins or 'os cinco voltaram', not ruins)
     fechar_desfazer(t)
     ini = time.time()
@@ -702,12 +702,28 @@ def explora4():
     t.desligar()
 
 
+def explora5():
+    """O Copilot de verdade e um programa a parte, que registra de novo o Office Hub."""
+    x = lambda t, f, l=900: t.script('explora5.ps1', f, l, nome=f, mostrar=120)
+    y = lambda t, f, l=900: t.script('explora2.ps1', f, l, nome=re.sub(r'[^a-z0-9]+', '_', f.lower())[:50], mostrar=20)
+    t = novo_teste('copilot')
+    time.sleep(60)
+    x(t, 'olhar')
+    if win == '11': x(t, 'instalar', 1200); time.sleep(60); x(t, 'olhar')
+    y(t, "tirar 'Microsoft.Copilot,Microsoft.MicrosoftOfficeHub' conta")
+    x(t, 'tirar'); time.sleep(20); x(t, 'olhar')
+    t.reiniciar(150); x(t, 'olhar'); y(t, "estado 'Microsoft.Copilot,Microsoft.MicrosoftOfficeHub'")
+    if win == '11': x(t, 'instalar', 1200); time.sleep(60); x(t, 'olhar')
+    t.desligar()
+
+
 PARTES = {'a': ('desempenho', 'fundo', 'inicio', 'propaganda'), 'b': ('avisos', 'telemetria', 'permissoes', 'servicos'), 'c': ('apps', 'edge', 'conta', 'barra'), 'd': ('sistema', 'seguranca')}
 FASES = {'explora': (explora, ['dois7/explora.ps1', 'arranque/testes/alvos.ps1', 'testes/quadros_d3d11.cs'])}
 FASES['janela'] = (janela, ARQ)
 FASES['explora3'] = (explora3, ['dois7/explora2.ps1', 'dois7/explora3.ps1', 'arranque/testes/alvos.ps1'])
 FASES['office'] = (office, ['dois7/explora2.ps1', 'testes/atualizar.ps1'])
 FASES['explora4'] = (explora4, ['dois7/explora2.ps1', 'tratamentos/1-aplicar.bat', 'tratamentos/2-desfazer.bat'])
+FASES['explora5'] = (explora5, ['dois7/explora2.ps1', 'dois7/explora5.ps1'])
 FASES['explora2'] = (explora2, ['dois7/explora2.ps1'])
 FASES['caminho'] = (caminho, ARQ + ['tratamentos/antigos/1-otimizar-tudo.bat', 'tratamentos/antigos/v6-1-aplicar.bat', 'tratamentos/antigos/v6-2-desfazer.bat'])
 FASES['atualizacao'] = (atualizacao, ARQ + ['testes/atualizar.ps1', 'dois7/loja.ps1'])

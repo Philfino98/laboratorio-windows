@@ -146,11 +146,23 @@ def achatar(e):
 RUIDO = {('especiais', 'memoria_em_uso'), ('servicos', 'bits')}  # o proprio Windows troca o BITS entre Automatico e Manual
 
 
-def voltou(uid, e, original, win):
+def de_fabrica(uid, win):
+    r = {}
+    for v in valores(ITENS.get(uid, {}), win):
+        x = v.get('P' + win)
+        r[('registro', chave(v).lower())] = None if x is None else 'DWord:%d' % (int(x) & 0xffffffff) if v['Tipo'] == 'DWord' else '%s:%s' % (v['Tipo'], x)
+    return r
+
+
+def voltou(uid, e, original, win, exato=True):
+    """exato = DESFAZER TUDO. Item por item, o programa pode deixar como o Windows vem de fabrica quando o valor antigo ja era o desligado."""
     a, o = achatar(e), achatar(original)
     f = []
+    padrao = {} if exato or uid.startswith('inicio:') else de_fabrica(uid, win)
     for k in partes(uid, win):
         if k in RUIDO or (k[0] == 'inicio' and not uid.startswith('inicio:')): continue
+        if k in padrao and a.get(k) == padrao[k]: continue
+        if 'MicrosoftEdgeAutoLaunch' in k[1] and a.get(k) is None: continue  # o proprio Edge apaga e recria esta entrada
         if a.get(k) != o.get(k): f.append('%s: agora %s, antes de tudo %s' % (k[1], str(a.get(k))[:130], str(o.get(k))[:130]))
     i = ITENS.get(uid, {})
     for x in L(i.get('Servicos')):
