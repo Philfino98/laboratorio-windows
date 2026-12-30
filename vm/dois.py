@@ -544,12 +544,13 @@ def atualizar_pela_tela(t):
     anotar('cliquei em verificar se há atualizações', a or 'não achei o botão', bool(a))
     if not a: anotar('textos da tela', [x['nome'][:90] for x in t.alvos(TELA) if x.get('nome')][:40])
     achou = []
-    for k in range(40):
+    for k in range(75):
         time.sleep(40)
-        if k % 3 == 0: t.foto('procurando_%02d' % k)
+        if k % 6 == 0: t.foto('procurando_%02d' % k)
         l = [x['nome'][:150].replace('\r', ' ').replace('\n', ' ') for x in t.alvos(TELA) if x.get('nome')]
         achou = [x for x in l if re.search(r'(?i)KB\d|download|install|pending|up to date|error|restart|checking|something went', x)]
-        if any(re.search(r'(?i)restart now|restart required|pending restart|you.re up to date', x) for x in achou): break
+        andando = any(re.search(r'(?i)^(downloading|installing|pending (install|download)|preparing|checking)', x) or re.search(r'(?i)(downloading|installing) - \d', x) for x in achou)
+        if not andando and any(re.search(r'(?i)restart now|restart required|pending restart|you.re up to date', x) for x in achou): break
     t.foto('procurou')
     bom = any(re.search(r'(?i)KB\d|restart now|restart required|pending restart|up to date', x) for x in achou) and not any(re.search(r'(?i)managed by your org.*block|error', x) for x in achou)
     anotar('o Windows Update pela tela, em %d s' % (40 * (k + 1)), achou[:16], bom)
@@ -587,6 +588,42 @@ def atualizar_a_loja(t, v0):
     t.ps("Get-Process WinStore.App -ErrorAction SilentlyContinue | Stop-Process -Force")
 
 
+def reiniciar_pela_tela(t, limite=3600):
+    """A pessoa clica em Reiniciar agora na tela do Windows Update. Fotografo ate o Windows voltar."""
+    antes = ligado_em(t)
+    t.ps("Get-Process SystemSettings -ErrorAction SilentlyContinue | Stop-Process -Force"); time.sleep(3)
+    t.usuario('explorer.exe ms-settings:windowsupdate'); time.sleep(15)
+    a = clicar_se_houver(t, TELA, '^Restart now', 90, 1)
+    anotar('cliquei em reiniciar agora na tela do Windows Update', a or [x['nome'][:80] for x in t.alvos(TELA) if x.get('nome')][:30], bool(a))
+    ini = time.time(); prox = 0; n = 0
+    while a and time.time() - ini < limite:
+        if time.time() - ini >= prox and n < 40:
+            try: t.foto('reiniciando_%04ds' % (time.time() - ini)); n += 1
+            except Exception as e: diz('foto: %s' % e)
+            prox += 30 if prox < 300 else 120
+        try:
+            t.vm.agente(15)
+            x = ligado_em(t)
+            if x and x != antes:
+                s = time.time() - ini
+                t.explorer(1800); time.sleep(180); t.foto('voltou')
+                anotar('o Windows reiniciou com a atualização em %.0f s' % s, x, True)
+                return True
+        except (TimeoutError, ConnectionError, OSError, RuntimeError): pass
+        time.sleep(3)
+    anotar('o Windows reiniciou com a atualização', 'não voltou em %d s' % limite, False)
+    return False
+
+
+def religar_vendo(t):
+    s, preso = desligar_vendo(t, 1800)
+    anotar('desligou em %.0f s' % s, 'PRESO, tive que cortar' if preso else 'sozinho', not preso)
+    s = ligar_vendo(t, 2700)
+    anotar('ligou', s and 'em %.0f s' % s, bool(s))
+    if not s: raise TimeoutError('não ligou depois da atualização')
+    t.explorer(1800); time.sleep(240)
+
+
 def atualizacao():
     t = comeco()
     s0 = t.prova('original')
@@ -604,15 +641,16 @@ def atualizacao():
     anotar('voltei para a janela do programa', '', voltar_para_o_programa(t))
     fechar_desfazer(t)
     atualizar_a_loja(t, v0)
+    reiniciar_pela_tela(t)
+    x = versoes(t, 'depois_da_tela')
+    anotar('aplicativos novos depois de atualizar pela tela', sorted(set(x['apps']) - set(v0['apps'])) or 'nenhum')
     vazio = 0
     for n in range(5):
         o = t.script('atualizar.ps1', 'instalar', 5400, nome='atualizar_%d' % n)
         anotar('Windows Update, vez %d' % (n + 1), [x[:170] for x in o.split('\n') if x.strip()])
         vazio = vazio + 1 if 'NADA' in o else 0
-        if vazio and n: break
-        s, forcado = t.vm.desligar(3600)
-        t.ligar(2700); t.explorer(1800); time.sleep(240)
-        anotar('reiniciou depois da atualização', '%.0f s para desligar' % s)
+        if vazio: break
+        religar_vendo(t)
         x = versoes(t, 'vez_%d' % (n + 1))
         anotar('aplicativos novos depois da vez %d' % (n + 1), sorted(set(x['apps']) - set(v0['apps'])) or 'nenhum')
     vm = t.vm
@@ -982,7 +1020,7 @@ FASES['explora6'] = (explora6, ['dois7/explora2.ps1', 'tratamentos/1-aplicar.bat
 FASES['explora5'] = (explora5, ['dois7/explora2.ps1', 'dois7/explora5.ps1'])
 FASES['explora2'] = (explora2, ['dois7/explora2.ps1'])
 FASES['caminho'] = (caminho, ARQ + ['tratamentos/antigos/1-otimizar-tudo.bat', 'tratamentos/antigos/v6-1-aplicar.bat', 'tratamentos/antigos/v6-2-desfazer.bat'])
-FASES['atualizacao'] = (atualizacao, ARQ + ['testes/atualizar.ps1', 'dois7/loja.ps1', 'dois7/explora2.ps1'])
+FASES['atualizacao_b'] = FASES['atualizacao'] = (atualizacao, ARQ + ['testes/atualizar.ps1', 'dois7/loja.ps1', 'dois7/explora2.ps1'])
 for _p, _de in PARTES.items(): FASES['itens_' + _p] = ((lambda p, de: lambda: itens(p, de))(_p, _de), ARQ)
 if __name__ == '__main__':
     R['host'] = subprocess.run("lscpu | sed -n 's/^Model name: *//p'", shell=True, capture_output=True, text=True).stdout.strip()
