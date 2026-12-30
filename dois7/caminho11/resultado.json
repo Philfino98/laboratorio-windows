@@ -1,11 +1,11 @@
 {
  "win": "11",
  "fase": "caminho",
- "inicio": "2026-12-30T10:23:54Z",
+ "inicio": "2026-12-30T11:22:25Z",
  "passos": [
   [
    "preparo",
-   "12\r\n26H2 26300.9457",
+   "13\r\n26H2 26300.9457",
    null
   ],
   [
@@ -25,9 +25,9 @@
   [
    "efeitos antes",
    {
-    "memoria_em_uso_mb": 2800,
-    "processos": 143,
-    "servicos_rodando": 91,
+    "memoria_em_uso_mb": 2877,
+    "processos": 136,
+    "servicos_rodando": 87,
     "fundo": {
      "Widgets": 1,
      "WidgetService": 1,
@@ -54,7 +54,7 @@
    null
   ],
   [
-   "arquivo antigo (1-otimizar-tudo.bat) terminou em 153 s",
+   "arquivo antigo (1-otimizar-tudo.bat) terminou em 189 s",
    [
     "Tudo pronto: 244 opções desativadas ou ajustadas, nenhuma com problema."
    ],
@@ -111,7 +111,7 @@
    true
   ],
   [
-   "versão nova terminou em 63 s",
+   "versão nova terminou em 79 s",
    true,
    true
   ],
@@ -135,7 +135,7 @@
   [
    "efeitos depois_dos_tres",
    {
-    "memoria_em_uso_mb": 1739,
+    "memoria_em_uso_mb": 1726,
     "processos": 101,
     "servicos_rodando": 69,
     "fundo": {
@@ -158,85 +158,23 @@
    null
   ],
   [
-   "DESFAZER TUDO terminou em 422 s",
-   [
-    "Voltou ao que era antes: 165. Reinicie o PC quando terminar."
-   ],
-   true
-  ],
-  [
-   "reiniciou ao fechar",
-   "",
-   true
-  ],
-  [
-   "programas que abriram com o Windows depois de desfazer tudo",
-   [
-    "Discord",
-    "EpicGamesLauncher",
-    "MeuPrograma",
-    "ProgramaDe32",
-    "RtkAudUService",
-    "Steam",
-    "conta",
-    "todos"
-   ],
-   null
-  ],
-  [
-   "depois de desfazer tudo e reiniciar: 178 itens iguais ao Windows de antes",
-   [
-    [
-     "apps:paciencia",
-     [
-      "microsoft.microsoftsolitairecollection: agora False, antes de tudo True"
-     ]
-    ]
-   ],
+   "erro no teste",
+   "TimeoutError: agente nao respondeu em 600s",
    false
-  ],
-  [
-   "diferenças em relação ao começo",
-   [
-    "inicio loja MSTeams_8wekyb3d8bbwe TeamsTfwStartupTask: None -> estado 2",
-    "inicio loja Microsoft.PowerAutomateDesktop_8wekyb3d8bbwe AutoStartTask: None -> estado 0",
-    "inicio loja Microsoft.Todos_8wekyb3d8bbwe ToDoStartupId: None -> estado 0",
-    "inicio loja Microsoft.YourPhone_8wekyb3d8bbwe YourPhone.Start: None -> estado 2",
-    "inicio loja MicrosoftWindows.CrossDevice_cw5n1h2txyewy CrossDevice.Start: None -> estado 2",
-    "pacotes microsoft.microsoftsolitairecollection: True -> False"
-   ],
-   null
-  ],
-  [
-   "erros internos do programa",
-   "nenhum",
-   true
-  ],
-  [
-   "falhas nos relatórios",
-   "nenhuma",
-   true
   ]
  ],
  "falhas": [
   [
-   "depois de desfazer tudo e reiniciar: 178 itens iguais ao Windows de antes",
-   [
-    [
-     "apps:paciencia",
-     [
-      "microsoft.microsoftsolitairecollection: agora False, antes de tudo True"
-     ]
-    ]
-   ]
+   "erro no teste",
+   "TimeoutError: agente nao respondeu em 600s"
   ]
  ],
- "host": "INTEL(R) XEON(R) PLATINUM 8573C",
+ "host": "AMD EPYC 9V74 80-Core Processor",
  "efeitos": {
   "antes": {
-   "memoria_em_uso_mb": 2800,
-   "processos": 143,
-   "servicos_rodando": 91,
+   "memoria_em_uso_mb": 2877,
+   "processos": 136,
+   "servicos_rodando": 87,
    "fundo": {
     "Widgets": 1,
     "WidgetService": 1,
@@ -336,7 +274,7 @@
    }
   },
   "depois_dos_tres": {
-   "memoria_em_uso_mb": 1739,
+   "memoria_em_uso_mb": 1726,
    "processos": 101,
    "servicos_rodando": 69,
    "fundo": {
@@ -418,5 +356,5 @@
    "telemetria:nvidia"
   ]
  },
- "fim": "2026-12-30T11:02:11Z"
+ "fim": "2026-12-30T12:10:58Z"
 }
