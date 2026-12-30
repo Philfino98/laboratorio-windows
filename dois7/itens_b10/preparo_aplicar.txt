@@ -1,6 +1,6 @@
 Abrindo a janela do programa...
 Deixe esta janela preta aberta ate o programa terminar.
-  Início: 30/12/2026 05:36 | Windows 10 22H2 (build 19045)
+  Início: 30/12/2026 06:52 | Windows 10 22H2 (build 19045)
   
   === Antes de mudar: ponto de restauração ===
   O que faço: peço ao Windows uma cópia do sistema, para você poder voltar por Win+R, rstrui.
@@ -8,7 +8,7 @@ Deixe esta janela preta aberta ate o programa terminar.
   
   === Antes de mudar: cópias de segurança ===
   O que faço: copio as partes do registro, os serviços e as tarefas que vou mudar.
-  [PRONTO] Copiei 43 partes do registro, 24 serviços e 21 tarefas para C:\backup-jogos\copias-20261230-053641.
+  [PRONTO] Copiei 43 partes do registro, 24 serviços e 21 tarefas para C:\backup-jogos\copias-20261230-065259.
   
   === Passo 1 de 14: Desempenho ===
   O que ajuda o jogo de verdade. Cada item diz se o ganho foi medido no meu teste, publicado por outra pessoa ou se é só conforto.
@@ -152,7 +152,7 @@ Deixe esta janela preta aberta ate o programa terminar.
   20 de 181 - Data de último acesso aos arquivos
         O que faço: O Windows não grava a data toda vez que um arquivo é lido.
         Por quê: Um pouco menos de escrita no SSD. Não medi ganho.
-          - NtfsDisableLastAccessUpdate: -2147483646 -> 1   (HKLM\SYSTEM\CurrentControlSet\Control\FileSystem)
+          - NtfsDisableLastAccessUpdate: -2147483646 -> 2147483649   (HKLM\SYSTEM\CurrentControlSet\Control\FileSystem)
         [PRONTO]
   
   === Passo 2 de 14: Segundo plano ===
@@ -740,8 +740,8 @@ Deixe esta janela preta aberta ate o programa terminar.
   
   103 de 181 - Temas
         O que faço: Desligo o serviço de temas e cores.
-        Por quê: Não medi ganho em tirar.
-        Atenção: Janelas e botões ficam com a aparência antiga. A Microsoft pede para manter este serviço.
+        Por quê: Um serviço a menos. Não medi ganho.
+        Atenção: No meu teste a aparência e a troca de tema continuaram normais, mas a Microsoft pede para manter este serviço.
           - serviço Themes: Automático -> desativado e travado, parado agora
         [PRONTO]
   
@@ -875,7 +875,7 @@ Deixe esta janela preta aberta ate o programa terminar.
         Atenção: Amigos e convites do Minecraft e dos jogos da Loja param. A entrada na conta Xbox continua.
           - pacote Microsoft.XboxApp: desinstalado. O Windows guarda uma cópia para ele poder voltar
           - pacote Microsoft.XboxGamingOverlay: desinstalado. O Windows guarda uma cópia para ele poder voltar
-          - Microsoft.XboxGameOverlay é protegido, nunca removo
+          - pacote Microsoft.XboxGameOverlay: desinstalado. O Windows guarda uma cópia para ele poder voltar
           - pacote Microsoft.Xbox.TCUI: desinstalado. O Windows guarda uma cópia para ele poder voltar
           - pacote Microsoft.XboxSpeechToTextOverlay: desinstalado. O Windows guarda uma cópia para ele poder voltar
         [PRONTO]
@@ -1158,7 +1158,7 @@ Deixe esta janela preta aberta ate o programa terminar.
         O que faço: Travo o Windows Update. Nada baixa, instala nem reinicia sozinho.
         Por quê: Foi o que você pediu. O botão LIGAR ATUALIZAÇÕES do 2-desfazer.bat destrava quando você quiser.
         Atenção: Sem ele o Windows não recebe correção de segurança, e Loja, Xbox e Minecraft não atualizam. Ligue uma vez por mês.
-          - serviço WaaSMedicSvc: Manual -> desativado e travado
+          - serviço WaaSMedicSvc: Manual -> desativado e travado, parado agora
           - serviço wuauserv: Manual -> desativado e travado, parado agora
         [PRONTO]
   
@@ -1277,9 +1277,7 @@ Deixe esta janela preta aberta ate o programa terminar.
   
   === Conferência ===
   O que faço: leio de novo cada item direto do Windows e tento outra vez o que não ficou.
-  Xbox e Game Bar: ainda não ficou, tentando de novo
-          - Microsoft.XboxGameOverlay é protegido, nunca removo
-        [NÃO CONSEGUI] não está instalado
+  [PRONTO] Tudo o que eu mudei continua no lugar.
   Estes serviços só param de vez depois de reiniciar: WaaSMedicSvc
   
   === Segurança do Windows agora ===
@@ -1291,9 +1289,7 @@ Deixe esta janela preta aberta ate o programa terminar.
   Disco C: sem criptografia, e o Windows não liga sozinho
   
   === Resumo ===
-  Mudei agora: 151
+  Mudei agora: 152
   Já estava assim: 12
   Não existe neste Windows: 17
-  Não consegui: 1
-    - Xbox e Game Bar: não está instalado
-  Relatório: C:\backup-jogos\relatorio-aplicar-20261230-053634.txt
+  Relatório: C:\backup-jogos\relatorio-aplicar-20261230-065253.txt
