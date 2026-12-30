@@ -342,7 +342,7 @@ $sddlTemporario = 'D:P(A;CI;KA;;;BA)(A;CI;KA;;;SY)(A;CI;KR;;;BU)(A;CI;KR;;;AC)'
 $sddlHerdar = 'D:AI'
 $privilegios = @{ Tentado = $false; Ok = $false; Detalhe = '' }
 $memoria = @{ Guardado = $null; Escolhas = $null; Tarefas = $null; Instalados = $null; Antigo = $null }
-$loja = @{ Aberta = $false; Situacao = ''; WingetTentado = $false; WingetPedido = $false; WingetBaixado = $false }
+$loja = @{ Aberta = $false; Situacao = ''; WingetTentado = $false; WingetPedido = $false; WingetBaixado = $false; Antes = $null }
 $siteDoWinget = 'https://github.com/microsoft/winget-cli/releases/latest/download/'
 $wingetRecusado = -1978335138
 $wingetNaoAchou = -1978335212
@@ -2870,6 +2870,8 @@ function LiberarLoja {
     if (-not (ServicoExiste 'wuauserv')) { return }
     if ((ModoAtual 'wuauserv') -ne 'disabled') { return }
     $loja.Situacao = 'travado'
+    LerApps
+    if ($null -ne $memoria.Instalados) { $loja.Antes = @($memoria.Instalados | ForEach-Object { [string]$_.Name } | Select-Object -Unique) }
     Detalhe 'a Loja precisa do Windows Update para instalar: libero agora e travo de novo no fim'
     [void](LiberarServico 'wuauserv' 'demand' $false)
 }
@@ -2879,6 +2881,22 @@ function FecharLoja {
     if (-not $loja.Situacao) { return }
     $loja.Situacao = ''
     [void](BloquearServico 'wuauserv')
+}
+function TirarOQueVeioJunto($lista) {
+    if ($null -eq $loja.Antes) { return }
+    $antes = @($loja.Antes)
+    $loja.Antes = $null
+    LerApps
+    $novos = @($memoria.Instalados | ForEach-Object { [string]$_.Name } | Where-Object { $antes -notcontains $_ } | Select-Object -Unique)
+    if ($novos.Count -eq 0) { return }
+    $pedidos = @($lista | ForEach-Object { [string]$_.Uid })
+    foreach ($item in $itens) {
+        if ($item.Tipo -ne 'app' -or $pedidos -contains [string]$item.Uid -or -not (Guardado 'aplicados').ContainsKey([string]$item.Uid)) { continue }
+        if (@($item.Pacotes | Where-Object { $novos -contains $_ }).Count -eq 0) { continue }
+        Aviso ('O Windows aproveitou a Loja aberta e instalou sozinho: ' + $item.Nome + '. Tiro de novo.') 'Yellow'
+        [void](AplicarItem $item)
+        [void](AvisarEstado $item)
+    }
 }
 function RegistrarCopia([string]$manifesto) {
     try { Add-AppxPackage -DisableDevelopmentMode -Register $manifesto -ErrorAction Stop; return '' } catch { return ([string]$_.Exception.Message -replace '\s+', ' ') }
@@ -3580,6 +3598,7 @@ function FluxoVoltar($uids) {
         Enviar @{ T = 'avanco' }
     }
     FecharLoja
+    TirarOQueVeioJunto $lista
     AcertarGrupoLocal (ValoresDe $lista $resultados) $false $false
     FecharPendentes $lista $resultados
     foreach ($item in $lista) { [void](AvisarEstado $item) }

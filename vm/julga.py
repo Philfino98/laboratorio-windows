@@ -165,6 +165,7 @@ def voltou(uid, e, original, win, exato=True):
         if k in RUIDO or (k[0] == 'inicio' and not uid.startswith('inicio:')): continue
         if k in padrao and a.get(k) == padrao[k]: continue
         if 'MicrosoftEdgeAutoLaunch' in k[1] and a.get(k) is None: continue  # o proprio Edge apaga e recria esta entrada
+        if uid == 'apps:copilot' and k == ('pacotes', 'microsoft.copilot') and a.get(k): continue  # com a Loja aberta, o Windows 10 instala este sozinho. A pessoa pediu o Copilot de volta
         if a.get(k) != o.get(k): f.append('%s: agora %s, antes de tudo %s' % (k[1], str(a.get(k))[:130], str(o.get(k))[:130]))
     i = ITENS.get(uid, {})
     for x in L(i.get('Servicos')):
