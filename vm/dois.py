@@ -836,6 +836,24 @@ def explora7(casos):
         t.desligar()
 
 
+def explora8():
+    """Windows 11: o botao oficial Continuar (Configuracoes > Aplicativos) tira o processo CrossDeviceResume?"""
+    x = lambda t, f, l=300: t.script('explora8.ps1', f, l, nome=f, mostrar=12)
+    t = novo_teste('continuar')
+    time.sleep(120)
+    x(t, 'ver'); x(t, 'desligar')
+    for vez in (1, 2):
+        t.reiniciar(200)
+        o = x(t, 'ver')
+        anotar('desligado: processo depois do reinício %d' % vez, [l[:200] for l in o.split('\n') if l.startswith(('PROCESSO', 'VALORES'))], 'PROCESSO nenhum' in o)
+    t.usuario('explorer.exe ms-settings:crossdeviceresume'); time.sleep(12); t.foto('pagina')
+    x(t, 'ligar')
+    t.reiniciar(200)
+    o = x(t, 'ver')
+    anotar('ligado de novo: processo depois de reiniciar', [l[:200] for l in o.split('\n') if l.startswith(('PROCESSO', 'VALORES'))], 'pai=' in o)
+    t.desligar()
+
+
 def copilot():
     """Um Windows 11 com o programa Copilot instalado, como nos PCs de verdade."""
     t = preparar()
@@ -889,6 +907,7 @@ FASES['explora3'] = (explora3, ['dois7/explora2.ps1', 'dois7/explora3.ps1', 'arr
 FASES['office'] = (office, ['dois7/explora2.ps1', 'testes/atualizar.ps1'])
 FASES['explora4'] = (explora4, ['dois7/explora2.ps1', 'tratamentos/1-aplicar.bat', 'tratamentos/2-desfazer.bat'])
 for _n, _c in (('a', ('bat1', 'bat2')), ('b', ('bat3', 'bat4')), ('c', ('bat5', 'bat6'))): FASES['explora7' + _n] = ((lambda c: lambda: explora7(c))(_c), ARQ)
+FASES['explora8'] = (explora8, ['dois7/explora8.ps1'])
 FASES['explora6'] = (explora6, ['dois7/explora2.ps1', 'tratamentos/1-aplicar.bat', 'tratamentos/2-desfazer.bat'])
 FASES['explora5'] = (explora5, ['dois7/explora2.ps1', 'dois7/explora5.ps1'])
 FASES['explora2'] = (explora2, ['dois7/explora2.ps1'])
