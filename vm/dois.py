@@ -854,6 +854,75 @@ def explora8():
     t.desligar()
 
 
+def desligar_vendo(t, limite=900, passo=30):
+    """Desliga o Windows e fotografa a tela, para eu ver se a atualizacao trava no desligamento."""
+    ini = time.time(); prox = 0; n = 0
+    try: t.vm.ga.s.sendall(json.dumps({'execute': 'guest-shutdown', 'arguments': {'mode': 'powerdown'}}).encode() + b'\n')
+    except Exception: t.vm.mon('system_powerdown')
+    while t.vm.vivo() and time.time() - ini < limite:
+        if time.time() - ini >= prox and n < 26:
+            try: t.foto('desligando_%03ds' % (time.time() - ini)); n += 1
+            except Exception as e: diz('foto: %s' % e)
+            prox += passo if prox < 240 else 60
+        time.sleep(0.5)
+    preso = t.vm.vivo()
+    s = time.time() - ini
+    if preso: t.vm.matar()
+    else: t.vm.p.wait()
+    return s, preso
+
+
+def ligar_vendo(t, limite=1500):
+    t.vm = VM(t.disco, t.vars, t.pasta, [trab + '/ferr.iso'], rede='on', cpu=t.cpu)
+    t.vm.ligar()
+    ini = time.time(); prox = 45; n = 0
+    while time.time() - ini < limite:
+        try:
+            t.vm.agente(20)
+            return time.time() - ini
+        except (TimeoutError, OSError, ConnectionError): pass
+        except RuntimeError:
+            diz('a máquina desligou sozinha ao ligar; ligo de novo')
+            t.vm = VM(t.disco, t.vars, t.pasta, [trab + '/ferr.iso'], rede='on', cpu=t.cpu); t.vm.ligar(); time.sleep(20)
+        if time.time() - ini > prox and n < 20:
+            try: t.foto('ligando_%04ds' % (time.time() - ini)); n += 1
+            except Exception as e: diz('foto: %s' % e)
+            prox += 75
+    return None
+
+
+GRUPOS = {'servicos': ('servicos',), 'seguranca': ('seguranca',), 'sistema': ('sistema',), 'desempenho': ('desempenho', 'avisos', 'telemetria', 'permissoes'), 'resto': ('barra', 'conta', 'edge', 'apps'), 'todos': None}
+
+
+def atualiza(caso):
+    """No Windows 11, a atualizacao de dezembro travou o desligamento com a versao nova. O que trava?"""
+    novos = json.load(open(raiz + '/dois7/novos.json'))
+    t = preparar()
+    if caso != 'controle':
+        arquivo = 'v6-1-aplicar.bat' if caso == 'v6' else '1-aplicar.bat'
+        ok, o, s = t.bat(arquivo, 'aplicar', nome='aplicar')
+        anotar('%s aplicou em %.0f s' % (arquivo, s), ok, ok)
+        if caso.startswith('sem_'):
+            g = GRUPOS[caso[4:]]
+            u = [x for x in novos if g is None or x.split(':')[0] in g]
+            ok, o, s = t.bat('2-desfazer.bat', 'desfazer-itens', u, nome='desfazer_grupo')
+            anotar('desfiz %d itens novos em %.0f s' % (len(u), s), u, ok)
+        t.reiniciar(120)
+        t.bat('v6-2-desfazer.bat' if caso == 'v6' else '2-desfazer.bat', 'ligar-atualizacoes', nome='ligar')
+    o = t.script('atualizar.ps1', 'instalar', 5400, nome='instalar')
+    anotar('instalou', [x[:120] for x in o.split('\n') if x.startswith(('INSTALOU', 'REINICIAR', 'VERSAO', 'NADA'))])
+    s, preso = desligar_vendo(t)
+    anotar(caso + ': desligou depois da atualização em %.0f s' % s, 'PRESO, tive que cortar' if preso else 'sozinho', not preso)
+    s = ligar_vendo(t)
+    anotar(caso + ': ligou', s and '%.0f s' % s, bool(s))
+    if not s: return t.vm.matar()
+    t.explorer(900); time.sleep(60); t.foto('ligou')
+    o = t.script('explora9.ps1', 'olhar', 900, nome='olhar', mostrar=30)
+    anotar('versão depois', [x for x in o.split('\n') if x.startswith('VERSAO')])
+    s, preso = desligar_vendo(t, 600)
+    anotar(caso + ': desligou de novo em %.0f s' % s, 'PRESO' if preso else 'sozinho', not preso)
+
+
 def copilot():
     """Um Windows 11 com o programa Copilot instalado, como nos PCs de verdade."""
     t = preparar()
@@ -908,6 +977,7 @@ FASES['office'] = (office, ['dois7/explora2.ps1', 'testes/atualizar.ps1'])
 FASES['explora4'] = (explora4, ['dois7/explora2.ps1', 'tratamentos/1-aplicar.bat', 'tratamentos/2-desfazer.bat'])
 for _n, _c in (('a', ('bat1', 'bat2')), ('b', ('bat3', 'bat4')), ('c', ('bat5', 'bat6'))): FASES['explora7' + _n] = ((lambda c: lambda: explora7(c))(_c), ARQ)
 FASES['explora8'] = (explora8, ['dois7/explora8.ps1'])
+for _c in ('controle', 'v6', 'v7') + tuple('sem_' + g for g in GRUPOS): FASES['atualiza_' + _c] = ((lambda c: lambda: atualiza(c))(_c), ARQ + ['testes/atualizar.ps1', 'dois7/explora9.ps1', 'dois7/novos.json', 'tratamentos/antigos/v6-1-aplicar.bat', 'tratamentos/antigos/v6-2-desfazer.bat'])
 FASES['explora6'] = (explora6, ['dois7/explora2.ps1', 'tratamentos/1-aplicar.bat', 'tratamentos/2-desfazer.bat'])
 FASES['explora5'] = (explora5, ['dois7/explora2.ps1', 'dois7/explora5.ps1'])
 FASES['explora2'] = (explora2, ['dois7/explora2.ps1'])
