@@ -3490,8 +3490,9 @@ function AvisarPares($lista) {
 function FluxoAplicar($uids, [bool]$tudo) {
     AbrirRelatorio 'aplicar'
     AvisarPasso 'antes' 'fazendo'
+    if ($tudo -or @($uids).Count -gt 1) { GarantirPonto }
+    if (-not $tudo) { $uids = ComLigados $uids $true }
     $lista = ItensDe $uids
-    if ($tudo -or $lista.Count -gt 1) { GarantirPonto }
     if ($tudo) { FazerCopias }
     ImportarAntigo
     AvisarPasso 'antes' 'feito'
@@ -3536,12 +3537,15 @@ function FluxoAplicar($uids, [bool]$tudo) {
     Resumir $resultados 'Mudei agora'
     Enviar @{ T = 'fim'; Reiniciar = [bool]$estadoRun.Reiniciar }
 }
-function ComLiberados($uids) {
+function ComLigados($uids, [bool]$aplicar) {
     $r = New-Object System.Collections.ArrayList
     foreach ($uid in @($uids)) {
         if (@($r) -notcontains $uid) { [void]$r.Add($uid) }
         foreach ($outro in @(@($porUid[$uid].Libera) | Where-Object { $_ })) {
-            if (@($r) -notcontains $outro -and @($uids) -notcontains $outro -and (EstadoDe $porUid[$outro]) -in @('desligado', 'parcial')) { [void]$r.Add($outro) }
+            if (@($r) -contains $outro -or @($uids) -contains $outro) { continue }
+            $estado = EstadoDe $porUid[$outro]
+            if ($aplicar) { $entra = ParaFazer $estado } else { $entra = ($estado -in @('desligado', 'parcial')) }
+            if ($entra) { [void]$r.Add($outro) }
         }
     }
     return @($r)
@@ -3549,7 +3553,7 @@ function ComLiberados($uids) {
 function FluxoVoltar($uids) {
     AbrirRelatorio 'desfazer-marcados'
     ImportarAntigo
-    $lista = ItensDe (ComLiberados $uids)
+    $lista = ItensDe (ComLigados $uids $false)
     $resultados = [ordered]@{}
     $n = 0
     foreach ($item in $lista) {
