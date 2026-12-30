@@ -1,0 +1,9 @@
+schtasks.exe : ERROR: The scheduled task "\Microsoft\Windows\AppxDeploymentClient\Pre-staged app cleanup" could not run because it is disabled.
+At C:\trat\explora2.ps1:56 char:86
++ ... sks' -Wait; & schtasks.exe /run /tn '\Microsoft\Windows\AppxDeploymen ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: The sche...it is disabled.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+SUCCESS: Attempted to run the scheduled task "\Microsoft\Windows\AppxDeploymentClient\UCPD velocity".
+FIM manutencao
