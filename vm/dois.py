@@ -807,6 +807,23 @@ def explora6():
         t.desligar()
 
 
+def explora7(casos):
+    """Windows 11: o motor dos Widgets volta depois de reiniciar em algumas vezes. Qual jeito de tirar deixa ele fora?"""
+    x = lambda t, f, l=600: t.script('explora7.ps1', f, l, nome=f, mostrar=30)
+    for caso in casos:
+        t = novo_teste(caso.replace('+', '_'))
+        time.sleep(100)
+        x(t, 'mostrar')
+        if caso.startswith('bat'): t.bat('1-aplicar.bat', 'aplicar', nome='aplicar'); x(t, 'mostrar')
+        else: x(t, caso)
+        for vez in (1, 2):
+            t.reiniciar(170)
+            o = x(t, 'mostrar')
+            anotar('%s: instalado para a conta depois do reinício %d' % (caso, vez), [l[:200] for l in o.split('\n') if l.startswith('PACOTE')], '=Installed' not in o)
+        x(t, 'eventos')
+        t.desligar()
+
+
 def copilot():
     """Um Windows 11 com o programa Copilot instalado, como nos PCs de verdade."""
     t = preparar()
@@ -859,6 +876,7 @@ FASES['copilot'] = (copilot, ARQ + ['dois7/explora5.ps1'])
 FASES['explora3'] = (explora3, ['dois7/explora2.ps1', 'dois7/explora3.ps1', 'arranque/testes/alvos.ps1'])
 FASES['office'] = (office, ['dois7/explora2.ps1', 'testes/atualizar.ps1'])
 FASES['explora4'] = (explora4, ['dois7/explora2.ps1', 'tratamentos/1-aplicar.bat', 'tratamentos/2-desfazer.bat'])
+for _n, _c in (('a', ('conta', 'sid', 'sidmarca')), ('b', ('bat1', 'bat2', 'bat3')), ('c', ('bat4', 'bat5', 'bat6')), ('d', ('bat7', 'bat8', 'bat9'))): FASES['explora7' + _n] = ((lambda c: lambda: explora7(c))(_c), ['dois7/explora7.ps1', 'tratamentos/1-aplicar.bat', 'tratamentos/2-desfazer.bat'])
 FASES['explora6'] = (explora6, ['dois7/explora2.ps1', 'tratamentos/1-aplicar.bat', 'tratamentos/2-desfazer.bat'])
 FASES['explora5'] = (explora5, ['dois7/explora2.ps1', 'dois7/explora5.ps1'])
 FASES['explora2'] = (explora2, ['dois7/explora2.ps1'])
