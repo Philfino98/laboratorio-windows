@@ -428,8 +428,11 @@ def bandeja(t):
     l = t.alvos('explorer')
     R['alvos_setinha'] = [a for a in l if a['nome'] and a['tipo'] in ('Button', 'ListItem', 'Pane')][:80]
     icones = [x['nome'] for x in l if re.search('Arranque|Fundo|Lote', x['nome'] or '')]
-    anotar('ícones na setinha', [a and a['nome'], icones], any('Fundo' in x for x in icones) and any('Arranque' in x for x in icones))
-    a = t.achar('^Fundo', l)
+    grade = t.achar('^Overflow Notification Area', l)
+    casa = lambda k: {'nome': 'casa %d' % k, 'x': grade['x'] + 40 * (k % 3), 'y': grade['y'] + 40 * (k // 3), 'w': 40, 'h': 40}
+    if grade: anotar('ícones na setinha, pela foto', [grade['w'], grade['h']])
+    else: anotar('ícones na setinha', [a and a['nome'], icones], any('Fundo' in x for x in icones) and any('Arranque' in x for x in icones))
+    a = casa(4) if grade else t.achar('^Fundo', l)
     if a:
         vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2)
         time.sleep(3)
@@ -439,7 +442,9 @@ def bandeja(t):
     time.sleep(1)
     vm.tecla('ret')
     time.sleep(2)
-    a = t.achar('^Arranque$', t.alvos('explorer'))
+    l = t.alvos('explorer')
+    grade = t.achar('^Overflow Notification Area', l)
+    a = casa(3) if grade else t.achar('^Arranque$', l)
     if a:
         vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2, botao='right')
         time.sleep(2)
@@ -770,13 +775,37 @@ def seguranca(p):
         vm = t.ligar()
         t.explorer()
         time.sleep(25)
-        t.usuario('explorer.exe "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Arranque.lnk"')
+        t.abrir('"C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Arranque.lnk"')
         l = t.aguardar('Adicionar programa', 60)
         t.foto('pelo_menu_iniciar')
         anotar_se('abrir pelo atalho do menu Iniciar, sem aviso', l)
     defender(t)
     d, g = t.diario('seguranca')
     anotar('registro', d[-2500:])
+    t.desligar()
+
+
+def sac(p):
+    t = Teste('sac', p)
+    vm = t.ligar()
+    t.explorer()
+    time.sleep(20)
+    t.ps("Set-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CI\\Policy' VerifiedAndReputablePolicyState 1 -Type DWord; Copy-Item C:\\trat\\bin\\Arranque.exe C:\\Users\\lab\\Downloads\\Arranque.exe; Set-Content C:\\Users\\lab\\Downloads\\Arranque.exe -Stream Zone.Identifier -Value '[ZoneTransfer]','ZoneId=3','HostUrl=https://claude.ai/'")
+    t.desligar()
+    vm = t.ligar()
+    vm.mover(1000, 560)
+    t.explorer()
+    time.sleep(25)
+    anotar('estado do controle', t.ps("(Get-MpComputerStatus).SmartAppControlState; (Get-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CI\\Policy').VerifiedAndReputablePolicyState"))
+    for nome, arq in (('baixado', 'C:\\Users\\lab\\Downloads\\Arranque.exe'), ('sem_marca', 'C:\\trat\\bin\\Arranque.exe'), ('sete_zip', '"C:\\Program Files\\7-Zip\\7zFM.exe"')):
+        t.abrir(arq)
+        time.sleep(14)
+        t.foto('abrir_' + nome)
+        l = t.alvos('smartscreen,explorer,Arranque,7zFM')
+        anotar('abrir ' + nome, [a['nome'] for a in l if a['nome'] and a['origem'] not in ('janela', 'Program Manager')][:16])
+        vm.tecla('esc')
+        time.sleep(2)
+    anotar('eventos do controle', t.ps("Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-CodeIntegrity/Operational';Id=3076,3077,3033,3034} -MaxEvents 6 -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.Id) $($_.Message.Substring(0,[math]::Min(300,$_.Message.Length)))\" }"))
     t.desligar()
 
 
@@ -853,7 +882,7 @@ def principal():
     ferramentas()
     p = preparar()
     if fases != 'uso':
-        try: {'tempo': tempo, 'protecao': protecao, 'escala': escala, 'navegadores': navegadores, 'preta': preta, 'seguranca': seguranca}[fases](p)
+        try: {'tempo': tempo, 'protecao': protecao, 'escala': escala, 'navegadores': navegadores, 'preta': preta, 'seguranca': seguranca, 'sac': sac}[fases](p)
         except Exception as e:
             anotar(fases, '%s: %s' % (type(e).__name__, e), False)
             traceback.print_exc()
