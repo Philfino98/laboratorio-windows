@@ -1,0 +1,2539 @@
+##### relatorio-aplicar-20261230-103039.txt
+  Início: 30/12/2026 10:30 | Windows 10 22H2 (build 19045)
+
+== Antes de mudar: ponto de restauração ==
+  O que faço: peço ao Windows uma cópia do sistema, para você poder voltar por Win+R, rstrui.
+  [PRONTO] Já existe um de 30/12/2026 10:25. O Windows só cria um por dia.
+
+== Cópias do 1-otimizar-tudo.bat ==
+  O que faço: leio o que o arquivo antigo guardou, para o DESFAZER TUDO voltar ao Windows de antes dele.
+  [PRONTO] Li 212 valores, 23 serviços, 20 tarefas e 19 aplicativos.
+
+== Passo 1 de 14: Desempenho ==
+  O que ajuda o jogo de verdade. Cada item diz se o ganho foi medido no meu teste, publicado por outra pessoa ou se é só conforto.
+
+  1 de 128 - SysMain e compressão de memória
+        O que faço: Ligo o SysMain e a compressão de memória, e tiro a trava do 1-otimizar-tudo.bat.
+        Por quê: Foi o maior efeito do teste. Com 8 GB cheios, desligar o SysMain derrubou os quadros em 90%.
+        Atenção: Ele fica ligado mesmo se você desfizer tudo, porque é o padrão do Windows.
+        - serviço SysMain: Desativado e travado -> Automático, ligado agora
+        - avisei o 1-otimizar-tudo.bat para não mexer nisso de novo
+        - compressão de memória: ligada, e vale por completo depois de reiniciar
+        [PRONTO]
+
+  2 de 128 - Modo de Jogo do Windows
+        O que faço: Ligo o modo que dá preferência ao jogo aberto.
+        Por quê: Segura a instalação de drivers e os avisos de reinício durante a partida.
+        [JÁ ESTAVA ASSIM]
+
+  3 de 128 - Gravação de jogos em segundo plano
+        O que faço: Desligo a gravação automática da Game Bar.
+        Por quê: Gravar o tempo todo ocupa a placa de vídeo e o disco.
+        Atenção: Win+Alt+G deixa de salvar clipes. O OBS não muda.
+        - AppCaptureEnabled: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR)
+        [PRONTO]
+
+  4 de 128 - Fila de quadros na placa de vídeo (HAGS)
+        O que faço: Deixo a placa de vídeo cuidar da própria fila de quadros.
+        Por quê: Nos testes publicados a diferença é pequena e muda de jogo para jogo.
+        Atenção: Se o OBS ou um jogo engasgar, desfaça este item.
+        - HwSchMode: não existia -> 2   (HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers)
+        [PRONTO]
+
+  5 de 128 - Jogos em janela com menos atraso
+        O que faço: Ligo as otimizações para jogos em janela e a taxa de atualização variável.
+        Por quê: Segundo a Microsoft, jogos DirectX 10 e 11 em janela ou sem borda respondem mais rápido.
+        Atenção: Se um jogo antigo piscar, desfaça este item.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  6 de 128 - Mais processador para o jogo
+        O que faço: Reservo 10% do processador para tarefas de fundo, em vez de 20%.
+        Por quê: No Windows 10, um programa registrado no MMCSS ganhou 13% de quadros com o processador cheio. No Windows 11 não muda nada.
+        - SystemResponsiveness: 20 -> 10   (HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile)
+        [PRONTO]
+
+  7 de 128 - Modo de energia: melhor desempenho
+        O que faço: Uso o plano Equilibrado com o modo Melhor desempenho na tomada.
+        Por quê: O processador sobe de velocidade mais rápido. O plano Desempenho Máximo não mostrou ganho em nenhum teste que achei.
+        Atenção: Quem manda na potência do LOQ é Fn+Q: deixe a luz do botão vermelha para jogar.
+        - plano de energia: Equilibrado, no lugar do Desempenho Máximo
+        - plano que o 1-otimizar-tudo.bat criou: apagado
+        - avisei o 1-otimizar-tudo.bat para não mexer nisso de novo
+        - modo de energia na tomada: Melhor desempenho
+        [PRONTO]
+
+  8 de 128 - Mouse sem aceleração
+        O que faço: Desligo a opção Aprimorar precisão do ponteiro.
+        Por quê: O cursor anda sempre a mesma distância para o mesmo movimento, e a mira fica previsível.
+        Atenção: Leva alguns dias para acostumar.
+        [JÁ ESTAVA ASSIM]
+
+  9 de 128 - Efeitos visuais leves
+        O que faço: Desligo a transparência e as animações das janelas e da barra.
+        Por quê: Menus e janelas abrem na hora. Não muda os quadros em tela cheia.
+        - EnableTransparency: 1 -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize)
+        - MinAnimate: 1 -> 0   (HKCU\Control Panel\Desktop\WindowMetrics)
+        - MenuShowDelay: 400 -> 100   (HKCU\Control Panel\Desktop)
+        [PRONTO]
+
+  10 de 128 - Inicialização Rápida
+        O que faço: Desligo, para o PC ligar sempre do zero.
+        Por quê: Erro de driver e memória presa não passam de um dia para o outro.
+        Atenção: O PC liga alguns segundos mais devagar.
+        - HiberbootEnabled: 1 -> 0   (HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power)
+        [PRONTO]
+
+  11 de 128 - Hibernação
+        O que faço: Desligo e apago o arquivo hiberfil.sys.
+        Por quê: Libera de 3 a 8 GB do SSD. Suspender continua funcionando.
+        Atenção: Se a bateria acabar com o PC suspenso, o que estava aberto se perde.
+        [JÁ ESTAVA ASSIM]
+
+  12 de 128 - Internet ligada com o notebook dormindo
+        O que faço: Corto a rede enquanto o notebook está suspenso.
+        Por quê: Sem isto ele continua conectado e gastando bateria com a tampa fechada.
+        Atenção: Downloads só andam com o PC acordado.
+        - ACSettingIndex: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Power\PowerSettings\f15576e8-98b7-4186-b944-eafa664402d9)
+        - DCSettingIndex: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Power\PowerSettings\f15576e8-98b7-4186-b944-eafa664402d9)
+        [PRONTO]
+
+  13 de 128 - O que o 1-otimizar-tudo.bat exagerou
+        O que faço: Volto quatro coisas do arquivo antigo: Temas, Telefonia, correções para jogos antigos e o limite de download.
+        Por quê: A Microsoft pede para manter Temas e Telefonia. Sem as correções, jogo antigo pode não abrir, e o limite segura download da Loja e do Xbox.
+        Atenção: Se você nunca rodou o arquivo antigo, não há o que mudar.
+        - volto ao normal: Temas
+        - serviço Themes: Desativado e travado -> Automático, ligado agora
+        - volto ao normal: Telefonia antiga
+        - serviço TapiSrv: Desativado e travado -> Manual
+        - volto ao normal: Correções para programas antigos
+        - DisableEngine: 1 -> apagado, que é o padrão do Windows
+        - SbEnable: 0 -> apagado, que é o padrão do Windows
+        - volto ao normal: Limite de internet para downloads do Windows
+        - DOPercentageMaxBackgroundBandwidth: 50 -> apagado, que é o padrão do Windows
+        - avisei o 1-otimizar-tudo.bat para não mexer nisso de novo
+        [PRONTO]
+
+  14 de 128 - Memória virtual de 16 a 32 GB
+        O que faço: Reservo de 16 a 32 GB do SSD para quando a memória encher.
+        Por quê: Foi o que resolveu o jogo que fechava por falta de memória no seu notebook.
+        Atenção: Só faço com 34 GB livres no C: e até 16 GB de memória. Vale depois de reiniciar.
+        [JÁ ESTAVA ASSIM]
+
+  15 de 128 - Otimização semanal do SSD (TRIM)
+        O que faço: Confiro se o TRIM e a otimização semanal estão ligados e ligo se algum programa desligou.
+        Por quê: Mantém o SSD rápido. O Windows já vem assim.
+        [JÁ ESTAVA ASSIM]
+
+  16 de 128 - Processador para o programa aberto
+        O que faço: Confiro se ninguém trocou para o modo de servidor e corrijo se trocou.
+        Por quê: No teste, o modo de servidor derrubou os quadros em 24%.
+        [JÁ ESTAVA ASSIM]
+
+== Passo 2 de 14: Segundo plano ==
+  Programas do Windows que ficam abertos sem você pedir. É daqui que sai quase todo o ganho de memória.
+
+  17 de 128 - Widgets
+        O que faço: Removo o painel de notícias e clima e os processos que ele mantém abertos.
+        Por quê: Foi o maior ganho de memória do Windows 11: 167 MB no teste, junto com os três itens seguintes.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  18 de 128 - Internet e propaganda na busca do Iniciar
+        O que faço: A busca mostra só programas, arquivos e configurações do seu PC.
+        Por quê: Ela deixa de enviar o que você digita e de carregar imagens e sugestões.
+        - BingSearchEnabled: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\Search)
+        - CortanaConsent: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\Search)
+        - IsDynamicSearchBoxEnabled: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings)
+        [PRONTO]
+
+  19 de 128 - Aplicativos da Loja em segundo plano
+        O que faço: Aplicativo da Loja fechado fica fechado de verdade.
+        Por quê: Menos processos disputando memória com o jogo.
+        Atenção: WhatsApp e Relógio da Loja só avisam com o aplicativo aberto.
+        [JÁ ESTAVA ASSIM]
+
+  20 de 128 - Edge escondido dentro da busca
+        O que faço: A busca do Iniciar volta a usar a tela própria do Windows, sem o Edge por trás.
+        Por quê: Liberou mais 128 MB no teste e ligou o PC 1,2 segundo mais rápido.
+        Atenção: É uma chave interna, sem documentação da Microsoft. Se a busca abrir em branco, desfaça este item.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  21 de 128 - Notícias e interesses na barra
+        O que faço: Desligo o painel de notícias e clima da barra do Windows 10.
+        Por quê: Ele mantém processos do Edge abertos.
+        [JÁ ESTAVA ASSIM]
+
+  22 de 128 - Widgets impedidos de voltar
+        O que faço: Uma política do Windows impede o painel de notícias de voltar.
+        Por quê: Uma atualização pode reinstalar os Widgets. Assim eles não abrem.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+== Passo 3 de 14: Abre com o Windows ==
+  Programas que abrem sozinhos quando você liga o PC. Eles continuam instalados e funcionam normal quando você abrir.
+
+  23 de 128 - Steam
+        O que faço: Não abre mais sozinho. Continua instalado e funciona normal quando você abrir.
+        Por quê: Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.
+        Atenção: Comando: cmd.exe /c echo ligou>>C:\lab\ligou_Steam.txt
+        - marcado como desativado na mesma lista que o Gerenciador de Tarefas usa
+        [PRONTO]
+
+  24 de 128 - Discord
+        O que faço: Não abre mais sozinho. Continua instalado e funciona normal quando você abrir.
+        Por quê: Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.
+        Atenção: Comando: cmd.exe /c echo ligou>>C:\lab\ligou_Discord.txt
+        - marcado como desativado na mesma lista que o Gerenciador de Tarefas usa
+        [PRONTO]
+
+  25 de 128 - Epic Games
+        O que faço: Não abre mais sozinho. Continua instalado e funciona normal quando você abrir.
+        Por quê: Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.
+        Atenção: Comando: cmd.exe /c echo ligou>>C:\lab\ligou_EpicGamesLauncher.txt
+        - marcado como desativado na mesma lista que o Gerenciador de Tarefas usa
+        [PRONTO]
+
+== Passo 4 de 14: Propaganda ==
+  Anúncios, sugestões e aplicativos que o Windows instala sozinho.
+
+  26 de 128 - Aplicativos instalados sozinhos
+        O que faço: O Windows para de instalar jogos e aplicativos patrocinados e de sugerir coisas.
+        Por quê: Evita download, instalação e aviso que você não pediu.
+        Atenção: Se o seu papel de parede troca sozinho (Destaques do Windows), ele para na imagem atual.
+        - PreInstalledAppsEnabled: 1 -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager)
+        - OemPreInstalledAppsEnabled: 1 -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager)
+        - SubscribedContent-338388Enabled: 1 -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager)
+        [PRONTO]
+
+  27 de 128 - Dicas e curiosidades na tela de bloqueio
+        O que faço: A tela de bloqueio fica só com a imagem e o relógio.
+        Por quê: Tira textos e links de propaganda da entrada.
+        - RotatingLockScreenOverlayEnabled: 1 -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager)
+        - SubscribedContent-338387Enabled: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager)
+        [PRONTO]
+
+  28 de 128 - Anúncios feitos para você
+        O que faço: Desligo o número que identifica você para anunciantes e as ofertas personalizadas.
+        Por quê: Privacidade.
+        - HttpAcceptLanguageOptOut: não existia -> 1   (HKCU\Control Panel\International\User Profile)
+        [PRONTO]
+
+  29 de 128 - Recomendações no menu Iniciar
+        O que faço: Tiro sugestões de aplicativos, sites e avisos de conta do menu Iniciar.
+        Por quê: O menu mostra só o que é seu.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  30 de 128 - Tela "Vamos terminar de configurar o PC"
+        O que faço: Desligo a tela cheia que pede conta, OneDrive e Microsoft 365.
+        Por quê: Ela aparece depois de atualizações, na hora de usar o PC.
+        [JÁ ESTAVA ASSIM]
+
+  31 de 128 - Propaganda do OneDrive no Explorador
+        O que faço: Desligo os anúncios de armazenamento na nuvem dentro das pastas.
+        [JÁ ESTAVA ASSIM]
+
+  32 de 128 - Lembretes de conta nas Configurações
+        O que faço: Desligo os cartões que pedem conta Microsoft, backup e assinatura.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  33 de 128 - Dicas e vídeos nas Configurações
+        O que faço: A tela de Configurações não carrega conteúdo da internet.
+        - AllowOnlineTips: não existia -> 0   (HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer)
+        [PRONTO]
+
+  34 de 128 - Botões de IA no Paint, no Bloco de Notas e na tela
+        O que faço: Escondo os botões de IA e impeço o Recall e o Click to Do.
+        Por quê: O Recall e o Click to Do exigem um chip que o seu notebook não tem. Os outros pedem conta e créditos.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  35 de 128 - Botão Reunir Agora na barra
+        O que faço: Tiro o botão de chamada do Skype da barra do Windows 10.
+        - HideSCAMeetNow: não existia -> 1   (HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer)
+        [PRONTO]
+
+  36 de 128 - Copilot e Cortana impedidos de voltar
+        O que faço: O Windows não reinstala o Copilot nem liga a Cortana.
+        Por quê: A Cortana já foi encerrada pela Microsoft.
+        [JÁ ESTAVA ASSIM]
+
+== Passo 5 de 14: Avisos e janelas ==
+  O que aparece na frente do jogo. Alertas de vírus e do firewall continuam.
+
+  37 de 128 - Avisos de aplicativos na tela
+        O que faço: Nenhum aplicativo mostra aviso por cima do jogo.
+        Por quê: Alertas de vírus, perguntas do Firewall e avisos de reinício continuam.
+        Atenção: O Discord tem aviso próprio: desligue nas configurações dele.
+        [JÁ ESTAVA ASSIM]
+
+  38 de 128 - Janela das Teclas de Aderência
+        O que faço: Apertar Shift cinco vezes não abre mais nada.
+        Por quê: O jogo não perde o foco.
+        - Flags: 510 -> 506   (HKCU\Control Panel\Accessibility\StickyKeys)
+        - Flags: 62 -> 58   (HKCU\Control Panel\Accessibility\ToggleKeys)
+        - Flags: 126 -> 122   (HKCU\Control Panel\Accessibility\Keyboard Response)
+        [PRONTO]
+
+  39 de 128 - Dica da Game Bar e botão Xbox do controle
+        O que faço: A Game Bar não mostra dica ao abrir um jogo nem abre pelo botão do controle.
+        Por quê: O botão fica livre para o jogo e para a Steam.
+        Atenção: Win+G continua abrindo a Game Bar.
+        - UseNexusForGameBarEnabled: não existia -> 0   (HKCU\Software\Microsoft\GameBar)
+        [PRONTO]
+
+  40 de 128 - Som do jogo baixando durante chamadas
+        O que faço: O Windows não abaixa mais o volume dos outros programas quando você fala.
+        Por quê: Por padrão ele corta o som do jogo em até 80% durante uma chamada.
+        - UserDuckingPreference: não existia -> 3   (HKCU\Software\Microsoft\Multimedia\Audio)
+        [PRONTO]
+
+  41 de 128 - Janela ao conectar pendrive ou celular
+        O que faço: Conectar um aparelho não abre mais nada sozinho.
+        Por quê: Também é proteção: impede programa de pendrive de abrir sem você pedir.
+        - DisableAutoplay: 0 -> 1   (HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers)
+        [PRONTO]
+
+  42 de 128 - Bandeja que aparece ao arrastar arquivos
+        O que faço: Tiro a faixa de compartilhar que desce do topo da tela.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  43 de 128 - Sugestões do próprio Windows
+        O que faço: Desligo avisos sugeridos, ações ao copiar texto e contadores nos ícones.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  44 de 128 - Resumos do antivírus
+        O que faço: O Defender não avisa mais que não achou nada.
+        Por quê: Aviso de vírus encontrado continua aparecendo.
+        [JÁ ESTAVA ASSIM]
+
+  45 de 128 - Pesquisas de opinião e avisos de conta
+        O que faço: Desligo as tarefas que pedem nota para o Windows e dados de recuperação da conta.
+        [JÁ ESTAVA ASSIM]
+
+  46 de 128 - Avisos na tela de bloqueio e em outros aparelhos
+        O que faço: Nada aparece com o PC bloqueado nem vai para outro aparelho.
+        [JÁ ESTAVA ASSIM]
+
+  47 de 128 - Aviso de aplicativo novo
+        O que faço: Desligo o aviso de aplicativo instalado e a sugestão de procurar na Loja.
+        [JÁ ESTAVA ASSIM]
+
+== Passo 6 de 14: Telemetria ==
+  Coleta de dados. Não aumenta os quadros, mas tira trabalho do disco e do processador quando o PC está parado.
+
+  48 de 128 - Dados opcionais de diagnóstico
+        O que faço: O Windows envia só o mínimo obrigatório e não pede opinião.
+        Por quê: Uso o valor 1. O valor 0, que muitos scripts usam, desliga o Smart App Control.
+        [JÁ ESTAVA ASSIM]
+
+  49 de 128 - Coletas quando o PC está parado
+        O que faço: Desligo as tarefas que vasculham programas e disco para enviar relatórios.
+        Por quê: A principal delas, o Compatibility Appraiser, usa bastante processador e disco quando roda.
+        - tarefa agendada ProgramDataUpdater: desligada
+        [PRONTO]
+
+  50 de 128 - Relatórios da NVIDIA
+        O que faço: Desligo as tarefas de relatório que o driver da NVIDIA instala.
+        Por quê: O driver, o DLSS e o NVIDIA App continuam normais.
+        [NÃO EXISTE AQUI] Essas tarefas não existem neste Windows.
+
+  51 de 128 - Histórico do que você abre
+        O que faço: O Windows para de guardar e enviar a lista de programas e arquivos abertos.
+        Por quê: Privacidade.
+        Atenção: Continuar no PC, a partir do celular, deixa de funcionar.
+        [JÁ ESTAVA ASSIM]
+
+  52 de 128 - Voz e digitação enviadas à Microsoft
+        O que faço: Desligo o reconhecimento de voz pela internet e o aprendizado do que você digita.
+        Por quê: Privacidade.
+        Atenção: O ditado por voz (Win+H) para. O microfone nos jogos não muda.
+        - HasAccepted: não existia -> 0   (HKCU\Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy)
+        - AcceptedPrivacyPolicy: 1 -> 0   (HKCU\Software\Microsoft\Personalization\Settings)
+        - Enabled: não existia -> 0   (HKCU\Software\Microsoft\Input\TIPC)
+        [PRONTO]
+
+  53 de 128 - Coleta sobre os programas que você usa
+        O que faço: O Windows não anota instalações, arquivos usados e compatibilidade para enviar.
+        Por quê: Privacidade, e menos trabalho em segundo plano.
+        [JÁ ESTAVA ASSIM]
+
+  54 de 128 - Outros relatórios do Windows
+        O que faço: Desligo relatórios de driver, de ativação de empresa e de desempenho.
+        Por quê: A sua ativação do Windows não muda.
+        [JÁ ESTAVA ASSIM]
+
+== Passo 7 de 14: Permissões ==
+  O que os aplicativos da Loja podem acessar. Jogos, OBS, Brave e programas comuns não mudam.
+
+  55 de 128 - Localização
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  56 de 128 - Contatos
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  57 de 128 - Calendário
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  58 de 128 - E-mail
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  59 de 128 - Mensagens (SMS)
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  60 de 128 - Fazer chamadas telefônicas
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  61 de 128 - Histórico de chamadas
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  62 de 128 - Tarefas e lembretes
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  63 de 128 - Diagnóstico de outros apps
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  64 de 128 - Ativação por voz
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  65 de 128 - Ativação por voz com o PC bloqueado
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  66 de 128 - Modelos de IA do Windows
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  67 de 128 - Sensores de movimento
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  68 de 128 - Movimentos em segundo plano (realidade mista)
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  69 de 128 - Sensor de presença
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  70 de 128 - Rastreamento dos olhos
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+== Passo 8 de 14: Serviços ==
+  Programas que o Windows deixa rodando escondidos. Desligado aqui fica travado: nem o Windows liga de volta.
+
+  71 de 128 - Impressão
+        O que faço: Desligo a fila de impressão e os serviços ligados a ela.
+        Por quê: Você disse que não imprime. Também fecha um serviço que já teve falhas graves.
+        Atenção: Impressora e Imprimir em PDF param. Se precisar, desfaça este item no 2-desfazer.bat.
+        [JÁ ESTAVA ASSIM]
+
+  72 de 128 - Envio de telemetria
+        O que faço: Desligo o serviço que junta e envia dados de uso.
+        Por quê: Privacidade, e um processo a menos.
+        - serviço dmwappushservice: Manual -> desativado e travado
+        [PRONTO]
+
+  73 de 128 - Inventário de programas
+        O que faço: Desligo o serviço que analisa seus programas para a Microsoft.
+        Por quê: Existe só no Windows 11 novo e roda desde que o PC liga.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  74 de 128 - Saúde e experiências otimizadas do Windows
+        O que faço: Desligo o serviço que mede o PC e sugere mudanças.
+        Por quê: Ele coleta dados de desempenho e mostra avisos.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  75 de 128 - Serviço de IA do Windows
+        O que faço: Desligo o serviço que carrega modelos de IA.
+        Por quê: Ele serve a PCs com chip de IA, que o seu não tem, mas liga assim mesmo.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  76 de 128 - Indexação da pesquisa
+        O que faço: O Windows para de ler seus arquivos para montar o índice de busca.
+        Por quê: Evita uso de disco depois que um jogo é instalado ou atualizado. No PC parado não achei ganho.
+        Atenção: A busca no Explorador fica mais lenta. A do menu Iniciar continua achando programas e mostra um aviso para religar a indexação: pode ignorar.
+        [JÁ ESTAVA ASSIM]
+
+  77 de 128 - Assistente de Compatibilidade
+        O que faço: Desligo o serviço que vigia programas antigos e abre janelas de sugestão.
+        Por quê: Você ainda pode ajustar um jogo antigo em Propriedades > Compatibilidade.
+        [JÁ ESTAVA ASSIM]
+
+  78 de 128 - Mapas offline
+        O que faço: Desligo o serviço que cuida de mapas baixados.
+        [JÁ ESTAVA ASSIM]
+
+  79 de 128 - Rastreio de atalhos pela rede
+        O que faço: Desligo o serviço que segue arquivos movidos entre computadores.
+        Por quê: Só serve em rede de empresa.
+        [JÁ ESTAVA ASSIM]
+
+  80 de 128 - Pagamento por aproximação (NFC)
+        O que faço: Desligo o serviço de pagamento por NFC.
+        Por quê: Só serve para pagar encostando o celular ou o cartão. No Windows 10 ele fica rodando.
+        [JÁ ESTAVA ASSIM]
+
+  81 de 128 - Sincronização de e-mail, contatos e agenda
+        O que faço: Desligo o serviço que alimenta os aplicativos de e-mail e agenda.
+        Por quê: No Windows 10 ele liga junto com o PC.
+        - serviço OneSyncSvc: Automático (atraso) -> desativado e travado
+        [PRONTO]
+
+== Passo 9 de 14: Aplicativos ==
+  Aplicativos que vêm com o Windows. Xbox, Game Bar, Loja, Calculadora, Fotos e Bloco de Notas ficam.
+
+  82 de 128 - Teams
+        O que faço: Removo. Chat e reuniões da Microsoft.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  83 de 128 - Outlook, Email e Calendário
+        O que faço: Removo. Os aplicativos de e-mail que vêm com o Windows.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  84 de 128 - Microsoft 365 Copilot (antigo Office Hub)
+        O que faço: Removo. Atalho de assinatura do Office. No Windows 10 ele abre sozinho e ocupava 208 MB no teste.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  85 de 128 - Copilot
+        O que faço: Removo. Assistente de IA da Microsoft.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  86 de 128 - Vincular ao Celular
+        O que faço: Removo. Mensagens e avisos do celular no PC. Deixa um processo aberto o tempo todo.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  87 de 128 - Notícias, Clima e Bing
+        O que faço: Removo. Aplicativos de conteúdo da Microsoft.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  88 de 128 - Solitaire Collection
+        O que faço: Removo. Paciência com anúncios.
+        Atenção: Este não volta por comando. Se quiser de novo, procure por ele na Microsoft Store.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  89 de 128 - Clipchamp
+        O que faço: Removo. Editor de vídeo da Microsoft.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  90 de 128 - Obter Ajuda e Dicas
+        O que faço: Removo. Ajuda e tutorial do Windows.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  91 de 128 - Hub de Comentários
+        O que faço: Removo. Envio de opinião para a Microsoft.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  92 de 128 - Microsoft To Do
+        O que faço: Removo. Lista de tarefas.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  93 de 128 - Power Automate
+        O que faço: Removo. Automação de tarefas de escritório.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  94 de 128 - Dev Home
+        O que faço: Removo. Painel para programadores.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  95 de 128 - Assistência Rápida
+        O que faço: Removo. Deixa outra pessoa controlar o seu PC. É muito usada por golpistas.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  96 de 128 - Family
+        O que faço: Removo. Controle dos pais.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  97 de 128 - Aplicativos encerrados do Windows 10
+        O que faço: Removo. Cortana, Skype, Pessoas, Carteira, Mapas, OneNote antigo e outros que a Microsoft já encerrou.
+        Atenção: Este não volta: a Microsoft não oferece mais esses aplicativos.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  98 de 128 - Visualizador 3D
+        O que faço: Removo. Abre arquivos 3D.
+        Atenção: Este não volta por comando. Se quiser de novo, procure por ele na Microsoft Store.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  99 de 128 - OneDrive
+        O que faço: Desinstalo com o desinstalador da Microsoft. Suas pastas ficam onde estão.
+        Por quê: Abre com o Windows e ocupava 26 MB parado no teste.
+        Atenção: Se houver arquivos só na nuvem, eu não removo e aviso.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+== Passo 10 de 14: Edge ==
+  Deixa o Edge fora do caminho. Ele continua instalado, porque o Windows não deixa tirar no Brasil.
+
+  100 de 128 - Edge aberto escondido
+        O que faço: O Edge não carrega antes da hora nem continua aberto depois de fechado.
+        Por quê: São processos parados na memória. O Edge continua instalado.
+        Atenção: O Edge mostra Gerenciado pela sua organização. É só o aviso destas opções.
+        [JÁ ESTAVA ASSIM]
+
+  101 de 128 - Compras, notícias e barra lateral do Edge
+        O que faço: Desligo os extras do Edge e a tela de boas-vindas dele.
+        Por quê: Se um programa abrir o Edge, ele abre limpo.
+        - HubsSidebarEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Edge)
+        - EdgeShoppingAssistantEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Edge)
+        - PersonalizationReportingEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Edge)
+        - UserFeedbackAllowed: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Edge)
+        - ShowRecommendationsEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Edge)
+        - SpotlightExperiencesAndRecommendationsEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Edge)
+        - DefaultBrowserSettingsCampaignEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Edge)
+        - HideFirstRunExperience: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Edge)
+        [PRONTO]
+
+  102 de 128 - Atalhos do Edge
+        O que faço: Tiro o Edge da área de trabalho e do menu Iniciar. Os atalhos ficam guardados.
+        [JÁ ESTAVA ASSIM]
+
+== Passo 11 de 14: Conta e nuvem ==
+  Ligação com a conta Microsoft, o OneDrive, o celular e a localização.
+
+  103 de 128 - OneDrive impedido de voltar
+        O que faço: O OneDrive não abre, não sincroniza e não usa a internet antes do login.
+        Por quê: Uma atualização pode reinstalar o OneDrive.
+        Atenção: Os seus arquivos na nuvem continuam em onedrive.com.
+        [JÁ ESTAVA ASSIM]
+
+  104 de 128 - Continuar em outro aparelho e no celular
+        O que faço: O PC não se liga ao celular nem a outros PCs seus.
+        Atenção: O Compartilhar por Proximidade também para.
+        [JÁ ESTAVA ASSIM]
+
+  105 de 128 - Área de transferência e SMS pela nuvem
+        O que faço: O que você copia fica só neste PC. Win+V continua funcionando.
+        [JÁ ESTAVA ASSIM]
+
+  106 de 128 - Configurações enviadas para a conta
+        O que faço: Tema, senhas de Wi-Fi e preferências não vão para a conta Microsoft.
+        Atenção: Em outro PC, você configura de novo.
+        [JÁ ESTAVA ASSIM]
+
+  107 de 128 - E-mail na tela de entrada e entrada automática
+        O que faço: A tela de login não mostra o seu e-mail, e o Windows não entra sozinho após atualizar.
+        Por quê: É proteção.
+        [JÁ ESTAVA ASSIM]
+
+== Passo 12 de 14: Barra e menus ==
+  Aparência da barra de tarefas, do menu Iniciar e do Explorador. É gosto: quase tudo aqui é opcional.
+
+  108 de 128 - Extensões de arquivo visíveis
+        O que faço: O Explorador mostra .exe, .png e .txt no nome dos arquivos.
+        Por quê: Ajuda a reconhecer vírus disfarçado de imagem.
+        [JÁ ESTAVA ASSIM]
+
+  109 de 128 - Finalizar tarefa na barra
+        O que faço: Botão direito no ícone da barra ganha a opção Finalizar tarefa.
+        Por quê: Fecha um jogo travado sem abrir o Gerenciador de Tarefas.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  110 de 128 - Área da caneta (Windows Ink)
+        O que faço: Tiro o espaço de trabalho para caneta.
+        Por quê: O seu notebook não tem caneta.
+        [JÁ ESTAVA ASSIM]
+
+== Passo 13 de 14: Sistema ==
+  Ferramentas antigas, diagnósticos e tarefas de recursos que você não usa.
+
+  111 de 128 - Tarefas de recursos que você não usa
+        O que faço: Desligo tarefas de mapas, modo vitrine, pastas de empresa, impressora de escola e chip.
+        [JÁ ESTAVA ASSIM]
+
+  112 de 128 - Mapas baixados sozinhos
+        O que faço: Nada de mapas baixados em segundo plano.
+        [JÁ ESTAVA ASSIM]
+
+  113 de 128 - Diagnósticos automáticos
+        O que faço: Desligo testes que só anotam lentidão ao ligar, desligar e suspender.
+        Por quê: Eles não corrigem nada.
+        [JÁ ESTAVA ASSIM]
+
+  114 de 128 - Manutenção acordando o notebook
+        O que faço: O Windows não tira o notebook da suspensão para fazer manutenção.
+        Por quê: Com o PC ligado, a manutenção continua.
+        [JÁ ESTAVA ASSIM]
+
+  115 de 128 - Avisos do Assistente de Compatibilidade
+        O que faço: Não aparece mais a pergunta se o programa foi instalado corretamente.
+        [JÁ ESTAVA ASSIM]
+
+  116 de 128 - Impressão pela internet
+        O que faço: O Windows não baixa driver nem imprime pela web.
+        Por quê: Você não imprime, e isso já foi usado em ataques.
+        [JÁ ESTAVA ASSIM]
+
+== Passo 14 de 14: Atualizações e segurança ==
+  A trava do Windows Update e o que mantém o PC protegido com ela.
+
+  117 de 128 - Vacina do antivírus sem o Windows Update
+        O que faço: Faço o Defender buscar vacina direto no site da Microsoft, a cada 4 horas.
+        Por quê: Com o Windows Update travado, é o que mantém o antivírus em dia.
+        - o Defender procura vacina a cada 4 horas, direto no site da Microsoft
+        - a vacina já era a mais nova: 1.469.39.0
+        [PRONTO]
+
+  118 de 128 - Windows Update
+        O que faço: Travo o Windows Update. Nada baixa, instala nem reinicia sozinho.
+        Por quê: Foi o que você pediu. O botão LIGAR ATUALIZAÇÕES do 2-desfazer.bat destrava quando você quiser.
+        Atenção: Sem ele o Windows não recebe correção de segurança, e Loja, Xbox e Minecraft não atualizam. Ligue uma vez por mês.
+        [JÁ ESTAVA ASSIM]
+
+  119 de 128 - Drivers trocados pelo Windows Update
+        O que faço: Mesmo com as atualizações ligadas, o Windows não troca o driver da NVIDIA.
+        Por quê: Evita voltar para um driver de vídeo mais antigo.
+        Atenção: Drivers de Wi-Fi, Bluetooth e chipset passam a depender do Lenovo Vantage.
+        [JÁ ESTAVA ASSIM]
+
+  120 de 128 - Acesso remoto ao seu PC
+        O que faço: Ninguém entra no seu PC pela Assistência Remota nem pela Área de Trabalho Remota.
+        Por quê: É proteção, e você não usa.
+        [JÁ ESTAVA ASSIM]
+
+  121 de 128 - Programa de pendrive abrindo sozinho
+        O que faço: Nada roda sozinho ao conectar pendrive, disco, celular ou câmera.
+        Por quê: É proteção: vírus de pendrive usa isso.
+        [JÁ ESTAVA ASSIM]
+
+  122 de 128 - Adware bloqueado pelo Defender
+        O que faço: O Defender também bloqueia programas indesejados, que vêm junto com instaladores.
+        Por quê: É proteção.
+        Atenção: Se um mod ou programa conhecido for bloqueado, libere em Segurança do Windows.
+        [JÁ ESTAVA ASSIM]
+
+  123 de 128 - Ferramentas antigas usadas em ataques
+        O que faço: Desligo a MSDT e o desligamento do PC pela rede.
+        Por quê: É proteção. A Microsoft já encerrou a MSDT.
+        [JÁ ESTAVA ASSIM]
+
+  124 de 128 - Reinício no meio do jogo
+        O que faço: Com as atualizações ligadas, o Windows não reinicia com você no PC, nem das 8h às 2h.
+        Por quê: O notebook também não acorda sozinho para atualizar.
+        [JÁ ESTAVA ASSIM]
+
+  125 de 128 - Troca de versão do Windows
+        O que faço: O Windows fica na versão atual e não pula para a próxima sozinho.
+        Por quê: A troca de versão demora e costuma trazer de volta o que foi removido.
+        Atenção: Quando a Microsoft encerrar o suporte desta versão, desfaça este item.
+        [JÁ ESTAVA ASSIM]
+
+  126 de 128 - Atualizações enviadas para outros PCs
+        O que faço: O seu PC não usa a sua internet para mandar atualização aos outros.
+        - DODownloadMode: 99 -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization)
+        [PRONTO]
+
+  127 de 128 - Programas instalados por aparelhos e pelo site
+        O que faço: Mouse, fone e controle não instalam programa, e ninguém manda instalar pelo site da Loja.
+        [JÁ ESTAVA ASSIM]
+
+  128 de 128 - Jogos e aplicativos parados sendo arquivados
+        O que faço: O Windows não apaga os arquivos do que você usa pouco.
+        Por quê: Assim um jogo da Loja não precisa baixar tudo de novo.
+        [JÁ ESTAVA ASSIM]
+
+== Conferência ==
+  O que faço: leio de novo cada item direto do Windows e tento outra vez o que não ficou.
+  [PRONTO] Tudo o que eu mudei continua no lugar.
+
+== Segurança do Windows agora ==
+  O que faço: só confiro. Este programa não desliga nenhuma proteção.
+  Antivírus: ligado, vacina de 30/12/2026
+  Firewall: ligado
+  Pergunta de administrador (UAC): ligada
+  SmartScreen: ligado
+
+== Resumo ==
+  Mudei agora: 29
+  Já estava assim: 85
+  Não existe neste Windows: 14
+  Relatório: C:\backup-jogos\relatorio-aplicar-20261230-103039.txt
+##### relatorio-desfazer-marcados-20261230-103517.txt
+  Início: 30/12/2026 10:35 | Windows 10 22H2 (build 19045)
+
+  1 de 4 - Anúncios feitos para você
+        O que faço: devolvo ao que era.
+        - Enabled: 0 -> apagado, que é o padrão do Windows
+        - TailoredExperiencesWithDiagnosticDataEnabled: 0 -> 2
+        - HttpAcceptLanguageOptOut: 1 -> apagado, que é o padrão do Windows
+        - DisableTailoredExperiencesWithDiagnosticData: 1 -> apagado, que é o padrão do Windows
+        - DisabledByGroupPolicy: 1 -> apagado, que é o padrão do Windows
+        [PRONTO]
+
+  2 de 4 - Janela das Teclas de Aderência
+        O que faço: devolvo ao que era.
+        - Flags: 506 -> 510
+        - Flags: 58 -> 62
+        - Flags: 122 -> 126
+        [PRONTO]
+
+  3 de 4 - Impressão
+        O que faço: devolvo ao que era.
+        - serviço Spooler: Desativado e travado -> Automático, ligado agora
+        - serviço PrintNotify: Desativado e travado -> Manual
+        [PRONTO]
+
+  4 de 4 - Mapas baixados sozinhos
+        O que faço: devolvo ao que era.
+        - AutoDownloadAndUpdateMapData: 0 -> apagado, que é o padrão do Windows
+        - AllowUntriggeredNetworkTrafficOnSettingsPage: 0 -> apagado, que é o padrão do Windows
+        [PRONTO]
+
+== Resumo ==
+  Voltei ao normal: 4
+  Relatório: C:\backup-jogos\relatorio-desfazer-marcados-20261230-103517.txt
+  O 1-aplicar.bat não mexe mais no que você desfez aqui. Se mudar de ideia, marque e clique em APLICAR MARCADOS.
+##### relatorio-aplicar-20261230-103547.txt
+  Início: 30/12/2026 10:35 | Windows 10 22H2 (build 19045)
+
+== Antes de mudar: ponto de restauração ==
+  O que faço: peço ao Windows uma cópia do sistema, para você poder voltar por Win+R, rstrui.
+  [PRONTO] Já existe um de 30/12/2026 10:25. O Windows só cria um por dia.
+
+== Antes de mudar: cópias de segurança ==
+  O que faço: copio as partes do registro, os serviços e as tarefas que vou mudar.
+  [PRONTO] Copiei 48 partes do registro, 24 serviços e 21 tarefas para C:\backup-jogos\copias-20261230-103547.
+
+== Passo 1 de 14: Desempenho ==
+  O que ajuda o jogo de verdade. Cada item diz se o ganho foi medido no meu teste, publicado por outra pessoa ou se é só conforto.
+
+  1 de 179 - SysMain e compressão de memória
+        O que faço: Ligo o SysMain e a compressão de memória, e tiro a trava do 1-otimizar-tudo.bat.
+        Por quê: Foi o maior efeito do teste. Com 8 GB cheios, desligar o SysMain derrubou os quadros em 90%.
+        Atenção: Ele fica ligado mesmo se você desfizer tudo, porque é o padrão do Windows.
+        [JÁ ESTAVA ASSIM]
+
+  2 de 179 - Modo de Jogo do Windows
+        O que faço: Ligo o modo que dá preferência ao jogo aberto.
+        Por quê: Segura a instalação de drivers e os avisos de reinício durante a partida.
+        [JÁ ESTAVA ASSIM]
+
+  3 de 179 - Gravação de jogos em segundo plano
+        O que faço: Desligo a gravação automática da Game Bar.
+        Por quê: Gravar o tempo todo ocupa a placa de vídeo e o disco.
+        Atenção: Win+Alt+G deixa de salvar clipes. O OBS não muda.
+        [JÁ ESTAVA ASSIM]
+
+  4 de 179 - Fila de quadros na placa de vídeo (HAGS)
+        O que faço: Deixo a placa de vídeo cuidar da própria fila de quadros.
+        Por quê: Nos testes publicados a diferença é pequena e muda de jogo para jogo.
+        Atenção: Se o OBS ou um jogo engasgar, desfaça este item.
+        [JÁ ESTAVA ASSIM]
+
+  5 de 179 - Jogos em janela com menos atraso
+        O que faço: Ligo as otimizações para jogos em janela e a taxa de atualização variável.
+        Por quê: Segundo a Microsoft, jogos DirectX 10 e 11 em janela ou sem borda respondem mais rápido.
+        Atenção: Se um jogo antigo piscar, desfaça este item.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  6 de 179 - Mais processador para o jogo
+        O que faço: Reservo 10% do processador para tarefas de fundo, em vez de 20%.
+        Por quê: No Windows 10, um programa registrado no MMCSS ganhou 13% de quadros com o processador cheio. No Windows 11 não muda nada.
+        [JÁ ESTAVA ASSIM]
+
+  7 de 179 - Modo de energia: melhor desempenho
+        O que faço: Uso o plano Equilibrado com o modo Melhor desempenho na tomada.
+        Por quê: O processador sobe de velocidade mais rápido. O plano Desempenho Máximo não mostrou ganho em nenhum teste que achei.
+        Atenção: Quem manda na potência do LOQ é Fn+Q: deixe a luz do botão vermelha para jogar.
+        [JÁ ESTAVA ASSIM]
+
+  8 de 179 - Mouse sem aceleração
+        O que faço: Desligo a opção Aprimorar precisão do ponteiro.
+        Por quê: O cursor anda sempre a mesma distância para o mesmo movimento, e a mira fica previsível.
+        Atenção: Leva alguns dias para acostumar.
+        [JÁ ESTAVA ASSIM]
+
+  9 de 179 - Efeitos visuais leves
+        O que faço: Desligo a transparência e as animações das janelas e da barra.
+        Por quê: Menus e janelas abrem na hora. Não muda os quadros em tela cheia.
+        [JÁ ESTAVA ASSIM]
+
+  10 de 179 - Inicialização Rápida
+        O que faço: Desligo, para o PC ligar sempre do zero.
+        Por quê: Erro de driver e memória presa não passam de um dia para o outro.
+        Atenção: O PC liga alguns segundos mais devagar.
+        [JÁ ESTAVA ASSIM]
+
+  11 de 179 - Hibernação
+        O que faço: Desligo e apago o arquivo hiberfil.sys.
+        Por quê: Libera de 3 a 8 GB do SSD. Suspender continua funcionando.
+        Atenção: Se a bateria acabar com o PC suspenso, o que estava aberto se perde.
+        [JÁ ESTAVA ASSIM]
+
+  12 de 179 - Internet ligada com o notebook dormindo
+        O que faço: Corto a rede enquanto o notebook está suspenso.
+        Por quê: Sem isto ele continua conectado e gastando bateria com a tampa fechada.
+        Atenção: Downloads só andam com o PC acordado.
+        [JÁ ESTAVA ASSIM]
+
+  13 de 179 - Freio da internet enquanto toca som
+        O que faço: Tiro o limite de rede que vale quando há áudio tocando.
+        Por quê: No teste, o teto do download dobrou. A média não melhorou de forma comprovada.
+        Atenção: Se o som estalar durante um download, desfaça este item.
+        - NetworkThrottlingIndex: 10 -> 4294967295   (HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile)
+        [PRONTO]
+
+  14 de 179 - Memória virtual de 16 a 32 GB
+        O que faço: Reservo de 16 a 32 GB do SSD para quando a memória encher.
+        Por quê: Foi o que resolveu o jogo que fechava por falta de memória no seu notebook.
+        Atenção: Só faço com 34 GB livres no C: e até 16 GB de memória. Vale depois de reiniciar.
+        [JÁ ESTAVA ASSIM]
+
+  15 de 179 - Placa de rede sem economia de energia
+        O que faço: O Windows não desliga mais a placa de Wi-Fi nem a de cabo para economizar energia.
+        Por quê: Evita queda e pico de ping em placa com esse defeito. Não medi ganho.
+        Atenção: Gasta um pouco mais de bateria.
+        - Intel(R) 82574L Gigabit Network Connection: o Windows não desliga mais a placa para economizar energia
+        [PRONTO]
+
+  16 de 179 - Otimização semanal do SSD (TRIM)
+        O que faço: Confiro se o TRIM e a otimização semanal estão ligados e ligo se algum programa desligou.
+        Por quê: Mantém o SSD rápido. O Windows já vem assim.
+        [JÁ ESTAVA ASSIM]
+
+  17 de 179 - Processador para o programa aberto
+        O que faço: Confiro se ninguém trocou para o modo de servidor e corrijo se trocou.
+        Por quê: No teste, o modo de servidor derrubou os quadros em 24%.
+        [JÁ ESTAVA ASSIM]
+
+  18 de 179 - Gravação da Game Bar por completo
+        O que faço: Desligo também a gravação manual da Game Bar.
+        Atenção: Win+Alt+R deixa de gravar. O OBS não muda.
+        [JÁ ESTAVA ASSIM]
+
+  19 de 179 - Programas sem espera ao ligar
+        O que faço: Os programas que abrem com o Windows não esperam alguns segundos.
+        Por quê: O tempo total não muda: só abre tudo junto.
+        Atenção: Se o PC ficar lento logo que liga, desfaça este item.
+        [JÁ ESTAVA ASSIM]
+
+  20 de 179 - Data de último acesso aos arquivos
+        O que faço: O Windows não grava a data toda vez que um arquivo é lido.
+        Por quê: Um pouco menos de escrita no SSD. Não medi ganho.
+        - NtfsDisableLastAccessUpdate: -2147483646 -> 2147483649   (HKLM\SYSTEM\CurrentControlSet\Control\FileSystem)
+        [PRONTO]
+
+== Passo 2 de 14: Segundo plano ==
+  Programas do Windows que ficam abertos sem você pedir. É daqui que sai quase todo o ganho de memória.
+
+  21 de 179 - Widgets
+        O que faço: Removo o painel de notícias e clima e os processos que ele mantém abertos.
+        Por quê: Foi o maior ganho de memória do Windows 11: 167 MB no teste, junto com os três itens seguintes.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  22 de 179 - Internet e propaganda na busca do Iniciar
+        O que faço: A busca mostra só programas, arquivos e configurações do seu PC.
+        Por quê: Ela deixa de enviar o que você digita e de carregar imagens e sugestões.
+        [JÁ ESTAVA ASSIM]
+
+  23 de 179 - Aplicativos da Loja em segundo plano
+        O que faço: Aplicativo da Loja fechado fica fechado de verdade.
+        Por quê: Menos processos disputando memória com o jogo.
+        Atenção: WhatsApp da Loja só avisa com o aplicativo aberto.
+        [JÁ ESTAVA ASSIM]
+
+  24 de 179 - Edge escondido dentro da busca
+        O que faço: A busca do Iniciar volta a usar a tela própria do Windows, sem o Edge por trás.
+        Por quê: Liberou mais 128 MB no teste e ligou o PC 1,2 segundo mais rápido.
+        Atenção: É uma chave interna, sem documentação da Microsoft. Se a busca abrir em branco, desfaça este item.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  25 de 179 - Notícias e interesses na barra
+        O que faço: Desligo o painel de notícias e clima da barra do Windows 10.
+        Por quê: Ele mantém processos do Edge abertos.
+        [JÁ ESTAVA ASSIM]
+
+  26 de 179 - Widgets impedidos de voltar
+        O que faço: Uma política do Windows impede o painel de notícias de voltar.
+        Por quê: Uma atualização pode reinstalar os Widgets. Assim eles não abrem.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+== Passo 3 de 14: Abre com o Windows ==
+  Programas que abrem sozinhos quando você liga o PC. Eles continuam instalados e funcionam normal quando você abrir.
+
+  27 de 179 - Steam
+        O que faço: Não abre mais sozinho. Continua instalado e funciona normal quando você abrir.
+        Por quê: Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.
+        Atenção: Comando: cmd.exe /c echo ligou>>C:\lab\ligou_Steam.txt
+        [JÁ ESTAVA ASSIM]
+
+  28 de 179 - Discord
+        O que faço: Não abre mais sozinho. Continua instalado e funciona normal quando você abrir.
+        Por quê: Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.
+        Atenção: Comando: cmd.exe /c echo ligou>>C:\lab\ligou_Discord.txt
+        [JÁ ESTAVA ASSIM]
+
+  29 de 179 - MeuPrograma
+        O que faço: Não abre mais sozinho. Continua instalado e funciona normal quando você abrir. Não conheço este programa: se ele precisa ligar junto com o PC, desfaça este item.
+        Por quê: Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.
+        Atenção: Comando: cmd.exe /c echo ligou>>C:\lab\ligou_MeuPrograma.txt
+        - marcado como desativado na mesma lista que o Gerenciador de Tarefas usa
+        [PRONTO]
+
+  30 de 179 - Epic Games
+        O que faço: Não abre mais sozinho. Continua instalado e funciona normal quando você abrir.
+        Por quê: Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.
+        Atenção: Comando: cmd.exe /c echo ligou>>C:\lab\ligou_EpicGamesLauncher.txt
+        [JÁ ESTAVA ASSIM]
+
+  31 de 179 - ProgramaDe32
+        O que faço: Não abre mais sozinho. Continua instalado e funciona normal quando você abrir. Não conheço este programa: se ele precisa ligar junto com o PC, desfaça este item.
+        Por quê: Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.
+        Atenção: Comando: cmd.exe /c echo ligou>>C:\lab\ligou_ProgramaDe32.txt
+        - marcado como desativado na mesma lista que o Gerenciador de Tarefas usa
+        [PRONTO]
+
+  32 de 179 - Atalho da conta
+        O que faço: Não abre mais sozinho. Continua instalado e funciona normal quando você abrir. Não conheço este programa: se ele precisa ligar junto com o PC, desfaça este item.
+        Por quê: Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.
+        Atenção: Comando: C:\Users\lab\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\Atalho da conta.lnk
+        - marcado como desativado na mesma lista que o Gerenciador de Tarefas usa
+        [PRONTO]
+
+  33 de 179 - Atalho de todos
+        O que faço: Não abre mais sozinho. Continua instalado e funciona normal quando você abrir. Não conheço este programa: se ele precisa ligar junto com o PC, desfaça este item.
+        Por quê: Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.
+        Atenção: Comando: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup\Atalho de todos.lnk
+        - marcado como desativado na mesma lista que o Gerenciador de Tarefas usa
+        [PRONTO]
+
+== Passo 4 de 14: Propaganda ==
+  Anúncios, sugestões e aplicativos que o Windows instala sozinho.
+
+  34 de 179 - Aplicativos instalados sozinhos
+        O que faço: O Windows para de instalar jogos e aplicativos patrocinados e de sugerir coisas.
+        Por quê: Evita download, instalação e aviso que você não pediu.
+        Atenção: Se o seu papel de parede troca sozinho (Destaques do Windows), ele para na imagem atual.
+        [JÁ ESTAVA ASSIM]
+
+  35 de 179 - Dicas e curiosidades na tela de bloqueio
+        O que faço: A tela de bloqueio fica só com a imagem e o relógio.
+        Por quê: Tira textos e links de propaganda da entrada.
+        [JÁ ESTAVA ASSIM]
+
+  36 de 179 - Anúncios feitos para você
+        O que faço: Desligo o número que identifica você para anunciantes e as ofertas personalizadas.
+        Por quê: Privacidade.
+        - Enabled: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo)
+        - TailoredExperiencesWithDiagnosticDataEnabled: 2 -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy)
+        - HttpAcceptLanguageOptOut: não existia -> 1   (HKCU\Control Panel\International\User Profile)
+        - DisableTailoredExperiencesWithDiagnosticData: não existia -> 1   (HKCU\SOFTWARE\Policies\Microsoft\Windows\CloudContent)
+        - DisabledByGroupPolicy: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AdvertisingInfo)
+        [PRONTO]
+
+  37 de 179 - Recomendações no menu Iniciar
+        O que faço: Tiro sugestões de aplicativos, sites e avisos de conta do menu Iniciar.
+        Por quê: O menu mostra só o que é seu.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  38 de 179 - Tela "Vamos terminar de configurar o PC"
+        O que faço: Desligo a tela cheia que pede conta, OneDrive e Microsoft 365.
+        Por quê: Ela aparece depois de atualizações, na hora de usar o PC.
+        [JÁ ESTAVA ASSIM]
+
+  39 de 179 - Propaganda do OneDrive no Explorador
+        O que faço: Desligo os anúncios de armazenamento na nuvem dentro das pastas.
+        [JÁ ESTAVA ASSIM]
+
+  40 de 179 - Lembretes de conta nas Configurações
+        O que faço: Desligo os cartões que pedem conta Microsoft, backup e assinatura.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  41 de 179 - Dicas e vídeos nas Configurações
+        O que faço: A tela de Configurações não carrega conteúdo da internet.
+        [JÁ ESTAVA ASSIM]
+
+  42 de 179 - Botões de IA no Paint, no Bloco de Notas e na tela
+        O que faço: Escondo os botões de IA e impeço o Recall e o Click to Do.
+        Por quê: O Recall e o Click to Do exigem um chip que o seu notebook não tem. Os outros pedem conta e créditos.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  43 de 179 - Botão Reunir Agora na barra
+        O que faço: Tiro o botão de chamada do Skype da barra do Windows 10.
+        [JÁ ESTAVA ASSIM]
+
+  44 de 179 - Copilot e Cortana impedidos de voltar
+        O que faço: Políticas do Windows seguram o Copilot e desligam a Cortana.
+        Por quê: A Cortana já foi encerrada pela Microsoft.
+        Atenção: No meu teste, atualizar o Windows 10 ainda trouxe o Copilot. O botão TRAVAR ATUALIZAÇÕES mostra e tira de novo.
+        [JÁ ESTAVA ASSIM]
+
+== Passo 5 de 14: Avisos e janelas ==
+  O que aparece na frente do jogo. Alertas de vírus e do firewall continuam.
+
+  45 de 179 - Avisos de aplicativos na tela
+        O que faço: Nenhum aplicativo mostra aviso por cima do jogo.
+        Por quê: Alertas de vírus, perguntas do Firewall e avisos de reinício continuam.
+        Atenção: O Discord tem aviso próprio: desligue nas configurações dele.
+        [JÁ ESTAVA ASSIM]
+
+  46 de 179 - Janela das Teclas de Aderência
+        O que faço: Apertar Shift cinco vezes não abre mais nada.
+        Por quê: O jogo não perde o foco.
+        - Flags: 510 -> 506   (HKCU\Control Panel\Accessibility\StickyKeys)
+        - Flags: 62 -> 58   (HKCU\Control Panel\Accessibility\ToggleKeys)
+        - Flags: 126 -> 122   (HKCU\Control Panel\Accessibility\Keyboard Response)
+        [PRONTO]
+
+  47 de 179 - Dica da Game Bar e botão Xbox do controle
+        O que faço: A Game Bar não mostra dica ao abrir um jogo nem abre pelo botão do controle.
+        Por quê: O botão fica livre para o jogo e para a Steam.
+        [JÁ ESTAVA ASSIM]
+
+  48 de 179 - Som do jogo baixando durante chamadas
+        O que faço: O Windows não abaixa mais o volume dos outros programas quando você fala.
+        Por quê: Por padrão ele corta o som do jogo em até 80% durante uma chamada.
+        [JÁ ESTAVA ASSIM]
+
+  49 de 179 - Janela ao conectar pendrive ou celular
+        O que faço: Conectar um aparelho não abre mais nada sozinho.
+        Por quê: Também é proteção: impede programa de pendrive de abrir sem você pedir.
+        [JÁ ESTAVA ASSIM]
+
+  50 de 179 - Bandeja que aparece ao arrastar arquivos
+        O que faço: Tiro a faixa de compartilhar que desce do topo da tela.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  51 de 179 - Sugestões do próprio Windows
+        O que faço: Desligo avisos sugeridos, ações ao copiar texto e contadores nos ícones.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  52 de 179 - Resumos do antivírus
+        O que faço: O Defender não avisa mais que não achou nada.
+        Por quê: Aviso de vírus encontrado continua aparecendo.
+        [JÁ ESTAVA ASSIM]
+
+  53 de 179 - Pesquisas de opinião e avisos de conta
+        O que faço: Desligo as tarefas que pedem nota para o Windows e dados de recuperação da conta.
+        [JÁ ESTAVA ASSIM]
+
+  54 de 179 - Faixa de encaixe ao arrastar janelas
+        O que faço: Tiro os modelos de encaixe que aparecem no topo ao arrastar uma janela.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  55 de 179 - Avisos na tela de bloqueio e em outros aparelhos
+        O que faço: Nada aparece com o PC bloqueado nem vai para outro aparelho.
+        [JÁ ESTAVA ASSIM]
+
+  56 de 179 - Aviso de aplicativo novo
+        O que faço: Desligo o aviso de aplicativo instalado e a sugestão de procurar na Loja.
+        [JÁ ESTAVA ASSIM]
+
+== Passo 6 de 14: Telemetria ==
+  Coleta de dados. Não aumenta os quadros, mas tira trabalho do disco e do processador quando o PC está parado.
+
+  57 de 179 - Dados opcionais de diagnóstico
+        O que faço: O Windows envia só o mínimo obrigatório e não pede opinião.
+        Por quê: Uso o valor 1. O valor 0, que muitos scripts usam, desliga o Smart App Control.
+        [JÁ ESTAVA ASSIM]
+
+  58 de 179 - Coletas quando o PC está parado
+        O que faço: Desligo as tarefas que vasculham programas e disco para enviar relatórios.
+        Por quê: A principal delas, o Compatibility Appraiser, usa bastante processador e disco quando roda.
+        [JÁ ESTAVA ASSIM]
+
+  59 de 179 - Relatórios da NVIDIA
+        O que faço: Desligo as tarefas de relatório que o driver da NVIDIA instala.
+        Por quê: O driver, o DLSS e o NVIDIA App continuam normais.
+        [NÃO EXISTE AQUI] Essas tarefas não existem neste Windows.
+
+  60 de 179 - Histórico do que você abre
+        O que faço: O Windows para de guardar e enviar a lista de programas e arquivos abertos.
+        Por quê: Privacidade.
+        Atenção: Continuar no PC, a partir do celular, deixa de funcionar.
+        [JÁ ESTAVA ASSIM]
+
+  61 de 179 - Voz e digitação enviadas à Microsoft
+        O que faço: Desligo o reconhecimento de voz pela internet e o aprendizado do que você digita.
+        Por quê: Privacidade.
+        Atenção: O ditado por voz (Win+H) para. O microfone nos jogos não muda.
+        [JÁ ESTAVA ASSIM]
+
+  62 de 179 - Coleta sobre os programas que você usa
+        O que faço: O Windows não anota instalações, arquivos usados e compatibilidade para enviar.
+        Por quê: Privacidade, e menos trabalho em segundo plano.
+        [JÁ ESTAVA ASSIM]
+
+  63 de 179 - Outros relatórios do Windows
+        O que faço: Desligo relatórios de driver, de ativação de empresa e de desempenho.
+        Por quê: A sua ativação do Windows não muda.
+        [JÁ ESTAVA ASSIM]
+
+  64 de 179 - Relatórios de erro enviados à Microsoft
+        O que faço: O relatório de um programa que travou deixa de ser enviado.
+        Por quê: Privacidade.
+        Atenção: Se um jogo passar a fechar sozinho, desfaça este item: o relatório ajuda a achar a causa.
+        [JÁ ESTAVA ASSIM]
+
+  65 de 179 - Registro dos travamentos
+        O que faço: O Visualizador de Eventos deixa de guardar o relatório do travamento.
+        Atenção: A anotação de que o programa fechou continua lá.
+        [JÁ ESTAVA ASSIM]
+
+  66 de 179 - Ajustes remotos da Microsoft
+        O que faço: O Windows não baixa ajustes à distância (OneSettings).
+        Atenção: É por aí que a Microsoft desfaz uma atualização com defeito.
+        [JÁ ESTAVA ASSIM]
+
+== Passo 7 de 14: Permissões ==
+  O que os aplicativos da Loja podem acessar. Jogos, OBS, Brave e programas comuns não mudam.
+
+  67 de 179 - Localização
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  68 de 179 - Contatos
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  69 de 179 - Calendário
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  70 de 179 - E-mail
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  71 de 179 - Mensagens (SMS)
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  72 de 179 - Fazer chamadas telefônicas
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  73 de 179 - Histórico de chamadas
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  74 de 179 - Tarefas e lembretes
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  75 de 179 - Diagnóstico de outros apps
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  76 de 179 - Ativação por voz
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  77 de 179 - Ativação por voz com o PC bloqueado
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  78 de 179 - Modelos de IA do Windows
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  79 de 179 - Sensores de movimento
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  80 de 179 - Movimentos em segundo plano (realidade mista)
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  81 de 179 - Sensor de presença
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  82 de 179 - Rastreamento dos olhos
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+        [JÁ ESTAVA ASSIM]
+
+  83 de 179 - Nome e foto da conta
+        O que faço: Os aplicativos da Loja ficam sem ver o seu nome e a sua foto.
+        Atenção: O aplicativo Xbox usa isto para mostrar o seu perfil.
+        [JÁ ESTAVA ASSIM]
+
+== Passo 8 de 14: Serviços ==
+  Programas que o Windows deixa rodando escondidos. Desligado aqui fica travado: nem o Windows liga de volta.
+
+  84 de 179 - Impressão
+        O que faço: Desligo a fila de impressão e os serviços ligados a ela.
+        Por quê: Você disse que não imprime. Também fecha um serviço que já teve falhas graves.
+        Atenção: Impressora e Imprimir em PDF param. Se precisar, desfaça este item no 2-desfazer.bat.
+        - serviço PrintNotify: Manual -> desativado e travado
+        - serviço Spooler: Automático -> desativado e travado, parado agora
+        [PRONTO]
+
+  85 de 179 - Envio de telemetria
+        O que faço: Desligo o serviço que junta e envia dados de uso.
+        Por quê: Privacidade, e um processo a menos.
+        [JÁ ESTAVA ASSIM]
+
+  86 de 179 - Inventário de programas
+        O que faço: Desligo o serviço que analisa seus programas para a Microsoft.
+        Por quê: Existe só no Windows 11 novo e roda desde que o PC liga.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  87 de 179 - Saúde e experiências otimizadas do Windows
+        O que faço: Desligo o serviço que mede o PC e sugere mudanças.
+        Por quê: Ele coleta dados de desempenho e mostra avisos.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  88 de 179 - Serviço de IA do Windows
+        O que faço: Desligo o serviço que carrega modelos de IA.
+        Por quê: Ele serve a PCs com chip de IA, que o seu não tem, mas liga assim mesmo.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  89 de 179 - Indexação da pesquisa
+        O que faço: O Windows para de ler seus arquivos para montar o índice de busca.
+        Por quê: Evita uso de disco depois que um jogo é instalado ou atualizado. No PC parado não achei ganho.
+        Atenção: A busca no Explorador fica mais lenta. A do menu Iniciar continua achando programas e mostra um aviso para religar a indexação: pode ignorar.
+        [JÁ ESTAVA ASSIM]
+
+  90 de 179 - Assistente de Compatibilidade
+        O que faço: Desligo o serviço que vigia programas antigos e abre janelas de sugestão.
+        Por quê: Você ainda pode ajustar um jogo antigo em Propriedades > Compatibilidade.
+        [JÁ ESTAVA ASSIM]
+
+  91 de 179 - Mapas offline
+        O que faço: Desligo o serviço que cuida de mapas baixados.
+        [JÁ ESTAVA ASSIM]
+
+  92 de 179 - Rastreio de atalhos pela rede
+        O que faço: Desligo o serviço que segue arquivos movidos entre computadores.
+        Por quê: Só serve em rede de empresa.
+        [JÁ ESTAVA ASSIM]
+
+  93 de 179 - Pagamento por aproximação (NFC)
+        O que faço: Desligo o serviço de pagamento por NFC.
+        Por quê: Só serve para pagar encostando o celular ou o cartão. No Windows 10 ele fica rodando.
+        [JÁ ESTAVA ASSIM]
+
+  94 de 179 - Sincronização de e-mail, contatos e agenda
+        O que faço: Desligo o serviço que alimenta os aplicativos de e-mail e agenda.
+        Por quê: No Windows 10 ele liga junto com o PC.
+        [JÁ ESTAVA ASSIM]
+
+  95 de 179 - Hotspot móvel
+        O que faço: Desligo o serviço que divide a internet do notebook por Wi-Fi.
+        Por quê: Já ficava parado. Agora nada consegue ligar.
+        [JÁ ESTAVA ASSIM]
+
+  96 de 179 - Cartão inteligente
+        O que faço: Desligo os serviços de leitor de cartão e certificado digital.
+        Por quê: Já ficava parado. Agora nada consegue ligar.
+        [JÁ ESTAVA ASSIM]
+
+  97 de 179 - Fax, telefone, carteira e modo vitrine
+        O que faço: Desligo quatro serviços de recursos antigos.
+        Por quê: Já ficava parado. Agora nada consegue ligar.
+        [JÁ ESTAVA ASSIM]
+
+  98 de 179 - Programa Windows Insider
+        O que faço: Desligo o serviço das versões de teste do Windows.
+        Por quê: Já ficava parado. Agora nada consegue ligar.
+        [JÁ ESTAVA ASSIM]
+
+  99 de 179 - Controle dos pais
+        O que faço: Desligo o serviço das regras de família.
+        Por quê: Já ficava parado. Agora nada consegue ligar.
+        [JÁ ESTAVA ASSIM]
+
+  100 de 179 - Telefonia antiga
+        O que faço: Desligo o serviço usado por modems e VPNs discadas.
+        Por quê: Já ficava parado. Agora nada consegue ligar.
+        Atenção: A VPN do próprio Windows pode parar. A Microsoft pede para manter este serviço.
+        - serviço TapiSrv: Manual -> desativado e travado
+        [PRONTO]
+
+  101 de 179 - Temas
+        O que faço: Desligo o serviço de temas e cores.
+        Por quê: Um serviço a menos. Não medi ganho.
+        Atenção: No meu teste a aparência e a troca de tema continuaram normais, mas a Microsoft pede para manter este serviço.
+        - serviço Themes: Automático -> desativado e travado, parado agora
+        [PRONTO]
+
+  102 de 179 - Serviços de criptografia
+        O que faço: Confiro se este serviço está ligado e ligo se alguém desligou.
+        Por quê: É ele que confere a assinatura dos programas. Sem ele, a Loja e vários instaladores falham.
+        [JÁ ESTAVA ASSIM]
+
+== Passo 9 de 14: Aplicativos ==
+  Aplicativos que vêm com o Windows. Loja, Calculadora, Fotos, Paint e Bloco de Notas ficam.
+
+  103 de 179 - Teams
+        O que faço: Removo. Chat e reuniões da Microsoft.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  104 de 179 - Outlook, Email e Calendário
+        O que faço: Removo. Os aplicativos de e-mail que vêm com o Windows.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  105 de 179 - Microsoft 365 Copilot (antigo Office Hub)
+        O que faço: Removo. Atalho de assinatura do Office. No Windows 10 ele abre sozinho e ocupava 208 MB no teste.
+        - programa Copilot: desinstalado pelo próprio desinstalador da Microsoft
+        [PRONTO]
+
+  106 de 179 - Copilot
+        O que faço: Removo. Assistente de IA da Microsoft, o aplicativo e o programa.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  107 de 179 - Vincular ao Celular
+        O que faço: Removo. Mensagens e avisos do celular no PC. Deixa um processo aberto o tempo todo.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  108 de 179 - Notícias, Clima e Bing
+        O que faço: Removo. Aplicativos de conteúdo da Microsoft.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  109 de 179 - Solitaire Collection
+        O que faço: Removo. Paciência com anúncios.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  110 de 179 - Clipchamp
+        O que faço: Removo. Editor de vídeo da Microsoft.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  111 de 179 - Obter Ajuda e Dicas
+        O que faço: Removo. Ajuda e tutorial do Windows.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  112 de 179 - Hub de Comentários
+        O que faço: Removo. Envio de opinião para a Microsoft.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  113 de 179 - Microsoft To Do
+        O que faço: Removo. Lista de tarefas.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  114 de 179 - Power Automate
+        O que faço: Removo. Automação de tarefas de escritório.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  115 de 179 - Dev Home
+        O que faço: Removo. Painel para programadores.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  116 de 179 - Assistência Rápida
+        O que faço: Removo. Deixa outra pessoa controlar o seu PC. É muito usada por golpistas.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  117 de 179 - Family
+        O que faço: Removo. Controle dos pais.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  118 de 179 - Aplicativos encerrados do Windows 10
+        O que faço: Removo. Cortana, Skype, Pessoas, Carteira, Mapas, OneNote antigo e outros que a Microsoft já encerrou.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  119 de 179 - Visualizador 3D
+        O que faço: Removo. Abre arquivos 3D.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  120 de 179 - Gravador de Som
+        O que faço: Removo. Grava o microfone. O OBS não depende dele.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  121 de 179 - Notas Autoadesivas
+        O que faço: Removo. Lembretes na tela. Só ocupa memória quando aberto.
+        - pacote Microsoft.MicrosoftStickyNotes: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        [PRONTO]
+
+  122 de 179 - Relógio
+        O que faço: Removo. Alarmes e cronômetro.
+        - pacote Microsoft.WindowsAlarms: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        [PRONTO]
+
+  123 de 179 - Câmera
+        O que faço: Removo. Foto e vídeo da webcam. O OBS e o Discord não dependem dele.
+        - pacote Microsoft.WindowsCamera: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        [PRONTO]
+
+  124 de 179 - Media Player e Filmes
+        O que faço: Removo. Tocador de música e vídeo do Windows.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  125 de 179 - OneDrive
+        O que faço: Desinstalo com o desinstalador da Microsoft. Suas pastas ficam onde estão.
+        Por quê: Abre com o Windows e ocupava 26 MB parado no teste.
+        Atenção: Se houver arquivos só na nuvem, eu não removo e aviso.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+
+  126 de 179 - Xbox e Game Bar
+        O que faço: Removo. Lista de amigos, convites e painel da Game Bar.
+        Atenção: Amigos e convites do Minecraft e dos jogos da Loja param. A entrada na conta Xbox continua.
+        - pacote Microsoft.XboxApp: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        - pacote Microsoft.XboxGamingOverlay: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        - pacote Microsoft.XboxGameOverlay: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        - pacote Microsoft.Xbox.TCUI: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        - pacote Microsoft.XboxSpeechToTextOverlay: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        [PRONTO]
+
+== Passo 10 de 14: Edge ==
+  Deixa o Edge fora do caminho. Ele continua instalado, porque o Windows não deixa tirar no Brasil.
+
+  127 de 179 - Edge aberto escondido
+        O que faço: O Edge não carrega antes da hora nem continua aberto depois de fechado.
+        Por quê: São processos parados na memória. O Edge continua instalado.
+        Atenção: O Edge mostra Gerenciado pela sua organização. É só o aviso destas opções.
+        [JÁ ESTAVA ASSIM]
+
+  128 de 179 - Compras, notícias e barra lateral do Edge
+        O que faço: Desligo os extras do Edge e a tela de boas-vindas dele.
+        Por quê: Se um programa abrir o Edge, ele abre limpo.
+        [JÁ ESTAVA ASSIM]
+
+  129 de 179 - Atalhos do Edge
+        O que faço: Tiro o Edge da área de trabalho e do menu Iniciar. Os atalhos ficam guardados.
+        [JÁ ESTAVA ASSIM]
+
+  130 de 179 - Atualização automática do Edge
+        O que faço: O Edge só atualiza quando você manda.
+        Atenção: Um programa pode abrir o Edge, e desatualizado ele fica com falhas conhecidas.
+        [JÁ ESTAVA ASSIM]
+
+== Passo 11 de 14: Conta e nuvem ==
+  Ligação com a conta Microsoft, o OneDrive, o celular e a localização.
+
+  131 de 179 - OneDrive impedido de voltar
+        O que faço: O OneDrive não abre, não sincroniza e não usa a internet antes do login.
+        Por quê: Uma atualização pode reinstalar o OneDrive.
+        Atenção: Os seus arquivos na nuvem continuam em onedrive.com.
+        [JÁ ESTAVA ASSIM]
+
+  132 de 179 - Continuar em outro aparelho e no celular
+        O que faço: O PC não se liga ao celular nem a outros PCs seus.
+        Atenção: O Compartilhar por Proximidade também para.
+        [JÁ ESTAVA ASSIM]
+
+  133 de 179 - Área de transferência e SMS pela nuvem
+        O que faço: O que você copia fica só neste PC. Win+V continua funcionando.
+        [JÁ ESTAVA ASSIM]
+
+  134 de 179 - Configurações enviadas para a conta
+        O que faço: Tema, senhas de Wi-Fi e preferências não vão para a conta Microsoft.
+        Atenção: Em outro PC, você configura de novo.
+        [JÁ ESTAVA ASSIM]
+
+  135 de 179 - E-mail na tela de entrada e entrada automática
+        O que faço: A tela de login não mostra o seu e-mail, e o Windows não entra sozinho após atualizar.
+        Por quê: É proteção.
+        [JÁ ESTAVA ASSIM]
+
+  136 de 179 - Localização do Windows
+        O que faço: Nenhum programa sabe onde você está.
+        Por quê: Privacidade.
+        Atenção: Fuso horário automático e Localizar Meu Dispositivo param.
+        [JÁ ESTAVA ASSIM]
+
+  137 de 179 - Localizar Meu Dispositivo
+        O que faço: O Windows não guarda onde o notebook está.
+        Atenção: Se o notebook for roubado, ele não aparece no mapa da conta Microsoft.
+        [JÁ ESTAVA ASSIM]
+
+== Passo 12 de 14: Barra e menus ==
+  Aparência da barra de tarefas, do menu Iniciar e do Explorador. Não muda os jogos.
+
+  138 de 179 - Extensões de arquivo visíveis
+        O que faço: O Explorador mostra .exe, .png e .txt no nome dos arquivos.
+        Por quê: Ajuda a reconhecer vírus disfarçado de imagem.
+        [JÁ ESTAVA ASSIM]
+
+  139 de 179 - Finalizar tarefa na barra
+        O que faço: Botão direito no ícone da barra ganha a opção Finalizar tarefa.
+        Por quê: Fecha um jogo travado sem abrir o Gerenciador de Tarefas.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  140 de 179 - Botão Visão de Tarefas
+        O que faço: Tiro o botão da barra. Win+Tab continua funcionando.
+        - ShowTaskViewButton: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced)
+        [PRONTO]
+
+  141 de 179 - Caixa de pesquisa grande na barra
+        O que faço: Troco a caixa por um ícone pequeno.
+        - SearchboxTaskbarMode: não existia -> 1   (HKCU\Software\Microsoft\Windows\CurrentVersion\Search)
+        [PRONTO]
+
+  142 de 179 - Menu do botão direito completo
+        O que faço: O menu do Windows 11 volta a ser o antigo, sem Mostrar mais opções.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  143 de 179 - Explorador abrindo em Este Computador
+        O que faço: O Explorador abre nos discos, e não na tela de arquivos recentes.
+        [JÁ ESTAVA ASSIM]
+
+  144 de 179 - Mais fixados no menu Iniciar
+        O que faço: O menu Iniciar mostra mais programas fixados e menos recomendações.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+
+  145 de 179 - Área da caneta (Windows Ink)
+        O que faço: Tiro o espaço de trabalho para caneta.
+        Por quê: O seu notebook não tem caneta.
+        [JÁ ESTAVA ASSIM]
+
+  146 de 179 - Arquivos recentes
+        O que faço: O Iniciar, o Explorador e os ícones da barra não mostram o que você abriu.
+        [JÁ ESTAVA ASSIM]
+
+  147 de 179 - Programas mais usados e adicionados
+        O que faço: O menu Iniciar não mostra essas duas listas.
+        [JÁ ESTAVA ASSIM]
+
+  148 de 179 - Histórico da pesquisa
+        O que faço: As buscas que você faz não ficam guardadas.
+        [JÁ ESTAVA ASSIM]
+
+  149 de 179 - Animação e desfoque da tela de entrada
+        O que faço: Tiro a animação de usuário novo e deixo o fundo do login nítido.
+        [JÁ ESTAVA ASSIM]
+
+== Passo 13 de 14: Sistema ==
+  Ferramentas antigas, diagnósticos e tarefas de recursos que você não usa.
+
+  150 de 179 - Tarefas de recursos que você não usa
+        O que faço: Desligo tarefas de mapas, modo vitrine, pastas de empresa, impressora de escola e chip.
+        [JÁ ESTAVA ASSIM]
+
+  151 de 179 - Mapas baixados sozinhos
+        O que faço: Nada de mapas baixados em segundo plano.
+        - AutoDownloadAndUpdateMapData: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Maps)
+        - AllowUntriggeredNetworkTrafficOnSettingsPage: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Maps)
+        [PRONTO]
+
+  152 de 179 - Diagnósticos automáticos
+        O que faço: Desligo testes que só anotam lentidão ao ligar, desligar e suspender.
+        Por quê: Eles não corrigem nada.
+        [JÁ ESTAVA ASSIM]
+
+  153 de 179 - Manutenção acordando o notebook
+        O que faço: O Windows não tira o notebook da suspensão para fazer manutenção.
+        Por quê: Com o PC ligado, a manutenção continua.
+        [JÁ ESTAVA ASSIM]
+
+  154 de 179 - Avisos do Assistente de Compatibilidade
+        O que faço: Não aparece mais a pergunta se o programa foi instalado corretamente.
+        [JÁ ESTAVA ASSIM]
+
+  155 de 179 - Impressão pela internet
+        O que faço: O Windows não baixa driver nem imprime pela web.
+        Por quê: Você não imprime, e isso já foi usado em ataques.
+        [JÁ ESTAVA ASSIM]
+
+  156 de 179 - Correções para programas antigos
+        O que faço: O Windows não aplica ajustes em programas feitos para versões antigas.
+        Atenção: Se um jogo antigo não abrir, desfaça este item.
+        - DisableEngine: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat)
+        - SbEnable: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat)
+        [PRONTO]
+
+  157 de 179 - Regras do indexador
+        O que faço: O indexador para na bateria e com pouco espaço.
+        Por quê: Só faz diferença se a indexação estiver ligada, e eu já desligo.
+        [JÁ ESTAVA ASSIM]
+
+  158 de 179 - Assistentes antigos do Explorador
+        O que faço: Tiro os assistentes de publicar na web e pedir fotos.
+        Por quê: Ninguém usa mais, e tirar não muda nada.
+        [JÁ ESTAVA ASSIM]
+
+  159 de 179 - Criptografia automática do disco
+        O que faço: O Windows não liga a criptografia do SSD sozinho.
+        Por quê: Pode deixar o SSD mais lento.
+        Atenção: Sem criptografia, quem roubar o notebook consegue ler os seus arquivos.
+        [JÁ ESTAVA ASSIM]
+
+  160 de 179 - Limpeza dos arquivos temporários
+        O que faço: O Sensor de Armazenamento do Windows apaga os temporários uma vez por mês.
+        Por quê: SSD quase cheio grava mais devagar.
+        Atenção: Não mexe na Lixeira nem na pasta Downloads.
+        - 01: 0 -> 1   (HKCU\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy)
+        - 08: 1 -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy)
+        - 256: 30 -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy)
+        - 512: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy)
+        - 2048: 0 -> 30   (HKCU\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy)
+        [PRONTO]
+
+  161 de 179 - Caminhos de arquivo longos
+        O que faço: Programas preparados para isso passam a aceitar caminhos com mais de 260 letras.
+        Por quê: Evita erro em pastas muito fundas, como as de mods e de projetos.
+        - LongPathsEnabled: 0 -> 1   (HKLM\SYSTEM\CurrentControlSet\Control\FileSystem)
+        [PRONTO]
+
+== Passo 14 de 14: Atualizações e segurança ==
+  A trava do Windows Update e o que mantém o PC protegido com ela.
+
+  162 de 179 - Vacina do antivírus sem o Windows Update
+        O que faço: Faço o Defender buscar vacina direto no site da Microsoft, a cada 4 horas.
+        Por quê: Com o Windows Update travado, é o que mantém o antivírus em dia.
+        - a vacina já era a mais nova: 1.469.39.0
+        [JÁ ESTAVA ASSIM]
+
+  163 de 179 - Windows Update
+        O que faço: Travo o Windows Update. Nada baixa, instala nem reinicia sozinho.
+        Por quê: Foi o que você pediu. O botão LIGAR ATUALIZAÇÕES do 2-desfazer.bat destrava quando você quiser.
+        Atenção: Sem ele o Windows não recebe correção de segurança, e Loja, Xbox e Minecraft não atualizam. Ligue uma vez por mês.
+        [JÁ ESTAVA ASSIM]
+
+  164 de 179 - Drivers trocados pelo Windows Update
+        O que faço: Mesmo com as atualizações ligadas, o Windows não troca o driver da NVIDIA.
+        Por quê: Evita voltar para um driver de vídeo mais antigo.
+        Atenção: Drivers de Wi-Fi, Bluetooth e chipset passam a depender do Lenovo Vantage.
+        [JÁ ESTAVA ASSIM]
+
+  165 de 179 - Acesso remoto ao seu PC
+        O que faço: Ninguém entra no seu PC pela Assistência Remota nem pela Área de Trabalho Remota.
+        Por quê: É proteção, e você não usa.
+        [JÁ ESTAVA ASSIM]
+
+  166 de 179 - Programa de pendrive abrindo sozinho
+        O que faço: Nada roda sozinho ao conectar pendrive, disco, celular ou câmera.
+        Por quê: É proteção: vírus de pendrive usa isso.
+        [JÁ ESTAVA ASSIM]
+
+  167 de 179 - Adware bloqueado pelo Defender
+        O que faço: O Defender também bloqueia programas indesejados, que vêm junto com instaladores.
+        Por quê: É proteção.
+        Atenção: Se um mod ou programa conhecido for bloqueado, libere em Segurança do Windows.
+        [JÁ ESTAVA ASSIM]
+
+  168 de 179 - Ferramentas antigas usadas em ataques
+        O que faço: Desligo a MSDT e o desligamento do PC pela rede.
+        Por quê: É proteção. A Microsoft já encerrou a MSDT.
+        [JÁ ESTAVA ASSIM]
+
+  169 de 179 - Reinício no meio do jogo
+        O que faço: Com as atualizações ligadas, o Windows não reinicia com você no PC, nem das 8h às 2h.
+        Por quê: O notebook também não acorda sozinho para atualizar.
+        [JÁ ESTAVA ASSIM]
+
+  170 de 179 - Troca de versão do Windows
+        O que faço: O Windows fica na versão atual e não pula para a próxima sozinho.
+        Por quê: A troca de versão demora e costuma trazer de volta o que foi removido.
+        Atenção: Quando a Microsoft encerrar o suporte desta versão, desfaça este item.
+        [JÁ ESTAVA ASSIM]
+
+  171 de 179 - Atualizações enviadas para outros PCs
+        O que faço: O seu PC não usa a sua internet para mandar atualização aos outros.
+        [JÁ ESTAVA ASSIM]
+
+  172 de 179 - Programas instalados por aparelhos e pelo site
+        O que faço: Mouse, fone e controle não instalam programa, e ninguém manda instalar pelo site da Loja.
+        [JÁ ESTAVA ASSIM]
+
+  173 de 179 - Jogos e aplicativos parados sendo arquivados
+        O que faço: O Windows não apaga os arquivos do que você usa pouco.
+        Por quê: Assim um jogo da Loja não precisa baixar tudo de novo.
+        [JÁ ESTAVA ASSIM]
+
+  174 de 179 - Procura automática do Windows Update
+        O que faço: O Windows não procura atualização sozinho.
+        Por quê: Com as atualizações ligadas, ele só procura e baixa quando você mandar.
+        [JÁ ESTAVA ASSIM]
+
+  175 de 179 - Avisos do Windows Update
+        O que faço: O Windows não avisa que há atualização. O aviso de reinício continua.
+        [JÁ ESTAVA ASSIM]
+
+  176 de 179 - Driver procurado ao conectar aparelho
+        O que faço: O Windows não procura driver na internet para aparelho novo.
+        Atenção: Se um controle ou fone novo não funcionar, desfaça este item, reinicie e conecte de novo.
+        [JÁ ESTAVA ASSIM]
+
+  177 de 179 - Limite de internet para downloads do Windows
+        O que faço: Downloads em segundo plano usam até metade da conexão.
+        Atenção: Também segura o download de jogos da Loja e do Xbox.
+        - DOPercentageMaxBackgroundBandwidth: não existia -> 50   (HKLM\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization)
+        [PRONTO]
+
+  178 de 179 - Atualização automática dos aplicativos da Loja
+        O que faço: Os aplicativos da Loja só atualizam quando você manda.
+        Atenção: Para atualizar Minecraft e outros, ligue as atualizações e procure por elas dentro da Loja.
+        [JÁ ESTAVA ASSIM]
+
+  179 de 179 - Programas instalados pela BIOS
+        O que faço: O Windows não roda mais o programa que o fabricante guarda na placa-mãe (WPBT).
+        Por quê: Impede que programas removidos voltem sozinhos.
+        Atenção: Rastreador antifurto instalado pela BIOS também para.
+        - DisableWpbtExecution: não existia -> 1   (HKLM\SYSTEM\CurrentControlSet\Control\Session Manager)
+        [PRONTO]
+
+== Conferência ==
+  O que faço: leio de novo cada item direto do Windows e tento outra vez o que não ficou.
+  [PRONTO] Tudo o que eu mudei continua no lugar.
+  [PRONTO] Tentei ligar os 24 serviços desativados e nenhum ligou.
+
+== Segurança do Windows agora ==
+  O que faço: só confiro. Este programa não desliga nenhuma proteção.
+  Antivírus: ligado, vacina de 30/12/2026
+  Firewall: ligado
+  Pergunta de administrador (UAC): ligada
+  SmartScreen: ligado
+  Disco C: sem criptografia, e o Windows não liga sozinho
+
+== Resumo ==
+  Mudei agora: 25
+  Já estava assim: 137
+  Não existe neste Windows: 17
+  Relatório: C:\backup-jogos\relatorio-aplicar-20261230-103547.txt
+##### relatorio-desfazer-tudo-20261230-104249.txt
+  Início: 30/12/2026 10:42 | Windows 10 22H2 (build 19045)
+        - volta a abrir junto com o Windows
+  Atalho de todos
+        [PRONTO]
+        - volta a abrir junto com o Windows
+  Atalho da conta
+        [PRONTO]
+        - volta a abrir junto com o Windows
+  ProgramaDe32
+        [PRONTO]
+        - volta a abrir junto com o Windows
+  Epic Games
+        [PRONTO]
+        - volta a abrir junto com o Windows
+  MeuPrograma
+        [PRONTO]
+        - volta a abrir junto com o Windows
+  Discord
+        [PRONTO]
+        - volta a abrir junto com o Windows
+  Steam
+        [PRONTO]
+        - DisableWpbtExecution: 1 -> apagado, que é o padrão do Windows
+  Programas instalados pela BIOS
+        [PRONTO]
+        - AutoDownload: 2 -> apagado, que é o padrão do Windows
+  Atualização automática dos aplicativos da Loja
+        [PRONTO]
+        - DOPercentageMaxBackgroundBandwidth: 50 -> apagado, que é o padrão do Windows
+  Limite de internet para downloads do Windows
+        [PRONTO]
+        - SearchOrderConfig: 0 -> apagado, que é o padrão do Windows
+  Driver procurado ao conectar aparelho
+        [PRONTO]
+        - SetUpdateNotificationLevel: 1 -> apagado, que é o padrão do Windows
+        - UpdateNotificationLevel: 1 -> apagado, que é o padrão do Windows
+  Avisos do Windows Update
+        [PRONTO]
+        - NoAutoUpdate: 1 -> apagado, que é o padrão do Windows
+  Procura automática do Windows Update
+        [PRONTO]
+        - AllowAutomaticAppArchiving: 0 -> apagado, que é o padrão do Windows
+  Jogos e aplicativos parados sendo arquivados
+        [PRONTO]
+        - PreventDeviceMetadataFromNetwork: 1 -> apagado, que é o padrão do Windows
+        - DisablePushToInstall: 1 -> apagado, que é o padrão do Windows
+  Programas instalados por aparelhos e pelo site
+        [PRONTO]
+        - DODownloadMode: 0 -> apagado, que é o padrão do Windows
+  Atualizações enviadas para outros PCs
+        [PRONTO]
+        - TargetReleaseVersion: 1 -> apagado, que é o padrão do Windows
+        - ProductVersion: Windows 10 -> apagado, que é o padrão do Windows
+        - TargetReleaseVersionInfo: 22H2 -> apagado, que é o padrão do Windows
+  Troca de versão do Windows
+        [PRONTO]
+        - NoAutoRebootWithLoggedOnUsers: 1 -> apagado, que é o padrão do Windows
+        - SetActiveHours: 1 -> apagado, que é o padrão do Windows
+        - ActiveHoursStart: 8 -> apagado, que é o padrão do Windows
+        - ActiveHoursEnd: 2 -> apagado, que é o padrão do Windows
+        - SetActiveHoursMaxRange: 1 -> apagado, que é o padrão do Windows
+        - ActiveHoursMaxRange: 18 -> apagado, que é o padrão do Windows
+        - AUPowerManagement: 0 -> apagado, que é o padrão do Windows
+  Reinício no meio do jogo
+        [PRONTO]
+        - DisableQueryRemoteServer: 0 -> apagado, que é o padrão do Windows
+        - ScenarioExecutionEnabled: 0 -> apagado, que é o padrão do Windows
+        - DisableShutdownNamedPipe: 1 -> apagado, que é o padrão do Windows
+  Ferramentas antigas usadas em ataques
+        [PRONTO]
+        - PUAProtection: 1 -> apagado, que é o padrão do Windows
+  Adware bloqueado pelo Defender
+        [PRONTO]
+        - NoAutorun: 1 -> apagado, que é o padrão do Windows
+        - NoDriveTypeAutoRun: 255 -> apagado, que é o padrão do Windows
+        - NoAutoplayfornonVolume: 1 -> apagado, que é o padrão do Windows
+  Programa de pendrive abrindo sozinho
+        [PRONTO]
+        - fAllowToGetHelp: 0 -> 1
+        - fAllowToGetHelp: 0 -> apagado, que é o padrão do Windows
+        - fAllowUnsolicited: 0 -> apagado, que é o padrão do Windows
+  Acesso remoto ao seu PC
+        [PRONTO]
+        - ExcludeWUDriversInQualityUpdate: 1 -> apagado, que é o padrão do Windows
+  Drivers trocados pelo Windows Update
+        [PRONTO]
+        - serviço wuauserv: Desativado e travado -> Manual
+        - serviço WaaSMedicSvc: Desativado e travado -> Manual, vale ao reiniciar
+  Windows Update
+        [PRONTO]
+        - o Defender volta a receber vacina pelo Windows Update
+  Vacina do antivírus sem o Windows Update
+        [PRONTO]
+        - LongPathsEnabled: 1 -> 0
+  Caminhos de arquivo longos
+        [PRONTO]
+        - 01: 1 -> 0
+        - 08: 0 -> 1
+        - 256: 0 -> 30
+        - 512: 0 -> apagado, que é o padrão do Windows
+        - 2048: 30 -> 0
+  Limpeza dos arquivos temporários
+        [PRONTO]
+        - PreventDeviceEncryption: 1 -> apagado, que é o padrão do Windows
+  Criptografia automática do disco
+        [PRONTO]
+        - NoPublishingWizard: 1 -> apagado, que é o padrão do Windows
+        - NoOnlinePrintsWizard: 1 -> apagado, que é o padrão do Windows
+        - NoWebServices: 1 -> apagado, que é o padrão do Windows
+  Assistentes antigos do Explorador
+        [PRONTO]
+        - PreventIndexOnBattery: 1 -> apagado, que é o padrão do Windows
+        - PreventRemoteQueries: 1 -> apagado, que é o padrão do Windows
+        - PreventIndexingLowDiskSpaceMB: 5000 -> apagado, que é o padrão do Windows
+        - AlwaysUseAutoLangDetection: 0 -> apagado, que é o padrão do Windows
+  Regras do indexador
+        [PRONTO]
+        - DisableEngine: 1 -> apagado, que é o padrão do Windows
+        - SbEnable: 0 -> apagado, que é o padrão do Windows
+  Correções para programas antigos
+        [PRONTO]
+        - DisableHTTPPrinting: 1 -> apagado, que é o padrão do Windows
+        - DisableWebPnPDownload: 1 -> apagado, que é o padrão do Windows
+  Impressão pela internet
+        [PRONTO]
+        - DisablePCA: 1 -> apagado, que é o padrão do Windows
+  Avisos do Assistente de Compatibilidade
+        [PRONTO]
+        - WakeUp: 0 -> apagado, que é o padrão do Windows
+  Manutenção acordando o notebook
+        [PRONTO]
+        - EnabledExecution: 0 -> apagado, que é o padrão do Windows
+        - ScenarioExecutionEnabled: 0 -> apagado, que é o padrão do Windows
+        - ScenarioExecutionEnabled: 0 -> apagado, que é o padrão do Windows
+        - ScenarioExecutionEnabled: 0 -> apagado, que é o padrão do Windows
+        - ScenarioExecutionEnabled: 0 -> apagado, que é o padrão do Windows
+        - ScenarioExecutionEnabled: 0 -> apagado, que é o padrão do Windows
+        - ScenarioExecutionEnabled: 0 -> apagado, que é o padrão do Windows
+        - ScenarioExecutionEnabled: 0 -> apagado, que é o padrão do Windows
+        - TroubleshootingAllowRecommendations: 5 -> apagado, que é o padrão do Windows
+        - EnableQueryRemoteServer: 0 -> apagado, que é o padrão do Windows
+  Diagnósticos automáticos
+        [PRONTO]
+        - AutoDownloadAndUpdateMapData: 0 -> apagado, que é o padrão do Windows
+        - AllowUntriggeredNetworkTrafficOnSettingsPage: 0 -> apagado, que é o padrão do Windows
+  Mapas baixados sozinhos
+        [PRONTO]
+        - tarefa agendada Device: de volta
+        - tarefa agendada Device User: de volta
+        - tarefa agendada CleanupOfflineContent: de volta
+        - tarefa agendada Work Folders Logon Synchronization: de volta
+        - tarefa agendada Work Folders Maintenance Work: de volta
+        - tarefa agendada EduPrintProv: de volta
+        - tarefa agendada MNO Metadata Parser: de volta
+  Tarefas de recursos que você não usa
+        [PRONTO]
+        - EnableFirstLogonAnimation: 0 -> apagado, que é o padrão do Windows
+        - DisableAcrylicBackgroundOnLogon: 1 -> apagado, que é o padrão do Windows
+  Animação e desfoque da tela de entrada
+        [PRONTO]
+        - DisableSearchHistory: 1 -> apagado, que é o padrão do Windows
+  Histórico da pesquisa
+        [PRONTO]
+        - ShowOrHideMostUsedApps: 2 -> apagado, que é o padrão do Windows
+        - HideRecentlyAddedApps: 1 -> apagado, que é o padrão do Windows
+        - NoInstrumentation: 1 -> apagado, que é o padrão do Windows
+  Programas mais usados e adicionados
+        [PRONTO]
+        - NoRecentDocsHistory: 1 -> 0
+        - ClearRecentDocsOnExit: 1 -> apagado, que é o padrão do Windows
+        - DisableGraphRecentItems: 1 -> apagado, que é o padrão do Windows
+  Arquivos recentes
+        [PRONTO]
+        - AllowWindowsInkWorkspace: 0 -> apagado, que é o padrão do Windows
+  Área da caneta (Windows Ink)
+        [PRONTO]
+        - LaunchTo: 1 -> apagado, que é o padrão do Windows
+  Explorador abrindo em Este Computador
+        [PRONTO]
+        - SearchboxTaskbarMode: 1 -> apagado, que é o padrão do Windows
+        - SearchOnTaskbarMode: 1 -> apagado, que é o padrão do Windows
+  Caixa de pesquisa grande na barra
+        [PRONTO]
+        - ShowTaskViewButton: 0 -> apagado, que é o padrão do Windows
+        - HideTaskViewButton: 1 -> apagado, que é o padrão do Windows
+  Botão Visão de Tarefas
+        [PRONTO]
+        - HideFileExt: 0 -> 1
+  Extensões de arquivo visíveis
+        [PRONTO]
+        - AllowFindMyDevice: 0 -> apagado, que é o padrão do Windows
+  Localizar Meu Dispositivo
+        [PRONTO]
+        - DisableLocation: 1 -> apagado, que é o padrão do Windows
+        - DisableLocationScripting: 1 -> apagado, que é o padrão do Windows
+        - DisableWindowsLocationProvider: 1 -> apagado, que é o padrão do Windows
+  Localização do Windows
+        [PRONTO]
+        - BlockUserFromShowingAccountDetailsOnSignin: 1 -> apagado, que é o padrão do Windows
+        - DisableAutomaticRestartSignOn: 1 -> apagado, que é o padrão do Windows
+  E-mail na tela de entrada e entrada automática
+        [PRONTO]
+        - DisableSettingSync: 2 -> apagado, que é o padrão do Windows
+        - DisableSettingSyncUserOverride: 1 -> apagado, que é o padrão do Windows
+  Configurações enviadas para a conta
+        [PRONTO]
+        - AllowCrossDeviceClipboard: 0 -> apagado, que é o padrão do Windows
+        - AllowMessageSync: 0 -> apagado, que é o padrão do Windows
+  Área de transferência e SMS pela nuvem
+        [PRONTO]
+        - EnableCdp: 0 -> apagado, que é o padrão do Windows
+        - EnableMmx: 0 -> apagado, que é o padrão do Windows
+  Continuar em outro aparelho e no celular
+        [PRONTO]
+        - DisableFileSyncNGSC: 1 -> apagado, que é o padrão do Windows
+        - PreventNetworkTrafficPreUserSignIn: 1 -> apagado, que é o padrão do Windows
+  OneDrive impedido de voltar
+        [PRONTO]
+        - Update{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}: 2 -> apagado, que é o padrão do Windows
+  Atualização automática do Edge
+        [PRONTO]
+        - atalho de volta: C:\Users\lab\Desktop\Microsoft Edge.lnk
+        - atalho de volta: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Microsoft Edge.lnk
+        - atalho de volta: C:\Users\lab\AppData\Roaming\Microsoft\Internet Explorer\Quick Launch\Microsoft Edge.lnk
+  Atalhos do Edge
+        [PRONTO]
+        - HubsSidebarEnabled: 0 -> apagado, que é o padrão do Windows
+        - EdgeShoppingAssistantEnabled: 0 -> apagado, que é o padrão do Windows
+        - PersonalizationReportingEnabled: 0 -> apagado, que é o padrão do Windows
+        - UserFeedbackAllowed: 0 -> apagado, que é o padrão do Windows
+        - ShowRecommendationsEnabled: 0 -> apagado, que é o padrão do Windows
+        - SpotlightExperiencesAndRecommendationsEnabled: 0 -> apagado, que é o padrão do Windows
+        - DefaultBrowserSettingsCampaignEnabled: 0 -> apagado, que é o padrão do Windows
+        - HideFirstRunExperience: 1 -> apagado, que é o padrão do Windows
+  Compras, notícias e barra lateral do Edge
+        [PRONTO]
+        - StartupBoostEnabled: 0 -> apagado, que é o padrão do Windows
+        - BackgroundModeEnabled: 0 -> apagado, que é o padrão do Windows
+        - AllowTabPreloading: 0 -> apagado, que é o padrão do Windows
+        - AllowPrelaunch: 0 -> apagado, que é o padrão do Windows
+  Edge aberto escondido
+        [PRONTO]
+        - pacote Microsoft.XboxApp: de volta, da cópia guardada pelo Windows
+        - pacote Microsoft.XboxGamingOverlay: de volta, da cópia guardada pelo Windows
+        - pacote Microsoft.XboxGameOverlay: de volta, da cópia guardada pelo Windows
+        - pacote Microsoft.Xbox.TCUI: de volta, da cópia guardada pelo Windows
+        - pacote Microsoft.XboxSpeechToTextOverlay: de volta, da cópia guardada pelo Windows
+  Xbox e Game Bar
+        [PRONTO]
+        - OneDrive instalado de novo
+  OneDrive
+        [PRONTO]
+        - baixando Microsoft.ZuneMusic da Loja, pode demorar...
+        - falta o winget, o instalador da Microsoft que eu uso
+        - baixando o winget da página oficial da Microsoft (uns 320 MB), pode demorar...
+        - winget pronto: v1.30.320
+        - pacote Microsoft.ZuneMusic: instalado
+        - não volta por aqui: Filmes e TV
+  Media Player e Filmes
+        [PRONTO]
+        - pacote Microsoft.WindowsCamera: de volta, da cópia guardada pelo Windows
+  Câmera
+        [PRONTO]
+        - pacote Microsoft.WindowsAlarms: de volta, da cópia guardada pelo Windows
+  Relógio
+        [PRONTO]
+        - pacote Microsoft.MicrosoftStickyNotes: de volta, da cópia guardada pelo Windows
+  Notas Autoadesivas
+        [PRONTO]
+        - baixando Microsoft.WindowsSoundRecorder da Loja, pode demorar...
+        - pacote Microsoft.WindowsSoundRecorder: instalado
+  Gravador de Som
+        [PRONTO]
+  Visualizador 3D
+        [PULEI] Não há mais cópia dele neste PC, e ele não volta por comando. Abra a Microsoft Store e procure por ele.
+  Aplicativos encerrados do Windows 10
+        [PULEI] Não há mais cópia dele neste PC, e ele não volta por comando. Abra a Microsoft Store e procure por ele.
+        - baixando Microsoft.WindowsFeedbackHub da Loja, pode demorar...
+        - pacote Microsoft.WindowsFeedbackHub: instalado
+  Hub de Comentários
+        [PRONTO]
+        - baixando Microsoft.GetHelp da Loja, pode demorar...
+        - pacote Microsoft.GetHelp: instalado
+        - não volta por aqui: Dicas
+  Obter Ajuda e Dicas
+        [PRONTO]
+  Solitaire Collection
+        [PULEI] Não há mais cópia dele neste PC, e ele não volta por comando. Abra a Microsoft Store e procure por ele.
+        - baixando Microsoft.BingWeather da Loja, pode demorar...
+        - pacote Microsoft.BingWeather: instalado
+  Notícias, Clima e Bing
+        [PRONTO]
+        - baixando Microsoft.YourPhone da Loja, pode demorar...
+        - pacote Microsoft.YourPhone: instalado
+  Vincular ao Celular
+        [PRONTO]
+        - baixando o Copilot da Loja, pode demorar...
+        - programa Copilot: instalado
+  Copilot
+        [PRONTO]
+  Outlook, Email e Calendário
+        [PULEI] Não há mais cópia dele neste PC, e ele não volta por comando. Abra a Microsoft Store e procure por ele.
+        - serviço Themes: Desativado e travado -> Automático, ligado agora
+  Temas
+        [PRONTO]
+        - serviço TapiSrv: Desativado e travado -> Manual
+  Telefonia antiga
+        [PRONTO]
+        - serviço WpcMonSvc: Desativado e travado -> Manual
+  Controle dos pais
+        [PRONTO]
+        - serviço wisvc: Desativado e travado -> Manual
+  Programa Windows Insider
+        [PRONTO]
+        - serviço RetailDemo: Desativado e travado -> Manual
+        - serviço WalletService: Desativado e travado -> Manual
+        - serviço PhoneSvc: Desativado e travado -> Manual
+        - serviço Fax: Desativado e travado -> Manual
+  Fax, telefone, carteira e modo vitrine
+        [PRONTO]
+        - serviço SCPolicySvc: Desativado e travado -> Manual
+        - serviço ScDeviceEnum: Desativado e travado -> Manual
+        - serviço SCardSvr: Desativado e travado -> Manual
+  Cartão inteligente
+        [PRONTO]
+        - serviço icssvc: Desativado e travado -> Manual
+  Hotspot móvel
+        [PRONTO]
+        - serviço OneSyncSvc: Desativado e travado -> Automático (atraso), liga ao reiniciar
+  Sincronização de e-mail, contatos e agenda
+        [PRONTO]
+        - serviço SEMgrSvc: Desativado e travado -> Manual
+  Pagamento por aproximação (NFC)
+        [PRONTO]
+        - serviço TrkWks: Desativado e travado -> Automático, ligado agora
+  Rastreio de atalhos pela rede
+        [PRONTO]
+        - serviço MapsBroker: Desativado e travado -> Automático (atraso), ligado agora
+  Mapas offline
+        [PRONTO]
+        - serviço PcaSvc: Desativado e travado -> Manual
+  Assistente de Compatibilidade
+        [PRONTO]
+        - serviço WSearch: Desativado e travado -> Automático (atraso), ligado agora
+  Indexação da pesquisa
+        [PRONTO]
+        - serviço dmwappushservice: Desativado e travado -> Manual
+        - serviço DiagTrack: Desativado e travado -> Automático, ligado agora
+  Envio de telemetria
+        [PRONTO]
+        - serviço Spooler: Desativado e travado -> Automático, ligado agora
+        - serviço PrintNotify: Desativado e travado -> Manual
+  Impressão
+        [PRONTO]
+        - LetAppsAccessAccountInfo: 2 -> apagado, que é o padrão do Windows
+        - AllowUserInfoAccess: 2 -> apagado, que é o padrão do Windows
+  Nome e foto da conta
+        [PRONTO]
+        - LetAppsAccessGazeInput: 2 -> apagado, que é o padrão do Windows
+  Rastreamento dos olhos
+        [PRONTO]
+        - LetAppsAccessHumanPresence: 2 -> apagado, que é o padrão do Windows
+  Sensor de presença
+        [PRONTO]
+        - LetAppsAccessBackgroundSpatialPerception: 2 -> apagado, que é o padrão do Windows
+  Movimentos em segundo plano (realidade mista)
+        [PRONTO]
+        - LetAppsAccessMotion: 2 -> apagado, que é o padrão do Windows
+  Sensores de movimento
+        [PRONTO]
+        - LetAppsAccessSystemAIModels: 2 -> apagado, que é o padrão do Windows
+  Modelos de IA do Windows
+        [PRONTO]
+        - LetAppsActivateWithVoiceAboveLock: 2 -> apagado, que é o padrão do Windows
+  Ativação por voz com o PC bloqueado
+        [PRONTO]
+        - LetAppsActivateWithVoice: 2 -> apagado, que é o padrão do Windows
+  Ativação por voz
+        [PRONTO]
+        - LetAppsGetDiagnosticInfo: 2 -> apagado, que é o padrão do Windows
+  Diagnóstico de outros apps
+        [PRONTO]
+        - LetAppsAccessTasks: 2 -> apagado, que é o padrão do Windows
+  Tarefas e lembretes
+        [PRONTO]
+        - LetAppsAccessCallHistory: 2 -> apagado, que é o padrão do Windows
+  Histórico de chamadas
+        [PRONTO]
+        - LetAppsAccessPhone: 2 -> apagado, que é o padrão do Windows
+  Fazer chamadas telefônicas
+        [PRONTO]
+        - LetAppsAccessMessaging: 2 -> apagado, que é o padrão do Windows
+  Mensagens (SMS)
+        [PRONTO]
+        - LetAppsAccessEmail: 2 -> apagado, que é o padrão do Windows
+  E-mail
+        [PRONTO]
+        - LetAppsAccessCalendar: 2 -> apagado, que é o padrão do Windows
+  Calendário
+        [PRONTO]
+        - LetAppsAccessContacts: 2 -> apagado, que é o padrão do Windows
+  Contatos
+        [PRONTO]
+        - LetAppsAccessLocation: 2 -> apagado, que é o padrão do Windows
+  Localização
+        [PRONTO]
+        - DisableOneSettingsDownloads: 1 -> apagado, que é o padrão do Windows
+  Ajustes remotos da Microsoft
+        [PRONTO]
+        - LoggingDisabled: 1 -> apagado, que é o padrão do Windows
+  Registro dos travamentos
+        [PRONTO]
+        - Disabled: 1 -> apagado, que é o padrão do Windows
+        - DontSendAdditionalData: 1 -> apagado, que é o padrão do Windows
+        - DefaultConsent: 1 -> apagado, que é o padrão do Windows
+  Relatórios de erro enviados à Microsoft
+        [PRONTO]
+        - DisableSendGenericDriverNotFoundToWER: 1 -> apagado, que é o padrão do Windows
+        - DisableSendRequestAdditionalSoftwareToWER: 1 -> apagado, que é o padrão do Windows
+        - MicrosoftEventVwrDisableLinks: 1 -> apagado, que é o padrão do Windows
+        - NoGenTicket: 1 -> apagado, que é o padrão do Windows
+        - ScenarioExecutionEnabled: 0 -> apagado, que é o padrão do Windows
+  Outros relatórios do Windows
+        [PRONTO]
+        - CEIPEnable: 0 -> apagado, que é o padrão do Windows
+        - AITEnable: 0 -> apagado, que é o padrão do Windows
+        - DisableInventory: 1 -> apagado, que é o padrão do Windows
+        - DisableUAR: 1 -> apagado, que é o padrão do Windows
+        - DisableAPISamping: 1 -> apagado, que é o padrão do Windows
+        - DisableApplicationFootprint: 1 -> apagado, que é o padrão do Windows
+        - DisableWin32AppBackup: 1 -> apagado, que é o padrão do Windows
+        - DisableInstallTracing: 1 -> apagado, que é o padrão do Windows
+  Coleta sobre os programas que você usa
+        [PRONTO]
+        - HasAccepted: 0 -> apagado, que é o padrão do Windows
+        - RestrictImplicitInkCollection: 1 -> 0
+        - RestrictImplicitTextCollection: 1 -> 0
+        - HarvestContacts: 0 -> 1
+        - AcceptedPrivacyPolicy: 0 -> 1
+        - Enabled: 0 -> apagado, que é o padrão do Windows
+        - RestrictImplicitTextCollection: 1 -> apagado, que é o padrão do Windows
+        - RestrictImplicitInkCollection: 1 -> apagado, que é o padrão do Windows
+        - AllowLinguisticDataCollection: 0 -> apagado, que é o padrão do Windows
+        - PreventHandwritingDataSharing: 1 -> apagado, que é o padrão do Windows
+        - PreventHandwritingErrorReports: 1 -> apagado, que é o padrão do Windows
+        - AllowInputPersonalization: 0 -> apagado, que é o padrão do Windows
+        - AllowSpeechModelUpdate: 0 -> apagado, que é o padrão do Windows
+  Voz e digitação enviadas à Microsoft
+        [PRONTO]
+        - EnableActivityFeed: 0 -> apagado, que é o padrão do Windows
+        - PublishUserActivities: 0 -> apagado, que é o padrão do Windows
+        - UploadUserActivities: 0 -> apagado, que é o padrão do Windows
+  Histórico do que você abre
+        [PRONTO]
+        - tarefa agendada Microsoft Compatibility Appraiser: de volta
+        - tarefa agendada ProgramDataUpdater: de volta
+        - tarefa agendada Proxy: de volta
+        - tarefa agendada Consolidator: de volta
+        - tarefa agendada UsbCeip: de volta
+        - tarefa agendada Microsoft-Windows-DiskDiagnosticDataCollector: de volta
+        - tarefa agendada AnalyzeSystem: de volta
+        - tarefa agendada WinSAT: de volta
+        - tarefa agendada MapsToastTask: de volta
+        - tarefa agendada FamilySafetyMonitor: de volta
+        - tarefa agendada FamilySafetyRefreshTask: de volta
+  Coletas quando o PC está parado
+        [PRONTO]
+        - AllowTelemetry: 1 -> apagado, que é o padrão do Windows
+        - DoNotShowFeedbackNotifications: 1 -> apagado, que é o padrão do Windows
+        - NumberOfSIUFInPeriod: 0 -> apagado, que é o padrão do Windows
+        - DisableTelemetryOptInChangeNotification: 1 -> apagado, que é o padrão do Windows
+        - LimitDumpCollection: 1 -> apagado, que é o padrão do Windows
+        - LimitDiagnosticLogCollection: 1 -> apagado, que é o padrão do Windows
+  Dados opcionais de diagnóstico
+        [PRONTO]
+        - NoNewAppAlert: 1 -> apagado, que é o padrão do Windows
+        - NoUseStoreOpenWith: 1 -> apagado, que é o padrão do Windows
+  Aviso de aplicativo novo
+        [PRONTO]
+        - NoToastApplicationNotificationOnLockScreen: 1 -> apagado, que é o padrão do Windows
+        - DisableLockScreenAppNotifications: 1 -> apagado, que é o padrão do Windows
+        - DisallowNotificationMirroring: 1 -> apagado, que é o padrão do Windows
+  Avisos na tela de bloqueio e em outros aparelhos
+        [PRONTO]
+        - tarefa agendada DmClient: de volta
+        - tarefa agendada DmClientOnScenarioDownload: de volta
+  Pesquisas de opinião e avisos de conta
+        [PRONTO]
+        - DisableEnhancedNotifications: 1 -> apagado, que é o padrão do Windows
+        - DisableEnhancedNotifications: 1 -> apagado, que é o padrão do Windows
+  Resumos do antivírus
+        [PRONTO]
+        - DisableAutoplay: 1 -> 0
+  Janela ao conectar pendrive ou celular
+        [PRONTO]
+        - UserDuckingPreference: 3 -> apagado, que é o padrão do Windows
+  Som do jogo baixando durante chamadas
+        [PRONTO]
+        - ShowStartupPanel: 0 -> apagado, que é o padrão do Windows
+        - UseNexusForGameBarEnabled: 0 -> apagado, que é o padrão do Windows
+  Dica da Game Bar e botão Xbox do controle
+        [PRONTO]
+        - Flags: 506 -> 510
+        - Flags: 58 -> 62
+        - Flags: 122 -> 126
+  Janela das Teclas de Aderência
+        [PRONTO]
+        - NoToastApplicationNotification: 1 -> apagado, que é o padrão do Windows
+        - TaskbarNoNotification: 1 -> apagado, que é o padrão do Windows
+  Avisos de aplicativos na tela
+        [PRONTO]
+        - RemoveMicrosoftCopilotApp: 1 -> apagado, que é o padrão do Windows
+        - AllowCortana: 0 -> apagado, que é o padrão do Windows
+        - AllowCortanaAboveLock: 0 -> apagado, que é o padrão do Windows
+  Copilot e Cortana impedidos de voltar
+        [PRONTO]
+        - HideSCAMeetNow: 1 -> apagado, que é o padrão do Windows
+  Botão Reunir Agora na barra
+        [PRONTO]
+        - AllowOnlineTips: 0 -> apagado, que é o padrão do Windows
+  Dicas e vídeos nas Configurações
+        [PRONTO]
+        - ShowSyncProviderNotifications: 0 -> apagado, que é o padrão do Windows
+  Propaganda do OneDrive no Explorador
+        [PRONTO]
+        - ScoobeSystemSettingEnabled: 0 -> apagado, que é o padrão do Windows
+  Tela "Vamos terminar de configurar o PC"
+        [PRONTO]
+        - Enabled: 0 -> apagado, que é o padrão do Windows
+        - TailoredExperiencesWithDiagnosticDataEnabled: 0 -> 2
+        - HttpAcceptLanguageOptOut: 1 -> apagado, que é o padrão do Windows
+        - DisableTailoredExperiencesWithDiagnosticData: 1 -> apagado, que é o padrão do Windows
+        - DisabledByGroupPolicy: 1 -> apagado, que é o padrão do Windows
+  Anúncios feitos para você
+        [PRONTO]
+        - RotatingLockScreenOverlayEnabled: 0 -> 1
+        - SubscribedContent-338387Enabled: 0 -> apagado, que é o padrão do Windows
+  Dicas e curiosidades na tela de bloqueio
+        [PRONTO]
+        - SilentInstalledAppsEnabled: 0 -> 1
+        - PreInstalledAppsEnabled: 0 -> 1
+        - OemPreInstalledAppsEnabled: 0 -> 1
+        - SystemPaneSuggestionsEnabled: 0 -> 1
+        - SoftLandingEnabled: 0 -> 1
+        - SubscribedContent-310093Enabled: 0 -> apagado, que é o padrão do Windows
+        - SubscribedContent-338388Enabled: 0 -> 1
+        - SubscribedContent-338389Enabled: 0 -> 1
+        - SubscribedContent-338393Enabled: 0 -> apagado, que é o padrão do Windows
+        - SubscribedContent-353694Enabled: 0 -> apagado, que é o padrão do Windows
+        - SubscribedContent-353696Enabled: 0 -> apagado, que é o padrão do Windows
+        - DisableWindowsConsumerFeatures: 1 -> apagado, que é o padrão do Windows
+        - DisableSoftLanding: 1 -> apagado, que é o padrão do Windows
+        - NoBalloonFeatureAdvertisements: 1 -> apagado, que é o padrão do Windows
+        - DisableCloudOptimizedContent: 1 -> apagado, que é o padrão do Windows
+        - DisableThirdPartySuggestions: 1 -> apagado, que é o padrão do Windows
+        - AllowSuggestedAppsInWindowsInkWorkspace: 0 -> apagado, que é o padrão do Windows
+  Aplicativos instalados sozinhos
+        [PRONTO]
+        - EnableFeeds: 0 -> apagado, que é o padrão do Windows
+  Notícias e interesses na barra
+        [PRONTO]
+        - LetAppsRunInBackground: 2 -> apagado, que é o padrão do Windows
+  Aplicativos da Loja em segundo plano
+        [PRONTO]
+        - DisableSearchBoxSuggestions: 1 -> apagado, que é o padrão do Windows
+        - BingSearchEnabled: 0 -> apagado, que é o padrão do Windows
+        - CortanaConsent: 0 -> apagado, que é o padrão do Windows
+        - IsDynamicSearchBoxEnabled: 0 -> apagado, que é o padrão do Windows
+        - DisableWebSearch: 1 -> apagado, que é o padrão do Windows
+        - ConnectedSearchUseWeb: 0 -> apagado, que é o padrão do Windows
+        - EnableDynamicContentInWSB: 0 -> apagado, que é o padrão do Windows
+        - AllowCloudSearch: 0 -> apagado, que é o padrão do Windows
+        - AllowSearchToUseLocation: 0 -> apagado, que é o padrão do Windows
+        - ConnectedSearchPrivacy: 3 -> apagado, que é o padrão do Windows
+  Internet e propaganda na busca do Iniciar
+        [PRONTO]
+        - NtfsDisableLastAccessUpdate: -2147483647 -> -2147483646
+  Data de último acesso aos arquivos
+        [PRONTO]
+        - StartupDelayInMSec: 0 -> apagado, que é o padrão do Windows
+  Programas sem espera ao ligar
+        [PRONTO]
+        - AllowGameDVR: 0 -> apagado, que é o padrão do Windows
+  Gravação da Game Bar por completo
+        [PRONTO]
+        - Intel(R) 82574L Gigabit Network Connection: economia de energia de volta
+  Placa de rede sem economia de energia
+        [PRONTO]
+        - arquivo de paginação: o Windows volta a cuidar do tamanho. Se um jogo fechar por falta de memória, aplique este item de novo
+  Memória virtual de 16 a 32 GB
+        [PRONTO]
+        - NetworkThrottlingIndex: -1 -> 10
+  Freio da internet enquanto toca som
+        [PRONTO]
+        - ACSettingIndex: 0 -> apagado, que é o padrão do Windows
+        - DCSettingIndex: 0 -> apagado, que é o padrão do Windows
+  Internet ligada com o notebook dormindo
+        [PRONTO]
+        - hibernação ligada de novo
+  Hibernação
+        [PRONTO]
+        - HiberbootEnabled: 0 -> 1
+  Inicialização Rápida
+        [PRONTO]
+        - EnableTransparency: 0 -> 1
+        - TaskbarAnimations: 0 -> 1
+        - MinAnimate: 0 -> 1
+        - MenuShowDelay: 100 -> 400
+        - TurnOffSPIAnimations: 1 -> apagado, que é o padrão do Windows
+        - VisualFXSetting: 3 -> apagado, que é o padrão do Windows
+        - EnableAeroPeek: 0 -> 1
+        - ListviewAlphaSelect: 0 -> 1
+  Efeitos visuais leves
+        [PRONTO]
+        - MouseSpeed: 0 -> 1
+        - MouseThreshold1: 0 -> 6
+        - MouseThreshold2: 0 -> 10
+  Mouse sem aceleração
+        [PRONTO]
+        - modo de energia: como era antes
+  Modo de energia: melhor desempenho
+        [PRONTO]
+        - SystemResponsiveness: 10 -> 20
+  Mais processador para o jogo
+        [PRONTO]
+        - HwSchMode: 2 -> apagado, que é o padrão do Windows
+  Fila de quadros na placa de vídeo (HAGS)
+        [PRONTO]
+        - AppCaptureEnabled: 0 -> apagado, que é o padrão do Windows
+        - HistoricalCaptureEnabled: 0 -> apagado, que é o padrão do Windows
+  Gravação de jogos em segundo plano
+        [PRONTO]
+        - AutoGameModeEnabled: 1 -> apagado, que é o padrão do Windows
+        - AllowAutoGameMode: 1 -> apagado, que é o padrão do Windows
+  Modo de Jogo do Windows
+        [PRONTO]
+        - devolvido também: DisableClickToDo   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI)
+        - devolvido também: DisableAccountNotifications   (HKCU\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\AccountNotifications)
+        - devolvido também: DisableSettingsAgent   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI)
+        - devolvido também: TaskbarBadges   (HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced)
+        - devolvido também: DisableImageCreator   (HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint)
+        - devolvido também: Start_IrisRecommendations   (HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced)
+        - devolvido também: DisableGenerativeFill   (HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint)
+        - devolvido também: Start_AccountNotifications   (HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced)
+        - devolvido também: DisableCocreator   (HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint)
+        - devolvido também: MicrosoftEdgeAutoLaunch_B484C04D8D802CDBD62CD3A10F7BF049   (HKCU\Software\Microsoft\Windows\CurrentVersion\Run)
+        - devolvido também: DisableConsumerAccountStateContent   (HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent)
+
+== Resumo ==
+  Voltou ao que era antes: 146
+  Já estava assim: 15
+  Não existe neste Windows: 16
+  Pulei, com o motivo abaixo: 4
+    - Visualizador 3D: não há mais cópia dele neste PC, e ele não volta por comando. Abra a Microsoft Store e procure por ele
+    - Aplicativos encerrados do Windows 10: não há mais cópia dele neste PC, e ele não volta por comando. Abra a Microsoft Store e procure por ele
+    - Solitaire Collection: não há mais cópia dele neste PC, e ele não volta por comando. Abra a Microsoft Store e procure por ele
+    - Outlook, Email e Calendário: não há mais cópia dele neste PC, e ele não volta por comando. Abra a Microsoft Store e procure por ele
+  Relatório: C:\backup-jogos\relatorio-desfazer-tudo-20261230-104249.txt
+##### erros internos
+##### pasta
+1 C:\backup-jogos\copias-20261230-103547
+376856 C:\backup-jogos\estado-original-usado-20261230-104706.xml
+38794 C:\backup-jogos\relatorio-aplicar-20261230-103039.txt
+49685 C:\backup-jogos\relatorio-aplicar-20261230-103547.txt
+1479 C:\backup-jogos\relatorio-desfazer-marcados-20261230-103517.txt
+33232 C:\backup-jogos\relatorio-desfazer-tudo-20261230-104249.txt
+1 C:\backup-jogos\copias-20261230-103547\registro
+1 C:\backup-jogos\copias-20261230-103547\servicos
+1 C:\backup-jogos\copias-20261230-103547\tarefas
+742 C:\backup-jogos\copias-20261230-103547\registro\HKCU_Control_Panel_Accessibility_Keyboard_Response.reg
+236 C:\backup-jogos\copias-20261230-103547\registro\HKCU_Control_Panel_Accessibility_StickyKeys.reg
+234 C:\backup-jogos\copias-20261230-103547\registro\HKCU_Control_Panel_Accessibility_ToggleKeys.reg
+14594 C:\backup-jogos\copias-20261230-103547\registro\HKCU_Control_Panel_Desktop.reg
+808 C:\backup-jogos\copias-20261230-103547\registro\HKCU_Control_Panel_International_User_Profile.reg
+1528 C:\backup-jogos\copias-20261230-103547\registro\HKCU_Control_Panel_Mouse.reg
+488 C:\backup-jogos\copias-20261230-103547\registro\HKCU_SOFTWARE_Microsoft_GameBar.reg
+630 C:\backup-jogos\copias-20261230-103547\registro\HKCU_SOFTWARE_Microsoft_InputPersonalization.reg
+240 C:\backup-jogos\copias-20261230-103547\registro\HKCU_Software_Microsoft_Input_TIPC.reg
+430 C:\backup-jogos\copias-20261230-103547\registro\HKCU_Software_Microsoft_Multimedia_Audio.reg
+296 C:\backup-jogos\copias-20261230-103547\registro\HKCU_Software_Microsoft_Personalization_Settings.reg
+360 C:\backup-jogos\copias-20261230-103547\registro\HKCU_SOFTWARE_Microsoft_Siuf.reg
+314 C:\backup-jogos\copias-20261230-103547\registro\HKCU_Software_Microsoft_Speech_OneCore_Settings_OnlineSpeechPrivacy.reg
+326 C:\backup-jogos\copias-20261230-103547\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_AdvertisingInfo.reg
+564 C:\backup-jogos\copias-20261230-103547\registro\HKCU_Software_Microsoft_Windows_CurrentVersion_CDP.reg
+44996 C:\backup-jogos\copias-20261230-103547\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_ContentDeliveryManager.reg
+2284 C:\backup-jogos\copias-20261230-103547\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Explorer_Advanced.reg
+14562 C:\backup-jogos\copias-20261230-103547\registro\HKCU_Software_Microsoft_Windows_CurrentVersion_Explorer_AutoplayHandlers.reg
+324 C:\backup-jogos\copias-20261230-103547\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Explorer_Serialize.reg
+650 C:\backup-jogos\copias-20261230-103547\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Explorer_StartupApproved.reg
+5464 C:\backup-jogos\copias-20261230-103547\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Explorer_VisualEffects.reg
+10898 C:\backup-jogos\copias-20261230-103547\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_GameDVR.reg
+2132 C:\backup-jogos\copias-20261230-103547\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Notifications_Settings.reg
+772 C:\backup-jogos\copias-20261230-103547\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Policies.reg
+554 C:\backup-jogos\copias-20261230-103547\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Privacy.reg
+606 C:\backup-jogos\copias-20261230-103547\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Run.reg
+4098 C:\backup-jogos\copias-20261230-103547\registro\HKCU_Software_Microsoft_Windows_CurrentVersion_Search.reg
+564 C:\backup-jogos\copias-20261230-103547\registro\HKCU_Software_Microsoft_Windows_CurrentVersion_SearchSettings.reg
+778 C:\backup-jogos\copias-20261230-103547\registro\HKCU_Software_Microsoft_Windows_CurrentVersion_StorageSense_Parameters_StoragePolicy.reg
+542 C:\backup-jogos\copias-20261230-103547\registro\HKCU_Software_Microsoft_Windows_CurrentVersion_Themes_Personalize.reg
+346 C:\backup-jogos\copias-20261230-103547\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_UserProfileEngagement.reg
+1124 C:\backup-jogos\copias-20261230-103547\registro\HKCU_SOFTWARE_Microsoft_Windows_DWM.reg
+6158 C:\backup-jogos\copias-20261230-103547\registro\HKCU_SOFTWARE_Policies.reg
+303008 C:\backup-jogos\copias-20261230-103547\registro\HKCU_System_GameConfigStore.reg
+292 C:\backup-jogos\copias-20261230-103547\registro\HKLM_SOFTWARE_Microsoft_OneDrive.reg
+692 C:\backup-jogos\copias-20261230-103547\registro\HKLM_SOFTWARE_Microsoft_Windows_CurrentVersion_Explorer_StartupApproved.reg
+7016 C:\backup-jogos\copias-20261230-103547\registro\HKLM_SOFTWARE_Microsoft_Windows_CurrentVersion_Policies.reg
+5722 C:\backup-jogos\copias-20261230-103547\registro\HKLM_SOFTWARE_Microsoft_Windows_NT_CurrentVersion_Multimedia_SystemProfile.reg
+34480 C:\backup-jogos\copias-20261230-103547\registro\HKLM_SOFTWARE_Policies.reg
+2178 C:\backup-jogos\copias-20261230-103547\registro\HKLM_SYSTEM_CurrentControlSet_Control_BitLocker.reg
+2444 C:\backup-jogos\copias-20261230-103547\registro\HKLM_SYSTEM_CurrentControlSet_Control_FileSystem.reg
+53452 C:\backup-jogos\copias-20261230-103547\registro\HKLM_SYSTEM_CurrentControlSet_Control_GraphicsDrivers.reg
+1331822 C:\backup-jogos\copias-20261230-103547\registro\HKLM_SYSTEM_CurrentControlSet_Control_Power.reg
+390 C:\backup-jogos\copias-20261230-103547\registro\HKLM_SYSTEM_CurrentControlSet_Control_PriorityControl.reg
+682 C:\backup-jogos\copias-20261230-103547\registro\HKLM_SYSTEM_CurrentControlSet_Control_Remote_Assistance.reg
+651556 C:\backup-jogos\copias-20261230-103547\registro\HKLM_SYSTEM_CurrentControlSet_Control_Session_Manager.reg
+2538 C:\backup-jogos\copias-20261230-103547\registro\HKLM_SYSTEM_CurrentControlSet_Control_Session_Manager_Memory_Management.reg
+34256 C:\backup-jogos\copias-20261230-103547\registro\HKLM_SYSTEM_CurrentControlSet_Control_Terminal_Server.reg
+4980 C:\backup-jogos\copias-20261230-103547\servicos\DiagTrack.reg
+9374 C:\backup-jogos\copias-20261230-103547\servicos\dmwappushservice.reg
+4942 C:\backup-jogos\copias-20261230-103547\servicos\Fax.reg
+8002 C:\backup-jogos\copias-20261230-103547\servicos\icssvc.reg
+4240 C:\backup-jogos\copias-20261230-103547\servicos\MapsBroker.reg
+4140 C:\backup-jogos\copias-20261230-103547\servicos\OneSyncSvc.reg
+5528 C:\backup-jogos\copias-20261230-103547\servicos\PcaSvc.reg
+7052 C:\backup-jogos\copias-20261230-103547\servicos\PhoneSvc.reg
+2466 C:\backup-jogos\copias-20261230-103547\servicos\PrintNotify.reg
+4506 C:\backup-jogos\copias-20261230-103547\servicos\RetailDemo.reg
+8070 C:\backup-jogos\copias-20261230-103547\servicos\SCardSvr.reg
+8372 C:\backup-jogos\copias-20261230-103547\servicos\ScDeviceEnum.reg
+5098 C:\backup-jogos\copias-20261230-103547\servicos\SCPolicySvc.reg
+10090 C:\backup-jogos\copias-20261230-103547\servicos\SEMgrSvc.reg
+5156 C:\backup-jogos\copias-20261230-103547\servicos\Spooler.reg
+7046 C:\backup-jogos\copias-20261230-103547\servicos\TapiSrv.reg
+3510 C:\backup-jogos\copias-20261230-103547\servicos\Themes.reg
+3840 C:\backup-jogos\copias-20261230-103547\servicos\TrkWks.reg
+5450 C:\backup-jogos\copias-20261230-103547\servicos\WaaSMedicSvc.reg
+3974 C:\backup-jogos\copias-20261230-103547\servicos\WalletService.reg
+4544 C:\backup-jogos\copias-20261230-103547\servicos\wisvc.reg
+2746 C:\backup-jogos\copias-20261230-103547\servicos\WpcMonSvc.reg
+5772 C:\backup-jogos\copias-20261230-103547\servicos\WSearch.reg
+10240 C:\backup-jogos\copias-20261230-103547\servicos\wuauserv.reg
+4206 C:\backup-jogos\copias-20261230-103547\tarefas\_Microsoft_Windows_Application_Experience_Microsoft_Compatibility_Appraiser.xml
+3074 C:\backup-jogos\copias-20261230-103547\tarefas\_Microsoft_Windows_Application_Experience_ProgramDataUpdater.xml
+2960 C:\backup-jogos\copias-20261230-103547\tarefas\_Microsoft_Windows_Autochk_Proxy.xml
+3118 C:\backup-jogos\copias-20261230-103547\tarefas\_Microsoft_Windows_Customer_Experience_Improvement_Program_Consolidator.xml
+3224 C:\backup-jogos\copias-20261230-103547\tarefas\_Microsoft_Windows_Customer_Experience_Improvement_Program_UsbCeip.xml
+3248 C:\backup-jogos\copias-20261230-103547\tarefas\_Microsoft_Windows_Device_Information_Device.xml
+2926 C:\backup-jogos\copias-20261230-103547\tarefas\_Microsoft_Windows_Device_Information_Device_User.xml
+3124 C:\backup-jogos\copias-20261230-103547\tarefas\_Microsoft_Windows_DiskDiagnostic_Microsoft-Windows-DiskDiagnosticDataCollector.xml
+2968 C:\backup-jogos\copias-20261230-103547\tarefas\_Microsoft_Windows_Feedback_Siuf_DmClient.xml
+3086 C:\backup-jogos\copias-20261230-103547\tarefas\_Microsoft_Windows_Feedback_Siuf_DmClientOnScenarioDownload.xml
+3092 C:\backup-jogos\copias-20261230-103547\tarefas\_Microsoft_Windows_Maintenance_WinSAT.xml
+3098 C:\backup-jogos\copias-20261230-103547\tarefas\_Microsoft_Windows_Maps_MapsToastTask.xml
+3502 C:\backup-jogos\copias-20261230-103547\tarefas\_Microsoft_Windows_Maps_MapsUpdateTask.xml
+3670 C:\backup-jogos\copias-20261230-103547\tarefas\_Microsoft_Windows_Mobile_Broadband_Accounts_MNO_Metadata_Parser.xml
+3216 C:\backup-jogos\copias-20261230-103547\tarefas\_Microsoft_Windows_Power_Efficiency_Diagnostics_AnalyzeSystem.xml
+2680 C:\backup-jogos\copias-20261230-103547\tarefas\_Microsoft_Windows_Printing_EduPrintProv.xml
+3276 C:\backup-jogos\copias-20261230-103547\tarefas\_Microsoft_Windows_RetailDemo_CleanupOfflineContent.xml
+2710 C:\backup-jogos\copias-20261230-103547\tarefas\_Microsoft_Windows_Shell_FamilySafetyMonitor.xml
+3296 C:\backup-jogos\copias-20261230-103547\tarefas\_Microsoft_Windows_Shell_FamilySafetyRefreshTask.xml
+2880 C:\backup-jogos\copias-20261230-103547\tarefas\_Microsoft_Windows_Work_Folders_Work_Folders_Logon_Synchronization.xml
+3180 C:\backup-jogos\copias-20261230-103547\tarefas\_Microsoft_Windows_Work_Folders_Work_Folders_Maintenance_Work.xml
