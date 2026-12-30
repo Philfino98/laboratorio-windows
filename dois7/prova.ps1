@@ -29,7 +29,7 @@ foreach ($n in $a.servicos) {
     $k.Close()
     $acl = Get-Acl "HKLM:\SYSTEM\CurrentControlSet\Services\$n"
     $d.acesso = "$($acl.Sddl)"
-    if ($Tentar) {
+    if ($Tentar -and $d.inicio -eq 4) {
         & sc.exe start $n | Out-Null; $d.ligar = $LASTEXITCODE
         & sc.exe config $n start= demand | Out-Null; $d.mudar = $LASTEXITCODE
         Start-Sleep -Milliseconds 150; $d.depois = "$((Get-CimInstance Win32_Service -Filter "Name='$n'").State)"
