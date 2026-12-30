@@ -1,0 +1,5033 @@
+{
+ "win": "10",
+ "inicio": "2026-12-30T00:17:55Z",
+ "passos": [
+  [
+   "preparo",
+   "241\r\nmsi 0\r\nversao 10.0.19045.0\r\nEnableLUA                  : 1\r\nConsentPromptBehaviorAdmin : 5\r\nPromptOnSecureDesktop      : 1\r\nTypeOfAdminApprovalMode    :\r\nen-US",
+   null
+  ],
+  [
+   "defender",
+   "RealTimeProtectionEnabled : True\r\nAntivirusSignatureVersion : 1.303.25.0",
+   null
+  ],
+  [
+   "janela de instalar",
+   "apareceu",
+   true
+  ],
+  [
+   "janela principal depois de instalar",
+   "apareceu",
+   true
+  ],
+  [
+   "tarefas criadas",
+   "Chamar Running Administrators Highest prioridade 1\r\nIniciar Disabled Administrators Highest prioridade 1",
+   true
+  ],
+  [
+   "pastas",
+   "NT AUTHORITY\\SYSTEM FullControl\r\nBUILTIN\\Administrators FullControl\r\nBUILTIN\\Users ReadAndExecute, Synchronize\r\nBUILTIN\\Administrators\r\n\r\n\r\nDisplayName     : Arranque\r\nDisplayVersion  : 1.0.0\r\nUninstallString : \"C:\\Program Files\\Arranque\\Arranque.exe\" /desinstalar",
+   null
+  ],
+  [
+   "clicar em ^Permissão: Administrador$",
+   "não achei",
+   false
+  ],
+  [
+   "clicar em ^Tela: Tela cheia$",
+   "não achei",
+   false
+  ],
+  [
+   "clicar em ^Abrir: Prioridade máxima$",
+   "não achei",
+   false
+  ],
+  [
+   "escolhas pela janela",
+   "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<arranque versao=\"1\">\r\n  <programa id=\"6471c67a\" nome=\"7-Zip File Manager\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\7-Zip\\7zFM.exe\" parametros=\"\" pasta=\"C:\\Program Files\\7-Zip\" admin=\"nao\" abrir=\"inicio\" tela=\"janela\" atalho=\"\" />\r\n</arranque>",
+   false
+  ],
+  [
+   "site na lista",
+   "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<arranque versao=\"1\">\r\n  <programa id=\"6471c67a\" nome=\"7-Zip File Manager\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\7-Zip\\7zFM.exe\" parametros=\"\" pasta=\"C:\\Program Files\\7-Zip\" admin=\"nao\" abrir=\"inicio\" tela=\"janela\" atalho=\"\" />\r\n  <programa id=\"e547b38d\" nome=\"example.com\" tipo=\"arquivo\" caminho=\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" parametros=\"--new-window &quot;https://example.com/&quot;\" pasta=\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\" admin=\"nao\" abrir=\"inicio\" tela=\"janela\" atalho=\"\" />\r\n</arranque>",
+   true
+  ],
+  [
+   "clicar em ^Abrir agora ",
+   "não achei",
+   false
+  ],
+  [
+   "7-Zip aberto pela janela na tela",
+   "sem janela visível: []",
+   false
+  ],
+  [
+   "clicar em ^Abrir: Manual$",
+   "não achei",
+   false
+  ],
+  [
+   "clicar em ^Criar atalho na área de trabalho$",
+   "não achei",
+   false
+  ],
+  [
+   "atalho",
+   "",
+   null
+  ],
+  [
+   "compilar no próprio Windows",
+   "Pronto: Arranque.exe\r\n\r\n268288",
+   true
+  ],
+  [
+   "unidade de rede",
+   "The command completed successfully.",
+   null
+  ],
+  [
+   "reinstalar por cima com a lista cheia",
+   [
+    0,
+    "",
+    ""
+   ],
+   true
+  ],
+  [
+   "tarefa de arranque ligada",
+   "Chamar Running Administrators Highest prioridade 1\r\nIniciar Ready Administrators Highest prioridade 1",
+   true
+  ],
+  [
+   "atalho refeito",
+   "True",
+   true
+  ],
+  [
+   "registro",
+   "30/12/2026 00:21:52.119  Instalado, versão 1.0.0, com 13 programa(s) na lista\r\n30/12/2026 00:21:52.197  Arranque 1.0.0 ligado, como administrador\r\n30/12/2026 00:22:39.865  Arranque 1.0.0 ligado junto com o Windows, 11.0 s depois da entrada, como administrador\r\n30/12/2026 00:22:40.225  Unidade Z: (\\\\localhost\\sistemas): ligada\r\n30/12/2026 00:22:40.381  Arranque: ERP aberto, processo 5716, administrador, prioridade alta\r\n30/12/2026 00:22:40.803  ERP: janela \"Entrar - ERP\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 563 ms\r\n30/12/2026 00:22:41.678  Arranque: Portatil aberto, processo 2756, normal\r\n30/12/2026 00:22:42.928  Portatil: janela \"new 1 - Notepad++\" (Notepad++) em 2063 ms\r\n30/12/2026 00:22:43.006  Arranque: 7-Zip aberto, processo 4768, administrador\r\n30/12/2026 00:22:43.147  7-Zip: janela \"7-Zip\" (7-Zip::FM) em 219 ms\r\n30/12/2026 00:22:43.178  Arranque: Site aberto, processo 5860, normal\r\n30/12/2026 00:22:44.803  ERP: janela \"Janela de ERP\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 4563 ms\r\n30/12/2026 00:22:48.191  Arranque: Fundo aberto, processo 7280, normal\r\n30/12/2026 00:22:48.305  Fundo: janela \"Janela de Fundo\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 94 ms\r\n30/12/2026 00:22:48.426  Arranque: Documento aberto, processo 7324, normal\r\n30/12/2026 00:22:48.836  Documento: janela \"Untitled - Notepad\" (Notepad) em 532 ms\r\n30/12/2026 00:22:48.866  Arranque: Calculadora aberto, processo 0, normal\r\n30/12/2026 00:22:50.918  Calculadora: janela \"Calculator\" (ApplicationFrameWindow) em 2078 ms\r\n30/12/2026 00:22:51.006  Arranque: Antigo aberto, processo 7248, normal\r\n30/12/2026 00:22:51.177  Antigo: janela \"Janela de Antigo\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 188 ms\r\n30/12/2026 00:22:51.190  Arranque: Fixa aberto, processo 7476, normal\r\n30/12/2026 00:22:51.372  Fixa: janela \"Janela de Fixa\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 203 ms\r\n30/12/2026 00:22:51.435  Arranque: Lote aberto, processo 7420, normal\r\n30/12/2026 00:22:51.736  Lote: janela preta escondida desde o começo\r\n30/12/2026 00:22:51.767  Atrasado: ainda não achei C:\\lab\\tarde\\erp.exe, tento de novo daqui a pouco\r\n30/12/2026 00:22:51.902  Arranque: Rede aberto, processo 7440, administrador\r\n30/12/2026 00:22:54.626  Rede: janela \"Janela de Rede\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 2844 ms",
+   null
+  ],
+  [
+   "programas de teste",
+   "00:22:40.490\tERP\tcomecou\t8.11\tadmin=True\tprioridade=High\tpid=5716\r\n00:22:40.647\tERP\tlogin na tela\t8.25\tadmin=True\tprioridade=High\tpid=5716\r\n00:22:44.803\tERP\tjanela na tela\t12.41\tadmin=True\tprioridade=High\tpid=5716\r\n00:22:48.227\tFundo\tcomecou\t15.83\tadmin=False\tprioridade=Normal\tpid=7280\r\n00:22:48.331\tFundo\tjanela na tela\t15.93\tadmin=False\tprioridade=Normal\tpid=7280\r\n00:22:51.068\tAntigo\tcomecou\t18.67\tadmin=False\tprioridade=Normal\tpid=7248\r\n00:22:51.190\tAntigo\tjanela na tela\t18.79\tadmin=False\tprioridade=Normal\tpid=7248\r\n00:22:51.328\tFixa\tcomecou\t18.94\tadmin=False\tprioridade=Normal\tpid=7476\r\n00:22:51.381\tFixa\tjanela na tela\t18.98\tadmin=False\tprioridade=Normal\tpid=7476\r\n00:22:52.147\tRede\tcomecou\t19.76\tadmin=True\tprioridade=Normal\tpid=7440\r\n00:22:52.315\tRede\tjanela na tela\t19.92\tadmin=True\tprioridade=Normal\tpid=7440",
+   null
+  ],
+  [
+   "Arranque na memória",
+   [],
+   false
+  ],
+  [
+   "ERP: tela full",
+   {
+    "titulo": "Janela de ERP",
+    "classe": "WindowsForms10.Window.8.app.0.1ca0192_r6_ad1",
+    "maximizada": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ],
+    "frente": 0
+   },
+   true
+  ],
+  [
+   "ERP: administrador sim",
+   {
+    "elevado": 1,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "prioridade": 128
+   },
+   true
+  ],
+  [
+   "Portátil: tela cheia",
+   {
+    "titulo": "new 1 - Notepad++",
+    "classe": "Notepad++",
+    "maximizada": 1,
+    "moldura": 1,
+    "area": [
+     -8,
+     -8,
+     1288,
+     768
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ],
+    "frente": 0
+   },
+   true
+  ],
+  [
+   "Portátil: administrador não",
+   {
+    "elevado": 0,
+    "exe": "C:\\Portateis\\npp\\notepad++.exe",
+    "prioridade": 32
+   },
+   true
+  ],
+  [
+   "7-Zip: tela janela",
+   {
+    "titulo": "7-Zip",
+    "classe": "7-Zip::FM",
+    "maximizada": 0,
+    "moldura": 1,
+    "area": [
+     156,
+     156,
+     1116,
+     705
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ],
+    "frente": 0
+   },
+   true
+  ],
+  [
+   "7-Zip: administrador sim",
+   {
+    "elevado": 1,
+    "exe": "C:\\Program Files\\7-Zip\\7zFM.exe",
+    "prioridade": 32
+   },
+   true
+  ],
+  [
+   "Site na tela",
+   "sem janela visível: [['Example Domain - Profile 1 - Microsoft\\u200b Edge', 'Chrome_WidgetWin_1', 0, 0]]",
+   false
+  ],
+  [
+   "Fundo em segundo plano",
+   [
+    [
+     "Janela de Fundo",
+     0
+    ]
+   ],
+   true
+  ],
+  [
+   "Fundo: administrador não",
+   {
+    "elevado": 0,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "prioridade": 32
+   },
+   true
+  ],
+  [
+   "Documento: tela cheia",
+   {
+    "titulo": "planilha - Notepad",
+    "classe": "Notepad",
+    "maximizada": 1,
+    "moldura": 1,
+    "area": [
+     -8,
+     -8,
+     1288,
+     768
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ],
+    "frente": 0
+   },
+   true
+  ],
+  [
+   "Documento: administrador não",
+   {
+    "elevado": 0,
+    "exe": "C:\\Windows\\System32\\notepad.exe",
+    "prioridade": 32
+   },
+   true
+  ],
+  [
+   "Calculadora: tela janela",
+   {
+    "titulo": "Calculator",
+    "classe": "ApplicationFrameWindow",
+    "maximizada": 0,
+    "moldura": 1,
+    "area": [
+     40,
+     32,
+     376,
+     573
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ],
+    "frente": 0
+   },
+   true
+  ],
+  [
+   "Antigo: tela cheia",
+   {
+    "titulo": "Janela de Antigo",
+    "classe": "WindowsForms10.Window.8.app.0.1ca0192_r6_ad1",
+    "maximizada": 1,
+    "moldura": 1,
+    "area": [
+     -8,
+     -8,
+     1288,
+     768
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ],
+    "frente": 0
+   },
+   true
+  ],
+  [
+   "Antigo: administrador não",
+   {
+    "elevado": 0,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "prioridade": 32
+   },
+   true
+  ],
+  [
+   "Fixa: tela janela",
+   {
+    "titulo": "Janela de Fixa",
+    "classe": "WindowsForms10.Window.8.app.0.1ca0192_r6_ad1",
+    "maximizada": 0,
+    "moldura": 1,
+    "area": [
+     287,
+     145,
+     993,
+     614
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ],
+    "frente": 0
+   },
+   true
+  ],
+  [
+   "Fixa: administrador não",
+   {
+    "elevado": 0,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "prioridade": 32
+   },
+   true
+  ],
+  [
+   "Lote em segundo plano",
+   [
+    [
+     "Lote de teste",
+     0
+    ]
+   ],
+   true
+  ],
+  [
+   "Lote: administrador não",
+   {
+    "elevado": 0,
+    "exe": "C:\\Windows\\System32\\cmd.exe",
+    "prioridade": 32
+   },
+   true
+  ],
+  [
+   "Atrasado na tela",
+   "sem janela visível: []",
+   false
+  ],
+  [
+   "Rede: tela janela",
+   {
+    "titulo": "Janela de Rede",
+    "classe": "WindowsForms10.Window.8.app.0.1ca0192_r6_ad1",
+    "maximizada": 0,
+    "moldura": 1,
+    "area": [
+     282,
+     140,
+     998,
+     619
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ],
+    "frente": 0
+   },
+   true
+  ],
+  [
+   "Rede: administrador sim",
+   {
+    "elevado": 1,
+    "exe": "\\\\localhost\\sistemas\\erp\\erp.exe",
+    "prioridade": 32
+   },
+   true
+  ],
+  [
+   "manual não abriu sozinho",
+   false,
+   true
+  ],
+  [
+   "o primeiro da lista ficou na frente",
+   [
+    "C:\\trat\\bin\\sonda.exe"
+   ],
+   false
+  ],
+  [
+   "ordem em que os programas de teste começaram",
+   [
+    "ERP",
+    "Fundo",
+    "Antigo",
+    "Fixa",
+    "Rede"
+   ],
+   true
+  ],
+  [
+   "prioridade do ERP ao começar",
+   [
+    "ERP\tcomecou\t8.11\tadmin=True\tprioridade=High\tpid=5716\r"
+   ],
+   true
+  ],
+  [
+   "entrada",
+   "",
+   null
+  ],
+  [
+   "Manual pelo atalho, sem pergunta: tela janela",
+   {
+    "titulo": "Janela de Manual",
+    "classe": "WindowsForms10.Window.8.app.0.1ca0192_r6_ad1",
+    "maximizada": 0,
+    "moldura": 1,
+    "area": [
+     282,
+     140,
+     998,
+     619
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ],
+    "frente": 0
+   },
+   true
+  ],
+  [
+   "Manual pelo atalho, sem pergunta: administrador sim",
+   {
+    "elevado": 1,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "prioridade": 32
+   },
+   true
+  ],
+  [
+   "janela pelo menu Iniciar, sem pergunta",
+   "não apareceu",
+   false
+  ],
+  [
+   "botão da setinha",
+   null,
+   false
+  ],
+  [
+   "clicar em ^Selecionar ERP$",
+   "não achei",
+   false
+  ],
+  [
+   "clicar em ^Selecionar Portatil$",
+   "não achei",
+   false
+  ],
+  [
+   "clicar em ^Desfazer selecionados \\(2\\)",
+   "não achei",
+   false
+  ],
+  [
+   "desfazer selecionados",
+   [
+    "ERP",
+    "Portatil",
+    "7-Zip",
+    "Site",
+    "Fundo",
+    "Documento",
+    "Calculadora",
+    "Manual",
+    "Antigo",
+    "Fixa",
+    "Lote",
+    "Atrasado",
+    "Rede"
+   ],
+   false
+  ],
+  [
+   "clicar em ^Voltar atrás$",
+   "não achei",
+   false
+  ],
+  [
+   "voltar atrás",
+   [
+    "ERP",
+    "Portatil",
+    "7-Zip",
+    "Site",
+    "Fundo",
+    "Documento",
+    "Calculadora",
+    "Manual",
+    "Antigo",
+    "Fixa",
+    "Lote",
+    "Atrasado",
+    "Rede"
+   ],
+   true
+  ],
+  [
+   "clicar em ^Desfazer tudo$",
+   "não achei",
+   false
+  ],
+  [
+   "desfazer tudo",
+   "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<arranque versao=\"1\">\r\n  <programa id=\"p0000001\" nome=\"ERP\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"/login ERP\" pasta=\"\" admin=\"sim\" abrir=\"maxima\" tela=\"full\" atalho=\"\" />\r\n  <programa id=\"p0000002\" nome=\"Portatil\" tipo=\"arquivo\" caminho=\"C:\\Portateis\\npp\\notepad++.exe\" parametros=\"\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"cheia\" atalho=\"\" />\r\n  <programa id=\"p0000003\" nome=\"7-Zip\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\7-Zip\\7zFM.exe\" parametros=\"\" pasta=\"\" admin=\"sim\" abrir=\"inicio\" tela=\"janela\" atalho=\"\" />\r\n  <programa id=\"p0000004\" nome=\"Site\" tipo=\"arquivo\" caminho=\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" parametros=\"--new-window &quot;https://example.com/&quot;\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"full\" atalho=\"\" />\r\n  <programa id=\"p0000005\" nome=\"Fundo\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"Fundo\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"fundo\" atalho=\"\" />\r\n  <programa id=\"p0000006\" nome=\"Documento\" tipo=\"arquivo\" caminho=\"C:\\lab\\planilha.txt\" parametros=\"\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"cheia\" atalho=\"\" />\r\n  <programa id=\"p0000007\" nome=\"Calculadora\" tipo=\"loja\" caminho=\"Microsoft.WindowsCalculator_8wekyb3d8bbwe!App\" parametros=\"\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"janela\" atalho=\"\" />\r\n  <programa id=\"p0000008\" nome=\"Manual\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"Manual\" pasta=\"\" admin=\"sim\" abrir=\"manual\" tela=\"janela\" atalho=\"C:\\Users\\Public\\Desktop\\Manual.lnk\" />\r\n  <programa id=\"p0000009\" nome=\"Antigo\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"/dono Antigo\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"cheia\" atalho=\"\" />\r\n  <programa id=\"p0000010\" nome=\"Fixa\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"/fixa Fixa\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"full\" atalho=\"\" />\r\n  <programa id=\"p0000011\" nome=\"Lote\" tipo=\"arquivo\" caminho=\"C:\\lab\\lote.bat\" parametros=\"\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"fundo\" atalho=\"\" />\r\n  <programa id=\"p0000012\" nome=\"Atrasado\" tipo=\"arquivo\" caminho=\"C:\\lab\\tarde\\erp.exe\" parametros=\"Atrasado\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"janela\" atalho=\"\" />\r\n  <programa id=\"p0000013\" nome=\"Rede\" tipo=\"arquivo\" caminho=\"Z:\\erp\\erp.exe\" parametros=\"Rede\" pasta=\"\" admin=\"sim\" abrir=\"inicio\" tela=\"janela\" atalho=\"\" />\r\n</arranque>",
+   false
+  ],
+  [
+   "tarefa de arranque desligada",
+   "Chamar Running Administrators Highest prioridade 1\r\nIniciar Ready Administrators Highest prioridade 1",
+   false
+  ],
+  [
+   "atalho apagado",
+   "True",
+   false
+  ],
+  [
+   "nada abre depois de desfazer tudo",
+   [
+    "Janela de Fixa",
+    "Example Domain - Profile 1 - Microsoft​ Edge",
+    "Janela de Antigo",
+    "planilha - Notepad",
+    "7-Zip",
+    "Janela de ERP",
+    "new 1 - Notepad++"
+   ],
+   false
+  ],
+  [
+   "janela de desinstalar",
+   "não apareceu",
+   false
+  ],
+  [
+   "desinstalar tira tudo e guarda a lista",
+   "pasta True\r\nlista True\r\natalho True\r\nmenu True\r\nregistro True\r\ntarefas 2\r\nprocessos 1",
+   false
+  ],
+  [
+   "instalar de novo traz a lista",
+   [
+    "ERP",
+    "Portatil"
+   ],
+   true
+  ],
+  [
+   "tarefa ligada de novo",
+   "Chamar Running Administrators Highest prioridade 1\r\nIniciar Ready Administrators Highest prioridade 1",
+   true
+  ],
+  [
+   "atalho de volta",
+   "True",
+   true
+  ],
+  [
+   "desinstalar apagando a lista",
+   "False False",
+   true
+  ]
+ ],
+ "falhas": [
+  [
+   "clicar em ^Permissão: Administrador$",
+   "não achei"
+  ],
+  [
+   "clicar em ^Tela: Tela cheia$",
+   "não achei"
+  ],
+  [
+   "clicar em ^Abrir: Prioridade máxima$",
+   "não achei"
+  ],
+  [
+   "escolhas pela janela",
+   "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<arranque versao=\"1\">\r\n  <programa id=\"6471c67a\" nome=\"7-Zip File Manager\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\7-Zip\\7zFM.exe\" parametros=\"\" pasta=\"C:\\Program Files\\7-Zip\" admin=\"nao\" abrir=\"inicio\" tela=\"janela\" atalho=\"\" />\r\n</arranque>"
+  ],
+  [
+   "clicar em ^Abrir agora ",
+   "não achei"
+  ],
+  [
+   "7-Zip aberto pela janela na tela",
+   "sem janela visível: []"
+  ],
+  [
+   "clicar em ^Abrir: Manual$",
+   "não achei"
+  ],
+  [
+   "clicar em ^Criar atalho na área de trabalho$",
+   "não achei"
+  ],
+  [
+   "Arranque na memória",
+   []
+  ],
+  [
+   "Site na tela",
+   "sem janela visível: [['Example Domain - Profile 1 - Microsoft\\u200b Edge', 'Chrome_WidgetWin_1', 0, 0]]"
+  ],
+  [
+   "Atrasado na tela",
+   "sem janela visível: []"
+  ],
+  [
+   "o primeiro da lista ficou na frente",
+   [
+    "C:\\trat\\bin\\sonda.exe"
+   ]
+  ],
+  [
+   "janela pelo menu Iniciar, sem pergunta",
+   "não apareceu"
+  ],
+  [
+   "botão da setinha",
+   null
+  ],
+  [
+   "clicar em ^Selecionar ERP$",
+   "não achei"
+  ],
+  [
+   "clicar em ^Selecionar Portatil$",
+   "não achei"
+  ],
+  [
+   "clicar em ^Desfazer selecionados \\(2\\)",
+   "não achei"
+  ],
+  [
+   "desfazer selecionados",
+   [
+    "ERP",
+    "Portatil",
+    "7-Zip",
+    "Site",
+    "Fundo",
+    "Documento",
+    "Calculadora",
+    "Manual",
+    "Antigo",
+    "Fixa",
+    "Lote",
+    "Atrasado",
+    "Rede"
+   ]
+  ],
+  [
+   "clicar em ^Voltar atrás$",
+   "não achei"
+  ],
+  [
+   "clicar em ^Desfazer tudo$",
+   "não achei"
+  ],
+  [
+   "desfazer tudo",
+   "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<arranque versao=\"1\">\r\n  <programa id=\"p0000001\" nome=\"ERP\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"/login ERP\" pasta=\"\" admin=\"sim\" abrir=\"maxima\" tela=\"full\" atalho=\"\" />\r\n  <programa id=\"p0000002\" nome=\"Portatil\" tipo=\"arquivo\" caminho=\"C:\\Portateis\\npp\\notepad++.exe\" parametros=\"\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"cheia\" atalho=\"\" />\r\n  <programa id=\"p0000003\" nome=\"7-Zip\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\7-Zip\\7zFM.exe\" parametros=\"\" pasta=\"\" admin=\"sim\" abrir=\"inicio\" tela=\"janela\" atalho=\"\" />\r\n  <programa id=\"p0000004\" nome=\"Site\" tipo=\"arquivo\" caminho=\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" parametros=\"--new-window &quot;https://example.com/&quot;\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"full\" atalho=\"\" />\r\n  <programa id=\"p0000005\" nome=\"Fundo\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"Fundo\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"fundo\" atalho=\"\" />\r\n  <programa id=\"p0000006\" nome=\"Documento\" tipo=\"arquivo\" caminho=\"C:\\lab\\planilha.txt\" parametros=\"\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"cheia\" atalho=\"\" />\r\n  <programa id=\"p0000007\" nome=\"Calculadora\" tipo=\"loja\" caminho=\"Microsoft.WindowsCalculator_8wekyb3d8bbwe!App\" parametros=\"\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"janela\" atalho=\"\" />\r\n  <programa id=\"p0000008\" nome=\"Manual\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"Manual\" pasta=\"\" admin=\"sim\" abrir=\"manual\" tela=\"janela\" atalho=\"C:\\Users\\Public\\Desktop\\Manual.lnk\" />\r\n  <programa id=\"p0000009\" nome=\"Antigo\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"/dono Antigo\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"cheia\" atalho=\"\" />\r\n  <programa id=\"p0000010\" nome=\"Fixa\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"/fixa Fixa\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"full\" atalho=\"\" />\r\n  <programa id=\"p0000011\" nome=\"Lote\" tipo=\"arquivo\" caminho=\"C:\\lab\\lote.bat\" parametros=\"\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"fundo\" atalho=\"\" />\r\n  <programa id=\"p0000012\" nome=\"Atrasado\" tipo=\"arquivo\" caminho=\"C:\\lab\\tarde\\erp.exe\" parametros=\"Atrasado\" pasta=\"\" admin=\"nao\" abrir=\"inicio\" tela=\"janela\" atalho=\"\" />\r\n  <programa id=\"p0000013\" nome=\"Rede\" tipo=\"arquivo\" caminho=\"Z:\\erp\\erp.exe\" parametros=\"Rede\" pasta=\"\" admin=\"sim\" abrir=\"inicio\" tela=\"janela\" atalho=\"\" />\r\n</arranque>"
+  ],
+  [
+   "tarefa de arranque desligada",
+   "Chamar Running Administrators Highest prioridade 1\r\nIniciar Ready Administrators Highest prioridade 1"
+  ],
+  [
+   "atalho apagado",
+   "True"
+  ],
+  [
+   "nada abre depois de desfazer tudo",
+   [
+    "Janela de Fixa",
+    "Example Domain - Profile 1 - Microsoft​ Edge",
+    "Janela de Antigo",
+    "planilha - Notepad",
+    "7-Zip",
+    "Janela de ERP",
+    "new 1 - Notepad++"
+   ]
+  ],
+  [
+   "janela de desinstalar",
+   "não apareceu"
+  ],
+  [
+   "desinstalar tira tudo e guarda a lista",
+   "pasta True\r\nlista True\r\natalho True\r\nmenu True\r\nregistro True\r\ntarefas 2\r\nprocessos 1"
+  ]
+ ],
+ "host": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+ "alvos_vazia": [
+  {
+   "origem": "janela",
+   "nome": "Arranque",
+   "tipo": "Window",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 192,
+   "y": 15,
+   "w": 896,
+   "h": 729,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Arranque",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 220,
+   "y": 60,
+   "w": 300,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "O que abre neste computador, em que ordem e de que jeito.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 220,
+   "y": 92,
+   "w": 524,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Adicionar site",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 756,
+   "y": 70,
+   "w": 116,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Adicionar programa",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 880,
+   "y": 70,
+   "w": 180,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 200,
+   "y": 126,
+   "w": 880,
+   "h": 550,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Nenhum programa ainda.\r\nClique em Adicionar programa e escolha o primeiro que deve abrir com o Windows.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 220,
+   "y": 361,
+   "w": 840,
+   "h": 60,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Desfazer selecionados",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 220,
+   "y": 690,
+   "w": 168,
+   "h": 32,
+   "ativo": false,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Desfazer tudo",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 392,
+   "y": 690,
+   "w": 119,
+   "h": 32,
+   "ativo": false,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Nenhum programa abre com o Windows.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 828,
+   "y": 690,
+   "w": 232,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  }
+ ],
+ "alvos_com_um": [
+  {
+   "origem": "janela",
+   "nome": "Arranque",
+   "tipo": "Window",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 192,
+   "y": 15,
+   "w": 896,
+   "h": 729,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Arranque",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 220,
+   "y": 60,
+   "w": 300,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "O que abre neste computador, em que ordem e de que jeito.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 220,
+   "y": 92,
+   "w": 524,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Adicionar site",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 756,
+   "y": 70,
+   "w": 116,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Adicionar programa",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 880,
+   "y": 70,
+   "w": 180,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 200,
+   "y": 126,
+   "w": 880,
+   "h": 550,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 220,
+   "y": 128,
+   "w": 840,
+   "h": 178,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 232,
+   "y": 147,
+   "w": 24,
+   "h": 24,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 266,
+   "y": 143,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "7-Zip File Manager",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 310,
+   "y": 140,
+   "w": 142,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 464,
+   "y": 141,
+   "w": 368,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "C:\\Program Files\\7-Zip\\7zFM.exe",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 310,
+   "y": 160,
+   "w": 522,
+   "h": 17,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abrir agora",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 844,
+   "y": 142,
+   "w": 104,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 954,
+   "y": 142,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 986,
+   "y": 142,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 1018,
+   "y": 142,
+   "w": 32,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abrir",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 236,
+   "y": 192,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 280,
+   "y": 192,
+   "w": 332,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Manual",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 282,
+   "y": 194,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Com o Windows",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 358,
+   "y": 194,
+   "w": 118,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Prioridade máxima",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 476,
+   "y": 194,
+   "w": 134,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Permissão",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 636,
+   "y": 192,
+   "w": 66,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 706,
+   "y": 192,
+   "w": 188,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Normal",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 708,
+   "y": 194,
+   "w": 74,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Administrador",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 782,
+   "y": 194,
+   "w": 110,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 236,
+   "y": 230,
+   "w": 44,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 280,
+   "y": 230,
+   "w": 376,
+   "h": 30,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Janela",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 282,
+   "y": 232,
+   "w": 76,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Tela cheia",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 358,
+   "y": 232,
+   "w": 88,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Full screen",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 446,
+   "y": 232,
+   "w": 92,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Segundo plano",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 538,
+   "y": 232,
+   "w": 116,
+   "h": 26,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Abre sozinho ao entrar no Windows, em janela.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 236,
+   "y": 270,
+   "w": 800,
+   "h": 20,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Desfazer selecionados",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 220,
+   "y": 690,
+   "w": 168,
+   "h": 32,
+   "ativo": false,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "Desfazer tudo",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.BUTTON.app.0.34f5582_r6_ad1",
+   "x": 392,
+   "y": 690,
+   "w": 119,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Arranque",
+   "nome": "1 programa abre com o Windows. Tudo salvo.",
+   "tipo": "Pane",
+   "classe": "WindowsForms10.Window.8.app.0.34f5582_r6_ad1",
+   "x": 806,
+   "y": 690,
+   "w": 254,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  }
+ ],
+ "sonda_arranque": {
+  "janelas": [
+   {
+    "titulo": "Copilot Quick View",
+    "classe": "Microsoft Copilot (Undocked) Host",
+    "pid": 9232,
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\undocked_copilot\\copilotapphost.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     338,
+     317,
+     942,
+     443
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "",
+    "classe": "Shell_TrayWnd",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     760,
+     1280,
+     800
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Network Flyout",
+    "classe": "ATL:00007FFCDEC7B210",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "C:\\trat\\bin\\sonda.exe",
+    "classe": "ConsoleWindowClass",
+    "pid": 4312,
+    "exe": "C:\\trat\\bin\\sonda.exe",
+    "elevado": 1,
+    "prioridade": 16384,
+    "visivel": 1,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 1,
+    "moldura": 1,
+    "area": [
+     104,
+     104,
+     1097,
+     623
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Calculator",
+    "classe": "ApplicationFrameWindow",
+    "pid": 7704,
+    "exe": "C:\\Windows\\System32\\ApplicationFrameHost.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     40,
+     32,
+     376,
+     573
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Microsoft Store",
+    "classe": "Windows.UI.Core.CoreWindow",
+    "pid": 9504,
+    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsStore_11910.1002.5.0_x64__8wekyb3d8bbwe\\WinStore.App.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 2,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     33,
+     800,
+     633
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Microsoft Store",
+    "classe": "ApplicationFrameWindow",
+    "pid": 7704,
+    "exe": "C:\\Windows\\System32\\ApplicationFrameHost.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 2,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     80,
+     64,
+     896,
+     705
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Window",
+    "classe": "Windows.UI.Core.CoreWindow",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 1,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     1280,
+     760
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": ".NET-BroadcastEventWindow.274a6ae.0",
+    "classe": ".NET-BroadcastEventWindow.274a6ae.0",
+    "pid": 9232,
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\undocked_copilot\\copilotapphost.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Copilot",
+    "classe": "Chrome_WidgetWin_1",
+    "pid": 8468,
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\copilotapp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     1280,
+     760
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Janela de Rede",
+    "classe": "WindowsForms10.Window.8.app.0.1ca0192_r6_ad1",
+    "pid": 7440,
+    "exe": "\\\\localhost\\sistemas\\erp\\erp.exe",
+    "elevado": 1,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     282,
+     140,
+     998,
+     619
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "GDI+ Window (erp.exe)",
+    "classe": "GDI+ Hook Window Class",
+    "pid": 7440,
+    "exe": "\\\\localhost\\sistemas\\erp\\erp.exe",
+    "elevado": 1,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
+    "classe": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
+    "pid": 7440,
+    "exe": "\\\\localhost\\sistemas\\erp\\erp.exe",
+    "elevado": 1,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Lote de teste",
+    "classe": "ConsoleWindowClass",
+    "pid": 7388,
+    "exe": "C:\\Windows\\System32\\cmd.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     52,
+     52,
+     1045,
+     571
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Janela de Fixa",
+    "classe": "WindowsForms10.Window.8.app.0.1ca0192_r6_ad1",
+    "pid": 7476,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     287,
+     145,
+     993,
+     614
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "GDI+ Window (erp.exe)",
+    "classe": "GDI+ Hook Window Class",
+    "pid": 7476,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
+    "classe": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
+    "pid": 7476,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Janela de Antigo",
+    "classe": "WindowsForms10.Window.8.app.0.1ca0192_r6_ad1",
+    "pid": 7248,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 0,
+    "maximizada": 1,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     -8,
+     -8,
+     1288,
+     768
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "dona invisivel",
+    "classe": "WindowsForms10.Window.8.app.0.1ca0192_r6_ad1",
+    "pid": 7248,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     26,
+     26,
+     326,
+     326
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "GDI+ Window (erp.exe)",
+    "classe": "GDI+ Hook Window Class",
+    "pid": 7248,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
+    "classe": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
+    "pid": 7248,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "",
+    "classe": "ApplicationFrameWindow",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 2,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     0,
+     0,
+     1280,
+     760
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "DDE Server Window",
+    "classe": "OleDdeWndClass",
+    "pid": 6916,
+    "exe": "C:\\Users\\lab\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "OneDrive",
+    "classe": "SkyDrive Class Name {090B42FF-7B26-4416-99B6-CB17896CF07C}-Personal",
+    "pid": 6916,
+    "exe": "C:\\Users\\lab\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     0,
+     0,
+     136,
+     39
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "planilha - Notepad",
+    "classe": "Notepad",
+    "pid": 7324,
+    "exe": "C:\\Windows\\System32\\notepad.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 0,
+    "maximizada": 1,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     -8,
+     -8,
+     1288,
+     768
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "GDI+ Window (erp.exe)",
+    "classe": "GDI+ Hook Window Class",
+    "pid": 7280,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
+    "classe": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
+    "pid": 7280,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "SecurityHealthSystray",
+    "classe": "SecHealth Window Class",
+    "pid": 6904,
+    "exe": "C:\\Windows\\System32\\SecurityHealthSystray.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Translate page from Russian?",
+    "classe": "Chrome_WidgetWin_1",
+    "pid": 5860,
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     701,
+     72,
+     1045,
+     278
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Example Domain - Profile 1 - Microsoft​ Edge",
+    "classe": "Chrome_WidgetWin_1",
+    "pid": 5860,
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 1,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     -8,
+     -8,
+     1288,
+     768
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "",
+    "classe": "Chrome_WidgetWin_1",
+    "pid": 5860,
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     1280,
+     760
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "7-Zip",
+    "classe": "7-Zip::FM",
+    "pid": 4768,
+    "exe": "C:\\Program Files\\7-Zip\\7zFM.exe",
+    "elevado": 1,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     156,
+     156,
+     1116,
+     705
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Janela de ERP",
+    "classe": "WindowsForms10.Window.8.app.0.1ca0192_r6_ad1",
+    "pid": 5716,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 1,
+    "prioridade": 128,
+    "visivel": 1,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "new 1 - Notepad++",
+    "classe": "Notepad++",
+    "pid": 2756,
+    "exe": "C:\\Portateis\\npp\\notepad++.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 0,
+    "maximizada": 1,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     -8,
+     -8,
+     1288,
+     768
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "GDI+ Window (erp.exe)",
+    "classe": "GDI+ Hook Window Class",
+    "pid": 5716,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 1,
+    "prioridade": 128,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
+    "classe": ".NET-BroadcastEventWindow.4.0.0.0.1ca0192.0",
+    "pid": 5716,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 1,
+    "prioridade": 128,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Battery Meter",
+    "classe": "SystemTray_Main",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     14,
+     14
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "DDE Server Window",
+    "classe": "OleDdeWndClass",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "",
+    "classe": "DummyDWMListenerWindow",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 1,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "",
+    "classe": "EdgeUiInputTopWndClass",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 1,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     15,
+     0,
+     1280,
+     4
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "",
+    "classe": "DummyDWMListenerWindow",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 1,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "",
+    "classe": "DummyDWMListenerWindow",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 1,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "MS_WebcheckMonitor",
+    "classe": "MS_WebcheckMonitor",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     130,
+     130,
+     1090,
+     679
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "BluetoothNotificationAreaIconWindowClass",
+    "classe": "BluetoothNotificationAreaIconWindowClass",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     0,
+     0,
+     136,
+     39
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Windows Push Notifications Platform",
+    "classe": "PushNotificationsPowerManagement",
+    "pid": 4068,
+    "exe": "C:\\Windows\\System32\\svchost.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Task Host Window",
+    "classe": "COMTASKSWINDOWCLASS",
+    "pid": 760,
+    "exe": "C:\\Windows\\System32\\taskhostw.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     0,
+     0,
+     136,
+     39
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Task Host Window",
+    "classe": "COMTASKSWINDOWCLASS",
+    "pid": 3168,
+    "exe": "C:\\Windows\\System32\\taskhostw.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     0,
+     0,
+     136,
+     39
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "DWM Notification Window",
+    "classe": "Dwm",
+    "pid": 560,
+    "exe": "",
+    "elevado": -1,
+    "prioridade": 0,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 1,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     -32000,
+     -32000,
+     -31840,
+     -31972
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Janela de Fundo",
+    "classe": "WindowsForms10.Window.8.app.0.1ca0192_r6_ad1",
+    "pid": 7280,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 1,
+    "frente": 0,
+    "moldura": 1,
+    "area": [
+     -32000,
+     -32000,
+     -31840,
+     -31972
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "",
+    "classe": "Internet Explorer_Hidden",
+    "pid": 6916,
+    "exe": "C:\\Users\\lab\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Program Manager",
+    "classe": "Progman",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 1,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 9232,
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\undocked_copilot\\copilotapphost.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 9232,
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\undocked_copilot\\copilotapphost.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 1,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 4084,
+    "exe": "C:\\Windows\\System32\\conhost.exe",
+    "elevado": 1,
+    "prioridade": 16384,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 4084,
+    "exe": "C:\\Windows\\System32\\conhost.exe",
+    "elevado": 1,
+    "prioridade": 16384,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 7652,
+    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsCalculator_10.1906.55.0_x64__8wekyb3d8bbwe\\Calculator.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 7652,
+    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsCalculator_10.1906.55.0_x64__8wekyb3d8bbwe\\Calculator.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 7704,
+    "exe": "C:\\Windows\\System32\\ApplicationFrameHost.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 7704,
+    "exe": "C:\\Windows\\System32\\ApplicationFrameHost.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 9504,
+    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsStore_11910.1002.5.0_x64__8wekyb3d8bbwe\\WinStore.App.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 2,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 7704,
+    "exe": "C:\\Windows\\System32\\ApplicationFrameHost.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 2,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 9232,
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\undocked_copilot\\copilotapphost.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 8468,
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\copilotapp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 8468,
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\copilotapp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 8512,
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\copilotapp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 6916,
+    "exe": "C:\\Users\\lab\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 6916,
+    "exe": "C:\\Users\\lab\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 7440,
+    "exe": "\\\\localhost\\sistemas\\erp\\erp.exe",
+    "elevado": 1,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 7440,
+    "exe": "\\\\localhost\\sistemas\\erp\\erp.exe",
+    "elevado": 1,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 7440,
+    "exe": "\\\\localhost\\sistemas\\erp\\erp.exe",
+    "elevado": 1,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 7420,
+    "exe": "C:\\Windows\\System32\\conhost.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 7420,
+    "exe": "C:\\Windows\\System32\\conhost.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 7476,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 7476,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 7476,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 7248,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 7248,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 7248,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 2,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 6916,
+    "exe": "C:\\Users\\lab\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 6916,
+    "exe": "C:\\Users\\lab\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 6916,
+    "exe": "C:\\Users\\lab\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 7324,
+    "exe": "C:\\Windows\\System32\\notepad.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 7324,
+    "exe": "C:\\Windows\\System32\\notepad.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 7280,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 7280,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 6904,
+    "exe": "C:\\Windows\\System32\\SecurityHealthSystray.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 5860,
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 5860,
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 5256,
+    "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 4768,
+    "exe": "C:\\Program Files\\7-Zip\\7zFM.exe",
+    "elevado": 1,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 4768,
+    "exe": "C:\\Program Files\\7-Zip\\7zFM.exe",
+    "elevado": 1,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 5716,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 1,
+    "prioridade": 128,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 5716,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 1,
+    "prioridade": 128,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 2756,
+    "exe": "C:\\Portateis\\npp\\notepad++.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 2756,
+    "exe": "C:\\Portateis\\npp\\notepad++.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 5716,
+    "exe": "C:\\Program Files\\ERP Teste\\erp.exe",
+    "elevado": 1,
+    "prioridade": 128,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "MSCTFIME UI",
+    "classe": "MSCTFIME UI",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 5312,
+    "exe": "C:\\Windows\\System32\\RuntimeBroker.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 4488,
+    "exe": "C:\\Windows\\explorer.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   },
+   {
+    "titulo": "Default IME",
+    "classe": "IME",
+    "pid": 4068,
+    "exe": "C:\\Windows\\System32\\svchost.exe",
+    "elevado": 0,
+    "prioridade": 32,
+    "visivel": 0,
+    "camuflada": 0,
+    "maximizada": 0,
+    "minimizada": 0,
+    "frente": 0,
+    "moldura": 0,
+    "area": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tela": [
+     0,
+     0,
+     1280,
+     800
+    ],
+    "trabalho": [
+     0,
+     0,
+     1280,
+     760
+    ]
+   }
+  ],
+  "arranque": []
+ },
+ "alvos_cheia": null,
+ "alvos_explorer": [
+  {
+   "origem": "janela",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "Shell_TrayWnd",
+   "x": 0,
+   "y": 760,
+   "w": 1280,
+   "h": 40,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "TrayDummySearchControl",
+   "x": 48,
+   "y": 760,
+   "w": 344,
+   "h": 40,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "Talk to Cortana",
+   "tipo": "Pane",
+   "classe": "TrayButton",
+   "x": 392,
+   "y": 760,
+   "w": 48,
+   "h": 40,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "Task View",
+   "tipo": "Pane",
+   "classe": "TrayButton",
+   "x": 440,
+   "y": 760,
+   "w": 48,
+   "h": 40,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "TrayNotifyWnd",
+   "x": 1091,
+   "y": 760,
+   "w": 189,
+   "h": 40,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "System Clock, 12:25 AM, ‎12/‎30/‎2026",
+   "tipo": "Pane",
+   "classe": "TrayClockWClass",
+   "x": 1163,
+   "y": 760,
+   "w": 64,
+   "h": 40,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "Action Center, 1 new notification",
+   "tipo": "Pane",
+   "classe": "TrayButton",
+   "x": 1227,
+   "y": 760,
+   "w": 48,
+   "h": 40,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "",
+   "tipo": "Pane",
+   "classe": "TrayShowDesktopButtonWClass",
+   "x": 1275,
+   "y": 760,
+   "w": 5,
+   "h": 40,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  }
+ ],
+ "fim": "2026-12-30T00:31:19Z"
+}
