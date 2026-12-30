@@ -1,7 +1,7 @@
 {
  "win": "10",
  "fase": "itens_d",
- "inicio": "2026-12-30T06:47:49Z",
+ "inicio": "2026-12-30T07:08:04Z",
  "passos": [
   [
    "preparo",
@@ -23,7 +23,7 @@
    null
   ],
   [
-   "1-aplicar.bat levou 78 s",
+   "1-aplicar.bat levou 55 s",
    "nenhuma falha relatada",
    true
   ],
@@ -66,7 +66,7 @@
   ],
   [
    "4 de 30 sistema:manutencao",
-   "volta e desliga (3 s e 5 s)",
+   "volta e desliga (3 s e 3 s)",
    true
   ],
   [
@@ -75,18 +75,138 @@
    true
   ],
   [
-   "erro no teste",
-   "TimeoutError: sem resposta em /home/runner/work/_temp/trab/preparo/qga.sock",
-   false
-  ]
- ],
- "falhas": [
+   "6 de 30 sistema:impressao",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
   [
-   "erro no teste",
-   "TimeoutError: sem resposta em /home/runner/work/_temp/trab/preparo/qga.sock"
+   "7 de 30 sistema:compat",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "8 de 30 sistema:indexador",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "9 de 30 sistema:assistentes",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "10 de 30 sistema:criptografia",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "11 de 30 sistema:limpeza",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "12 de 30 sistema:caminhos",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "13 de 30 seguranca:vacinas",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "14 de 30 seguranca:update",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "15 de 30 seguranca:drivers",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "16 de 30 seguranca:assistencia",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "17 de 30 seguranca:autorun",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "18 de 30 seguranca:adware",
+   "volta e desliga (3 s e 3 s)",
+   true
+  ],
+  [
+   "19 de 30 seguranca:antigas",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "20 de 30 seguranca:reinicio",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "21 de 30 seguranca:versao",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "22 de 30 seguranca:compartilhar",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "23 de 30 seguranca:fabricantes",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "24 de 30 seguranca:arquivar",
+   "volta e desliga (3 s e 3 s)",
+   true
+  ],
+  [
+   "25 de 30 seguranca:procura",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "26 de 30 seguranca:avisos_update",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "27 de 30 seguranca:driver_novo",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "28 de 30 seguranca:banda",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "29 de 30 seguranca:loja_automatica",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "30 de 30 seguranca:bios",
+   "volta e desliga (3 s e 5 s)",
+   true
+  ],
+  [
+   "no fim, depois de reiniciar de novo: 162 itens desligados, 17 não existem neste Windows, 0 faltando",
+   "nenhum",
+   true
   ]
  ],
- "host": "AMD EPYC 7763 64-Core Processor",
+ "falhas": [],
+ "host": "AMD EPYC 9V45 96-Core Processor",
  "nao_existem": {
   "logo depois de aplicar": [
    "desempenho:janela",
@@ -108,6 +228,25 @@
    "barra:fixados"
   ],
   "depois de reiniciar": [
+   "desempenho:janela",
+   "fundo:widgets",
+   "fundo:busca_webview",
+   "fundo:widgets_politica",
+   "propaganda:iniciar",
+   "propaganda:conta",
+   "propaganda:ia",
+   "avisos:arrastar",
+   "avisos:sugestoes",
+   "avisos:encaixe",
+   "telemetria:nvidia",
+   "servicos:inventario",
+   "servicos:saude",
+   "servicos:ia",
+   "barra:finalizar",
+   "barra:classico",
+   "barra:fixados"
+  ],
+  "no fim, depois de reiniciar de novo": [
    "desempenho:janela",
    "fundo:widgets",
    "fundo:busca_webview",
@@ -201,7 +340,7 @@
    "desligou": {
     "faltou": [],
     "a_mais": [],
-    "s": 5,
+    "s": 3,
     "relato": [
      "[PRONTO]",
      "[PRONTO] Tudo o que eu mudei continua no lugar."
@@ -229,8 +368,506 @@
    }
   },
   "sistema:impressao": {
-   "existe": true
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "sistema:compat": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "sistema:indexador": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "sistema:assistentes": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "sistema:criptografia": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "sistema:limpeza": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "sistema:caminhos": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "seguranca:vacinas": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "seguranca:update": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar.",
+     "[PRONTO] Tentei ligar os 2 serviços desativados e nenhum ligou."
+    ]
+   }
+  },
+  "seguranca:drivers": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "seguranca:assistencia": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "seguranca:autorun": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "seguranca:adware": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "seguranca:antigas": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "seguranca:reinicio": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "seguranca:versao": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "seguranca:compartilhar": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "seguranca:fabricantes": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "seguranca:arquivar": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "seguranca:procura": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "seguranca:avisos_update": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "seguranca:driver_novo": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "seguranca:banda": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "seguranca:loja_automatica": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
+  },
+  "seguranca:bios": {
+   "existe": true,
+   "voltou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 3,
+    "relato": [
+     "[PRONTO]"
+    ]
+   },
+   "desligou": {
+    "faltou": [],
+    "a_mais": [],
+    "s": 5,
+    "relato": [
+     "[PRONTO]",
+     "[PRONTO] Tudo o que eu mudei continua no lugar."
+    ]
+   }
   }
  },
- "fim": "2026-12-30T06:58:57Z"
+ "fim": "2026-12-30T07:25:58Z"
 }
