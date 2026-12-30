@@ -589,6 +589,7 @@ def tempo(p):
                 r = re.findall(r'junto com o Windows, ([\d.,]+) s', g)
                 v = [float(x.group(1).replace(',', '.')) if x else None for x in (a, b)] + [float(r[-1].replace(',', '.')) if r else None]
                 R['tempo'][nome].append(v)
+                anotar('%s rodada %d: prioridade' % (nome, rodada), re.findall(r'prioridade=(\w+)', o), None if nome == 'pasta' else 'prioridade=High' in o)
                 diz('%s rodada %d: comecou %s, janela %s, arranque %s' % (nome, rodada, *v))
                 salvar()
                 t.desligar()

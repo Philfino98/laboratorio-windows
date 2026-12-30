@@ -139,7 +139,7 @@ namespace Arranque
             using (OpenFileDialog d = new OpenFileDialog())
             {
                 d.Title = "Escolha o programa, o atalho ou o arquivo";
-                d.Filter = "Programas e atalhos|*.exe;*.lnk;*.bat;*.cmd;*.msc;*.appref-ms|Todos os arquivos|*.*";
+                d.Filter = "Programas, atalhos e documentos|*.exe;*.lnk;*.bat;*.cmd;*.msc;*.appref-ms;*.jar;*.xlsx;*.xlsm;*.xlsb;*.xls;*.ods;*.csv;*.docx;*.doc;*.odt;*.pptx;*.ppsx;*.ppt;*.pps;*.odp;*.accdb;*.mdb;*.pdf;*.html|Todos os arquivos|*.*";
                 d.DereferenceLinks = false;
                 if (d.ShowDialog(this) != DialogResult.OK) return;
                 Escolhido = DoArquivo(d.FileName);

@@ -79,6 +79,11 @@ namespace Arranque
                 a.Parametros = "/d /c \"" + Juntar("\"" + c + "\"", i.Parametros) + "\"";
                 a.Preta = true;
             }
+            else if (ext == ".appref-ms")
+            {
+                a.Exe = Path.Combine(Environment.SystemDirectory, "rundll32.exe");
+                a.Parametros = "dfshim.dll,ShOpenVerbShortcut " + c + "|" + i.Parametros;
+            }
             else if (ext == ".msc")
             {
                 a.Exe = Path.Combine(Environment.SystemDirectory, "mmc.exe");
