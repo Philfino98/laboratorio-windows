@@ -125,6 +125,8 @@ def partes(uid, win):
     if i['Tipo'] == 'janela': p.add(('registro', 'hkcu\\software\\microsoft\\directx\\usergpupreferences|directxuserglobalsettings'))
     if i['Tipo'] == 'prioridade': p.add(('registro', 'hklm\\system\\currentcontrolset\\control\\prioritycontrol|win32priorityseparation'))
     if uid == 'apps:xbox': p.add(('especiais', 'links_gamebar'))
+    if uid == 'apps:onedrive': p.add(('inicio', 'HKCU OneDrive'))
+    if i['Tipo'] == 'app': p |= {('inicio', 'loja ' + x) for x in L(i.get('Pacotes'))}
     return p
 
 
@@ -148,7 +150,7 @@ def voltou(uid, e, original, win):
     a, o = achatar(e), achatar(original)
     f = []
     for k in partes(uid, win):
-        if k in RUIDO: continue
+        if k in RUIDO or (k[0] == 'inicio' and not uid.startswith('inicio:')): continue
         if a.get(k) != o.get(k): f.append('%s: agora %s, antes de tudo %s' % (k[1], str(a.get(k))[:130], str(o.get(k))[:130]))
     i = ITENS.get(uid, {})
     for x in L(i.get('Servicos')):
@@ -160,4 +162,6 @@ def voltou(uid, e, original, win):
 def mexeu_a_mais(antes, depois, uids, win):
     a, d = achatar(antes), achatar(depois)
     dele = set().union(*[partes(u, win) for u in uids]) if uids else set()
-    return ['%s %s: %s -> %s' % (k[0], k[1], str(a.get(k))[:100], str(d.get(k))[:100]) for k in sorted(set(a) | set(d)) if a.get(k) != d.get(k) and k not in dele and k not in RUIDO]
+    da_loja = tuple('loja ' + x[1][5:].lower() for x in dele if x[0] == 'inicio' and x[1].startswith('loja '))
+    fora = lambda k: k in dele or k in RUIDO or (k[0] == 'inicio' and da_loja and k[1].lower().startswith(da_loja))
+    return ['%s %s: %s -> %s' % (k[0], k[1], str(a.get(k))[:100], str(d.get(k))[:100]) for k in sorted(set(a) | set(d)) if a.get(k) != d.get(k) and not fora(k)]

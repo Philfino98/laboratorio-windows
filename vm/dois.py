@@ -10,6 +10,10 @@ T = 'C:\\trat\\'
 
 
 class Teste(Base):
+    def __init__(self, nome, origem=None):
+        Base.__init__(self, nome, origem)
+        if win == '10' and 'AMD' in R['host']: self.cpu = 'EPYC-Milan'  # o Windows 10 trava na partida em parte dos servidores AMD novos
+
     def script(self, arquivo, args='', limite=1800, elevado=True, nome=None, mostrar=60):
         n = nome or arquivo.split('.')[0]
         self.vm.gravar('C:\\lab\\envelope.ps1', "\ufeff[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)\n& 'C:\\trat\\%s' %s *>&1 | Out-String -Stream -Width 4000 | Set-Content C:\\lab\\saida.txt -Encoding UTF8\n'fim' | Set-Content C:\\lab\\saida.fim\n" % (arquivo, args))
@@ -134,8 +138,8 @@ def ligaram(t):
     return sorted(o.replace('\r', '').split('\n')) if o else []
 
 
-def lista_do_programa(t):
-    ok, o, s = t.bat('2-desfazer.bat', 'ler', nome='ler_%d' % conta[0])
+def lista_do_programa(t, arquivo='2-desfazer.bat'):
+    ok, o, s = t.bat(arquivo, 'ler', nome='ler_%d' % conta[0])
     l = [x.split(' | ') for x in o.split('\n') if x.count(' | ') == 2]
     return [(a.strip(), b.strip(), c.strip() == 'True') for a, b, c in l]
 
@@ -185,6 +189,10 @@ def itens(parte, de):
     for n, u in enumerate(minhas, 1):
         if julga.desligado(u, s2, win, VERSAO) is None:
             quadro[u] = {'existe': False}
+            continue
+        pac = julga.L(julga.ITENS.get(u, {}).get('Pacotes'))
+        if pac and not any(s0['pacotes'].get(x) == 'instalado' for x in pac):
+            quadro[u] = {'existe': False, 'porque': 'nenhum pacote dele vem neste Windows'}
             continue
         q = quadro[u] = {'existe': True}
         juntos = [u] + julga.L(julga.ITENS.get(u, {}).get('Libera'))
@@ -262,15 +270,21 @@ def clicar(t, padrao, espera=1.5):
     return a
 
 
-def marcar_linha(t, nome):
+def marcar_linha(t, uid, prog):
+    ordem = [u for u, e, r in prog if u.split(':')[0] == uid.split(':')[0]]
     l = t.alvos('powershell')
-    a = next((x for x in l if x['nome'] == nome and x['tipo'] in ('ListItem', 'DataItem') and not x.get('fora')), None)
-    if not a:
-        anotar('marcar a linha ' + nome, 'não achei', False)
+    a = next((x for x in l if not x.get('nome') and x['w'] > 900 and 100 < x['h'] < 460 and x['y'] > 200 and not x.get('fora')), None)
+    if uid not in ordem or not a:
+        anotar('marcar a linha ' + uid, 'não achei a lista ou o item', False)
         return False
-    t.vm.clicar(a['x'] + 11, a['y'] + a['h'] / 2)
-    time.sleep(0.8)
-    return True
+    t.vm.clicar(a['x'] + 200, a['y'] + 12); time.sleep(0.5)
+    t.vm.tecla('home'); time.sleep(0.4)
+    for _ in range(ordem.index(uid)): t.vm.tecla('down'); time.sleep(0.09)
+    t.vm.tecla('spc'); time.sleep(0.8)
+    nome = julga.ITENS[uid]['Nome'].upper()
+    certo = any((x.get('nome') or '').upper().startswith(nome + '\r') or (x.get('nome') or '').upper().startswith(nome + '\n') for x in t.alvos('powershell'))
+    anotar('marquei a linha ' + uid, nome, certo)
+    return certo
 
 
 def fechar_desfazer(t):
@@ -320,8 +334,8 @@ def efeitos(t, q):
 def janela():
     t = comeco()
     vm = t.vm
-    s0 = t.prova('original')
     efeitos(t, 'antes')
+    s0 = t.prova('original')
     ini = time.time()
     l = abrir_bat(t, '1-aplicar.bat', '^Deixando o Windows pronto', 90, 'aplicar')
     if not l: return anotar('abrir o 1-aplicar.bat', 'não abriu', False)
@@ -370,10 +384,9 @@ def janela():
         anotar('aba %d: %d itens desligados de novo (%.0f s)' % (n, len(daqui) - len(ruins), time.time() - ini), ruins or 'todos', bool(ok) and not ruins)
         extras = [x for x in juntos if x not in daqui]
         if extras: s = t.prova('aba_%02d_aplicada2' % n)
-    for n, idd, linha, uid in ((8, 'servicos', 'Temas', 'servicos:temas'), (8, 'servicos', 'Telefonia antiga', 'servicos:telefonia'), (9, 'apps', 'Xbox e Game Bar', 'apps:xbox'), (5, 'avisos', 'Avisos de aplicativos na tela', 'avisos:telinhas'), (13, 'sistema', 'Correções para programas antigos', 'sistema:compat')):
+    for n, uid in ((8, 'servicos:temas'), (8, 'servicos:telefonia'), (9, 'apps:xbox'), (5, 'avisos:telinhas'), (13, 'sistema:compat')):
         clicar(t, '^%d\\. ' % n)
-        if n in (8, 9, 13): vm.clicar(300, 420); vm.tecla('end'); time.sleep(1)
-        marcar_linha(t, linha)
+        marcar_linha(t, uid, prog)
     t.foto('cinco_marcados')
     clicar(t, '^DESFAZER MARCADOS', 2.5); t.foto('cinco_pergunta'); vm.tecla('ret')
     t.aguardar('^Voltei ao normal', 900, 'powershell'); time.sleep(2); t.foto('cinco_desfeitos')
@@ -445,6 +458,7 @@ def caminho():
     """O PC de quem usou o arquivo antigo, depois a versao 6 e agora a nova."""
     t = comeco()
     vm = t.vm
+    efeitos(t, 'antes')
     s0 = t.prova('original')
     ini = time.time()
     abrir_bat(t, '1-otimizar-tudo.bat', '^(Tudo pronto|Terminou):', 3600, 'v5')
@@ -458,10 +472,12 @@ def caminho():
     clicar(t, '^Fechar$', 4)
     t.reiniciar(120); vm = t.vm
     t.prova('v6')
+    anotar('programas que abriram depois da versão 6', ligaram(t))
+    prog6 = lista_do_programa(t, 'v6-2-desfazer.bat')
     l = abrir_bat(t, 'v6-2-desfazer.bat', '^Marque o que você quer de volta', 240)
-    for n, linha in ((4, 'Anúncios feitos para você'), (5, 'Janela das Teclas de Aderência'), (8, 'Impressão'), (13, 'Mapas baixados sozinhos')):
+    for n, uid in ((4, 'propaganda:identidade'), (5, 'avisos:aderencia'), (8, 'servicos:impressao'), (13, 'sistema:mapas')):
         clicar(t, '^%d\\. ' % n)
-        marcar_linha(t, linha)
+        marcar_linha(t, uid, prog6)
     clicar(t, '^DESFAZER MARCADOS', 2.5); vm.tecla('ret')
     l = t.aguardar('^Voltei ao normal', 900, 'powershell'); time.sleep(2); t.foto('v6_religados')
     fechar_desfazer(t)
