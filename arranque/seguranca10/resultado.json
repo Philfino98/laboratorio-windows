@@ -1,0 +1,399 @@
+{
+ "win": "10",
+ "inicio": "2026-12-30T01:07:43Z",
+ "passos": [
+  [
+   "preparo",
+   "241\r\nmsi 0\r\nversao 10.0.19045.0\r\nEnableLUA                  : 1\r\nConsentPromptBehaviorAdmin : 5\r\nPromptOnSecureDesktop      : 1\r\nTypeOfAdminApprovalMode    :\r\nen-US",
+   null
+  ],
+  [
+   "defender",
+   "RealTimeProtectionEnabled : True\r\nAntivirusSignatureVersion : 1.303.25.0",
+   null
+  ],
+  [
+   "dono da pasta plantada",
+   "LAB-WIN10\\lab",
+   null
+  ],
+  [
+   "lista plantada por conta comum volta sem administrador",
+   [
+    0,
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<arranque versao=\"1\">\r\n  <programa id=\"s0000001\" nome=\"ERP\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"ERP\" pasta=\"\" admin=\"nao\" abrir=\"maxima\" tela=\"full\" atalho=\"C:\\Users\\Public\\Desktop\\ERP.lnk\" />\r\n  <programa id=\"s0000002\" nome=\"Fornecedor\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"Fornecedor\" pasta=\"\" admin=\"nao\" abrir=\"manual\" tela=\"janela\" atalho=\"C:\\Users\\Public\\Desktop\\Fornecedor (2).lnk\" />\r\n</arranque>"
+   ],
+   true
+  ],
+  [
+   "conta comum não consegue mexer na lista, no programa nem na tarefa",
+   [
+    "7918022A12FC70CB79B7C6FF5EE0465F0473CADEED049E466BE8EC9C568FE02D",
+    [
+     "7918022A12FC70CB79B7C6FF5EE0465F0473CADEED049E466BE8EC9C568FE02D",
+     "False",
+     "False"
+    ],
+    "Chamar Running Administrators Highest prioridade 1 ligada True\r\nIniciar Ready Administrators Highest prioridade 1 ligada True"
+   ],
+   true
+  ],
+  [
+   "desinstalar não apaga o que não é dele",
+   [
+    0,
+    "True True False False\r\nFornecedor.lnk"
+   ],
+   true
+  ],
+  [
+   "instalar com a lista de outro computador",
+   [
+    0,
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<arranque versao=\"1\">\r\n  <programa id=\"s0000001\" nome=\"ERP\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"ERP\" pasta=\"\" admin=\"sim\" abrir=\"maxima\" tela=\"full\" atalho=\"C:\\Users\\Public\\Desktop\\ERP.lnk\" />\r\n  <programa id=\"s0000002\" nome=\"Fornecedor\" tipo=\"arquivo\" caminho=\"C:\\Program Files\\ERP Teste\\erp.exe\" parametros=\"Fornecedor\" pasta=\"\" admin=\"sim\" abrir=\"manual\" tela=\"janela\" atalho=\"C:\\Users\\Public\\Desktop\\Fornecedor (2).lnk\" />\r\n</arranque>",
+    "Chamar Running Administrators Highest prioridade 1 ligada True\r\nIniciar Ready Administrators Highest prioridade 1 ligada True"
+   ],
+   true
+  ],
+  [
+   "lista que não existe",
+   [
+    1,
+    "",
+    "",
+    true
+   ],
+   true
+  ],
+  [
+   "controle de aplicativos",
+   "SmartAppControlState      : \r\nRealTimeProtectionEnabled : True\r\n\r\n\r\n\r\n\r\n\r\n\r\nSmartScreenEnabled :",
+   null
+  ],
+  [
+   "aviso do SmartScreen",
+   [
+    "Close ",
+    "Windows Defender SmartScreen",
+    "about:blank",
+    "Windows protected your PC",
+    "Windows protected your PC",
+    "Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.",
+    "More info",
+    "Don’t run",
+    "Start",
+    "Type here to search",
+    "Talk to Cortana",
+    "Task View",
+    "Running applications",
+    "Running applications",
+    "Fog advisory",
+    "User Promoted Notification Area",
+    "System Clock, 1:10 AM, ‎12/‎30/‎2026",
+    "Action Center, 1 new notification",
+    "FolderView"
+   ],
+   null
+  ],
+  [
+   "janela de instalar do arquivo baixado",
+   "apareceu",
+   true
+  ],
+  [
+   "janela principal do arquivo baixado",
+   "apareceu",
+   true
+  ],
+  [
+   "marca de internet na cópia instalada",
+   ":$DATA",
+   true
+  ],
+  [
+   "abrir pelo atalho do menu Iniciar, sem aviso",
+   "não apareceu",
+   false
+  ],
+  [
+   "Defender não acusou nada",
+   "",
+   true
+  ],
+  [
+   "registro",
+   "30/12/2026 01:11:03.015  Instalado, versão 1.0.0, com 0 programa(s) na lista\r\n30/12/2026 01:11:04.046  Arranque 1.0.0 ligado, como administrador",
+   null
+  ]
+ ],
+ "falhas": [
+  [
+   "abrir pelo atalho do menu Iniciar, sem aviso",
+   "não apareceu"
+  ]
+ ],
+ "host": "AMD EPYC 7763 64-Core Processor",
+ "alvos_smartscreen": [
+  {
+   "origem": "",
+   "nome": "Close ",
+   "tipo": "Button",
+   "classe": "",
+   "x": 860,
+   "y": 115,
+   "w": 46,
+   "h": 32,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "Windows Defender SmartScreen",
+   "tipo": "Window",
+   "classe": "Windows.UI.Core.CoreWindow",
+   "x": 374,
+   "y": 115,
+   "w": 532,
+   "h": 498,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "about:blank",
+   "tipo": "Pane",
+   "classe": "WebView",
+   "x": 374,
+   "y": 115,
+   "w": 532,
+   "h": 498,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "Windows protected your PC",
+   "tipo": "Group",
+   "classe": "",
+   "x": 374,
+   "y": 115,
+   "w": 532,
+   "h": 218,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "Windows protected your PC",
+   "tipo": "Text",
+   "classe": "",
+   "x": 394,
+   "y": 135,
+   "w": 340,
+   "h": 37,
+   "ativo": true,
+   "fora": true,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.",
+   "tipo": "Text",
+   "classe": "",
+   "x": 396,
+   "y": 192,
+   "w": 446,
+   "h": 39,
+   "ativo": true,
+   "fora": true,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "More info",
+   "tipo": "Hyperlink",
+   "classe": "",
+   "x": 394,
+   "y": 232,
+   "w": 65,
+   "h": 21,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "Don’t run",
+   "tipo": "Button",
+   "classe": "",
+   "x": 784,
+   "y": 553,
+   "w": 94,
+   "h": 35,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "Start",
+   "tipo": "Pane",
+   "classe": "Start",
+   "x": 0,
+   "y": 760,
+   "w": 48,
+   "h": 40,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "Type here to search",
+   "tipo": "Pane",
+   "classe": "Button",
+   "x": 48,
+   "y": 760,
+   "w": 344,
+   "h": 40,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "Talk to Cortana",
+   "tipo": "Pane",
+   "classe": "TrayButton",
+   "x": 392,
+   "y": 760,
+   "w": 48,
+   "h": 40,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "Task View",
+   "tipo": "Pane",
+   "classe": "TrayButton",
+   "x": 440,
+   "y": 760,
+   "w": 48,
+   "h": 40,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "Running applications",
+   "tipo": "Pane",
+   "classe": "MSTaskSwWClass",
+   "x": 488,
+   "y": 760,
+   "w": 403,
+   "h": 40,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "Running applications",
+   "tipo": "Pane",
+   "classe": "MSTaskListWClass",
+   "x": 488,
+   "y": 760,
+   "w": 403,
+   "h": 40,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "Fog advisory",
+   "tipo": "Pane",
+   "classe": "DynamicContent2",
+   "x": 956,
+   "y": 760,
+   "w": 135,
+   "h": 40,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "User Promoted Notification Area",
+   "tipo": "Pane",
+   "classe": "ToolbarWindow32",
+   "x": 1115,
+   "y": 760,
+   "w": 48,
+   "h": 40,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "System Clock, 1:10 AM, ‎12/‎30/‎2026",
+   "tipo": "Pane",
+   "classe": "TrayClockWClass",
+   "x": 1163,
+   "y": 760,
+   "w": 64,
+   "h": 40,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "",
+   "nome": "Action Center, 1 new notification",
+   "tipo": "Pane",
+   "classe": "TrayButton",
+   "x": 1227,
+   "y": 760,
+   "w": 48,
+   "h": 40,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "janela",
+   "nome": "Program Manager",
+   "tipo": "Pane",
+   "classe": "Progman",
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  },
+  {
+   "origem": "Program Manager",
+   "nome": "FolderView",
+   "tipo": "Pane",
+   "classe": "SysListView32",
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "ativo": true,
+   "fora": false,
+   "marcado": ""
+  }
+ ],
+ "fim": "2026-12-30T01:13:02Z"
+}
