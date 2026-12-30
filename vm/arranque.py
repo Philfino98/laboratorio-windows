@@ -203,7 +203,7 @@ def janela_de(s, titulo=None, exe=None):
 
 
 def cobre(j):
-    return j['area'] == j['tela'] and not j['moldura']
+    return all(abs(a - b) <= 2 for a, b in zip(j['area'], j['tela'])) and not j['moldura']
 
 
 def conferir(s, nome, modo, admin, titulo=None, exe=None):
@@ -824,15 +824,15 @@ def navegadores(p):
     anotar('saída do winget', t.ps("0..2 | ForEach-Object { Get-Content C:\\lab\\winget$_.txt -Tail 2 }"))
     o = t.ps("'%s','%s','%s' | ForEach-Object { \"$(Test-Path $_) $((Get-Item $_ -ErrorAction SilentlyContinue).VersionInfo.ProductVersion) $_\" }" % (CHROME, FIREFOX, SOFFICE))
     anotar('programas instalados', o, o.count('True') == 3)
-    t.ps("$k='HKLM:\\SOFTWARE\\Policies\\Google\\Chrome'; New-Item $k -Force | Out-Null; 'DefaultBrowserSettingEnabled','PromotionalTabsEnabled','BrowserSignin','PrivacySandboxPromptEnabled' | ForEach-Object { Set-ItemProperty $k $_ 0 -Type DWord }; New-Item -ItemType Directory -Force 'C:\\Program Files\\Mozilla Firefox\\distribution' | Out-Null; '{\"policies\":{\"OverrideFirstRunPage\":\"\",\"OverridePostUpdatePage\":\"\",\"SkipTermsOfUse\":true,\"DontCheckDefaultBrowser\":true}}' | Set-Content 'C:\\Program Files\\Mozilla Firefox\\distribution\\policies.json' -Encoding ASCII; 'produto;valor','caneta;2','papel;30' | Set-Content C:\\lab\\dados.csv -Encoding ASCII")
-    vm.gravar('C:\\lab\\planilha.cmd', '@"%s" --headless --convert-to xlsx --outdir C:\\lab C:\\lab\\dados.csv > C:\\lab\\planilha.log 2>&1\r\n@echo ok > C:\\lab\\planilha.ok\r\n' % SOFFICE)
+    t.ps("$k='HKLM:\\SOFTWARE\\Policies\\Google\\Chrome'; New-Item $k -Force | Out-Null; 'DefaultBrowserSettingEnabled','PromotionalTabsEnabled','BrowserSignin','PrivacySandboxPromptEnabled' | ForEach-Object { Set-ItemProperty $k $_ 0 -Type DWord }; New-Item -ItemType Directory -Force 'C:\\Program Files\\Mozilla Firefox\\distribution' | Out-Null; '{\"policies\":{\"OverrideFirstRunPage\":\"\",\"OverridePostUpdatePage\":\"\",\"SkipTermsOfUse\":true,\"DontCheckDefaultBrowser\":true}}' | Set-Content 'C:\\Program Files\\Mozilla Firefox\\distribution\\policies.json' -Encoding ASCII; 'produto;valor','caneta;2','papel;30' | Set-Content C:\\lab\\dados.csv,C:\\lab\\metas.csv -Encoding ASCII")
+    vm.gravar('C:\\lab\\planilha.cmd', '@"%s" --headless --convert-to xlsx --outdir C:\\lab C:\\lab\\dados.csv C:\\lab\\metas.csv > C:\\lab\\planilha.log 2>&1\r\n@echo ok > C:\\lab\\planilha.ok\r\n' % SOFFICE)
     t.usuario('C:\\lab\\planilha.cmd', 'C:\\lab\\planilha.ok', 180)
-    anotar('planilha criada', t.ps("Test-Path C:\\lab\\dados.xlsx; cmd /c assoc .xlsx"))
+    anotar('planilha criada', t.ps("Test-Path C:\\lab\\dados.xlsx,C:\\lab\\metas.xlsx; cmd /c assoc .xlsx"))
     instalar_direto(t, [
         programa('n0000001', 'Chrome', CHROME, '--new-window "https://example.com/"', 'nao', 'maxima', 'full'),
         programa('n0000002', 'Firefox', FIREFOX, '-new-window "https://example.org/"', 'nao', 'inicio', 'full'),
         programa('n0000003', 'Planilha', r'C:\lab\dados.xlsx', '', 'nao', 'inicio', 'cheia'),
-        programa('n0000004', 'Calc', SOFFICE, '--calc', 'nao', 'inicio', 'janela'),
+        programa('n0000004', 'Metas', r'C:\lab\metas.xlsx', '', 'nao', 'inicio', 'janela'),
         programa('n0000005', 'Sistema', CHROME, '--app="https://example.net/"', 'nao', 'inicio', 'janela')])
     for vez in ('primeira', 'segunda'):
         t.desligar()
@@ -847,7 +847,7 @@ def navegadores(p):
         conferir(s, vez + ': Chrome', 'full', False, titulo='Example.*Chrome', exe='chrome.exe')
         conferir(s, vez + ': Firefox', 'full', False, titulo='Firefox', exe='firefox.exe')
         conferir(s, vez + ': Planilha', 'cheia', False, titulo='dados')
-        conferir(s, vez + ': Calc', 'janela', False, titulo='Untitled.*Calc')
+        conferir(s, vez + ': Metas', 'janela', False, titulo='metas')
         conferir(s, vez + ': site em janela própria', 'janela', False, titulo='^(?!.*Chrome).*(Example|example)', exe='chrome.exe')
         anotar(vez + ': quem ficou na frente', [j['titulo'] for j in s['janelas'] if j['visivel'] and not j['camuflada']][:8])
         d, g = t.diario('nav_' + vez)

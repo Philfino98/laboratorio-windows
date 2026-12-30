@@ -22,11 +22,11 @@ namespace Arranque
     class Execucao
     {
         public Item Item;
-        public string Exe = "", Identidade = "", Erro = "";
+        public string Exe = "", Identidade = "", Erro = "", Documento = "";
         public IntPtr Processo;
         public int Raiz, Comecou;
         public uint Prioridade;
-        public bool ComoAdmin, Mostrado, SoPrimeira, Terminou, NoArranque, Preta, Preparando;
+        public bool ComoAdmin, Mostrado, SoPrimeira, Terminou, NoArranque, Preta, Preparando, Palpite;
         public HashSet<int> Pids = new HashSet<int>();
         public HashSet<IntPtr> Antes = new HashSet<IntPtr>();
         public Dictionary<IntPtr, JanelaVigiada> Janelas = new Dictionary<IntPtr, JanelaVigiada>();
@@ -40,6 +40,7 @@ namespace Arranque
         readonly object trava = new object();
         readonly ManualResetEvent pronto = new ManualResetEvent(false);
         readonly List<IntPtr> ganchos = new List<IntPtr>();
+        readonly Dictionary<IntPtr, int> vistas = new Dictionary<IntPtr, int>();
         Nativo.WinEventProc ouvinte;
         Control fila;
         System.Windows.Forms.Timer relogio;
@@ -141,6 +142,7 @@ namespace Arranque
             e.ComoAdmin = a.ComoAdmin;
             e.Preta = a.Preta;
             e.SoPrimeira = item.Tipo == Tipo.Loja || Alvo.VariasJanelas(a.Exe);
+            e.Documento = e.SoPrimeira ? a.Documento : "";
             if (a.Pid != 0) lock (trava) e.Pids.Add(a.Pid);
             e.Preparando = false;
             Diario.Anotar((noArranque ? "Arranque: " : "Pedido: ") + item.Nome + (e.Erro.Length > 0 ? " não abriu: " + e.Erro : " aberto, processo " + e.Raiz + (e.ComoAdmin ? ", administrador" : ", normal") + (prioridade ? ", prioridade alta" : "")));
@@ -293,6 +295,7 @@ namespace Arranque
             }
             else if (ev == Nativo.EVENT_OBJECT_DESTROY)
             {
+                vistas.Remove(h);
                 Execucao e = De(h);
                 if (e != null)
                 {
@@ -353,7 +356,7 @@ namespace Arranque
             lock (trava)
             {
                 if (abertos.Values.Any(e => e.Janelas.ContainsKey(h))) return;
-                l = abertos.Values.Where(e => !e.Terminou && !e.Preparando && e.Erro.Length == 0 && !(e.SoPrimeira && e.PrimeiraJanela != 0)).ToList();
+                l = abertos.Values.Where(e => !e.Terminou && !e.Preparando && e.Erro.Length == 0 && !(e.SoPrimeira && e.PrimeiraJanela != 0 && !e.Palpite)).ToList();
             }
             if (l.Count == 0 || !Principal(h)) return;
             int pid;
@@ -366,6 +369,7 @@ namespace Arranque
                 bool fundo = e.Item.Tela == Tela.Fundo && !e.Mostrado;
                 if (!fundo && !TemMoldura(h)) return;
                 if (e.SoPrimeira && !Ajustavel(h)) return;
+                if (e.SoPrimeira && !Serve(e, l, h)) continue;
                 JanelaVigiada j = new JanelaVigiada();
                 j.H = h;
                 j.Desde = j.Proxima = Environment.TickCount;
@@ -381,6 +385,27 @@ namespace Arranque
                 Avisar(e);
                 return;
             }
+        }
+
+        bool Serve(Execucao e, List<Execucao> l, IntPtr h)
+        {
+            string dona = Alvo.QuemTemAJanela(e.Exe);
+            bool disputa = l.Any(o => o != e && o.Documento.Length > 0 && string.Equals(Alvo.QuemTemAJanela(o.Exe), dona, StringComparison.OrdinalIgnoreCase));
+            if (e.Documento.Length == 0 && !disputa) return true;
+            string t = Nativo.Titulo(h);
+            if (e.Documento.Length > 0 && Tem(t, e.Documento)) { e.Palpite = false; return true; }
+            if (e.Palpite) return false;
+            int desde;
+            if (!vistas.TryGetValue(h, out desde)) vistas[h] = desde = Environment.TickCount;
+            if (e.Documento.Length == 0 && t.Length > 0 && !l.Any(o => Tem(t, o.Documento))) return true;
+            if (Environment.TickCount - desde < 12000 || l.Any(o => o != e && Tem(t, o.Documento))) return false;
+            e.Palpite = e.Documento.Length > 0;
+            return true;
+        }
+
+        static bool Tem(string titulo, string documento)
+        {
+            return documento.Length > 0 && titulo.IndexOf(documento, StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         void AcharPreta(Execucao e, List<IntPtr> todas)
@@ -422,14 +447,8 @@ namespace Arranque
                 if (e.Pids.Contains(acima) && (acima != e.Raiz || !pais.ContainsKey(acima) || Nativo.CriadoEm(acima) <= Nativo.CriadoEm(p))) return true;
                 p = acima;
             }
-            if (e.PrimeiraJanela != 0 || e.Exe.Length == 0 || e.Antes.Contains(h)) return false;
-            return string.Equals(Nativo.CaminhoDoProcesso(pid), Irmao(e.Exe), StringComparison.OrdinalIgnoreCase);
-        }
-
-        static string Irmao(string exe)
-        {
-            string n = Path.GetFileName(exe).ToLowerInvariant();
-            return n.EndsWith("_proxy.exe", StringComparison.Ordinal) ? Path.Combine(Path.GetDirectoryName(exe), n.Replace("_proxy.exe", ".exe")) : exe;
+            if ((e.PrimeiraJanela != 0 && !e.Palpite) || e.Exe.Length == 0 || e.Antes.Contains(h)) return false;
+            return string.Equals(Nativo.CaminhoDoProcesso(pid), Alvo.QuemTemAJanela(e.Exe), StringComparison.OrdinalIgnoreCase);
         }
 
         void Volta()
@@ -462,7 +481,7 @@ namespace Arranque
                 if (e.Janelas.Count > 0) continue;
                 if (e.Preta && e.Item.Tela == Tela.Fundo && e.PrimeiraJanela == 0) AcharPreta(e, todas);
                 if (e.PrimeiraJanela == 0 && agora - e.Comecou > 3000 && !Vive(e)) Adotar(e);
-                if (e.Janelas.Count == 0 && agora - e.Comecou > 20000 && !Vive(e))
+                if (e.Janelas.Count == 0 && agora - e.Comecou > (e.SoPrimeira && e.PrimeiraJanela == 0 ? 60000 : 20000) && !Vive(e))
                 {
                     uint codigo;
                     e.Terminou = true;
@@ -482,13 +501,14 @@ namespace Arranque
 
         void Adotar(Execucao e)
         {
-            foreach (IntPtr h in Todas())
+            bool serveOutra = e.Documento.Length == 0 || Environment.TickCount - e.Comecou > 15000;
+            foreach (IntPtr h in Todas().OrderBy(x => Tem(Nativo.Titulo(x), e.Documento) ? 0 : 1))
             {
                 int pid;
                 if (!Principal(h) || !Ajustavel(h)) continue;
                 Nativo.GetWindowThreadProcessId(h, out pid);
-                bool minha = e.Identidade.Length > 0 ? string.Equals(Nativo.IdentidadeDaJanela(h), e.Identidade, StringComparison.OrdinalIgnoreCase) : string.Equals(Nativo.CaminhoDoProcesso(pid), Irmao(e.Exe), StringComparison.OrdinalIgnoreCase);
-                if (!minha || De(h) != null) continue;
+                bool minha = e.Identidade.Length > 0 ? string.Equals(Nativo.IdentidadeDaJanela(h), e.Identidade, StringComparison.OrdinalIgnoreCase) : string.Equals(Nativo.CaminhoDoProcesso(pid), Alvo.QuemTemAJanela(e.Exe), StringComparison.OrdinalIgnoreCase);
+                if (!minha || De(h) != null || !(serveOutra || Tem(Nativo.Titulo(h), e.Documento))) continue;
                 JanelaVigiada j = new JanelaVigiada();
                 j.H = h;
                 j.Desde = j.Proxima = Environment.TickCount;
@@ -571,7 +591,7 @@ namespace Arranque
             Nativo.RECT r, m = Nativo.Monitor(h).rcMonitor;
             if (!Nativo.GetWindowRect(h, out r)) return false;
             long s = Nativo.Estilo(h, Nativo.GWL_STYLE);
-            return r.Left <= m.Left && r.Top <= m.Top && r.Right >= m.Right && r.Bottom >= m.Bottom && (s & Nativo.WS_CAPTION) != Nativo.WS_CAPTION;
+            return r.Left <= m.Left + 2 && r.Top <= m.Top + 2 && r.Right >= m.Right - 2 && r.Bottom >= m.Bottom - 2 && (s & Nativo.WS_CAPTION) != Nativo.WS_CAPTION;
         }
 
         static void MandarF11(IntPtr h, bool peloTeclado)

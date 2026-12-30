@@ -12,15 +12,41 @@ namespace Arranque
 {
     class Alvo
     {
-        public string Exe = "", Parametros = "", Pasta = "", Icone = "", Erro = "", Titulo;
+        public string Exe = "", Parametros = "", Pasta = "", Icone = "", Erro = "", Documento = "", Titulo;
         public bool Preta;
 
         static readonly string[] navegadores = { "chrome", "msedge", "firefox", "brave", "opera", "vivaldi", "chromium", "iexplore", "librewolf", "waterfox", "tor" };
-        static readonly string[] varias = { "excel", "winword", "powerpnt", "outlook", "msaccess", "onenote", "visio", "mspub", "soffice", "soffice.bin", "explorer" };
+        static readonly string[] libre = { "soffice", "scalc", "swriter", "simpress", "sdraw", "sbase", "smath", "sweb" };
+        static readonly string[] varias = { "excel", "winword", "powerpnt", "outlook", "msaccess", "onenote", "visio", "mspub", "soffice.bin", "explorer" };
 
         public static bool Navegador(string exe) { return navegadores.Contains(Path.GetFileNameWithoutExtension(exe).ToLowerInvariant()); }
 
-        public static bool VariasJanelas(string exe) { return Navegador(exe) || varias.Contains(Path.GetFileNameWithoutExtension(exe).ToLowerInvariant()); }
+        public static bool VariasJanelas(string exe)
+        {
+            string n = Path.GetFileNameWithoutExtension(exe).ToLowerInvariant();
+            return Navegador(exe) || varias.Contains(n) || libre.Contains(n);
+        }
+
+        public static string QuemTemAJanela(string exe)
+        {
+            if (exe.Length == 0) return exe;
+            string n = Path.GetFileName(exe).ToLowerInvariant();
+            if (n.EndsWith("_proxy.exe", StringComparison.Ordinal)) return Path.Combine(Path.GetDirectoryName(exe), n.Replace("_proxy.exe", ".exe"));
+            string bin = libre.Contains(Path.GetFileNameWithoutExtension(n)) ? Path.Combine(Path.GetDirectoryName(exe), "soffice.bin") : "";
+            return bin.Length > 0 && File.Exists(bin) ? bin : exe;
+        }
+
+        static string DocumentoEm(string parametros)
+        {
+            string achado = "";
+            foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(parametros, "\"([^\"]+\\.\\w{1,6})\"|(\\S+\\.\\w{1,6})"))
+            {
+                string p = m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Value;
+                try { if (File.Exists(Environment.ExpandEnvironmentVariables(p))) achado = Path.GetFileNameWithoutExtension(p); }
+                catch (ArgumentException) { }
+            }
+            return achado;
+        }
 
         public static Alvo Resolver(Item i)
         {
@@ -40,7 +66,13 @@ namespace Arranque
                 return Resolver(real);
             }
             if (a.Pasta.Length == 0) a.Pasta = PastaDe(c);
-            if (ext == ".exe" || ext == ".com" || ext == ".scr") { a.Exe = c; a.Parametros = i.Parametros; a.Preta = JanelaPreta(c); }
+            if (ext == ".exe" || ext == ".com" || ext == ".scr")
+            {
+                a.Exe = c;
+                a.Parametros = i.Parametros;
+                a.Preta = JanelaPreta(c);
+                if (VariasJanelas(c) && !Navegador(c)) a.Documento = DocumentoEm(i.Parametros);
+            }
             else if (ext == ".bat" || ext == ".cmd")
             {
                 a.Exe = Path.Combine(Environment.SystemDirectory, "cmd.exe");
@@ -54,6 +86,7 @@ namespace Arranque
             }
             else
             {
+                a.Documento = Path.GetFileNameWithoutExtension(c);
                 string comando = Nativo.Associacao(ext, 1);
                 if (comando.Length == 0) { a.Erro = "nenhum programa abre arquivos " + ext; return a; }
                 Separar(comando, a);
@@ -140,6 +173,7 @@ namespace Arranque
         public IntPtr Processo;
         public string Exe = "", Identidade = "", Erro = "";
         public bool ComoAdmin, Preta;
+        public string Documento = "";
     }
 
     static class Abridor
@@ -150,6 +184,7 @@ namespace Arranque
             if (i.Tipo == Tipo.Loja) return AbrirDaLoja(i, r);
             Alvo a = Alvo.Resolver(i);
             r.Exe = a.Exe;
+            r.Documento = a.Documento;
             if (a.Erro.Length > 0) { r.Erro = a.Erro; return r; }
             if (!File.Exists(a.Exe)) { r.Erro = "não achei " + a.Exe; return r; }
             string arquivo = Environment.ExpandEnvironmentVariables(i.Caminho);
