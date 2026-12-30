@@ -511,44 +511,102 @@ def caminho():
     t.desligar()
 
 
+TELA = 'ApplicationFrameHost,SystemSettings'
+LOJA = 'ApplicationFrameHost,WinStore.App'
+
+
+def clicar_se_houver(t, processos, padrao, limite=20, espera=3):
+    fim = time.time() + limite
+    while time.time() < fim:
+        a = t.achar(padrao, t.alvos(processos))
+        if a and a['ativo']:
+            t.vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2)
+            time.sleep(espera)
+            return a['nome']
+        time.sleep(3)
+    return None
+
+
+def voltar_para_o_programa(t):
+    """A tela do Windows Update abre por cima da janela do programa. A pessoa fecha essa tela e clica na janela."""
+    t.ps("Get-Process SystemSettings, WinStore.App -ErrorAction SilentlyContinue | Stop-Process -Force"); time.sleep(3)
+    j = next((x for x in t.alvos('powershell') if x['tipo'] == 'Window' and x['w'] > 600), None)
+    if j: t.vm.clicar(j['x'] + 300, j['y'] + 14); time.sleep(1)
+    return bool(j)
+
+
+def atualizar_pela_tela(t):
+    """Verificar se ha atualizacoes, na tela que o programa abriu."""
+    t.foto('tela_de_atualizacao')
+    anotar('cliquei em retomar as atualizações', clicar_se_houver(t, TELA, '^Resume updates', 25, 8) or 'não apareceu')
+    a = clicar_se_houver(t, TELA, '^(Check for updates|Retry|Download)', 90, 8)
+    anotar('cliquei em verificar se há atualizações', a or 'não achei o botão', bool(a))
+    if not a: anotar('textos da tela', [x['nome'][:90] for x in t.alvos(TELA) if x.get('nome')][:40])
+    achou = []
+    for k in range(40):
+        time.sleep(40)
+        if k % 3 == 0: t.foto('procurando_%02d' % k)
+        l = [x['nome'][:150].replace('\r', ' ').replace('\n', ' ') for x in t.alvos(TELA) if x.get('nome')]
+        achou = [x for x in l if re.search(r'(?i)KB\d|download|install|pending|up to date|error|restart|checking|something went', x)]
+        if any(re.search(r'(?i)restart now|restart required|pending restart|you.re up to date', x) for x in achou): break
+    t.foto('procurou')
+    bom = any(re.search(r'(?i)KB\d|restart now|restart required|pending restart|up to date', x) for x in achou) and not any(re.search(r'(?i)managed by your org.*block|error', x) for x in achou)
+    anotar('o Windows Update pela tela, em %d s' % (40 * (k + 1)), achou[:16], bom)
+
+
+def atualizar_a_loja(t, v0):
+    """Procurar as atualizacoes dentro da Loja, com a regra do 1-aplicar.bat ligada."""
+    for vez in range(3):
+        t.usuario('explorer.exe ms-windows-store://downloadsandupdates'); time.sleep(45); t.foto('loja_abriu_%d' % vez)
+        a = clicar_se_houver(t, LOJA, '^Update now$', 15, 5)
+        if a:
+            anotar('a Loja pediu para se atualizar primeiro', a)
+            time.sleep(200); t.foto('loja_se_atualizou_%d' % vez)
+            t.ps("Get-Process WinStore.App -ErrorAction SilentlyContinue | Stop-Process -Force"); time.sleep(5)
+            continue
+        a = clicar_se_houver(t, LOJA, '^(Get updates|Check for updates)', 60, 5)
+        if a: break
+        t.ps("Get-Process WinStore.App -ErrorAction SilentlyContinue | Stop-Process -Force"); time.sleep(20)
+    anotar('cliquei em procurar atualizações na Loja', a or [x['nome'][:60] for x in t.alvos(LOJA) if x.get('nome')][:40], bool(a))
+    time.sleep(75); t.foto('loja_procurou')
+    b = clicar_se_houver(t, LOJA, '^Update all', 30, 5)
+    anotar('cliquei em atualizar tudo na Loja', b or 'não apareceu: a Loja começou sozinha')
+    antes = None
+    for k in range(10):
+        time.sleep(80)
+        if k % 3 == 0: t.foto('loja_baixando_%d' % k)
+        agora = versoes(t, 'loja_%d' % k)
+        if k > 3 and antes == agora['apps']: break
+        antes = agora['apps']
+    t.foto('loja_terminou')
+    mudou = {k: '%s -> %s' % (v0['apps'][k], v) for k, v in agora['apps'].items() if k in v0['apps'] and v0['apps'][k] != v}
+    anotar('aplicativos atualizados pela Loja com o que o 1-aplicar.bat deixa', mudou or 'nenhum', bool(mudou))
+    t.ps("Get-Process WinStore.App -ErrorAction SilentlyContinue | Stop-Process -Force")
+
+
 def atualizacao():
     t = comeco()
     s0 = t.prova('original')
     ok, o, s = t.bat('1-aplicar.bat', 'aplicar', nome='aplicar')
+    t.ps("$k='HKLM:\\SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings'; foreach($n in (Get-Item $k).Property){ if($n -like 'Pause*'){ Remove-ItemProperty $k $n -ErrorAction SilentlyContinue } }")
     t.reiniciar(150); vm = t.vm
     e = t.prova('aplicado')
     f, uids = faltando(t, s0, e, 'antes de atualizar')
     v0 = versoes(t, 'antes')
     l = abrir_bat(t, '2-desfazer.bat', '^Marque o que você quer de volta', 240, 'travado')
     clicar(t, '^LIGAR ATUALIZAÇÕES$', 2.5); t.foto('pergunta_ligar'); vm.tecla('ret')
-    l = t.aguardar('^Atualizações ligadas', 300, 'powershell'); time.sleep(8); t.foto('ligou')
+    l = t.aguardar('^Atualizações ligadas', 300, 'powershell'); time.sleep(12); t.foto('ligou')
     anotar('LIGAR ATUALIZAÇÕES', bool(l), bool(l))
+    atualizar_pela_tela(t)
+    anotar('voltei para a janela do programa', '', voltar_para_o_programa(t))
     fechar_desfazer(t)
-    t.usuario('explorer.exe ms-settings:windowsupdate'); time.sleep(12); t.foto('tela_de_atualizacao')
-    if win == '10': clicar_em(t, 'ApplicationFrameHost,SystemSettings', '^(Check for updates|Download|Retry|Resume updates)', 60)
-    else: clicar_em(t, 'ApplicationFrameHost,SystemSettings', '^(Check for updates|Download|Retry|Resume updates)', 60)
-    for k in range(6):
-        time.sleep(40); t.foto('procurando_%d' % k)
-        l = t.alvos('ApplicationFrameHost,SystemSettings')
-        x = [a['nome'][:120] for a in l if re.search(r'(?i)download|install|pending|up to date|error|restart|checking|KB\d', a['nome'])]
-        anotar('tela de atualização depois de %d s' % (40 * (k + 1)), x[:14])
-        if any(re.search(r'(?i)downloading|installing|restart|pending|install all|download & install|up to date', y) for y in x) and k > 1: break
-    t.ps("Get-Process SystemSettings -ErrorAction SilentlyContinue | Stop-Process -Force")
-    t.usuario('explorer.exe ms-windows-store://downloadsandupdates'); time.sleep(35); t.foto('loja_atualizacoes')
-    clicar_em(t, 'ApplicationFrameHost,WinStore.App', '^(Get updates|Check for updates|Update all)', 90)
-    for k in range(4): time.sleep(75); t.foto('loja_baixando_%d' % k)
-    l = t.alvos('ApplicationFrameHost,WinStore.App')
-    if t.achar('^Update all', l): clicar_em(t, 'ApplicationFrameHost,WinStore.App', '^Update all', 30)
-    for k in range(4): time.sleep(90); t.foto('loja_instalando_%d' % k)
-    v1 = versoes(t, 'depois_da_loja')
-    mudou = {k: '%s -> %s' % (v0['apps'][k], v) for k, v in v1['apps'].items() if k in v0['apps'] and v0['apps'][k] != v}
-    anotar('aplicativos atualizados pela Loja com o que o 1-aplicar.bat deixa', mudou or 'nenhum', bool(mudou))
+    atualizar_a_loja(t, v0)
     vazio = 0
     for n in range(5):
         o = t.script('atualizar.ps1', 'instalar', 5400, nome='atualizar_%d' % n)
         anotar('Windows Update, vez %d' % (n + 1), [x[:170] for x in o.split('\n') if x.strip()])
         vazio = vazio + 1 if 'NADA' in o else 0
-        if vazio: break
+        if vazio and n: break
         s, forcado = t.vm.desligar(3600)
         t.ligar(2700); t.explorer(1800); time.sleep(240)
         anotar('reiniciou depois da atualização', '%.0f s para desligar' % s)
@@ -567,9 +625,10 @@ def atualizacao():
         l = t.aguardar('^Mudei agora', 1800, 'powershell'); time.sleep(2); t.foto('aplicou_o_que_voltou')
         anotar('aplicou de novo o que voltou', bool(l), bool(l))
     fechar_desfazer(t)
-    t.reiniciar(150)
-    e = t.prova('travado_reiniciado', tentar=True)
-    tudo_desligado(t, e, uids, 'depois de atualizar, travar e reiniciar')
+    for vez in 1, 2:
+        t.reiniciar(150); vm = t.vm
+        e = t.prova('travado_reiniciado' if vez == 1 else 'travado_reiniciado_2', tentar=vez == 1)
+        tudo_desligado(t, e, uids, 'depois de atualizar, travar e reiniciar %d vez%s' % (vez, 'es' if vez > 1 else ''))
     efeitos(t, 'atualizado')
     relatorios(t)
     ok, o, s = t.bat('2-desfazer.bat', 'desfazer-tudo', nome='desfazer_tudo')

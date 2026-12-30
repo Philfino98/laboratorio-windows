@@ -342,7 +342,8 @@ $sddlTemporario = 'D:P(A;CI;KA;;;BA)(A;CI;KA;;;SY)(A;CI;KR;;;BU)(A;CI;KR;;;AC)'
 $sddlHerdar = 'D:AI'
 $privilegios = @{ Tentado = $false; Ok = $false; Detalhe = '' }
 $memoria = @{ Guardado = $null; Escolhas = $null; Tarefas = $null; Instalados = $null; Antigo = $null }
-$loja = @{ Aberta = $false; Situacao = ''; WingetTentado = $false; WingetPedido = $false }
+$loja = @{ Aberta = $false; Situacao = ''; WingetTentado = $false; WingetPedido = $false; WingetBaixado = $false }
+$siteDoWinget = 'https://github.com/microsoft/winget-cli/releases/latest/download/'
 $wingetRecusado = -1978335138
 $wingetNaoAchou = -1978335212
 function CarregarXml([string]$arquivo) {
@@ -2764,13 +2765,47 @@ function VersaoWinget {
     if ($texto -match 'v?(\d+(?:\.\d+)+)') { return ('v' + $matches[1]) }
     return ''
 }
+function Baixar([string]$endereco, [string]$destino) {
+    try { [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor [System.Net.SecurityProtocolType]::Tls12 } catch { }
+    $cliente = New-Object System.Net.WebClient
+    try { $cliente.DownloadFile($endereco, $destino) } finally { $cliente.Dispose() }
+}
+function BaixarWinget {
+    if ($loja.WingetBaixado) { return $false }
+    $loja.WingetBaixado = $true
+    $antes = VersaoWinget
+    $pasta = Join-Path $env:TEMP ('winget-' + [guid]::NewGuid().ToString('N'))
+    $partes = 'DesktopAppInstaller_Dependencies.zip'
+    $pacote = 'Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.msixbundle'
+    Detalhe 'baixando o winget da página oficial da Microsoft (uns 320 MB), pode demorar...'
+    try {
+        New-Item -ItemType Directory -Path $pasta -Force -ErrorAction Stop | Out-Null
+        foreach ($arquivo in $partes, $pacote) { Baixar ($siteDoWinget + $arquivo) (Join-Path $pasta $arquivo) }
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        [System.IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $pasta $partes), (Join-Path $pasta 'partes'))
+        $tipo = 'x64'
+        if ($env:PROCESSOR_ARCHITECTURE -in @('ARM64', 'x86')) { $tipo = $env:PROCESSOR_ARCHITECTURE.ToLowerInvariant() }
+        $lista = @(Get-ChildItem -LiteralPath (Join-Path $pasta ('partes\' + $tipo)) -Filter '*.appx' -ErrorAction Stop | ForEach-Object { $_.FullName })
+        Add-AppxPackage -Path (Join-Path $pasta $pacote) -DependencyPath $lista -ForceApplicationShutdown -ErrorAction Stop
+    } catch { Detalhe ('o winget não entrou: ' + ([string]$_.Exception.Message -replace '\s+', ' ')) }
+    try { Remove-Item -LiteralPath $pasta -Recurse -Force -ErrorAction Stop } catch { }
+    $limite = (Get-Date).AddSeconds(40)
+    while ((Get-Date) -lt $limite) {
+        $agora = VersaoWinget
+        if ($agora -and $agora -ne $antes) { Detalhe ('winget pronto: ' + $agora); return $true }
+        Start-Sleep -Seconds 3
+    }
+    return $false
+}
 function PedirWinget {
     if ($loja.WingetPedido) { return [bool](VersaoWinget) }
     $loja.WingetPedido = $true
-    Detalhe 'falta o winget, o instalador da Microsoft que eu uso. Peço à Loja e espero até 6 minutos...'
+    Detalhe 'falta o winget, o instalador da Microsoft que eu uso'
     try { Add-AppxPackage -RegisterByFamilyName -MainPackage 'Microsoft.DesktopAppInstaller_8wekyb3d8bbwe' -ErrorAction Stop } catch { }
     $versao = VersaoWinget
     if ($versao) { Detalhe ('winget pronto: ' + $versao); return $true }
+    if (BaixarWinget) { return $true }
+    Detalhe 'peço o winget à Loja e espero até 6 minutos...'
     try {
         Get-CimInstance -Namespace 'root\cimv2\mdm\dmmap' -ClassName 'MDM_EnterpriseModernAppManagement_AppManagement01' -ErrorAction Stop | Invoke-CimMethod -MethodName 'UpdateScanMethod' -ErrorAction Stop | Out-Null
     } catch {
@@ -2797,7 +2832,7 @@ function AtualizarWinget {
         if ($agora -and $agora -ne $antes) { Detalhe ('winget atualizado: ' + $antes + ' -> ' + $agora); return $true }
         Start-Sleep -Seconds 3
     }
-    return $false
+    return (BaixarWinget)
 }
 function InstalarDoSite([string]$endereco) {
     try { Add-AppxPackage -Path $endereco -ErrorAction Stop; return '' } catch { return ([string]$_.Exception.Message -replace '\s+', ' ') }
@@ -4116,7 +4151,7 @@ function PedirAplicar {
     $quebra = [Environment]::NewLine
     $texto = 'Vou aplicar ' + (Quantas $uids.Count) + ' e explicar cada uma na caixa de baixo:' + $quebra + $quebra + (ListaDeNomes $uids)
     $apps = @($uids | Where-Object { $porUid[$_].Estilo -eq 'app' }).Count
-    if ($apps -gt 0) { $texto = $texto + $quebra + $quebra + 'Vou remover ' + $apps + (Flexao $apps ' aplicativo' ' aplicativos') + '. O Windows guarda uma cópia, e o 2-desfazer.bat traz de volta por ela.' }
+    if ($apps -gt 0) { $texto = $texto + $quebra + $quebra + 'Vou remover ' + $apps + (Flexao $apps ' aplicativo' ' aplicativos') + '. Para trazer de volta, uso a cópia que o Windows guarda ou baixo da Microsoft.' }
     if ($uids -contains 'seguranca:update') { $texto = $texto + $quebra + $quebra + 'O Windows Update fica travado até você clicar em LIGAR ATUALIZAÇÕES. Ligue uma vez por mês para receber as correções de segurança.' }
     if ((Perguntar ($texto + $quebra + $quebra + 'Começar?') 'Aplicar' 'YesNo' 'Question') -ne 'Yes') { return }
     $painel.Marcar = $uids
