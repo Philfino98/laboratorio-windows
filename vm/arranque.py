@@ -382,6 +382,7 @@ def arranque(t):
     conferir(s, 'Lote', 'fundo', False, titulo='Lote de teste')
     conferir(s, 'Atrasado', 'janela', False, titulo='^Janela de Atrasado')
     conferir(s, 'Rede', 'janela', True, titulo='^Janela de Rede')
+    anotar('F11 no navegador', re.findall(r'Site: (.*(?:F11|tela).*)', d), len(re.findall(r'Site: F11', d)) == 1)
     anotar('manual não abriu sozinho', 'Manual' in p, not re.search(r'\tManual\t', p))
     ordem_z = [j['titulo'] for j in s['janelas'] if j['visivel'] and re.search('^Janela de|7-Zip|Notepad|Example|Calculator', j['titulo'])]
     anotar('ordem das janelas, da frente para trás', ordem_z)
