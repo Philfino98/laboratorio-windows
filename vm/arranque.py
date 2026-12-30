@@ -343,6 +343,9 @@ def lista_grande():
         programa('p0000011', 'Lote', r'C:\lab\lote.bat', '', 'nao', 'inicio', 'fundo'),
         programa('p0000012', 'Atrasado', r'C:\lab\tarde\erp.exe', 'Atrasado', 'nao', 'inicio', 'janela'),
         programa('p0000013', 'Rede', r'Z:\erp\erp.exe', 'Rede', 'sim', 'inicio', 'janela'),
+        programa('p0000014', 'Livre', r'C:\Program Files\ERP Teste\erp.exe', '/login /livre Livre', 'nao', 'inicio', 'full'),
+        programa('p0000015', 'Junto', r'C:\Program Files\ERP Teste\erp.exe', '/junto Junto', 'nao', 'inicio', 'cheia'),
+        programa('p0000016', 'Filha', r'C:\Program Files\ERP Teste\erp.exe', '/filha Filha', 'nao', 'inicio', 'full'),
     ]
 
 
@@ -387,7 +390,11 @@ def arranque(t):
     conferir(s, 'Lote', 'fundo', False, titulo='Lote de teste')
     conferir(s, 'Atrasado', 'janela', False, titulo='^Janela de Atrasado')
     conferir(s, 'Rede', 'janela', True, titulo='^Janela de Rede')
-    anotar('F11 no navegador', re.findall(r'Site: (.*(?:F11|tela).*)', d), len(re.findall(r'Site: F11', d)) == 1)
+    conferir(s, 'Livre, depois do login', 'full', False, titulo='^Janela de Livre')
+    conferir(s, 'Junto, depois da tela de carregar', 'cheia', False, titulo='^Janela de Junto')
+    conferir(s, 'Filha', 'full', False, titulo='^Janela de Filha')
+    conferir(s, 'Relatório da Filha fica livre', 'janela', False, titulo='^Relatorio de Filha')
+    anotar('F11 no navegador', re.findall(r'Site: (.*(?:F11|tela).*)', d), len(re.findall(r'Site: F11', d)) == 1 and 'Site: tela inteira' in d)
     anotar('manual não abriu sozinho', 'Manual' in p, not re.search(r'\tManual\t', p))
     ordem_z = [j['titulo'] for j in s['janelas'] if j['visivel'] and re.search('^Janela de|7-Zip|Notepad|Example|Calculator', j['titulo'])]
     anotar('ordem das janelas, da frente para trás', ordem_z)
@@ -416,43 +423,53 @@ def bandeja(t):
     anotar_se('janela pelo menu Iniciar, sem pergunta', l)
     R['alvos_cheia'] = l
     l = t.alvos('explorer')
-    R['alvos_explorer'] = [a for a in l if 'Tray' in (a['classe'] or '') or a['tipo'] in ('Button', 'ListItem')][:80]
-    a = t.achar('(?i)hidden icons|Notification Chevron', l)
-    if a: vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2)
-    else:
-        vm.tecla_junto(['meta_l', 'b'])
-        time.sleep(1)
-        vm.tecla('ret')
-    time.sleep(2.5)
+    chevron = t.achar('(?i)hidden icons|Notification Chevron', l)
+
+    def setinha():
+        vm.tecla('esc')
+        time.sleep(0.6)
+        if chevron: vm.clicar(chevron['x'] + chevron['w'] / 2, chevron['y'] + chevron['h'] / 2)
+        else:
+            vm.tecla_junto(['meta_l', 'b'])
+            time.sleep(0.8)
+            vm.tecla('ret')
+        time.sleep(1.6)
+
+    def icone(padrao, k, botao):
+        a = casas.get(padrao)
+        if not a: return False
+        vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2, botao=botao)
+        time.sleep(3)
+        return True
+
+    setinha()
     t.foto('setinha')
     l = t.alvos('explorer')
     R['alvos_setinha'] = [a for a in l if a['nome'] and a['tipo'] in ('Button', 'ListItem', 'Pane')][:80]
-    icones = [x['nome'] for x in l if re.search('Arranque|Fundo|Lote', x['nome'] or '')]
     grade = t.achar('^Overflow Notification Area', l)
-    casa = lambda k: {'nome': 'casa %d' % k, 'x': grade['x'] + 40 * (k % 3), 'y': grade['y'] + 40 * (k // 3), 'w': 40, 'h': 40}
-    if grade: anotar('ícones na setinha, pela foto', [grade['w'], grade['h']])
-    else: anotar('ícones na setinha', [a and a['nome'], icones], any('Fundo' in x for x in icones) and any('Arranque' in x for x in icones))
-    a = casa(4) if grade else t.achar('^Fundo', l)
-    if a:
-        vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2)
-        time.sleep(3)
-        t.foto('fundo_mostrado')
-        conferir(t.sonda(), 'Fundo depois de clicar no ícone', 'janela', False, titulo='^Janela de Fundo')
-    for vez in range(3):
-        l = t.alvos('explorer')
-        grade = t.achar('^Overflow Notification Area', l)
-        a = casa(3) if grade else t.achar('^Arranque$', l)
-        if a: break
-        vm.tecla_junto(['meta_l', 'b'])
-        time.sleep(1)
-        vm.tecla('ret')
-        time.sleep(2)
-    if a:
-        vm.clicar(a['x'] + a['w'] / 2, a['y'] + a['h'] / 2, botao='right')
-        time.sleep(2)
-        t.foto('menu_do_arranque')
-        l = [x['nome'] for x in t.alvos()]
-        anotar('menu do Arranque na setinha', [x for x in l if x][-24:], 'Abrir o Arranque' in l and 'Sair' in l)
+    casas = {}
+    if grade:
+        for k, n in ((3, 'Arranque'), (4, 'Fundo'), (5, 'Lote')): casas[n] = {'x': grade['x'] + 40 * (k % 3), 'y': grade['y'] + 40 * (k // 3), 'w': 40, 'h': 40}
+        anotar('ícones na setinha, pela foto', [grade['x'], grade['y'], grade['w'], grade['h']])
+    else:
+        for n in ('Arranque', 'Fundo', 'Lote'):
+            a = t.achar('^%s$' % n, l)
+            if a: casas[n] = a
+        anotar('ícones na setinha', list(casas), 'Fundo' in casas and 'Arranque' in casas)
+    setinha()
+    if not icone('Fundo', 4, 'left'): pass
+    t.foto('fundo_mostrado')
+    conferir(t.sonda(), 'Fundo depois de clicar no ícone', 'janela', False, titulo='^Janela de Fundo')
+    setinha()
+    icone('Fundo', 4, 'left')
+    t.foto('fundo_escondido')
+    conferir(t.sonda(), 'Fundo depois do segundo clique', 'fundo', False, titulo='^Janela de Fundo')
+    setinha()
+    icone('Arranque', 3, 'right')
+    t.foto('menu_do_arranque')
+    s = t.sonda()
+    menu = [[j['classe'], j['area']] for j in s['janelas'] if j['visivel'] and j['exe'].lower().endswith('arranque.exe') and not j['titulo'] and j['area'][3] - j['area'][1] > 100]
+    anotar('menu do Arranque na setinha', menu, bool(menu))
     vm.tecla('esc')
 
 

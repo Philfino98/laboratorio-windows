@@ -28,7 +28,7 @@ namespace Arranque
             icone.Icon = new Icon(Icones.Programa, SystemInformation.SmallIconSize);
             icone.Text = "Arranque";
             icone.ContextMenuStrip = new ContextMenuStrip();
-            icone.ContextMenuStrip.Opening += delegate { MontarMenu(icone.ContextMenuStrip); };
+            icone.ContextMenuStrip.Opening += delegate (object s, System.ComponentModel.CancelEventArgs e) { MontarMenu(icone.ContextMenuStrip); e.Cancel = false; };
             icone.MouseClick += delegate (object s, MouseEventArgs e) { if (e.Button == MouseButtons.Left) AbrirJanela(); };
             icone.Visible = true;
             Vigia.Mudou += delegate (string id) { NaTela(delegate { Atualizar(id); }); };
@@ -95,13 +95,16 @@ namespace Arranque
                 List<Execucao> primeiros = new List<Execucao>();
                 foreach (Item i in l.Where(x => x.Quando == Quando.Maxima)) Tentar(i, true, faltam, primeiros);
                 Esperar(primeiros, 25000);
+                foreach (Execucao e in primeiros) EsperarF11(e);
                 EsperarBarra(20000);
                 List<Execucao> outros = new List<Execucao>();
                 foreach (Item i in l.Where(x => x.Quando == Quando.Inicio))
                 {
                     int n = outros.Count;
                     Tentar(i, false, faltam, outros);
-                    if (outros.Count > n) outros[n].TemJanela.WaitOne(5000);
+                    if (outros.Count == n) continue;
+                    outros[n].TemJanela.WaitOne(5000);
+                    EsperarF11(outros[n]);
                 }
                 Esperar(outros, 15000);
                 List<Execucao> todos = primeiros.Concat(outros).ToList();
@@ -146,6 +149,12 @@ namespace Arranque
         {
             int fim = Environment.TickCount + ms;
             foreach (Execucao e in l) e.TemJanela.WaitOne(Math.Max(0, fim - Environment.TickCount));
+        }
+
+        void EsperarF11(Execucao e)
+        {
+            if (e.Item.Tela != Tela.Full || !Alvo.Navegador(e.Exe) || e.PrimeiraJanela == 0) return;
+            for (int fim = Environment.TickCount + 4000; Environment.TickCount - fim < 0 && !Vigia.Assentou(e);) Thread.Sleep(100);
         }
 
         static void EsperarBarra(int ms)
@@ -220,6 +229,11 @@ namespace Arranque
                     ToolStripMenuItem o = new ToolStripMenuItem(nomes[k], null, delegate { Trocar(item.Id, delegate (Item x) { x.Tela = t; }); });
                     o.Checked = item.Tela == t;
                     p.DropDownItems.Add(o);
+                }
+                if (aberto)
+                {
+                    p.DropDownItems.Add(new ToolStripSeparator());
+                    p.DropDownItems.Add("Fechar o programa", null, delegate { Vigia.Fechar(item.Id); });
                 }
                 m.Items.Add(p);
             }

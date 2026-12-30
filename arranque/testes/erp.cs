@@ -48,13 +48,16 @@ static class Erp
     [STAThread]
     static void Main(string[] a)
     {
-        bool login = false, dono = false, fixa = false, erro = false;
+        bool login = false, dono = false, fixa = false, erro = false, livre = false, junto = false, filha = false;
         foreach (string x in a)
         {
             if (x == "/login") login = true;
             else if (x == "/dono") dono = true;
             else if (x == "/fixa") fixa = true;
             else if (x == "/erro") erro = true;
+            else if (x == "/livre") livre = true;
+            else if (x == "/junto") junto = true;
+            else if (x == "/filha") filha = true;
             else nome = x;
         }
         Anotar("comecou");
@@ -62,6 +65,7 @@ static class Erp
         if (login)
         {
             Form l = new Form { Text = "Entrar - " + nome, FormBorderStyle = FormBorderStyle.FixedDialog, MaximizeBox = false, MinimizeBox = false, ClientSize = new Size(320, 160), StartPosition = FormStartPosition.CenterScreen };
+            if (livre) { l.FormBorderStyle = FormBorderStyle.Sizable; l.MaximizeBox = true; }
             l.Controls.Add(new Label { Text = "Usuário e senha do sistema", AutoSize = true, Location = new Point(30, 30) });
             Timer t = new Timer { Interval = 4000 };
             t.Tick += delegate { t.Stop(); l.Close(); };
@@ -77,6 +81,22 @@ static class Erp
             Form d = new Form { Text = "dona invisivel", ShowInTaskbar = false };
             IntPtr h = d.Handle;
             f.Owner = d;
+        }
+        if (junto)
+        {
+            Form c = new Form { Text = "Carregando " + nome, ClientSize = new Size(420, 200), StartPosition = FormStartPosition.CenterScreen };
+            c.Show();
+            Timer t = new Timer { Interval = 9000 };
+            t.Tick += delegate { t.Stop(); c.Close(); };
+            t.Start();
+            DateTime fim = DateTime.Now.AddSeconds(3);
+            while (DateTime.Now < fim) { Application.DoEvents(); System.Threading.Thread.Sleep(20); }
+        }
+        if (filha)
+        {
+            Timer t = new Timer { Interval = 8000 };
+            t.Tick += delegate { t.Stop(); new Form { Text = "Relatorio de " + nome, ClientSize = new Size(520, 300), StartPosition = FormStartPosition.CenterScreen, BackColor = Color.White }.Show(); };
+            f.Shown += delegate { t.Start(); };
         }
         f.Shown += delegate { Anotar("janela na tela"); if (erro) MessageBox.Show(f, "Mensagem de " + nome); };
         Application.Run(f);
