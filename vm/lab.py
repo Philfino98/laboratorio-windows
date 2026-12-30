@@ -151,8 +151,19 @@ class VM:
             raise RuntimeError(str(j['error']))
         return j.get('return')
 
+    def insistir(self, f):
+        for vez in range(3):
+            try: return f()
+            except (TimeoutError, ConnectionError, OSError):
+                if not self.vivo(): raise
+                self.travou = getattr(self, 'travou', 0) + 1
+                try: self.ga.s.close()
+                except Exception: pass
+                self.agente(600)
+        return f()
+
     def rodar(self, prog, args, limite=600):
-        pid = self.gx('guest-exec', path=prog, arg=args, **{'capture-output': True})['pid']
+        pid = self.insistir(lambda: self.gx('guest-exec', path=prog, arg=args, **{'capture-output': True}))['pid']
         fim = time.time() + limite
         espera = 0.3
         while time.time() < fim:
@@ -184,6 +195,9 @@ class VM:
         return self.rodar('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', b], limite)
 
     def gravar(self, destino, dados):
+        return self.insistir(lambda: self.gravar_uma_vez(destino, dados))
+
+    def gravar_uma_vez(self, destino, dados):
         if isinstance(dados, str):
             dados = dados.encode('utf-8')
         h = self.gx('guest-file-open', path=destino, mode='wb')
@@ -192,6 +206,9 @@ class VM:
         self.gx('guest-file-close', handle=h)
 
     def ler(self, origem):
+        return self.insistir(lambda: self.ler_uma_vez(origem))
+
+    def ler_uma_vez(self, origem):
         h = self.gx('guest-file-open', path=origem, mode='rb')
         o = b''
         while True:

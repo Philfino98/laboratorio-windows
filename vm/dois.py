@@ -10,10 +10,6 @@ T = 'C:\\trat\\'
 
 
 class Teste(Base):
-    def __init__(self, nome, origem=None):
-        Base.__init__(self, nome, origem)
-        if win == '10' and 'AMD' in R['host']: self.cpu = 'EPYC-Milan'  # o Windows 10 trava na partida em parte dos servidores AMD novos
-
     def script(self, arquivo, args='', limite=1800, elevado=True, nome=None, mostrar=60):
         n = nome or arquivo.split('.')[0]
         self.vm.gravar('C:\\lab\\envelope.ps1', "\ufeff[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)\n& 'C:\\trat\\%s' %s *>&1 | Out-String -Stream -Width 4000 | Set-Content C:\\lab\\saida.txt -Encoding UTF8\n'fim' | Set-Content C:\\lab\\saida.fim\n" % (arquivo, args))
@@ -186,6 +182,7 @@ def itens(parte, de):
     quadro = R.setdefault('quadro', {})
     minhas = [u for u, e, r in prog if u.split(':')[0] in de]
     diz('%d itens nesta parte' % len(minhas))
+    ligou = s2['ligado']
     for n, u in enumerate(minhas, 1):
         if julga.desligado(u, s2, win, VERSAO) is None:
             quadro[u] = {'existe': False}
@@ -205,6 +202,9 @@ def itens(parte, de):
             ok, o, s = t.bat('2-desfazer.bat', acao, [u], 1800)
             relato = [l.strip() for l in o.split('\n') if re.search(r'\[(PRONTO|JÁ ESTAVA|NÃO|PULEI)', l) or 'inesperado' in l][:4]
             e = t.prova('ultimo')
+            if e['ligado'] != ligou:
+                anotar('o Windows reiniciou sozinho em ' + u, t.ps("Get-WinEvent -FilterHashtable @{LogName='System'; Id=41,1001,6008} -MaxEvents 4 | ForEach-Object { \"$($_.TimeCreated.ToString('s')) $($_.Id) $(($_.Message -replace '\\s+',' '))\" }"), False)
+                ligou = e['ligado']
             if oque == 'desligou': f = julga.desligado(u, e, win, VERSAO, False)
             elif opcional: f = julga.desligado(par, e, win, VERSAO, False)
             else: f = julga.voltou(u, e, s0, win)
@@ -233,6 +233,7 @@ def ligado_em(t): return t.ps("(Get-CimInstance Win32_OperatingSystem).LastBootU
 
 def esperar_reinicio(t, antes, limite=900):
     fim = time.time() + limite
+    trocou = False
     while time.time() < fim:
         time.sleep(6)
         try:
@@ -242,7 +243,10 @@ def esperar_reinicio(t, antes, limite=900):
                 t.explorer()
                 time.sleep(120)
                 return True
-        except (TimeoutError, ConnectionError, OSError, RuntimeError): pass
+        except (TimeoutError, ConnectionError, OSError, RuntimeError):
+            if not trocou and time.time() > fim - limite + 420 and win == '10' and 'AMD' in R['host']:
+                diz('a máquina virtual parou na partida, defeito conhecido do Windows 10 neste servidor AMD: ligo de novo com outro modelo de processador')
+                t.vm.matar(); t.cpu = 'EPYC-Milan'; t.ligar(); trocou = True
     return False
 
 
