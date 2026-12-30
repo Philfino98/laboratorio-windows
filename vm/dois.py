@@ -558,9 +558,48 @@ def atualizacao():
     t.desligar()
 
 
+def explora2():
+    """Teams volta sozinho? E como guardar uma copia do motor dos Widgets, que nao vem guardado."""
+    def novo_teste(nome):
+        t = Teste(nome)
+        t.ligar(); t.explorer(); time.sleep(5)
+        t.ps("$d=(Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=5'|Where-Object VolumeName -like 'FERR*'|Select-Object -First 1).DeviceID; New-Item -ItemType Directory -Force C:\\lab|Out-Null; icacls C:\\lab /grant 'Everyone:(OI)(CI)F' | Out-Null; "
+             "Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::ExtractToDirectory(\"$d\\f.zip\",'C:\\trat')", 600)
+        return t
+    x = lambda t, f, l=900: t.script('explora2.ps1', f, l, nome=re.sub(r'[^a-z0-9]+', '_', f.lower())[:50], mostrar=60)
+    for modo in ('conta', 'chave', 'tudo'):
+        t = novo_teste(modo)
+        x(t, 'estado MSTeams')
+        x(t, 'tirar MSTeams %s' % modo)
+        for _ in range(4): time.sleep(90); x(t, 'estado MSTeams')
+        x(t, 'manutencao'); time.sleep(60)
+        t.reiniciar(120)
+        for _ in range(6): x(t, 'estado MSTeams'); time.sleep(100)
+        x(t, 'quem MSTeams')
+        if modo == 'tudo':
+            w = 'Microsoft.WidgetsPlatformRuntime'
+            x(t, 'estado ' + w)
+            x(t, 'provisionar ' + w)
+            x(t, "tirar 'MicrosoftWindows.Client.WebExperience,%s' conta" % w)
+            x(t, 'estado ' + w)
+            t.reiniciar(120)
+            x(t, 'estado ' + w)
+            x(t, 'manutencao'); time.sleep(60)
+            x(t, "voltar 'MicrosoftWindows.Client.WebExperience,%s'" % w)
+            t.vm.tecla_junto(['meta_l', 'w']); time.sleep(10); t.foto('win_w_de_volta'); t.vm.tecla('esc')
+            x(t, 'desprovisionar ' + w)
+            x(t, 'estado ' + w)
+            x(t, "winget '9N3RK8ZV2ZR8,9MSSGKG348SP,9NRX63209R7B,9NMPJ99VJBWV'")
+            x(t, 'tirar %s conta' % w)
+            x(t, 'instalar 9N3RK8ZV2ZR8', 700)
+            x(t, 'estado ' + w)
+        t.desligar()
+
+
 PARTES = {'a': ('desempenho', 'fundo', 'inicio', 'propaganda'), 'b': ('avisos', 'telemetria', 'permissoes', 'servicos'), 'c': ('apps', 'edge', 'conta', 'barra'), 'd': ('sistema', 'seguranca')}
 FASES = {'explora': (explora, ['dois7/explora.ps1', 'arranque/testes/alvos.ps1', 'testes/quadros_d3d11.cs'])}
 FASES['janela'] = (janela, ARQ)
+FASES['explora2'] = (explora2, ['dois7/explora2.ps1'])
 FASES['caminho'] = (caminho, ARQ + ['tratamentos/antigos/1-otimizar-tudo.bat', 'tratamentos/antigos/v6-1-aplicar.bat', 'tratamentos/antigos/v6-2-desfazer.bat'])
 FASES['atualizacao'] = (atualizacao, ARQ + ['testes/atualizar.ps1', 'dois7/loja.ps1'])
 for _p, _de in PARTES.items(): FASES['itens_' + _p] = ((lambda p, de: lambda: itens(p, de))(_p, _de), ARQ)

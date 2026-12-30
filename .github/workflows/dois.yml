@@ -43,7 +43,12 @@ jobs:
           run-id: 52414292173
           github-token: ${{ github.token }}
       - run: cd "$RUNNER_TEMP/base" && cat base.parte.* > base.qcow2 && rm base.parte.*
-      - run: python3 vm/dois.py ${{ matrix.win }} "$RUNNER_TEMP/base" "$RUNNER_TEMP/trab" "$RUNNER_TEMP/saida" ${{ matrix.fase }}
+      - run: |
+          mkdir -p "$RUNNER_TEMP/saida"
+          bash vm/parcial.sh "$RUNNER_TEMP/saida" "${{ matrix.fase }}${{ matrix.win }}" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" &
+          p=$!
+          python3 vm/dois.py ${{ matrix.win }} "$RUNNER_TEMP/base" "$RUNNER_TEMP/trab" "$RUNNER_TEMP/saida" ${{ matrix.fase }}; r=$?
+          kill $p 2>/dev/null; exit $r
       - if: always()
         run: |
           mkdir -p "$RUNNER_TEMP/saida" && cd "$RUNNER_TEMP/saida" && ls -la
