@@ -1,0 +1,52 @@
+name: dois
+on:
+  push:
+    branches: [laboratorio]
+    paths: ['dois7/fases.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  fases:
+    runs-on: ubuntu-latest
+    outputs:
+      lista: ${{ steps.l.outputs.lista }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: echo "lista=$(jq -c .rodar dois7/fases.json)" >> "$GITHUB_OUTPUT"
+  dois:
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        include: ${{ fromJSON(needs.fases.outputs.lista) }}
+    needs: fases
+    name: ${{ matrix.fase }}-${{ matrix.win }}
+    concurrency:
+      group: dois-${{ matrix.fase }}-${{ matrix.win }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo chmod 666 /dev/kvm
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo timeout 240 apt-get update -qq || sudo timeout 240 apt-get update -qq; for i in 1 2 3; do sudo timeout 420 apt-get install -y -qq qemu-system-x86 qemu-utils ovmf xorriso mono-mcs libmono-system-windows-forms4.0-cil libmono-system-drawing4.0-cil zip unzip imagemagick >/dev/null && break; done
+      - uses: actions/download-artifact@v4
+        with:
+          name: base-win${{ matrix.win }}
+          path: ${{ runner.temp }}/base
+          run-id: 52414292173
+          github-token: ${{ github.token }}
+      - run: cd "$RUNNER_TEMP/base" && cat base.parte.* > base.qcow2 && rm base.parte.*
+      - run: python3 vm/dois.py ${{ matrix.win }} "$RUNNER_TEMP/base" "$RUNNER_TEMP/trab" "$RUNNER_TEMP/saida" ${{ matrix.fase }}
+      - if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/saida" && cd "$RUNNER_TEMP/saida" && ls -la
+          git clone -q --depth 1 --branch resultados "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/res"
+          cd "$RUNNER_TEMP/res" && git config user.name laboratorio && git config user.email laboratorio@users.noreply.github.com
+          rm -rf dois7/${{ matrix.fase }}${{ matrix.win }} && mkdir -p dois7/${{ matrix.fase }}${{ matrix.win }} && cp -r "$RUNNER_TEMP/saida/." dois7/${{ matrix.fase }}${{ matrix.win }}/ && git add -A dois7 && git commit -qm "Dois 7: ${{ matrix.fase }} no Windows ${{ matrix.win }}" || true
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 12 + 3)); done
