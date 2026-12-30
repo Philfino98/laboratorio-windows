@@ -1,6 +1,6 @@
 {
  "win": "11",
- "inicio": "2026-12-30T00:48:54Z",
+ "inicio": "2026-12-30T01:18:54Z",
  "passos": [
   [
    "preparo",
@@ -27,23 +27,48 @@
    null
   ],
   [
+   "tarefa com privilégio alto",
+   true,
+   null
+  ],
+  [
+   "conta da tarefa com privilégio alto",
+   "USER INFORMATION\r\n----------------\r\n\r\nUser Name     SID                                           \r\n============= ==============================================\r\nlab-win11\\lab S-1-5-21-2366018703-1912249886-1266370145-1000\r\n\r\n\r\nEveryone                                                      Well-known group S-1-1-0      Mandatory group, Enabled by default, Enabled group             \r\nNT AUTHORITY\\Local account and member of Administrators group Well-known group S-1-5-114    Mandatory group, Enabled by default, Enabled group             \r\nBUILTIN\\Administrators                                        Alias            S-1-5-32-544 Mandatory group, Enabled by default, Enabled group, Group owner\r\nBUILTIN\\Users                                                 Alias            S-1-5-32-545 Mandatory group, Enabled by default, Enabled group             \r\nNT AUTHORITY\\INTERACTIVE                                      Well-known group S-1-5-4      Mandatory group, Enabled by default, Enabled group             \r\nCONSOLE LOGON                                                 Well-known group S-1-2-1      Mandatory group, Enabled by default, Enabled group             \r\nNT AUTHORITY\\Authenticated Users                              Well-known group S-1-5-11     Mandatory group, Enabled by default, Enabled group             \r\nNT AUTHORITY\\This Organization                                Well-known group S-1-5-15     Mandatory group, Enabled by default, Enabled group             \r\nNT AUTHORITY\\Local account                                    Well-known group S-1-5-113    Mandatory group, Enabled by default, Enabled group             \r\nLOCAL                                                         Well-known group S-1-2-0      Mandatory group, Enabled by default, Enabled group             \r\nNT AUTHORITY\\NTLM Authentication                              Well-known group S-1-5-64-10  Mandatory group, Enabled by default, Enabled group             \r\nMandatory Label\\High Mandatory Level                          Label            S-1-16-12288",
+   null
+  ],
+  [
+   "conta depois de autorizar",
+   "USER INFORMATION\r\n----------------\r\n\r\nUser Name     SID                                           \r\n============= ==============================================\r\nlab-win11\\lab S-1-5-21-2366018703-1912249886-1266370145-1000\r\n\r\n\r\nEveryone                                                      Well-known group S-1-1-0      Mandatory group, Enabled by default, Enabled group             \r\nNT AUTHORITY\\Local account and member of Administrators group Well-known group S-1-5-114    Mandatory group, Enabled by default, Enabled group             \r\nBUILTIN\\Administrators                                        Alias            S-1-5-32-544 Mandatory group, Enabled by default, Enabled group, Group owner\r\nBUILTIN\\Users                                                 Alias            S-1-5-32-545 Mandatory group, Enabled by default, Enabled group             \r\nNT AUTHORITY\\INTERACTIVE                                      Well-known group S-1-5-4      Mandatory group, Enabled by default, Enabled group             \r\nCONSOLE LOGON                                                 Well-known group S-1-2-1      Mandatory group, Enabled by default, Enabled group             \r\nNT AUTHORITY\\Authenticated Users                              Well-known group S-1-5-11     Mandatory group, Enabled by default, Enabled group             \r\nNT AUTHORITY\\This Organization                                Well-known group S-1-5-15     Mandatory group, Enabled by default, Enabled group             \r\nNT AUTHORITY\\Local account                                    Well-known group S-1-5-113    Mandatory group, Enabled by default, Enabled group             \r\nLOCAL                                                         Well-known group S-1-2-0      Mandatory group, Enabled by default, Enabled group             \r\nNT AUTHORITY\\NTLM Authentication                              Well-known group S-1-5-64-10  Mandatory group, Enabled by default, Enabled group             \r\nMandatory Label\\High Mandatory Level                          Label            S-1-16-12288",
+   null
+  ],
+  [
+   "usuário de cada programa",
+   "Arranque 4360 LAB-WIN11\\lab\r\nerp 600 LAB-WIN11\\lab\r\nerp 8540 LAB-WIN11\\lab\r\nexplorer 4956 LAB-WIN11\\lab\r\nnotepad++ 8300 LAB-WIN11\\lab",
+   null
+  ],
+  [
+   "perfis",
+   "All Users\r\nDefault\r\nDefault User\r\nlab\r\nPublic\r\ndesktop.ini\r\n\r\n\r\nTypeOfAdminApprovalMode            : 2\r\nConsentPromptBehaviorEnhancedAdmin : 2",
+   null
+  ],
+  [
    "registro com a proteção",
-   "30/12/2026 00:50:44.146  Instalado, versão 1.0.0, com 3 programa(s) na lista\r\n30/12/2026 00:50:44.904  Arranque 1.0.0 ligado, como administrador\r\n30/12/2026 00:51:13.133  Arranque 1.0.0 ligado junto com o Windows, 8.1 s depois da entrada, como administrador\r\n30/12/2026 00:51:15.405  Arranque: ERP aberto, processo 2800, administrador, prioridade alta\r\n30/12/2026 00:51:16.958  ERP: janela \"Janela de ERP\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 3468 ms\r\n30/12/2026 00:51:18.465  Arranque: Portatil aberto, processo 8436, normal\r\n30/12/2026 00:51:19.398  Portatil: janela \"new 1 - Notepad++\" (Notepad++) em 1922 ms\r\n30/12/2026 00:51:19.440  Arranque: Fundo aberto, processo 8672, normal\r\n30/12/2026 00:51:19.544  Fundo: janela \"Janela de Fundo\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 156 ms\r\n30/12/2026 00:51:21.064  Arranque completo\r\n30/12/2026 00:51:37.166  ERP: já carregou, volta à prioridade normal",
+   "30/12/2026 01:20:28.162  Instalado, versão 1.0.0, com 3 programa(s) na lista\r\n30/12/2026 01:20:28.763  Arranque 1.0.0 ligado, como administrador\r\n30/12/2026 01:20:57.976  Arranque 1.0.0 ligado junto com o Windows, 8.9 s depois da entrada, como administrador\r\n30/12/2026 01:21:03.023  Arranque: ERP aberto, processo 600, administrador, prioridade alta\r\n30/12/2026 01:21:04.074  ERP: janela \"Janela de ERP\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 5922 ms\r\n30/12/2026 01:21:05.313  Arranque: Portatil aberto, processo 8300, normal\r\n30/12/2026 01:21:06.142  Portatil: janela \"new 1 - Notepad++\" (Notepad++) em 1813 ms\r\n30/12/2026 01:21:06.154  Arranque: Fundo aberto, processo 8540, normal\r\n30/12/2026 01:21:06.281  Fundo: janela \"Janela de Fundo\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 140 ms\r\n30/12/2026 01:21:07.814  Arranque completo\r\n30/12/2026 01:21:24.181  ERP: já carregou, volta à prioridade normal",
    null
   ],
   [
    "programas de teste com a proteção",
-   "00:51:16.277\tERP\tcomecou\t11.27\tadmin=True\tprioridade=High\tpid=2800\r\n00:51:17.348\tERP\tjanela na tela\t12.34\tadmin=True\tprioridade=High\tpid=2800\r\n00:51:19.484\tFundo\tcomecou\t14.48\tadmin=False\tprioridade=Normal\tpid=8672\r\n00:51:19.557\tFundo\tjanela na tela\t14.55\tadmin=False\tprioridade=Normal\tpid=8672",
+   "01:21:03.500\tERP\tcomecou\t14.39\tadmin=True\tprioridade=High\tpid=600\r\n01:21:04.134\tERP\tjanela na tela\t15.02\tadmin=True\tprioridade=High\tpid=600\r\n01:21:06.219\tFundo\tcomecou\t17.12\tadmin=False\tprioridade=Normal\tpid=8540\r\n01:21:06.307\tFundo\tjanela na tela\t17.19\tadmin=False\tprioridade=Normal\tpid=8540",
    null
   ],
   [
    "tarefas",
-   "Chamar Ready ultimo 12/30/2026 00:50:44 resultado 40010004\r\nIniciar Running ultimo 12/30/2026 00:51:05 resultado 41301",
+   "Chamar Ready ultimo 12/30/2026 01:20:28 resultado 40010004\r\nIniciar Running ultimo 12/30/2026 01:20:49 resultado 41301",
    null
   ],
   [
    "quem roda",
-   "Arranque.exe 4532 sessao 1 \\\r\nerp.exe 2800 sessao 1 \\\r\nnotepad++.exe 8436 sessao 1 \\\r\nerp.exe 8672 sessao 1 \\",
+   "Arranque.exe 4360 sessao 1 \\\r\nerp.exe 600 sessao 1 \\\r\nnotepad++.exe 8300 sessao 1 \\\r\nerp.exe 8540 sessao 1 \\",
    null
   ],
   [
@@ -53,16 +78,16 @@
   ],
   [
    "quem roda depois",
-   "Arranque.exe 4532 sessao 1 \\\r\nerp.exe 2800 sessao 1 \\\r\nnotepad++.exe 8436 sessao 1 \\\r\nerp.exe 8672 sessao 1 \\",
+   "Arranque.exe 4360 sessao 1 \\\r\nerp.exe 600 sessao 1 \\\r\nnotepad++.exe 8300 sessao 1 \\\r\nerp.exe 8540 sessao 1 \\",
    null
   ],
   [
    "registro no fim",
-   "30/12/2026 00:50:44.146  Instalado, versão 1.0.0, com 3 programa(s) na lista\r\n30/12/2026 00:50:44.904  Arranque 1.0.0 ligado, como administrador\r\n30/12/2026 00:51:13.133  Arranque 1.0.0 ligado junto com o Windows, 8.1 s depois da entrada, como administrador\r\n30/12/2026 00:51:15.405  Arranque: ERP aberto, processo 2800, administrador, prioridade alta\r\n30/12/2026 00:51:16.958  ERP: janela \"Janela de ERP\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 3468 ms\r\n30/12/2026 00:51:18.465  Arranque: Portatil aberto, processo 8436, normal\r\n30/12/2026 00:51:19.398  Portatil: janela \"new 1 - Notepad++\" (Notepad++) em 1922 ms\r\n30/12/2026 00:51:19.440  Arranque: Fundo aberto, processo 8672, normal\r\n30/12/2026 00:51:19.544  Fundo: janela \"Janela de Fundo\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 156 ms\r\n30/12/2026 00:51:21.064  Arranque completo\r\n30/12/2026 00:51:37.166  ERP: já carregou, volta à prioridade normal",
+   "30/12/2026 01:20:28.162  Instalado, versão 1.0.0, com 3 programa(s) na lista\r\n30/12/2026 01:20:28.763  Arranque 1.0.0 ligado, como administrador\r\n30/12/2026 01:20:57.976  Arranque 1.0.0 ligado junto com o Windows, 8.9 s depois da entrada, como administrador\r\n30/12/2026 01:21:03.023  Arranque: ERP aberto, processo 600, administrador, prioridade alta\r\n30/12/2026 01:21:04.074  ERP: janela \"Janela de ERP\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 5922 ms\r\n30/12/2026 01:21:05.313  Arranque: Portatil aberto, processo 8300, normal\r\n30/12/2026 01:21:06.142  Portatil: janela \"new 1 - Notepad++\" (Notepad++) em 1813 ms\r\n30/12/2026 01:21:06.154  Arranque: Fundo aberto, processo 8540, normal\r\n30/12/2026 01:21:06.281  Fundo: janela \"Janela de Fundo\" (WindowsForms10.Window.8.app.0.1ca0192_r6_ad1) em 140 ms\r\n30/12/2026 01:21:07.814  Arranque completo\r\n30/12/2026 01:21:24.181  ERP: já carregou, volta à prioridade normal",
    null
   ]
  ],
  "falhas": [],
- "host": "AMD EPYC 9V74 80-Core Processor",
- "fim": "2026-12-30T00:53:15Z"
+ "host": "Intel(R) Xeon(R) 6975P-C",
+ "fim": "2026-12-30T01:23:30Z"
 }
