@@ -1,0 +1,54 @@
+--- Microsoft-Windows-AppXDeploymentServer/Operational
+11:43:04 603 Started deployment RegisterByPackageFamilyName operation on a package with main parameter Microsoft.Copilot_8wekyb3d8bbwe and Options 0 and 0. See http://go.microsoft.com/fwlink/?LinkId=235160 for help diagnosing app deployment issues.
+11:43:04 712 Windows cannot perform the RegisterByPackageFamilyName operation because it could not find Microsoft.Copilot_8wekyb3d8bbwe in the repository. Make sure Microsoft.Copilot_8wekyb3d8bbwe has been staged or was installed by another user.
+11:43:04 404 AppX Deployment operation failed for package with error 0x80073CF1. The specific error text for this failure is: Windows cannot perform the RegisterByPackageFamilyName operation because it could not find Microsoft.Copilot_8wekyb3d8bbwe in the repository. Make sure Microsoft.Copilot_8wekyb3d8bbwe has been staged or was installed by another user.
+11:43:04 603 Started deployment Add operation on a package with main parameter Microsoft.Copilot_8wekyb3d8bbwe.msix and Options 0 and 0. See http://go.microsoft.com/fwlink/?LinkId=235160 for help diagnosing app deployment issues.
+11:43:04 10002 Creating Resiliency File C:\ProgramData\Microsoft\Windows\AppRepository\2bd752b1-8c6c-4fae-beb6-9d967ac9d8ab_S-1-5-21-2252558257-3007342740-1321425456-1000_16.rslc for Add Operation on Package Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe.
+11:43:04 607 Deployment Add operation on package Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe has been de-queued and is running for user SID S-1-5-21-2252558257-3007342740-1321425456-1000.
+11:43:04 854 Successfully added the following uri(s) to be processed: file:///C:/Windows/InboxApps/Microsoft.Copilot_8wekyb3d8bbwe.msix.
+11:43:04 855 Finished resolving action lists. DeploymentRequest action lists: addPackageList: Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe.
+11:43:05 573 Setting Sync Enabled status, package family name Microsoft.Copilot_8wekyb3d8bbwe, enabled false.
+11:43:05 10000 About to service package Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe. Setting the package state to disabled returned with 0x0.
+11:43:05 8100 Starting validation and setting the Trust Label on package Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe with flags 0x9.
+11:43:05 8106 Package Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe has Trust Label already. Flags: 0x9
+11:43:05 8101 Finished validation and setting the Trust Label on package Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe with flags 0x9.
+11:43:05 5507 Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe : C:\Program Files\WindowsApps\Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe\microsoft.system.package.metadata\S-1-5-21-2252558257-3007342740-1321425456-1000-MergedResources-*.pri : No user-specific merged files found
+11:43:05 5507 Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe : C:\Program Files\WindowsApps\Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe\microsoft.system.package.metadata\Resources.????????.pri : No shared merged files found
+11:43:05 5507 Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe : C:\Program Files\WindowsApps\Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe\microsoft.system.package.metadata\S-1-5-21-2252558257-3007342740-1321425456-1000-MergedResources-*.pri : No user-specific merged files found
+11:43:05 5507 Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe : C:\Program Files\WindowsApps\Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe\microsoft.system.package.metadata\Resources.????????.pri : No shared merged files found
+11:43:05 10001 Finished servicing package Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe. Setting the package state to enabled returned with 0x0.
+11:43:05 10001 Finished servicing package Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe. Setting the package state to enabled returned with 0x0.
+11:43:05 10001 Finished servicing package Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe. Setting the package state to enabled returned with 0x0.
+11:43:05 10001 Finished servicing package Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe. Setting the package state to enabled returned with 0x0.
+11:43:05 400 Deployment Add operation with target volume C: on Package Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe from: (Microsoft.Copilot_8wekyb3d8bbwe.msix) finished successfully.
+11:43:05 649 Deployment Add operation on Package Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe: PostDeploymentOperationCheck cost: 0 ms
+11:43:05 613 Performance summary of Deployment Add operation on Package Microsoft.Copilot_0.4.2.0_neutral__8wekyb3d8bbwe: Overall time: 1203 ms Enqueue cost: 125 ms Dequeue delay: 0 ms Bundle processing cost: 0 ms Indexing cost: 47 ms Resolve dependency cost: 0 ms Check approval cost: 16 ms Evaluation cost: 265 ms Hardlinking evaluation cost: 203 ms Stage required cost: 282 ms Flushing and closing files cost: 0 ms Gap: 15 ms Mach
+--- Microsoft-Windows-AppReadiness/Admin
+--- Microsoft-Windows-AppReadiness/Operational
+--- Microsoft-Windows-Store/Operational
+Get-WinEvent : The maximum number of replacements has been reached
+At C:\trat\explora2.ps1:70 char:13
++             Get-WinEvent -LogName $log -MaxEvents 3000 | Where-Object ...
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Get-WinEvent], EventLogException
+    + FullyQualifiedErrorId : The maximum number of replacements has been reached,Microsoft.PowerShell.Commands.GetWin    EventCommand
+ 
+Get-WinEvent : The maximum number of replacements has been reached
+At C:\trat\explora2.ps1:70 char:13
++             Get-WinEvent -LogName $log -MaxEvents 3000 | Where-Object ...
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Get-WinEvent], EventLogException
+    + FullyQualifiedErrorId : The maximum number of replacements has been reached,Microsoft.PowerShell.Commands.GetWin    EventCommand
+ 
+chaves:
+strator\CoreMigration : Version
+strator\Installation : 
+strator\Installation\Target : UpdateTimestamp
+strator\UScheduler_Oobe : 
+strator\USOShared : 
+strator\USOShared\EtwSessionsToDump : DataMigrationFramework, DeploymentServer, NotificationUx, NotificationUxBroker, ProvisionDevice, UpdateSessionOrchestration, UpdateUx, UsoCoreWorker
+strator\USOShared\RegPathsInHKCUToDump : Software\Microsoft\WindowsSelfhost
+strator\USOShared\RegPathsInHKLMToDump : Software\Microsoft\Windows\CurrentVersion\DataMigrationFramework, Software\Microsoft\Windows\CurrentVersion\DeviceUpdate, Software\Microsoft\Windows\CurrentVersion\Store, Software\Microsoft\Windows\CurrentVersion\WindowsUpdate, Software\Microsoft\WindowsSelfhost, Software\Microsoft\WindowsUpdate, Software\Policies\Microsoft\Windows\WindowsUpdate, System\ControlSet001\Control\WMI\Autologger\DeviceUpdate
+strator\USOShared\StaticFilePathsToDump : [EFIESP]\cbs_pbr.log, [EFIESP]\EFI\Microsoft\logs\DiagnosticLog.cab, [EFIESP]\EFI\Microsoft\logs\DiagnosticLogSprayed.cab, [EFIESP]\ResetLog.txt, [SERVICING_METADATA]\SharedData\DuShared\ResetLog.txt, [SERVICING_METADATA]\SharedData\DuShared\UpdateHistory.xml, C:\Windows\Logs\CBS\*, C:\Windows\imageupdate\FeatureManifest\OEM\*.xml
+tarefas:
+FIM eventos

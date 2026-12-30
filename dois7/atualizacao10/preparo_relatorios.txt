@@ -1,5 +1,5 @@
-##### relatorio-aplicar-20261230-083311.txt
-  Início: 30/12/2026 08:33 | Windows 10 22H2 (build 19045)
+##### relatorio-aplicar-20261230-102841.txt
+  Início: 30/12/2026 10:28 | Windows 10 22H2 (build 19045)
 
 == Antes de mudar: ponto de restauração ==
   O que faço: peço ao Windows uma cópia do sistema, para você poder voltar por Win+R, rstrui.
@@ -7,7 +7,7 @@
 
 == Antes de mudar: cópias de segurança ==
   O que faço: copio as partes do registro, os serviços e as tarefas que vou mudar.
-  [PRONTO] Copiei 43 partes do registro, 24 serviços e 21 tarefas para C:\backup-jogos\copias-20261230-083319.
+  [PRONTO] Copiei 43 partes do registro, 24 serviços e 21 tarefas para C:\backup-jogos\copias-20261230-102849.
 
 == Passo 1 de 14: Desempenho ==
   O que ajuda o jogo de verdade. Cada item diz se o ganho foi medido no meu teste, publicado por outra pessoa ou se é só conforto.
@@ -346,8 +346,9 @@
         [PRONTO]
 
   46 de 181 - Copilot e Cortana impedidos de voltar
-        O que faço: O Windows não reinstala o Copilot nem liga a Cortana.
+        O que faço: Políticas do Windows seguram o Copilot e desligam a Cortana.
         Por quê: A Cortana já foi encerrada pela Microsoft.
+        Atenção: No meu teste, atualizar o Windows 10 ainda trouxe o Copilot. O botão TRAVAR ATUALIZAÇÕES mostra e tira de novo.
         - RemoveMicrosoftCopilotApp: não existia -> 1   (HKCU\SOFTWARE\Policies\Microsoft\Windows\WindowsAI)
         - AllowCortana: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search)
         - AllowCortanaAboveLock: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search)
@@ -1150,7 +1151,7 @@
         O que faço: Faço o Defender buscar vacina direto no site da Microsoft, a cada 4 horas.
         Por quê: Com o Windows Update travado, é o que mantém o antivírus em dia.
         - o Defender procura vacina a cada 4 horas, direto no site da Microsoft
-        - a vacina já era a mais nova: 1.469.37.0
+        - a vacina já era a mais nova: 1.469.39.0
         [PRONTO]
 
   165 de 181 - Windows Update
@@ -1291,9 +1292,9 @@
   Mudei agora: 152
   Já estava assim: 12
   Não existe neste Windows: 17
-  Relatório: C:\backup-jogos\relatorio-aplicar-20261230-083311.txt
-##### relatorio-atualizacoes-20261230-083809.txt
-  Início: 30/12/2026 08:38 | Windows 10 22H2 (build 19045)
+  Relatório: C:\backup-jogos\relatorio-aplicar-20261230-102841.txt
+##### relatorio-atualizacoes-20261230-103339.txt
+  Início: 30/12/2026 10:33 | Windows 10 22H2 (build 19045)
 
 == Ligando as atualizações ==
   O que faço: tiro a trava do Windows Update e ligo o serviço.
@@ -1302,8 +1303,8 @@
         [PRONTO]
   Agora clique em "Verificar se há atualizações" na janela que abri. Quando terminar e reiniciar, volte aqui e clique em TRAVAR.
   Para atualizar o Minecraft e os outros aplicativos, abra a Microsoft Store e procure por atualizações dentro dela.
-##### relatorio-atualizacoes-20261230-091527.txt
-  Início: 30/12/2026 09:15 | Windows 10 22H2 (build 19045)
+##### relatorio-atualizacoes-20261230-115314.txt
+  Início: 30/12/2026 11:53 | Windows 10 22H2 (build 19045)
 
 == Travando as atualizações ==
   O que faço: Travo o Windows Update. Nada baixa, instala nem reinicia sozinho.
@@ -1313,17 +1314,29 @@
 
 == O que voltou com a atualização ==
   O que faço: leio de novo cada item que você já tinha aplicado. Aqui eu só confiro.
-  Voltaram: Coletas quando o PC está parado. É só aplicar estes itens de novo.
-##### relatorio-aplicar-20261230-091552.txt
-  Início: 30/12/2026 09:15 | Windows 10 22H2 (build 19045)
+  Voltaram: Coletas quando o PC está parado; Copilot. É só aplicar estes itens de novo.
+##### relatorio-aplicar-20261230-115335.txt
+  Início: 30/12/2026 11:53 | Windows 10 22H2 (build 19045)
+
+== Antes de mudar: ponto de restauração ==
+  O que faço: peço ao Windows uma cópia do sistema, para você poder voltar por Win+R, rstrui.
+  [PRONTO] Já existe um de 30/12/2026 10:28. O Windows só cria um por dia.
 
 == Passo 6 de 14: Telemetria ==
   Coleta de dados. Não aumenta os quadros, mas tira trabalho do disco e do processador quando o PC está parado.
 
-  1 de 1 - Coletas quando o PC está parado
+  1 de 2 - Coletas quando o PC está parado
         O que faço: Desligo as tarefas que vasculham programas e disco para enviar relatórios.
         Por quê: A principal delas, o Compatibility Appraiser, usa bastante processador e disco quando roda.
         - tarefa agendada MareBackup: desligada
+        [PRONTO]
+
+== Passo 9 de 14: Aplicativos ==
+  Aplicativos que vêm com o Windows. Loja, Calculadora, Fotos, Paint e Bloco de Notas ficam.
+
+  2 de 2 - Copilot
+        O que faço: Removo. Assistente de IA da Microsoft, o aplicativo e o programa.
+        - pacote Microsoft.Copilot: desinstalado
         [PRONTO]
 
 == Conferência ==
@@ -1339,108 +1352,108 @@
   Disco C: sem criptografia, e o Windows não liga sozinho
 
 == Resumo ==
-  Mudei agora: 1
-  Relatório: C:\backup-jogos\relatorio-aplicar-20261230-091552.txt
+  Mudei agora: 2
+  Relatório: C:\backup-jogos\relatorio-aplicar-20261230-115335.txt
 ##### erros internos
 ##### pasta
 1 C:\backup-jogos\atalhos-edge
-1 C:\backup-jogos\copias-20261230-083319
-413528 C:\backup-jogos\estado-original.xml
+1 C:\backup-jogos\copias-20261230-102849
+414318 C:\backup-jogos\estado-original.xml
 520 C:\backup-jogos\mantidos.xml
-79695 C:\backup-jogos\relatorio-aplicar-20261230-083311.txt
-1109 C:\backup-jogos\relatorio-aplicar-20261230-091552.txt
-581 C:\backup-jogos\relatorio-atualizacoes-20261230-083809.txt
-555 C:\backup-jogos\relatorio-atualizacoes-20261230-091527.txt
+79837 C:\backup-jogos\relatorio-aplicar-20261230-102841.txt
+1643 C:\backup-jogos\relatorio-aplicar-20261230-115335.txt
+581 C:\backup-jogos\relatorio-atualizacoes-20261230-103339.txt
+564 C:\backup-jogos\relatorio-atualizacoes-20261230-115314.txt
 2521 C:\backup-jogos\atalhos-edge\1_Microsoft Edge.lnk
 2383 C:\backup-jogos\atalhos-edge\2_Microsoft Edge.lnk
-1 C:\backup-jogos\copias-20261230-083319\registro
-1 C:\backup-jogos\copias-20261230-083319\servicos
-1 C:\backup-jogos\copias-20261230-083319\tarefas
-742 C:\backup-jogos\copias-20261230-083319\registro\HKCU_Control_Panel_Accessibility_Keyboard_Response.reg
-236 C:\backup-jogos\copias-20261230-083319\registro\HKCU_Control_Panel_Accessibility_StickyKeys.reg
-234 C:\backup-jogos\copias-20261230-083319\registro\HKCU_Control_Panel_Accessibility_ToggleKeys.reg
-14594 C:\backup-jogos\copias-20261230-083319\registro\HKCU_Control_Panel_Desktop.reg
-808 C:\backup-jogos\copias-20261230-083319\registro\HKCU_Control_Panel_International_User_Profile.reg
-1530 C:\backup-jogos\copias-20261230-083319\registro\HKCU_Control_Panel_Mouse.reg
-182 C:\backup-jogos\copias-20261230-083319\registro\HKCU_SOFTWARE_Microsoft_GameBar.reg
-630 C:\backup-jogos\copias-20261230-083319\registro\HKCU_SOFTWARE_Microsoft_InputPersonalization.reg
-188 C:\backup-jogos\copias-20261230-083319\registro\HKCU_Software_Microsoft_Input_TIPC.reg
-350 C:\backup-jogos\copias-20261230-083319\registro\HKCU_Software_Microsoft_Multimedia_Audio.reg
-296 C:\backup-jogos\copias-20261230-083319\registro\HKCU_Software_Microsoft_Personalization_Settings.reg
-326 C:\backup-jogos\copias-20261230-083319\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_AdvertisingInfo.reg
-564 C:\backup-jogos\copias-20261230-083319\registro\HKCU_Software_Microsoft_Windows_CurrentVersion_CDP.reg
-45762 C:\backup-jogos\copias-20261230-083319\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_ContentDeliveryManager.reg
-1892 C:\backup-jogos\copias-20261230-083319\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Explorer_Advanced.reg
-14562 C:\backup-jogos\copias-20261230-083319\registro\HKCU_Software_Microsoft_Windows_CurrentVersion_Explorer_AutoplayHandlers.reg
-450 C:\backup-jogos\copias-20261230-083319\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Explorer_StartupApproved.reg
-5396 C:\backup-jogos\copias-20261230-083319\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Explorer_VisualEffects.reg
-530 C:\backup-jogos\copias-20261230-083319\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_GameDVR.reg
-838 C:\backup-jogos\copias-20261230-083319\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Notifications_Settings.reg
-230 C:\backup-jogos\copias-20261230-083319\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Policies.reg
-554 C:\backup-jogos\copias-20261230-083319\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Privacy.reg
-798 C:\backup-jogos\copias-20261230-083319\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Run.reg
-4352 C:\backup-jogos\copias-20261230-083319\registro\HKCU_Software_Microsoft_Windows_CurrentVersion_Search.reg
-308 C:\backup-jogos\copias-20261230-083319\registro\HKCU_Software_Microsoft_Windows_CurrentVersion_SearchSettings.reg
-330 C:\backup-jogos\copias-20261230-083319\registro\HKCU_Software_Microsoft_Windows_CurrentVersion_StorageSense_Parameters_StoragePolicy.reg
-542 C:\backup-jogos\copias-20261230-083319\registro\HKCU_Software_Microsoft_Windows_CurrentVersion_Themes_Personalize.reg
-1124 C:\backup-jogos\copias-20261230-083319\registro\HKCU_SOFTWARE_Microsoft_Windows_DWM.reg
-4652 C:\backup-jogos\copias-20261230-083319\registro\HKCU_SOFTWARE_Policies.reg
-303008 C:\backup-jogos\copias-20261230-083319\registro\HKCU_System_GameConfigStore.reg
-570 C:\backup-jogos\copias-20261230-083319\registro\HKLM_SOFTWARE_Microsoft_Windows_CurrentVersion_Explorer_StartupApproved.reg
-5678 C:\backup-jogos\copias-20261230-083319\registro\HKLM_SOFTWARE_Microsoft_Windows_CurrentVersion_Policies.reg
-5722 C:\backup-jogos\copias-20261230-083319\registro\HKLM_SOFTWARE_Microsoft_Windows_NT_CurrentVersion_Multimedia_SystemProfile.reg
-11934 C:\backup-jogos\copias-20261230-083319\registro\HKLM_SOFTWARE_Policies.reg
-2094 C:\backup-jogos\copias-20261230-083319\registro\HKLM_SYSTEM_CurrentControlSet_Control_BitLocker.reg
-2444 C:\backup-jogos\copias-20261230-083319\registro\HKLM_SYSTEM_CurrentControlSet_Control_FileSystem.reg
-53396 C:\backup-jogos\copias-20261230-083319\registro\HKLM_SYSTEM_CurrentControlSet_Control_GraphicsDrivers.reg
-1331614 C:\backup-jogos\copias-20261230-083319\registro\HKLM_SYSTEM_CurrentControlSet_Control_Power.reg
-390 C:\backup-jogos\copias-20261230-083319\registro\HKLM_SYSTEM_CurrentControlSet_Control_PriorityControl.reg
-682 C:\backup-jogos\copias-20261230-083319\registro\HKLM_SYSTEM_CurrentControlSet_Control_Remote_Assistance.reg
-536290 C:\backup-jogos\copias-20261230-083319\registro\HKLM_SYSTEM_CurrentControlSet_Control_Session_Manager.reg
-2384 C:\backup-jogos\copias-20261230-083319\registro\HKLM_SYSTEM_CurrentControlSet_Control_Session_Manager_Memory_Management.reg
-34256 C:\backup-jogos\copias-20261230-083319\registro\HKLM_SYSTEM_CurrentControlSet_Control_Terminal_Server.reg
-4980 C:\backup-jogos\copias-20261230-083319\servicos\DiagTrack.reg
-9374 C:\backup-jogos\copias-20261230-083319\servicos\dmwappushservice.reg
-4942 C:\backup-jogos\copias-20261230-083319\servicos\Fax.reg
-8002 C:\backup-jogos\copias-20261230-083319\servicos\icssvc.reg
-4240 C:\backup-jogos\copias-20261230-083319\servicos\MapsBroker.reg
-4140 C:\backup-jogos\copias-20261230-083319\servicos\OneSyncSvc.reg
-5528 C:\backup-jogos\copias-20261230-083319\servicos\PcaSvc.reg
-7052 C:\backup-jogos\copias-20261230-083319\servicos\PhoneSvc.reg
-2466 C:\backup-jogos\copias-20261230-083319\servicos\PrintNotify.reg
-4506 C:\backup-jogos\copias-20261230-083319\servicos\RetailDemo.reg
-8070 C:\backup-jogos\copias-20261230-083319\servicos\SCardSvr.reg
-8372 C:\backup-jogos\copias-20261230-083319\servicos\ScDeviceEnum.reg
-5098 C:\backup-jogos\copias-20261230-083319\servicos\SCPolicySvc.reg
-10090 C:\backup-jogos\copias-20261230-083319\servicos\SEMgrSvc.reg
-5156 C:\backup-jogos\copias-20261230-083319\servicos\Spooler.reg
-7046 C:\backup-jogos\copias-20261230-083319\servicos\TapiSrv.reg
-3510 C:\backup-jogos\copias-20261230-083319\servicos\Themes.reg
-3840 C:\backup-jogos\copias-20261230-083319\servicos\TrkWks.reg
-5450 C:\backup-jogos\copias-20261230-083319\servicos\WaaSMedicSvc.reg
-3974 C:\backup-jogos\copias-20261230-083319\servicos\WalletService.reg
-4544 C:\backup-jogos\copias-20261230-083319\servicos\wisvc.reg
-2746 C:\backup-jogos\copias-20261230-083319\servicos\WpcMonSvc.reg
-5772 C:\backup-jogos\copias-20261230-083319\servicos\WSearch.reg
-10240 C:\backup-jogos\copias-20261230-083319\servicos\wuauserv.reg
-4146 C:\backup-jogos\copias-20261230-083319\tarefas\_Microsoft_Windows_Application_Experience_Microsoft_Compatibility_Appraiser.xml
-3014 C:\backup-jogos\copias-20261230-083319\tarefas\_Microsoft_Windows_Application_Experience_ProgramDataUpdater.xml
-2900 C:\backup-jogos\copias-20261230-083319\tarefas\_Microsoft_Windows_Autochk_Proxy.xml
-3058 C:\backup-jogos\copias-20261230-083319\tarefas\_Microsoft_Windows_Customer_Experience_Improvement_Program_Consolidator.xml
-3164 C:\backup-jogos\copias-20261230-083319\tarefas\_Microsoft_Windows_Customer_Experience_Improvement_Program_UsbCeip.xml
-3188 C:\backup-jogos\copias-20261230-083319\tarefas\_Microsoft_Windows_Device_Information_Device.xml
-2866 C:\backup-jogos\copias-20261230-083319\tarefas\_Microsoft_Windows_Device_Information_Device_User.xml
-3064 C:\backup-jogos\copias-20261230-083319\tarefas\_Microsoft_Windows_DiskDiagnostic_Microsoft-Windows-DiskDiagnosticDataCollector.xml
-2908 C:\backup-jogos\copias-20261230-083319\tarefas\_Microsoft_Windows_Feedback_Siuf_DmClient.xml
-3026 C:\backup-jogos\copias-20261230-083319\tarefas\_Microsoft_Windows_Feedback_Siuf_DmClientOnScenarioDownload.xml
-3032 C:\backup-jogos\copias-20261230-083319\tarefas\_Microsoft_Windows_Maintenance_WinSAT.xml
-3038 C:\backup-jogos\copias-20261230-083319\tarefas\_Microsoft_Windows_Maps_MapsToastTask.xml
-3502 C:\backup-jogos\copias-20261230-083319\tarefas\_Microsoft_Windows_Maps_MapsUpdateTask.xml
-3610 C:\backup-jogos\copias-20261230-083319\tarefas\_Microsoft_Windows_Mobile_Broadband_Accounts_MNO_Metadata_Parser.xml
-3156 C:\backup-jogos\copias-20261230-083319\tarefas\_Microsoft_Windows_Power_Efficiency_Diagnostics_AnalyzeSystem.xml
-2620 C:\backup-jogos\copias-20261230-083319\tarefas\_Microsoft_Windows_Printing_EduPrintProv.xml
-3216 C:\backup-jogos\copias-20261230-083319\tarefas\_Microsoft_Windows_RetailDemo_CleanupOfflineContent.xml
-2650 C:\backup-jogos\copias-20261230-083319\tarefas\_Microsoft_Windows_Shell_FamilySafetyMonitor.xml
-3236 C:\backup-jogos\copias-20261230-083319\tarefas\_Microsoft_Windows_Shell_FamilySafetyRefreshTask.xml
-2820 C:\backup-jogos\copias-20261230-083319\tarefas\_Microsoft_Windows_Work_Folders_Work_Folders_Logon_Synchronization.xml
-3120 C:\backup-jogos\copias-20261230-083319\tarefas\_Microsoft_Windows_Work_Folders_Work_Folders_Maintenance_Work.xml
+1 C:\backup-jogos\copias-20261230-102849\registro
+1 C:\backup-jogos\copias-20261230-102849\servicos
+1 C:\backup-jogos\copias-20261230-102849\tarefas
+742 C:\backup-jogos\copias-20261230-102849\registro\HKCU_Control_Panel_Accessibility_Keyboard_Response.reg
+236 C:\backup-jogos\copias-20261230-102849\registro\HKCU_Control_Panel_Accessibility_StickyKeys.reg
+234 C:\backup-jogos\copias-20261230-102849\registro\HKCU_Control_Panel_Accessibility_ToggleKeys.reg
+14594 C:\backup-jogos\copias-20261230-102849\registro\HKCU_Control_Panel_Desktop.reg
+808 C:\backup-jogos\copias-20261230-102849\registro\HKCU_Control_Panel_International_User_Profile.reg
+1530 C:\backup-jogos\copias-20261230-102849\registro\HKCU_Control_Panel_Mouse.reg
+182 C:\backup-jogos\copias-20261230-102849\registro\HKCU_SOFTWARE_Microsoft_GameBar.reg
+630 C:\backup-jogos\copias-20261230-102849\registro\HKCU_SOFTWARE_Microsoft_InputPersonalization.reg
+188 C:\backup-jogos\copias-20261230-102849\registro\HKCU_Software_Microsoft_Input_TIPC.reg
+350 C:\backup-jogos\copias-20261230-102849\registro\HKCU_Software_Microsoft_Multimedia_Audio.reg
+296 C:\backup-jogos\copias-20261230-102849\registro\HKCU_Software_Microsoft_Personalization_Settings.reg
+326 C:\backup-jogos\copias-20261230-102849\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_AdvertisingInfo.reg
+564 C:\backup-jogos\copias-20261230-102849\registro\HKCU_Software_Microsoft_Windows_CurrentVersion_CDP.reg
+43862 C:\backup-jogos\copias-20261230-102849\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_ContentDeliveryManager.reg
+1892 C:\backup-jogos\copias-20261230-102849\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Explorer_Advanced.reg
+14562 C:\backup-jogos\copias-20261230-102849\registro\HKCU_Software_Microsoft_Windows_CurrentVersion_Explorer_AutoplayHandlers.reg
+450 C:\backup-jogos\copias-20261230-102849\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Explorer_StartupApproved.reg
+5396 C:\backup-jogos\copias-20261230-102849\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Explorer_VisualEffects.reg
+530 C:\backup-jogos\copias-20261230-102849\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_GameDVR.reg
+838 C:\backup-jogos\copias-20261230-102849\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Notifications_Settings.reg
+230 C:\backup-jogos\copias-20261230-102849\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Policies.reg
+554 C:\backup-jogos\copias-20261230-102849\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Privacy.reg
+798 C:\backup-jogos\copias-20261230-102849\registro\HKCU_SOFTWARE_Microsoft_Windows_CurrentVersion_Run.reg
+4352 C:\backup-jogos\copias-20261230-102849\registro\HKCU_Software_Microsoft_Windows_CurrentVersion_Search.reg
+308 C:\backup-jogos\copias-20261230-102849\registro\HKCU_Software_Microsoft_Windows_CurrentVersion_SearchSettings.reg
+330 C:\backup-jogos\copias-20261230-102849\registro\HKCU_Software_Microsoft_Windows_CurrentVersion_StorageSense_Parameters_StoragePolicy.reg
+542 C:\backup-jogos\copias-20261230-102849\registro\HKCU_Software_Microsoft_Windows_CurrentVersion_Themes_Personalize.reg
+1124 C:\backup-jogos\copias-20261230-102849\registro\HKCU_SOFTWARE_Microsoft_Windows_DWM.reg
+4652 C:\backup-jogos\copias-20261230-102849\registro\HKCU_SOFTWARE_Policies.reg
+303008 C:\backup-jogos\copias-20261230-102849\registro\HKCU_System_GameConfigStore.reg
+570 C:\backup-jogos\copias-20261230-102849\registro\HKLM_SOFTWARE_Microsoft_Windows_CurrentVersion_Explorer_StartupApproved.reg
+5678 C:\backup-jogos\copias-20261230-102849\registro\HKLM_SOFTWARE_Microsoft_Windows_CurrentVersion_Policies.reg
+5722 C:\backup-jogos\copias-20261230-102849\registro\HKLM_SOFTWARE_Microsoft_Windows_NT_CurrentVersion_Multimedia_SystemProfile.reg
+11934 C:\backup-jogos\copias-20261230-102849\registro\HKLM_SOFTWARE_Policies.reg
+2094 C:\backup-jogos\copias-20261230-102849\registro\HKLM_SYSTEM_CurrentControlSet_Control_BitLocker.reg
+2444 C:\backup-jogos\copias-20261230-102849\registro\HKLM_SYSTEM_CurrentControlSet_Control_FileSystem.reg
+53396 C:\backup-jogos\copias-20261230-102849\registro\HKLM_SYSTEM_CurrentControlSet_Control_GraphicsDrivers.reg
+1331614 C:\backup-jogos\copias-20261230-102849\registro\HKLM_SYSTEM_CurrentControlSet_Control_Power.reg
+390 C:\backup-jogos\copias-20261230-102849\registro\HKLM_SYSTEM_CurrentControlSet_Control_PriorityControl.reg
+682 C:\backup-jogos\copias-20261230-102849\registro\HKLM_SYSTEM_CurrentControlSet_Control_Remote_Assistance.reg
+534562 C:\backup-jogos\copias-20261230-102849\registro\HKLM_SYSTEM_CurrentControlSet_Control_Session_Manager.reg
+2384 C:\backup-jogos\copias-20261230-102849\registro\HKLM_SYSTEM_CurrentControlSet_Control_Session_Manager_Memory_Management.reg
+34256 C:\backup-jogos\copias-20261230-102849\registro\HKLM_SYSTEM_CurrentControlSet_Control_Terminal_Server.reg
+4980 C:\backup-jogos\copias-20261230-102849\servicos\DiagTrack.reg
+9374 C:\backup-jogos\copias-20261230-102849\servicos\dmwappushservice.reg
+4942 C:\backup-jogos\copias-20261230-102849\servicos\Fax.reg
+8002 C:\backup-jogos\copias-20261230-102849\servicos\icssvc.reg
+4240 C:\backup-jogos\copias-20261230-102849\servicos\MapsBroker.reg
+4140 C:\backup-jogos\copias-20261230-102849\servicos\OneSyncSvc.reg
+5528 C:\backup-jogos\copias-20261230-102849\servicos\PcaSvc.reg
+7052 C:\backup-jogos\copias-20261230-102849\servicos\PhoneSvc.reg
+2466 C:\backup-jogos\copias-20261230-102849\servicos\PrintNotify.reg
+4506 C:\backup-jogos\copias-20261230-102849\servicos\RetailDemo.reg
+8070 C:\backup-jogos\copias-20261230-102849\servicos\SCardSvr.reg
+8372 C:\backup-jogos\copias-20261230-102849\servicos\ScDeviceEnum.reg
+5098 C:\backup-jogos\copias-20261230-102849\servicos\SCPolicySvc.reg
+10090 C:\backup-jogos\copias-20261230-102849\servicos\SEMgrSvc.reg
+5156 C:\backup-jogos\copias-20261230-102849\servicos\Spooler.reg
+7046 C:\backup-jogos\copias-20261230-102849\servicos\TapiSrv.reg
+3510 C:\backup-jogos\copias-20261230-102849\servicos\Themes.reg
+3840 C:\backup-jogos\copias-20261230-102849\servicos\TrkWks.reg
+5450 C:\backup-jogos\copias-20261230-102849\servicos\WaaSMedicSvc.reg
+3974 C:\backup-jogos\copias-20261230-102849\servicos\WalletService.reg
+4544 C:\backup-jogos\copias-20261230-102849\servicos\wisvc.reg
+2746 C:\backup-jogos\copias-20261230-102849\servicos\WpcMonSvc.reg
+5772 C:\backup-jogos\copias-20261230-102849\servicos\WSearch.reg
+10240 C:\backup-jogos\copias-20261230-102849\servicos\wuauserv.reg
+4146 C:\backup-jogos\copias-20261230-102849\tarefas\_Microsoft_Windows_Application_Experience_Microsoft_Compatibility_Appraiser.xml
+3014 C:\backup-jogos\copias-20261230-102849\tarefas\_Microsoft_Windows_Application_Experience_ProgramDataUpdater.xml
+2900 C:\backup-jogos\copias-20261230-102849\tarefas\_Microsoft_Windows_Autochk_Proxy.xml
+3058 C:\backup-jogos\copias-20261230-102849\tarefas\_Microsoft_Windows_Customer_Experience_Improvement_Program_Consolidator.xml
+3164 C:\backup-jogos\copias-20261230-102849\tarefas\_Microsoft_Windows_Customer_Experience_Improvement_Program_UsbCeip.xml
+3188 C:\backup-jogos\copias-20261230-102849\tarefas\_Microsoft_Windows_Device_Information_Device.xml
+2866 C:\backup-jogos\copias-20261230-102849\tarefas\_Microsoft_Windows_Device_Information_Device_User.xml
+3064 C:\backup-jogos\copias-20261230-102849\tarefas\_Microsoft_Windows_DiskDiagnostic_Microsoft-Windows-DiskDiagnosticDataCollector.xml
+2908 C:\backup-jogos\copias-20261230-102849\tarefas\_Microsoft_Windows_Feedback_Siuf_DmClient.xml
+3026 C:\backup-jogos\copias-20261230-102849\tarefas\_Microsoft_Windows_Feedback_Siuf_DmClientOnScenarioDownload.xml
+3032 C:\backup-jogos\copias-20261230-102849\tarefas\_Microsoft_Windows_Maintenance_WinSAT.xml
+3038 C:\backup-jogos\copias-20261230-102849\tarefas\_Microsoft_Windows_Maps_MapsToastTask.xml
+3502 C:\backup-jogos\copias-20261230-102849\tarefas\_Microsoft_Windows_Maps_MapsUpdateTask.xml
+3610 C:\backup-jogos\copias-20261230-102849\tarefas\_Microsoft_Windows_Mobile_Broadband_Accounts_MNO_Metadata_Parser.xml
+3156 C:\backup-jogos\copias-20261230-102849\tarefas\_Microsoft_Windows_Power_Efficiency_Diagnostics_AnalyzeSystem.xml
+2620 C:\backup-jogos\copias-20261230-102849\tarefas\_Microsoft_Windows_Printing_EduPrintProv.xml
+3216 C:\backup-jogos\copias-20261230-102849\tarefas\_Microsoft_Windows_RetailDemo_CleanupOfflineContent.xml
+2650 C:\backup-jogos\copias-20261230-102849\tarefas\_Microsoft_Windows_Shell_FamilySafetyMonitor.xml
+3236 C:\backup-jogos\copias-20261230-102849\tarefas\_Microsoft_Windows_Shell_FamilySafetyRefreshTask.xml
+2820 C:\backup-jogos\copias-20261230-102849\tarefas\_Microsoft_Windows_Work_Folders_Work_Folders_Logon_Synchronization.xml
+3120 C:\backup-jogos\copias-20261230-102849\tarefas\_Microsoft_Windows_Work_Folders_Work_Folders_Maintenance_Work.xml
