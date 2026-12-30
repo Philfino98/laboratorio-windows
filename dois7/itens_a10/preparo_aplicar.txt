@@ -1,0 +1,1299 @@
+Abrindo a janela do programa...
+Deixe esta janela preta aberta ate o programa terminar.
+  Início: 30/12/2026 05:36 | Windows 10 22H2 (build 19045)
+  
+  === Antes de mudar: ponto de restauração ===
+  O que faço: peço ao Windows uma cópia do sistema, para você poder voltar por Win+R, rstrui.
+  [PRONTO] Ponto criado.
+  
+  === Antes de mudar: cópias de segurança ===
+  O que faço: copio as partes do registro, os serviços e as tarefas que vou mudar.
+  [PRONTO] Copiei 43 partes do registro, 24 serviços e 21 tarefas para C:\backup-jogos\copias-20261230-053652.
+  
+  === Passo 1 de 14: Desempenho ===
+  O que ajuda o jogo de verdade. Cada item diz se o ganho foi medido no meu teste, publicado por outra pessoa ou se é só conforto.
+  
+  1 de 181 - SysMain e compressão de memória
+        O que faço: Ligo o SysMain e a compressão de memória, e tiro a trava do 1-otimizar-tudo.bat.
+        Por quê: Foi o maior efeito do teste. Com 8 GB cheios, desligar o SysMain derrubou os quadros em 90%.
+        Atenção: Ele fica ligado mesmo se você desfizer tudo, porque é o padrão do Windows.
+        [JÁ ESTAVA ASSIM]
+  
+  2 de 181 - Modo de Jogo do Windows
+        O que faço: Ligo o modo que dá preferência ao jogo aberto.
+        Por quê: Segura a instalação de drivers e os avisos de reinício durante a partida.
+          - AutoGameModeEnabled: não existia -> 1   (HKCU\Software\Microsoft\GameBar)
+          - AllowAutoGameMode: não existia -> 1   (HKCU\Software\Microsoft\GameBar)
+        [PRONTO]
+  
+  3 de 181 - Gravação de jogos em segundo plano
+        O que faço: Desligo a gravação automática da Game Bar.
+        Por quê: Gravar o tempo todo ocupa a placa de vídeo e o disco.
+        Atenção: Win+Alt+G deixa de salvar clipes. O OBS não muda.
+          - GameDVR_Enabled: 1 -> 0   (HKCU\System\GameConfigStore)
+          - AppCaptureEnabled: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR)
+          - HistoricalCaptureEnabled: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR)
+        [PRONTO]
+  
+  4 de 181 - Fila de quadros na placa de vídeo (HAGS)
+        O que faço: Deixo a placa de vídeo cuidar da própria fila de quadros.
+        Por quê: Nos testes publicados a diferença é pequena e muda de jogo para jogo.
+        Atenção: Se o OBS ou um jogo engasgar, desfaça este item.
+          - HwSchMode: não existia -> 2   (HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers)
+        [PRONTO]
+  
+  5 de 181 - Jogos em janela com menos atraso
+        O que faço: Ligo as otimizações para jogos em janela e a taxa de atualização variável.
+        Por quê: Segundo a Microsoft, jogos DirectX 10 e 11 em janela ou sem borda respondem mais rápido.
+        Atenção: Se um jogo antigo piscar, desfaça este item.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+  
+  6 de 181 - Mais processador para o jogo
+        O que faço: Reservo 10% do processador para tarefas de fundo, em vez de 20%.
+        Por quê: No Windows 10, um programa registrado no MMCSS ganhou 13% de quadros com o processador cheio. No Windows 11 não muda nada.
+          - SystemResponsiveness: 20 -> 10   (HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile)
+        [PRONTO]
+  
+  7 de 181 - Modo de energia: melhor desempenho
+        O que faço: Uso o plano Equilibrado com o modo Melhor desempenho na tomada.
+        Por quê: O processador sobe de velocidade mais rápido. O plano Desempenho Máximo não mostrou ganho em nenhum teste que achei.
+        Atenção: Quem manda na potência do LOQ é Fn+Q: deixe a luz do botão vermelha para jogar.
+          - modo de energia na tomada: Melhor desempenho
+        [PRONTO]
+  
+  8 de 181 - Mouse sem aceleração
+        O que faço: Desligo a opção Aprimorar precisão do ponteiro.
+        Por quê: O cursor anda sempre a mesma distância para o mesmo movimento, e a mira fica previsível.
+        Atenção: Leva alguns dias para acostumar.
+          - MouseSpeed: 1 -> 0   (HKCU\Control Panel\Mouse)
+          - MouseThreshold1: 6 -> 0   (HKCU\Control Panel\Mouse)
+          - MouseThreshold2: 10 -> 0   (HKCU\Control Panel\Mouse)
+        [PRONTO]
+  
+  9 de 181 - Efeitos visuais leves
+        O que faço: Desligo a transparência e as animações das janelas e da barra.
+        Por quê: Menus e janelas abrem na hora. Não muda os quadros em tela cheia.
+          - EnableTransparency: 1 -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize)
+          - TaskbarAnimations: 1 -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced)
+          - MinAnimate: 1 -> 0   (HKCU\Control Panel\Desktop\WindowMetrics)
+          - MenuShowDelay: 400 -> 100   (HKCU\Control Panel\Desktop)
+          - TurnOffSPIAnimations: não existia -> 1   (HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer)
+          - VisualFXSetting: não existia -> 3   (HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects)
+          - EnableAeroPeek: 1 -> 0   (HKCU\Software\Microsoft\Windows\DWM)
+          - ListviewAlphaSelect: 1 -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced)
+        [PRONTO]
+  
+  10 de 181 - Inicialização Rápida
+        O que faço: Desligo, para o PC ligar sempre do zero.
+        Por quê: Erro de driver e memória presa não passam de um dia para o outro.
+        Atenção: O PC liga alguns segundos mais devagar.
+          - HiberbootEnabled: 1 -> 0   (HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power)
+        [PRONTO]
+  
+  11 de 181 - Hibernação
+        O que faço: Desligo e apago o arquivo hiberfil.sys.
+        Por quê: Libera de 3 a 8 GB do SSD. Suspender continua funcionando.
+        Atenção: Se a bateria acabar com o PC suspenso, o que estava aberto se perde.
+          - hibernação desligada
+        [PRONTO]
+  
+  12 de 181 - Internet ligada com o notebook dormindo
+        O que faço: Corto a rede enquanto o notebook está suspenso.
+        Por quê: Sem isto ele continua conectado e gastando bateria com a tampa fechada.
+        Atenção: Downloads só andam com o PC acordado.
+          - ACSettingIndex: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Power\PowerSettings\f15576e8-98b7-4186-b944-eafa664402d9)
+          - DCSettingIndex: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Power\PowerSettings\f15576e8-98b7-4186-b944-eafa664402d9)
+        [PRONTO]
+  
+  13 de 181 - Freio da internet enquanto toca som
+        O que faço: Tiro o limite de rede que vale quando há áudio tocando.
+        Por quê: No teste, o teto do download dobrou. A média não melhorou de forma comprovada.
+        Atenção: Se o som estalar durante um download, desfaça este item.
+          - NetworkThrottlingIndex: 10 -> 4294967295   (HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile)
+        [PRONTO]
+  
+  14 de 181 - Memória virtual de 16 a 32 GB
+        O que faço: Reservo de 16 a 32 GB do SSD para quando a memória encher.
+        Por quê: Foi o que resolveu o jogo que fechava por falta de memória no seu notebook.
+        Atenção: Só faço com 34 GB livres no C: e até 16 GB de memória. Vale depois de reiniciar.
+          - arquivo de paginação: de 16 a 32 GB no C:, vale depois de reiniciar
+        [PRONTO]
+  
+  15 de 181 - Placa de rede sem economia de energia
+        O que faço: O Windows não desliga mais a placa de Wi-Fi nem a de cabo para economizar energia.
+        Por quê: Evita queda e pico de ping em placa com esse defeito. Não medi ganho.
+        Atenção: Gasta um pouco mais de bateria.
+          - Intel(R) 82574L Gigabit Network Connection: o Windows não desliga mais a placa para economizar energia
+        [PRONTO]
+  
+  16 de 181 - Otimização semanal do SSD (TRIM)
+        O que faço: Confiro se o TRIM e a otimização semanal estão ligados e ligo se algum programa desligou.
+        Por quê: Mantém o SSD rápido. O Windows já vem assim.
+        [JÁ ESTAVA ASSIM]
+  
+  17 de 181 - Processador para o programa aberto
+        O que faço: Confiro se ninguém trocou para o modo de servidor e corrijo se trocou.
+        Por quê: No teste, o modo de servidor derrubou os quadros em 24%.
+        [JÁ ESTAVA ASSIM]
+  
+  18 de 181 - Gravação da Game Bar por completo
+        O que faço: Desligo também a gravação manual da Game Bar.
+        Atenção: Win+Alt+R deixa de gravar. O OBS não muda.
+          - AllowGameDVR: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR)
+        [PRONTO]
+  
+  19 de 181 - Programas sem espera ao ligar
+        O que faço: Os programas que abrem com o Windows não esperam alguns segundos.
+        Por quê: O tempo total não muda: só abre tudo junto.
+        Atenção: Se o PC ficar lento logo que liga, desfaça este item.
+          - StartupDelayInMSec: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize)
+        [PRONTO]
+  
+  20 de 181 - Data de último acesso aos arquivos
+        O que faço: O Windows não grava a data toda vez que um arquivo é lido.
+        Por quê: Um pouco menos de escrita no SSD. Não medi ganho.
+          - NtfsDisableLastAccessUpdate: -2147483646 -> 1   (HKLM\SYSTEM\CurrentControlSet\Control\FileSystem)
+        [PRONTO]
+  
+  === Passo 2 de 14: Segundo plano ===
+  Programas do Windows que ficam abertos sem você pedir. É daqui que sai quase todo o ganho de memória.
+  
+  21 de 181 - Widgets
+        O que faço: Removo o painel de notícias e clima e os processos que ele mantém abertos.
+        Por quê: Foi o maior ganho de memória do Windows 11: 167 MB no teste, junto com os três itens seguintes.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+  
+  22 de 181 - Internet e propaganda na busca do Iniciar
+        O que faço: A busca mostra só programas, arquivos e configurações do seu PC.
+        Por quê: Ela deixa de enviar o que você digita e de carregar imagens e sugestões.
+          - DisableSearchBoxSuggestions: não existia -> 1   (HKCU\Software\Policies\Microsoft\Windows\Explorer)
+          - BingSearchEnabled: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\Search)
+          - CortanaConsent: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\Search)
+          - IsDynamicSearchBoxEnabled: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings)
+          - DisableWebSearch: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search)
+          - ConnectedSearchUseWeb: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search)
+          - EnableDynamicContentInWSB: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search)
+          - AllowCloudSearch: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search)
+          - AllowSearchToUseLocation: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search)
+          - ConnectedSearchPrivacy: não existia -> 3   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search)
+        [PRONTO]
+  
+  23 de 181 - Aplicativos da Loja em segundo plano
+        O que faço: Aplicativo da Loja fechado fica fechado de verdade.
+        Por quê: Menos processos disputando memória com o jogo.
+        Atenção: WhatsApp da Loja só avisa com o aplicativo aberto.
+          - LetAppsRunInBackground: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy)
+        [PRONTO]
+  
+  24 de 181 - Edge escondido dentro da busca
+        O que faço: A busca do Iniciar volta a usar a tela própria do Windows, sem o Edge por trás.
+        Por quê: Liberou mais 128 MB no teste e ligou o PC 1,2 segundo mais rápido.
+        Atenção: É uma chave interna, sem documentação da Microsoft. Se a busca abrir em branco, desfaça este item.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+  
+  25 de 181 - Notícias e interesses na barra
+        O que faço: Desligo o painel de notícias e clima da barra do Windows 10.
+        Por quê: Ele mantém processos do Edge abertos.
+          - EnableFeeds: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Feeds)
+        [PRONTO]
+  
+  26 de 181 - Widgets impedidos de voltar
+        O que faço: Uma política do Windows impede o painel de notícias de voltar.
+        Por quê: Uma atualização pode reinstalar os Widgets. Assim eles não abrem.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+  
+  === Passo 3 de 14: Abre com o Windows ===
+  Programas que abrem sozinhos quando você liga o PC. Eles continuam instalados e funcionam normal quando você abrir.
+  
+  27 de 181 - OneDrive
+        O que faço: Não abre mais sozinho. Continua instalado e funciona normal quando você abrir.
+        Por quê: Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.
+        Atenção: Comando: "C:\Users\lab\AppData\Local\Microsoft\OneDrive\OneDrive.exe" /background
+          - marcado como desativado na mesma lista que o Gerenciador de Tarefas usa
+        [PRONTO]
+  
+  28 de 181 - Steam
+        O que faço: Não abre mais sozinho. Continua instalado e funciona normal quando você abrir.
+        Por quê: Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.
+        Atenção: Comando: cmd.exe /c echo ligou>>C:\lab\ligou_Steam.txt
+          - marcado como desativado na mesma lista que o Gerenciador de Tarefas usa
+        [PRONTO]
+  
+  29 de 181 - Discord
+        O que faço: Não abre mais sozinho. Continua instalado e funciona normal quando você abrir.
+        Por quê: Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.
+        Atenção: Comando: cmd.exe /c echo ligou>>C:\lab\ligou_Discord.txt
+          - marcado como desativado na mesma lista que o Gerenciador de Tarefas usa
+        [PRONTO]
+  
+  30 de 181 - MeuPrograma
+        O que faço: Não abre mais sozinho. Continua instalado e funciona normal quando você abrir. Não conheço este programa: se ele precisa ligar junto com o PC, desfaça este item.
+        Por quê: Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.
+        Atenção: Comando: cmd.exe /c echo ligou>>C:\lab\ligou_MeuPrograma.txt
+          - marcado como desativado na mesma lista que o Gerenciador de Tarefas usa
+        [PRONTO]
+  
+  31 de 181 - Epic Games
+        O que faço: Não abre mais sozinho. Continua instalado e funciona normal quando você abrir.
+        Por quê: Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.
+        Atenção: Comando: cmd.exe /c echo ligou>>C:\lab\ligou_EpicGamesLauncher.txt
+          - marcado como desativado na mesma lista que o Gerenciador de Tarefas usa
+        [PRONTO]
+  
+  32 de 181 - ProgramaDe32
+        O que faço: Não abre mais sozinho. Continua instalado e funciona normal quando você abrir. Não conheço este programa: se ele precisa ligar junto com o PC, desfaça este item.
+        Por quê: Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.
+        Atenção: Comando: cmd.exe /c echo ligou>>C:\lab\ligou_ProgramaDe32.txt
+          - marcado como desativado na mesma lista que o Gerenciador de Tarefas usa
+        [PRONTO]
+  
+  33 de 181 - Atalho da conta
+        O que faço: Não abre mais sozinho. Continua instalado e funciona normal quando você abrir. Não conheço este programa: se ele precisa ligar junto com o PC, desfaça este item.
+        Por quê: Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.
+        Atenção: Comando: C:\Users\lab\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\Atalho da conta.lnk
+          - marcado como desativado na mesma lista que o Gerenciador de Tarefas usa
+        [PRONTO]
+  
+  34 de 181 - Atalho de todos
+        O que faço: Não abre mais sozinho. Continua instalado e funciona normal quando você abrir. Não conheço este programa: se ele precisa ligar junto com o PC, desfaça este item.
+        Por quê: Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.
+        Atenção: Comando: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup\Atalho de todos.lnk
+          - marcado como desativado na mesma lista que o Gerenciador de Tarefas usa
+        [PRONTO]
+  
+  35 de 181 - Microsoft.MicrosoftOfficeHub_8wekyb3d8bbwe
+        O que faço: Não abre mais sozinho. Continua instalado e funciona normal quando você abrir. Não conheço este programa: se ele precisa ligar junto com o PC, desfaça este item.
+        Por quê: Programa que abre junto com o Windows atrasa a inicialização e ocupa memória durante o jogo.
+        Atenção: Comando: aplicativo da Loja Microsoft.MicrosoftOfficeHub_8wekyb3d8bbwe
+          - marcado como desativado na mesma lista que o Gerenciador de Tarefas usa
+        [PRONTO]
+  
+  === Passo 4 de 14: Propaganda ===
+  Anúncios, sugestões e aplicativos que o Windows instala sozinho.
+  
+  36 de 181 - Aplicativos instalados sozinhos
+        O que faço: O Windows para de instalar jogos e aplicativos patrocinados e de sugerir coisas.
+        Por quê: Evita download, instalação e aviso que você não pediu.
+        Atenção: Se o seu papel de parede troca sozinho (Destaques do Windows), ele para na imagem atual.
+          - SilentInstalledAppsEnabled: 1 -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager)
+          - PreInstalledAppsEnabled: 1 -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager)
+          - OemPreInstalledAppsEnabled: 1 -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager)
+          - SystemPaneSuggestionsEnabled: 1 -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager)
+          - SoftLandingEnabled: 1 -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager)
+          - SubscribedContent-310093Enabled: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager)
+          - SubscribedContent-338388Enabled: 1 -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager)
+          - SubscribedContent-338389Enabled: 1 -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager)
+          - SubscribedContent-338393Enabled: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager)
+          - SubscribedContent-353694Enabled: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager)
+          - SubscribedContent-353696Enabled: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager)
+          - DisableWindowsConsumerFeatures: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent)
+          - DisableSoftLanding: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent)
+          - NoBalloonFeatureAdvertisements: não existia -> 1   (HKCU\SOFTWARE\Policies\Microsoft\Windows\Explorer)
+          - DisableCloudOptimizedContent: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent)
+          - DisableThirdPartySuggestions: não existia -> 1   (HKCU\SOFTWARE\Policies\Microsoft\Windows\CloudContent)
+          - AllowSuggestedAppsInWindowsInkWorkspace: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\WindowsInkWorkspace)
+        [PRONTO]
+  
+  37 de 181 - Dicas e curiosidades na tela de bloqueio
+        O que faço: A tela de bloqueio fica só com a imagem e o relógio.
+        Por quê: Tira textos e links de propaganda da entrada.
+          - RotatingLockScreenOverlayEnabled: 1 -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager)
+          - SubscribedContent-338387Enabled: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager)
+        [PRONTO]
+  
+  38 de 181 - Anúncios feitos para você
+        O que faço: Desligo o número que identifica você para anunciantes e as ofertas personalizadas.
+        Por quê: Privacidade.
+          - Enabled: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo)
+          - TailoredExperiencesWithDiagnosticDataEnabled: 2 -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy)
+          - HttpAcceptLanguageOptOut: não existia -> 1   (HKCU\Control Panel\International\User Profile)
+          - DisableTailoredExperiencesWithDiagnosticData: não existia -> 1   (HKCU\SOFTWARE\Policies\Microsoft\Windows\CloudContent)
+          - DisabledByGroupPolicy: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AdvertisingInfo)
+        [PRONTO]
+  
+  39 de 181 - Recomendações no menu Iniciar
+        O que faço: Tiro sugestões de aplicativos, sites e avisos de conta do menu Iniciar.
+        Por quê: O menu mostra só o que é seu.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+  
+  40 de 181 - Tela "Vamos terminar de configurar o PC"
+        O que faço: Desligo a tela cheia que pede conta, OneDrive e Microsoft 365.
+        Por quê: Ela aparece depois de atualizações, na hora de usar o PC.
+          - ScoobeSystemSettingEnabled: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement)
+        [PRONTO]
+  
+  41 de 181 - Propaganda do OneDrive no Explorador
+        O que faço: Desligo os anúncios de armazenamento na nuvem dentro das pastas.
+          - ShowSyncProviderNotifications: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced)
+        [PRONTO]
+  
+  42 de 181 - Lembretes de conta nas Configurações
+        O que faço: Desligo os cartões que pedem conta Microsoft, backup e assinatura.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+  
+  43 de 181 - Dicas e vídeos nas Configurações
+        O que faço: A tela de Configurações não carrega conteúdo da internet.
+          - AllowOnlineTips: não existia -> 0   (HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer)
+        [PRONTO]
+  
+  44 de 181 - Botões de IA no Paint, no Bloco de Notas e na tela
+        O que faço: Escondo os botões de IA e impeço o Recall e o Click to Do.
+        Por quê: O Recall e o Click to Do exigem um chip que o seu notebook não tem. Os outros pedem conta e créditos.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+  
+  45 de 181 - Botão Reunir Agora na barra
+        O que faço: Tiro o botão de chamada do Skype da barra do Windows 10.
+          - HideSCAMeetNow: não existia -> 1   (HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer)
+        [PRONTO]
+  
+  46 de 181 - Copilot e Cortana impedidos de voltar
+        O que faço: O Windows não reinstala o Copilot nem liga a Cortana.
+        Por quê: A Cortana já foi encerrada pela Microsoft.
+          - RemoveMicrosoftCopilotApp: não existia -> 1   (HKCU\SOFTWARE\Policies\Microsoft\Windows\WindowsAI)
+          - AllowCortana: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search)
+          - AllowCortanaAboveLock: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search)
+        [PRONTO]
+  
+  === Passo 5 de 14: Avisos e janelas ===
+  O que aparece na frente do jogo. Alertas de vírus e do firewall continuam.
+  
+  47 de 181 - Avisos de aplicativos na tela
+        O que faço: Nenhum aplicativo mostra aviso por cima do jogo.
+        Por quê: Alertas de vírus, perguntas do Firewall e avisos de reinício continuam.
+        Atenção: O Discord tem aviso próprio: desligue nas configurações dele.
+          - NoToastApplicationNotification: não existia -> 1   (HKCU\Software\Policies\Microsoft\Windows\CurrentVersion\PushNotifications)
+          - TaskbarNoNotification: não existia -> 1   (HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer)
+        [PRONTO]
+  
+  48 de 181 - Janela das Teclas de Aderência
+        O que faço: Apertar Shift cinco vezes não abre mais nada.
+        Por quê: O jogo não perde o foco.
+          - Flags: 510 -> 506   (HKCU\Control Panel\Accessibility\StickyKeys)
+          - Flags: 62 -> 58   (HKCU\Control Panel\Accessibility\ToggleKeys)
+          - Flags: 126 -> 122   (HKCU\Control Panel\Accessibility\Keyboard Response)
+        [PRONTO]
+  
+  49 de 181 - Dica da Game Bar e botão Xbox do controle
+        O que faço: A Game Bar não mostra dica ao abrir um jogo nem abre pelo botão do controle.
+        Por quê: O botão fica livre para o jogo e para a Steam.
+          - ShowStartupPanel: não existia -> 0   (HKCU\Software\Microsoft\GameBar)
+          - UseNexusForGameBarEnabled: não existia -> 0   (HKCU\Software\Microsoft\GameBar)
+        [PRONTO]
+  
+  50 de 181 - Som do jogo baixando durante chamadas
+        O que faço: O Windows não abaixa mais o volume dos outros programas quando você fala.
+        Por quê: Por padrão ele corta o som do jogo em até 80% durante uma chamada.
+          - UserDuckingPreference: não existia -> 3   (HKCU\Software\Microsoft\Multimedia\Audio)
+        [PRONTO]
+  
+  51 de 181 - Janela ao conectar pendrive ou celular
+        O que faço: Conectar um aparelho não abre mais nada sozinho.
+        Por quê: Também é proteção: impede programa de pendrive de abrir sem você pedir.
+          - DisableAutoplay: 0 -> 1   (HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers)
+        [PRONTO]
+  
+  52 de 181 - Bandeja que aparece ao arrastar arquivos
+        O que faço: Tiro a faixa de compartilhar que desce do topo da tela.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+  
+  53 de 181 - Sugestões do próprio Windows
+        O que faço: Desligo avisos sugeridos, ações ao copiar texto e contadores nos ícones.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+  
+  54 de 181 - Resumos do antivírus
+        O que faço: O Defender não avisa mais que não achou nada.
+        Por quê: Aviso de vírus encontrado continua aparecendo.
+          - DisableEnhancedNotifications: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Reporting)
+          - DisableEnhancedNotifications: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Notifications)
+        [PRONTO]
+  
+  55 de 181 - Pesquisas de opinião e avisos de conta
+        O que faço: Desligo as tarefas que pedem nota para o Windows e dados de recuperação da conta.
+          - tarefa agendada DmClient: desligada
+          - tarefa agendada DmClientOnScenarioDownload: desligada
+        [PRONTO]
+  
+  56 de 181 - Faixa de encaixe ao arrastar janelas
+        O que faço: Tiro os modelos de encaixe que aparecem no topo ao arrastar uma janela.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+  
+  57 de 181 - Avisos na tela de bloqueio e em outros aparelhos
+        O que faço: Nada aparece com o PC bloqueado nem vai para outro aparelho.
+          - NoToastApplicationNotificationOnLockScreen: não existia -> 1   (HKCU\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\PushNotifications)
+          - DisableLockScreenAppNotifications: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\System)
+          - DisallowNotificationMirroring: não existia -> 1   (HKCU\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\PushNotifications)
+        [PRONTO]
+  
+  58 de 181 - Aviso de aplicativo novo
+        O que faço: Desligo o aviso de aplicativo instalado e a sugestão de procurar na Loja.
+          - NoNewAppAlert: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer)
+          - NoUseStoreOpenWith: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer)
+        [PRONTO]
+  
+  === Passo 6 de 14: Telemetria ===
+  Coleta de dados. Não aumenta os quadros, mas tira trabalho do disco e do processador quando o PC está parado.
+  
+  59 de 181 - Dados opcionais de diagnóstico
+        O que faço: O Windows envia só o mínimo obrigatório e não pede opinião.
+        Por quê: Uso o valor 1. O valor 0, que muitos scripts usam, desliga o Smart App Control.
+          - AllowTelemetry: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection)
+          - DoNotShowFeedbackNotifications: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection)
+          - NumberOfSIUFInPeriod: não existia -> 0   (HKCU\Software\Microsoft\Siuf\Rules)
+          - DisableTelemetryOptInChangeNotification: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection)
+          - LimitDumpCollection: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection)
+          - LimitDiagnosticLogCollection: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection)
+        [PRONTO]
+  
+  60 de 181 - Coletas quando o PC está parado
+        O que faço: Desligo as tarefas que vasculham programas e disco para enviar relatórios.
+        Por quê: A principal delas, o Compatibility Appraiser, usa bastante processador e disco quando roda.
+          - tarefa agendada Microsoft Compatibility Appraiser: desligada
+          - tarefa agendada ProgramDataUpdater: desligada
+          - tarefa agendada Proxy: desligada
+          - tarefa agendada Consolidator: desligada
+          - tarefa agendada UsbCeip: desligada
+          - tarefa agendada Microsoft-Windows-DiskDiagnosticDataCollector: desligada
+          - tarefa agendada AnalyzeSystem: desligada
+          - tarefa agendada WinSAT: desligada
+          - tarefa agendada MapsToastTask: desligada
+          - tarefa agendada FamilySafetyMonitor: desligada
+          - tarefa agendada FamilySafetyRefreshTask: desligada
+        [PRONTO]
+  
+  61 de 181 - Relatórios da NVIDIA
+        O que faço: Desligo as tarefas de relatório que o driver da NVIDIA instala.
+        Por quê: O driver, o DLSS e o NVIDIA App continuam normais.
+        [NÃO EXISTE AQUI] Essas tarefas não existem neste Windows.
+  
+  62 de 181 - Histórico do que você abre
+        O que faço: O Windows para de guardar e enviar a lista de programas e arquivos abertos.
+        Por quê: Privacidade.
+        Atenção: Continuar no PC, a partir do celular, deixa de funcionar.
+          - EnableActivityFeed: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\System)
+          - PublishUserActivities: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\System)
+          - UploadUserActivities: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\System)
+        [PRONTO]
+  
+  63 de 181 - Voz e digitação enviadas à Microsoft
+        O que faço: Desligo o reconhecimento de voz pela internet e o aprendizado do que você digita.
+        Por quê: Privacidade.
+        Atenção: O ditado por voz (Win+H) para. O microfone nos jogos não muda.
+          - HasAccepted: não existia -> 0   (HKCU\Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy)
+          - RestrictImplicitInkCollection: 0 -> 1   (HKCU\Software\Microsoft\InputPersonalization)
+          - RestrictImplicitTextCollection: 0 -> 1   (HKCU\Software\Microsoft\InputPersonalization)
+          - HarvestContacts: 1 -> 0   (HKCU\Software\Microsoft\InputPersonalization\TrainedDataStore)
+          - AcceptedPrivacyPolicy: 1 -> 0   (HKCU\Software\Microsoft\Personalization\Settings)
+          - Enabled: não existia -> 0   (HKCU\Software\Microsoft\Input\TIPC)
+          - RestrictImplicitTextCollection: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\InputPersonalization)
+          - RestrictImplicitInkCollection: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\InputPersonalization)
+          - AllowLinguisticDataCollection: não existia -> 0   (HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\TextInput)
+          - PreventHandwritingDataSharing: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\TabletPC)
+          - PreventHandwritingErrorReports: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\HandwritingErrorReports)
+          - AllowInputPersonalization: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\InputPersonalization)
+          - AllowSpeechModelUpdate: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Speech)
+        [PRONTO]
+  
+  64 de 181 - Coleta sobre os programas que você usa
+        O que faço: O Windows não anota instalações, arquivos usados e compatibilidade para enviar.
+        Por quê: Privacidade, e menos trabalho em segundo plano.
+          - CEIPEnable: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\SQMClient\Windows)
+          - AITEnable: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat)
+          - DisableInventory: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat)
+          - DisableUAR: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat)
+          - DisableAPISamping: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat)
+          - DisableApplicationFootprint: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat)
+          - DisableWin32AppBackup: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat)
+          - DisableInstallTracing: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat)
+        [PRONTO]
+  
+  65 de 181 - Outros relatórios do Windows
+        O que faço: Desligo relatórios de driver, de ativação de empresa e de desempenho.
+        Por quê: A sua ativação do Windows não muda.
+          - DisableSendGenericDriverNotFoundToWER: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceInstall\Settings)
+          - DisableSendRequestAdditionalSoftwareToWER: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceInstall\Settings)
+          - MicrosoftEventVwrDisableLinks: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\EventViewer)
+          - NoGenTicket: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows NT\CurrentVersion\Software Protection Platform)
+          - ScenarioExecutionEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WDI\{9c5a40da-b965-4fc3-8781-88dd50a6299d})
+        [PRONTO]
+  
+  66 de 181 - Relatórios de erro enviados à Microsoft
+        O que faço: O relatório de um programa que travou deixa de ser enviado.
+        Por quê: Privacidade.
+        Atenção: Se um jogo passar a fechar sozinho, desfaça este item: o relatório ajuda a achar a causa.
+          - Disabled: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting)
+          - DontSendAdditionalData: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting)
+          - DefaultConsent: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting\Consent)
+        [PRONTO]
+  
+  67 de 181 - Registro dos travamentos
+        O que faço: O Visualizador de Eventos deixa de guardar o relatório do travamento.
+        Atenção: A anotação de que o programa fechou continua lá.
+          - LoggingDisabled: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting)
+        [PRONTO]
+  
+  68 de 181 - Ajustes remotos da Microsoft
+        O que faço: O Windows não baixa ajustes à distância (OneSettings).
+        Atenção: É por aí que a Microsoft desfaz uma atualização com defeito.
+          - DisableOneSettingsDownloads: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection)
+        [PRONTO]
+  
+  === Passo 7 de 14: Permissões ===
+  O que os aplicativos da Loja podem acessar. Jogos, OBS, Brave e programas comuns não mudam.
+  
+  69 de 181 - Localização
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+          - LetAppsAccessLocation: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy)
+        [PRONTO]
+  
+  70 de 181 - Contatos
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+          - LetAppsAccessContacts: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy)
+        [PRONTO]
+  
+  71 de 181 - Calendário
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+          - LetAppsAccessCalendar: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy)
+        [PRONTO]
+  
+  72 de 181 - E-mail
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+          - LetAppsAccessEmail: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy)
+        [PRONTO]
+  
+  73 de 181 - Mensagens (SMS)
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+          - LetAppsAccessMessaging: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy)
+        [PRONTO]
+  
+  74 de 181 - Fazer chamadas telefônicas
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+          - LetAppsAccessPhone: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy)
+        [PRONTO]
+  
+  75 de 181 - Histórico de chamadas
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+          - LetAppsAccessCallHistory: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy)
+        [PRONTO]
+  
+  76 de 181 - Tarefas e lembretes
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+          - LetAppsAccessTasks: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy)
+        [PRONTO]
+  
+  77 de 181 - Diagnóstico de outros apps
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+          - LetAppsGetDiagnosticInfo: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy)
+        [PRONTO]
+  
+  78 de 181 - Ativação por voz
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+          - LetAppsActivateWithVoice: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy)
+        [PRONTO]
+  
+  79 de 181 - Ativação por voz com o PC bloqueado
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+          - LetAppsActivateWithVoiceAboveLock: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy)
+        [PRONTO]
+  
+  80 de 181 - Modelos de IA do Windows
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+          - LetAppsAccessSystemAIModels: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy)
+        [PRONTO]
+  
+  81 de 181 - Sensores de movimento
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+          - LetAppsAccessMotion: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy)
+        [PRONTO]
+  
+  82 de 181 - Movimentos em segundo plano (realidade mista)
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+          - LetAppsAccessBackgroundSpatialPerception: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy)
+        [PRONTO]
+  
+  83 de 181 - Sensor de presença
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+          - LetAppsAccessHumanPresence: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy)
+        [PRONTO]
+  
+  84 de 181 - Rastreamento dos olhos
+        O que faço: Os aplicativos da Loja ficam sem acesso a isto.
+          - LetAppsAccessGazeInput: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy)
+        [PRONTO]
+  
+  85 de 181 - Nome e foto da conta
+        O que faço: Os aplicativos da Loja ficam sem ver o seu nome e a sua foto.
+        Atenção: O aplicativo Xbox usa isto para mostrar o seu perfil.
+          - LetAppsAccessAccountInfo: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy)
+          - AllowUserInfoAccess: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\System)
+        [PRONTO]
+  
+  === Passo 8 de 14: Serviços ===
+  Programas que o Windows deixa rodando escondidos. Desligado aqui fica travado: nem o Windows liga de volta.
+  
+  86 de 181 - Impressão
+        O que faço: Desligo a fila de impressão e os serviços ligados a ela.
+        Por quê: Você disse que não imprime. Também fecha um serviço que já teve falhas graves.
+        Atenção: Impressora e Imprimir em PDF param. Se precisar, desfaça este item no 2-desfazer.bat.
+          - serviço PrintNotify: Manual -> desativado e travado
+          - serviço Spooler: Automático -> desativado e travado, parado agora
+        [PRONTO]
+  
+  87 de 181 - Envio de telemetria
+        O que faço: Desligo o serviço que junta e envia dados de uso.
+        Por quê: Privacidade, e um processo a menos.
+          - serviço DiagTrack: Automático -> desativado e travado, parado agora
+          - serviço dmwappushservice: Manual -> desativado e travado
+        [PRONTO]
+  
+  88 de 181 - Inventário de programas
+        O que faço: Desligo o serviço que analisa seus programas para a Microsoft.
+        Por quê: Existe só no Windows 11 novo e roda desde que o PC liga.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+  
+  89 de 181 - Saúde e experiências otimizadas do Windows
+        O que faço: Desligo o serviço que mede o PC e sugere mudanças.
+        Por quê: Ele coleta dados de desempenho e mostra avisos.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+  
+  90 de 181 - Serviço de IA do Windows
+        O que faço: Desligo o serviço que carrega modelos de IA.
+        Por quê: Ele serve a PCs com chip de IA, que o seu não tem, mas liga assim mesmo.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+  
+  91 de 181 - Indexação da pesquisa
+        O que faço: O Windows para de ler seus arquivos para montar o índice de busca.
+        Por quê: Evita uso de disco depois que um jogo é instalado ou atualizado. No PC parado não achei ganho.
+        Atenção: A busca no Explorador fica mais lenta. A do menu Iniciar continua achando programas e mostra um aviso para religar a indexação: pode ignorar.
+          - serviço WSearch: Automático (atraso) -> desativado e travado, parado agora
+        [PRONTO]
+  
+  92 de 181 - Assistente de Compatibilidade
+        O que faço: Desligo o serviço que vigia programas antigos e abre janelas de sugestão.
+        Por quê: Você ainda pode ajustar um jogo antigo em Propriedades > Compatibilidade.
+          - serviço PcaSvc: Manual -> desativado e travado, parado agora
+        [PRONTO]
+  
+  93 de 181 - Mapas offline
+        O que faço: Desligo o serviço que cuida de mapas baixados.
+          - serviço MapsBroker: Automático (atraso) -> desativado e travado
+        [PRONTO]
+  
+  94 de 181 - Rastreio de atalhos pela rede
+        O que faço: Desligo o serviço que segue arquivos movidos entre computadores.
+        Por quê: Só serve em rede de empresa.
+          - serviço TrkWks: Automático -> desativado e travado, parado agora
+        [PRONTO]
+  
+  95 de 181 - Pagamento por aproximação (NFC)
+        O que faço: Desligo o serviço de pagamento por NFC.
+        Por quê: Só serve para pagar encostando o celular ou o cartão. No Windows 10 ele fica rodando.
+          - serviço SEMgrSvc: Manual -> desativado e travado, parado agora
+        [PRONTO]
+  
+  96 de 181 - Sincronização de e-mail, contatos e agenda
+        O que faço: Desligo o serviço que alimenta os aplicativos de e-mail e agenda.
+        Por quê: No Windows 10 ele liga junto com o PC.
+          - serviço OneSyncSvc: Automático (atraso) -> desativado e travado
+        [PRONTO]
+  
+  97 de 181 - Hotspot móvel
+        O que faço: Desligo o serviço que divide a internet do notebook por Wi-Fi.
+        Por quê: Já ficava parado. Agora nada consegue ligar.
+          - serviço icssvc: Manual -> desativado e travado
+        [PRONTO]
+  
+  98 de 181 - Cartão inteligente
+        O que faço: Desligo os serviços de leitor de cartão e certificado digital.
+        Por quê: Já ficava parado. Agora nada consegue ligar.
+          - serviço SCardSvr: Manual -> desativado e travado
+          - serviço ScDeviceEnum: Manual -> desativado e travado
+          - serviço SCPolicySvc: Manual -> desativado e travado
+        [PRONTO]
+  
+  99 de 181 - Fax, telefone, carteira e modo vitrine
+        O que faço: Desligo quatro serviços de recursos antigos.
+        Por quê: Já ficava parado. Agora nada consegue ligar.
+          - serviço Fax: Manual -> desativado e travado
+          - serviço PhoneSvc: Manual -> desativado e travado
+          - serviço WalletService: Manual -> desativado e travado
+          - serviço RetailDemo: Manual -> desativado e travado
+        [PRONTO]
+  
+  100 de 181 - Programa Windows Insider
+        O que faço: Desligo o serviço das versões de teste do Windows.
+        Por quê: Já ficava parado. Agora nada consegue ligar.
+          - serviço wisvc: Manual -> desativado e travado
+        [PRONTO]
+  
+  101 de 181 - Controle dos pais
+        O que faço: Desligo o serviço das regras de família.
+        Por quê: Já ficava parado. Agora nada consegue ligar.
+          - serviço WpcMonSvc: Manual -> desativado e travado
+        [PRONTO]
+  
+  102 de 181 - Telefonia antiga
+        O que faço: Desligo o serviço usado por modems e VPNs discadas.
+        Por quê: Já ficava parado. Agora nada consegue ligar.
+        Atenção: A VPN do próprio Windows pode parar. A Microsoft pede para manter este serviço.
+          - serviço TapiSrv: Manual -> desativado e travado
+        [PRONTO]
+  
+  103 de 181 - Temas
+        O que faço: Desligo o serviço de temas e cores.
+        Por quê: Não medi ganho em tirar.
+        Atenção: Janelas e botões ficam com a aparência antiga. A Microsoft pede para manter este serviço.
+          - serviço Themes: Automático -> desativado e travado, parado agora
+        [PRONTO]
+  
+  104 de 181 - Serviços de criptografia
+        O que faço: Confiro se este serviço está ligado e ligo se alguém desligou.
+        Por quê: É ele que confere a assinatura dos programas. Sem ele, a Loja e vários instaladores falham.
+        [JÁ ESTAVA ASSIM]
+  
+  === Passo 9 de 14: Aplicativos ===
+  Aplicativos que vêm com o Windows. Loja, Calculadora, Fotos, Paint e Bloco de Notas ficam.
+  
+  105 de 181 - Teams
+        O que faço: Removo. Chat e reuniões da Microsoft.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+  
+  106 de 181 - Outlook, Email e Calendário
+        O que faço: Removo. Os aplicativos de e-mail que vêm com o Windows.
+          - pacote microsoft.windowscommunicationsapps: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        [PRONTO]
+  
+  107 de 181 - Microsoft 365 Copilot (antigo Office Hub)
+        O que faço: Removo. Atalho de assinatura do Office. No Windows 10 ele abre sozinho e ocupava 208 MB no teste.
+          - pacote Microsoft.MicrosoftOfficeHub: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        [PRONTO]
+  
+  108 de 181 - Copilot
+        O que faço: Removo. Assistente de IA da Microsoft.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+  
+  109 de 181 - Vincular ao Celular
+        O que faço: Removo. Mensagens e avisos do celular no PC. Deixa um processo aberto o tempo todo.
+          - pacote Microsoft.YourPhone: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        [PRONTO]
+  
+  110 de 181 - Notícias, Clima e Bing
+        O que faço: Removo. Aplicativos de conteúdo da Microsoft.
+          - pacote Microsoft.BingWeather: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        [PRONTO]
+  
+  111 de 181 - Solitaire Collection
+        O que faço: Removo. Paciência com anúncios.
+          - pacote Microsoft.MicrosoftSolitaireCollection: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        [PRONTO]
+  
+  112 de 181 - Clipchamp
+        O que faço: Removo. Editor de vídeo da Microsoft.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+  
+  113 de 181 - Obter Ajuda e Dicas
+        O que faço: Removo. Ajuda e tutorial do Windows.
+          - pacote Microsoft.GetHelp: desinstalado. O Windows guarda uma cópia para ele poder voltar
+          - pacote Microsoft.Getstarted: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        [PRONTO]
+  
+  114 de 181 - Hub de Comentários
+        O que faço: Removo. Envio de opinião para a Microsoft.
+          - pacote Microsoft.WindowsFeedbackHub: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        [PRONTO]
+  
+  115 de 181 - Microsoft To Do
+        O que faço: Removo. Lista de tarefas.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+  
+  116 de 181 - Power Automate
+        O que faço: Removo. Automação de tarefas de escritório.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+  
+  117 de 181 - Dev Home
+        O que faço: Removo. Painel para programadores.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+  
+  118 de 181 - Assistência Rápida
+        O que faço: Removo. Deixa outra pessoa controlar o seu PC. É muito usada por golpistas.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+  
+  119 de 181 - Family
+        O que faço: Removo. Controle dos pais.
+        [JÁ ESTAVA ASSIM] Não está instalado.
+  
+  120 de 181 - Aplicativos encerrados do Windows 10
+        O que faço: Removo. Cortana, Skype, Pessoas, Carteira, Mapas, OneNote antigo e outros que a Microsoft já encerrou.
+          - pacote Microsoft.549981C3F5F10: desinstalado. O Windows guarda uma cópia para ele poder voltar
+          - pacote Microsoft.SkypeApp: desinstalado. O Windows guarda uma cópia para ele poder voltar
+          - pacote Microsoft.People: desinstalado. O Windows guarda uma cópia para ele poder voltar
+          - pacote Microsoft.Wallet: desinstalado. O Windows guarda uma cópia para ele poder voltar
+          - pacote Microsoft.MixedReality.Portal: desinstalado. O Windows guarda uma cópia para ele poder voltar
+          - pacote Microsoft.Office.OneNote: desinstalado. O Windows guarda uma cópia para ele poder voltar
+          - pacote Microsoft.WindowsMaps: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        [PRONTO]
+  
+  121 de 181 - Visualizador 3D
+        O que faço: Removo. Abre arquivos 3D.
+          - pacote Microsoft.Microsoft3DViewer: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        [PRONTO]
+  
+  122 de 181 - Gravador de Som
+        O que faço: Removo. Grava o microfone. O OBS não depende dele.
+          - pacote Microsoft.WindowsSoundRecorder: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        [PRONTO]
+  
+  123 de 181 - Notas Autoadesivas
+        O que faço: Removo. Lembretes na tela. Só ocupa memória quando aberto.
+          - pacote Microsoft.MicrosoftStickyNotes: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        [PRONTO]
+  
+  124 de 181 - Relógio
+        O que faço: Removo. Alarmes e cronômetro.
+          - pacote Microsoft.WindowsAlarms: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        [PRONTO]
+  
+  125 de 181 - Câmera
+        O que faço: Removo. Foto e vídeo da webcam. O OBS e o Discord não dependem dele.
+          - pacote Microsoft.WindowsCamera: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        [PRONTO]
+  
+  126 de 181 - Media Player e Filmes
+        O que faço: Removo. Tocador de música e vídeo do Windows.
+          - pacote Microsoft.ZuneMusic: desinstalado. O Windows guarda uma cópia para ele poder voltar
+          - pacote Microsoft.ZuneVideo: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        [PRONTO]
+  
+  127 de 181 - OneDrive
+        O que faço: Desinstalo com o desinstalador da Microsoft. Suas pastas ficam onde estão.
+        Por quê: Abre com o Windows e ocupava 26 MB parado no teste.
+        Atenção: Se houver arquivos só na nuvem, eu não removo e aviso.
+          - OneDrive desinstalado pelo próprio desinstalador da Microsoft
+        [PRONTO]
+  
+  128 de 181 - Xbox e Game Bar
+        O que faço: Removo. Lista de amigos, convites e painel da Game Bar.
+        Atenção: Amigos e convites do Minecraft e dos jogos da Loja param. A entrada na conta Xbox continua.
+          - pacote Microsoft.XboxApp: desinstalado. O Windows guarda uma cópia para ele poder voltar
+          - pacote Microsoft.XboxGamingOverlay: desinstalado. O Windows guarda uma cópia para ele poder voltar
+          - Microsoft.XboxGameOverlay é protegido, nunca removo
+          - pacote Microsoft.Xbox.TCUI: desinstalado. O Windows guarda uma cópia para ele poder voltar
+          - pacote Microsoft.XboxSpeechToTextOverlay: desinstalado. O Windows guarda uma cópia para ele poder voltar
+        [PRONTO]
+  
+  === Passo 10 de 14: Edge ===
+  Deixa o Edge fora do caminho. Ele continua instalado, porque o Windows não deixa tirar no Brasil.
+  
+  129 de 181 - Edge aberto escondido
+        O que faço: O Edge não carrega antes da hora nem continua aberto depois de fechado.
+        Por quê: São processos parados na memória. O Edge continua instalado.
+        Atenção: O Edge mostra Gerenciado pela sua organização. É só o aviso destas opções.
+          - StartupBoostEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Edge)
+          - BackgroundModeEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Edge)
+          - AllowTabPreloading: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\TabPreloader)
+          - AllowPrelaunch: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\Main)
+        [PRONTO]
+  
+  130 de 181 - Compras, notícias e barra lateral do Edge
+        O que faço: Desligo os extras do Edge e a tela de boas-vindas dele.
+        Por quê: Se um programa abrir o Edge, ele abre limpo.
+          - HubsSidebarEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Edge)
+          - EdgeShoppingAssistantEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Edge)
+          - PersonalizationReportingEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Edge)
+          - UserFeedbackAllowed: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Edge)
+          - ShowRecommendationsEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Edge)
+          - SpotlightExperiencesAndRecommendationsEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Edge)
+          - DefaultBrowserSettingsCampaignEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Edge)
+          - HideFirstRunExperience: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Edge)
+        [PRONTO]
+  
+  131 de 181 - Atalhos do Edge
+        O que faço: Tiro o Edge da área de trabalho e do menu Iniciar. Os atalhos ficam guardados.
+          - atalho guardado: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Microsoft Edge.lnk
+          - atalho guardado: C:\Users\lab\AppData\Roaming\Microsoft\Internet Explorer\Quick Launch\Microsoft Edge.lnk
+        [PRONTO]
+  
+  132 de 181 - Atualização automática do Edge
+        O que faço: O Edge só atualiza quando você manda.
+        Atenção: Um programa pode abrir o Edge, e desatualizado ele fica com falhas conhecidas.
+          - Update{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate)
+        [PRONTO]
+  
+  === Passo 11 de 14: Conta e nuvem ===
+  Ligação com a conta Microsoft, o OneDrive, o celular e a localização.
+  
+  133 de 181 - OneDrive impedido de voltar
+        O que faço: O OneDrive não abre, não sincroniza e não usa a internet antes do login.
+        Por quê: Uma atualização pode reinstalar o OneDrive.
+        Atenção: Os seus arquivos na nuvem continuam em onedrive.com.
+          - DisableFileSyncNGSC: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\OneDrive)
+          - PreventNetworkTrafficPreUserSignIn: não existia -> 1   (HKLM\SOFTWARE\Microsoft\OneDrive)
+        [PRONTO]
+  
+  134 de 181 - Continuar em outro aparelho e no celular
+        O que faço: O PC não se liga ao celular nem a outros PCs seus.
+        Atenção: O Compartilhar por Proximidade também para.
+          - EnableCdp: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\System)
+          - EnableMmx: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\System)
+        [PRONTO]
+  
+  135 de 181 - Área de transferência e SMS pela nuvem
+        O que faço: O que você copia fica só neste PC. Win+V continua funcionando.
+          - AllowCrossDeviceClipboard: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\System)
+          - AllowMessageSync: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Messaging)
+        [PRONTO]
+  
+  136 de 181 - Configurações enviadas para a conta
+        O que faço: Tema, senhas de Wi-Fi e preferências não vão para a conta Microsoft.
+        Atenção: Em outro PC, você configura de novo.
+          - DisableSettingSync: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync)
+          - DisableSettingSyncUserOverride: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync)
+        [PRONTO]
+  
+  137 de 181 - E-mail na tela de entrada e entrada automática
+        O que faço: A tela de login não mostra o seu e-mail, e o Windows não entra sozinho após atualizar.
+        Por quê: É proteção.
+          - BlockUserFromShowingAccountDetailsOnSignin: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\System)
+          - DisableAutomaticRestartSignOn: não existia -> 1   (HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System)
+        [PRONTO]
+  
+  138 de 181 - Localização do Windows
+        O que faço: Nenhum programa sabe onde você está.
+        Por quê: Privacidade.
+        Atenção: Fuso horário automático e Localizar Meu Dispositivo param.
+          - DisableLocation: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors)
+          - DisableLocationScripting: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors)
+          - DisableWindowsLocationProvider: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors)
+        [PRONTO]
+  
+  139 de 181 - Localizar Meu Dispositivo
+        O que faço: O Windows não guarda onde o notebook está.
+        Atenção: Se o notebook for roubado, ele não aparece no mapa da conta Microsoft.
+          - AllowFindMyDevice: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\FindMyDevice)
+        [PRONTO]
+  
+  === Passo 12 de 14: Barra e menus ===
+  Aparência da barra de tarefas, do menu Iniciar e do Explorador. Não muda os jogos.
+  
+  140 de 181 - Extensões de arquivo visíveis
+        O que faço: O Explorador mostra .exe, .png e .txt no nome dos arquivos.
+        Por quê: Ajuda a reconhecer vírus disfarçado de imagem.
+          - HideFileExt: 1 -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced)
+        [PRONTO]
+  
+  141 de 181 - Finalizar tarefa na barra
+        O que faço: Botão direito no ícone da barra ganha a opção Finalizar tarefa.
+        Por quê: Fecha um jogo travado sem abrir o Gerenciador de Tarefas.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+  
+  142 de 181 - Botão Visão de Tarefas
+        O que faço: Tiro o botão da barra. Win+Tab continua funcionando.
+          - ShowTaskViewButton: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced)
+          - HideTaskViewButton: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer)
+        [PRONTO]
+  
+  143 de 181 - Caixa de pesquisa grande na barra
+        O que faço: Troco a caixa por um ícone pequeno.
+          - SearchboxTaskbarMode: não existia -> 1   (HKCU\Software\Microsoft\Windows\CurrentVersion\Search)
+          - SearchOnTaskbarMode: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search)
+        [PRONTO]
+  
+  144 de 181 - Menu do botão direito completo
+        O que faço: O menu do Windows 11 volta a ser o antigo, sem Mostrar mais opções.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+  
+  145 de 181 - Explorador abrindo em Este Computador
+        O que faço: O Explorador abre nos discos, e não na tela de arquivos recentes.
+          - LaunchTo: não existia -> 1   (HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced)
+        [PRONTO]
+  
+  146 de 181 - Mais fixados no menu Iniciar
+        O que faço: O menu Iniciar mostra mais programas fixados e menos recomendações.
+        [NÃO EXISTE AQUI] Só existe no Windows 11, então pulei.
+  
+  147 de 181 - Área da caneta (Windows Ink)
+        O que faço: Tiro o espaço de trabalho para caneta.
+        Por quê: O seu notebook não tem caneta.
+          - AllowWindowsInkWorkspace: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\WindowsInkWorkspace)
+        [PRONTO]
+  
+  148 de 181 - Arquivos recentes
+        O que faço: O Iniciar, o Explorador e os ícones da barra não mostram o que você abriu.
+          - NoRecentDocsHistory: 0 -> 1   (HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer)
+          - ClearRecentDocsOnExit: não existia -> 1   (HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer)
+          - DisableGraphRecentItems: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer)
+        [PRONTO]
+  
+  149 de 181 - Programas mais usados e adicionados
+        O que faço: O menu Iniciar não mostra essas duas listas.
+          - ShowOrHideMostUsedApps: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer)
+          - HideRecentlyAddedApps: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer)
+          - NoInstrumentation: não existia -> 1   (HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer)
+        [PRONTO]
+  
+  150 de 181 - Histórico da pesquisa
+        O que faço: As buscas que você faz não ficam guardadas.
+          - DisableSearchHistory: não existia -> 1   (HKCU\SOFTWARE\Policies\Microsoft\Windows\Explorer)
+        [PRONTO]
+  
+  151 de 181 - Animação e desfoque da tela de entrada
+        O que faço: Tiro a animação de usuário novo e deixo o fundo do login nítido.
+          - EnableFirstLogonAnimation: não existia -> 0   (HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System)
+          - DisableAcrylicBackgroundOnLogon: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\System)
+        [PRONTO]
+  
+  === Passo 13 de 14: Sistema ===
+  Ferramentas antigas, diagnósticos e tarefas de recursos que você não usa.
+  
+  152 de 181 - Tarefas de recursos que você não usa
+        O que faço: Desligo tarefas de mapas, modo vitrine, pastas de empresa, impressora de escola e chip.
+          - tarefa agendada Device: desligada
+          - tarefa agendada Device User: desligada
+          - tarefa agendada CleanupOfflineContent: desligada
+          - tarefa agendada Work Folders Logon Synchronization: desligada
+          - tarefa agendada Work Folders Maintenance Work: desligada
+          - tarefa agendada EduPrintProv: desligada
+          - tarefa agendada MNO Metadata Parser: desligada
+        [PRONTO]
+  
+  153 de 181 - Mapas baixados sozinhos
+        O que faço: Nada de mapas baixados em segundo plano.
+          - AutoDownloadAndUpdateMapData: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Maps)
+          - AllowUntriggeredNetworkTrafficOnSettingsPage: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Maps)
+        [PRONTO]
+  
+  154 de 181 - Diagnósticos automáticos
+        O que faço: Desligo testes que só anotam lentidão ao ligar, desligar e suspender.
+        Por quê: Eles não corrigem nada.
+          - EnabledExecution: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\ScheduledDiagnostics)
+          - ScenarioExecutionEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WDI\{67144949-5132-4859-8036-a737b43825d8})
+          - ScenarioExecutionEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WDI\{86432a0b-3c7d-4ddf-a89c-172faa90485d})
+          - ScenarioExecutionEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WDI\{2698178D-FDAD-40AE-9D3C-1371703ADC5B})
+          - ScenarioExecutionEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WDI\{ffc42108-4920-4acf-a4fc-8abdcc68ada4})
+          - ScenarioExecutionEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WDI\{a7a5847a-7511-4e4e-90b1-45ad2a002f51})
+          - ScenarioExecutionEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WDI\{186f47ef-626c-4670-800a-4a30756babad})
+          - ScenarioExecutionEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WDI\{ecfb03d1-58ee-4cc7-a1b5-9bc6febcb915})
+          - TroubleshootingAllowRecommendations: não existia -> 5   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Troubleshooting\AllowRecommendations)
+          - EnableQueryRemoteServer: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\ScriptedDiagnosticsProvider\Policy)
+        [PRONTO]
+  
+  155 de 181 - Manutenção acordando o notebook
+        O que faço: O Windows não tira o notebook da suspensão para fazer manutenção.
+        Por quê: Com o PC ligado, a manutenção continua.
+          - WakeUp: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Task Scheduler\Maintenance)
+        [PRONTO]
+  
+  156 de 181 - Avisos do Assistente de Compatibilidade
+        O que faço: Não aparece mais a pergunta se o programa foi instalado corretamente.
+          - DisablePCA: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat)
+        [PRONTO]
+  
+  157 de 181 - Impressão pela internet
+        O que faço: O Windows não baixa driver nem imprime pela web.
+        Por quê: Você não imprime, e isso já foi usado em ataques.
+          - DisableHTTPPrinting: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Printers)
+          - DisableWebPnPDownload: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Printers)
+        [PRONTO]
+  
+  158 de 181 - Correções para programas antigos
+        O que faço: O Windows não aplica ajustes em programas feitos para versões antigas.
+        Atenção: Se um jogo antigo não abrir, desfaça este item.
+          - DisableEngine: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat)
+          - SbEnable: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat)
+        [PRONTO]
+  
+  159 de 181 - Regras do indexador
+        O que faço: O indexador para na bateria e com pouco espaço.
+        Por quê: Só faz diferença se a indexação estiver ligada, e eu já desligo.
+          - PreventIndexOnBattery: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search)
+          - PreventRemoteQueries: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search)
+          - PreventIndexingLowDiskSpaceMB: não existia -> 5000   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search)
+          - AlwaysUseAutoLangDetection: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search)
+        [PRONTO]
+  
+  160 de 181 - Assistentes antigos do Explorador
+        O que faço: Tiro os assistentes de publicar na web e pedir fotos.
+        Por quê: Ninguém usa mais, e tirar não muda nada.
+          - NoPublishingWizard: não existia -> 1   (HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer)
+          - NoOnlinePrintsWizard: não existia -> 1   (HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer)
+          - NoWebServices: não existia -> 1   (HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer)
+        [PRONTO]
+  
+  161 de 181 - Criptografia automática do disco
+        O que faço: O Windows não liga a criptografia do SSD sozinho.
+        Por quê: Pode deixar o SSD mais lento.
+        Atenção: Sem criptografia, quem roubar o notebook consegue ler os seus arquivos.
+          - PreventDeviceEncryption: não existia -> 1   (HKLM\SYSTEM\CurrentControlSet\Control\BitLocker)
+        [PRONTO]
+  
+  162 de 181 - Limpeza dos arquivos temporários
+        O que faço: O Sensor de Armazenamento do Windows apaga os temporários uma vez por mês.
+        Por quê: SSD quase cheio grava mais devagar.
+        Atenção: Não mexe na Lixeira nem na pasta Downloads.
+          - 01: 0 -> 1   (HKCU\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy)
+          - 04: não existia -> 1   (HKCU\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy)
+          - 08: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy)
+          - 256: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy)
+          - 32: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy)
+          - 512: não existia -> 0   (HKCU\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy)
+          - 2048: não existia -> 30   (HKCU\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy)
+        [PRONTO]
+  
+  163 de 181 - Caminhos de arquivo longos
+        O que faço: Programas preparados para isso passam a aceitar caminhos com mais de 260 letras.
+        Por quê: Evita erro em pastas muito fundas, como as de mods e de projetos.
+          - LongPathsEnabled: 0 -> 1   (HKLM\SYSTEM\CurrentControlSet\Control\FileSystem)
+        [PRONTO]
+  
+  === Passo 14 de 14: Atualizações e segurança ===
+  A trava do Windows Update e o que mantém o PC protegido com ela.
+  
+  164 de 181 - Vacina do antivírus sem o Windows Update
+        O que faço: Faço o Defender buscar vacina direto no site da Microsoft, a cada 4 horas.
+        Por quê: Com o Windows Update travado, é o que mantém o antivírus em dia.
+          - o Defender procura vacina a cada 4 horas, direto no site da Microsoft
+          - a vacina já era a mais nova: 1.469.35.0
+        [PRONTO]
+  
+  165 de 181 - Windows Update
+        O que faço: Travo o Windows Update. Nada baixa, instala nem reinicia sozinho.
+        Por quê: Foi o que você pediu. O botão LIGAR ATUALIZAÇÕES do 2-desfazer.bat destrava quando você quiser.
+        Atenção: Sem ele o Windows não recebe correção de segurança, e Loja, Xbox e Minecraft não atualizam. Ligue uma vez por mês.
+          - serviço WaaSMedicSvc: Manual -> desativado e travado
+          - serviço wuauserv: Manual -> desativado e travado, parado agora
+        [PRONTO]
+  
+  166 de 181 - Drivers trocados pelo Windows Update
+        O que faço: Mesmo com as atualizações ligadas, o Windows não troca o driver da NVIDIA.
+        Por quê: Evita voltar para um driver de vídeo mais antigo.
+        Atenção: Drivers de Wi-Fi, Bluetooth e chipset passam a depender do Lenovo Vantage.
+          - ExcludeWUDriversInQualityUpdate: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate)
+        [PRONTO]
+  
+  167 de 181 - Acesso remoto ao seu PC
+        O que faço: Ninguém entra no seu PC pela Assistência Remota nem pela Área de Trabalho Remota.
+        Por quê: É proteção, e você não usa.
+          - fAllowToGetHelp: 1 -> 0   (HKLM\SYSTEM\CurrentControlSet\Control\Remote Assistance)
+          - fAllowToGetHelp: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services)
+          - fAllowUnsolicited: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services)
+        [PRONTO]
+  
+  168 de 181 - Programa de pendrive abrindo sozinho
+        O que faço: Nada roda sozinho ao conectar pendrive, disco, celular ou câmera.
+        Por quê: É proteção: vírus de pendrive usa isso.
+          - NoAutorun: não existia -> 1   (HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer)
+          - NoDriveTypeAutoRun: não existia -> 255   (HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer)
+          - NoAutoplayfornonVolume: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer)
+        [PRONTO]
+  
+  169 de 181 - Adware bloqueado pelo Defender
+        O que faço: O Defender também bloqueia programas indesejados, que vêm junto com instaladores.
+        Por quê: É proteção.
+        Atenção: Se um mod ou programa conhecido for bloqueado, libere em Segurança do Windows.
+          - PUAProtection: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows Defender)
+        [PRONTO]
+  
+  170 de 181 - Ferramentas antigas usadas em ataques
+        O que faço: Desligo a MSDT e o desligamento do PC pela rede.
+        Por quê: É proteção. A Microsoft já encerrou a MSDT.
+          - DisableQueryRemoteServer: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\ScriptedDiagnosticsProvider\Policy)
+          - ScenarioExecutionEnabled: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WDI\{C295FBBA-FD47-46ac-8BEE-B1715EC634E5})
+          - DisableShutdownNamedPipe: não existia -> 1   (HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System)
+        [PRONTO]
+  
+  171 de 181 - Reinício no meio do jogo
+        O que faço: Com as atualizações ligadas, o Windows não reinicia com você no PC, nem das 8h às 2h.
+        Por quê: O notebook também não acorda sozinho para atualizar.
+          - NoAutoRebootWithLoggedOnUsers: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU)
+          - SetActiveHours: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate)
+          - ActiveHoursStart: não existia -> 8   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate)
+          - ActiveHoursEnd: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate)
+          - SetActiveHoursMaxRange: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate)
+          - ActiveHoursMaxRange: não existia -> 18   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate)
+          - AUPowerManagement: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate)
+        [PRONTO]
+  
+  172 de 181 - Troca de versão do Windows
+        O que faço: O Windows fica na versão atual e não pula para a próxima sozinho.
+        Por quê: A troca de versão demora e costuma trazer de volta o que foi removido.
+        Atenção: Quando a Microsoft encerrar o suporte desta versão, desfaça este item.
+          - TargetReleaseVersion: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate)
+          - ProductVersion: não existia -> Windows 10   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate)
+          - TargetReleaseVersionInfo: não existia -> 22H2   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate)
+        [PRONTO]
+  
+  173 de 181 - Atualizações enviadas para outros PCs
+        O que faço: O seu PC não usa a sua internet para mandar atualização aos outros.
+          - DODownloadMode: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization)
+        [PRONTO]
+  
+  174 de 181 - Programas instalados por aparelhos e pelo site
+        O que faço: Mouse, fone e controle não instalam programa, e ninguém manda instalar pelo site da Loja.
+          - PreventDeviceMetadataFromNetwork: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Device Metadata)
+          - DisablePushToInstall: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\PushToInstall)
+        [PRONTO]
+  
+  175 de 181 - Jogos e aplicativos parados sendo arquivados
+        O que faço: O Windows não apaga os arquivos do que você usa pouco.
+        Por quê: Assim um jogo da Loja não precisa baixar tudo de novo.
+          - AllowAutomaticAppArchiving: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\Appx)
+        [PRONTO]
+  
+  176 de 181 - Procura automática do Windows Update
+        O que faço: O Windows não procura atualização sozinho.
+        Por quê: Com as atualizações ligadas, ele só procura e baixa quando você mandar.
+          - NoAutoUpdate: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU)
+        [PRONTO]
+  
+  177 de 181 - Avisos do Windows Update
+        O que faço: O Windows não avisa que há atualização. O aviso de reinício continua.
+          - SetUpdateNotificationLevel: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate)
+          - UpdateNotificationLevel: não existia -> 1   (HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate)
+        [PRONTO]
+  
+  178 de 181 - Driver procurado ao conectar aparelho
+        O que faço: O Windows não procura driver na internet para aparelho novo.
+        Atenção: Se um controle ou fone novo não funcionar, desfaça este item, reinicie e conecte de novo.
+          - SearchOrderConfig: não existia -> 0   (HKLM\SOFTWARE\Policies\Microsoft\Windows\DriverSearching)
+        [PRONTO]
+  
+  179 de 181 - Limite de internet para downloads do Windows
+        O que faço: Downloads em segundo plano usam até metade da conexão.
+        Atenção: Também segura o download de jogos da Loja e do Xbox.
+          - DOPercentageMaxBackgroundBandwidth: não existia -> 50   (HKLM\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization)
+        [PRONTO]
+  
+  180 de 181 - Atualização automática dos aplicativos da Loja
+        O que faço: Os aplicativos da Loja só atualizam quando você manda.
+        Atenção: Para atualizar Minecraft e outros, ligue as atualizações e procure por elas dentro da Loja.
+          - AutoDownload: não existia -> 2   (HKLM\SOFTWARE\Policies\Microsoft\WindowsStore)
+        [PRONTO]
+  
+  181 de 181 - Programas instalados pela BIOS
+        O que faço: O Windows não roda mais o programa que o fabricante guarda na placa-mãe (WPBT).
+        Por quê: Impede que programas removidos voltem sozinhos.
+        Atenção: Rastreador antifurto instalado pela BIOS também para.
+          - DisableWpbtExecution: não existia -> 1   (HKLM\SYSTEM\CurrentControlSet\Control\Session Manager)
+        [PRONTO]
+  
+  === Conferência ===
+  O que faço: leio de novo cada item direto do Windows e tento outra vez o que não ficou.
+  Xbox e Game Bar: ainda não ficou, tentando de novo
+          - Microsoft.XboxGameOverlay é protegido, nunca removo
+        [NÃO CONSEGUI] não está instalado
+  Estes serviços só param de vez depois de reiniciar: WaaSMedicSvc
+  
+  === Segurança do Windows agora ===
+  O que faço: só confiro. Este programa não desliga nenhuma proteção.
+  Antivírus: ligado, vacina de 30/12/2026
+  Firewall: ligado
+  Pergunta de administrador (UAC): ligada
+  SmartScreen: ligado
+  Disco C: sem criptografia, e o Windows não liga sozinho
+  
+  === Resumo ===
+  Mudei agora: 151
+  Já estava assim: 12
+  Não existe neste Windows: 17
+  Não consegui: 1
+    - Xbox e Game Bar: não está instalado
+  Relatório: C:\backup-jogos\relatorio-aplicar-20261230-053645.txt
